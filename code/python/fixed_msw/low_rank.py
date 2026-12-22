@@ -1,8 +1,8 @@
-"""Rank-two local incidence models, flags L2, G and J in the data.
+"""Rank-two local incidence models, flags G and J in the data.
 
 Euler counts at the prescribed polynomial. Restrict all matrix families to
 nonzero determinant. No enumeration in a second stability condition.
-See CALCULATION.md for the local hypotheses behind these rows.
+See CALCULATION.md for the deformation calculations behind these rows.
 """
 
 from itertools import combinations
@@ -392,3 +392,47 @@ def check_fibre_relations():
     if A0 + v * A1 + c * g or u * A1 + c * W != c * (W + u * h) + u * (d * q + j * T):
         raise ArithmeticError("Cyclic fibre collision")
     return True
+
+
+def marked_cubic_targets(C):
+    """X5 rank two and degree three at loss two.
+    Integrate over which row functionals of a mark survive, with
+    separate stabilizers for distinct graphs and a repeated graph.
+    """
+    from geometry import start, support
+    from projection import projection_test
+
+    k, r, d, i = 5, 2, 3, 2
+    if projection_test(k, r, d, i, either=True) or profiles(k, r, d, start(k, r, d) + i) != [
+        (0, ((2, -1), (2, -3), (2, -4), (2, -6), (2, -8))),
+        (1, ((4, -4), (2, -4), (2, -6), (2, -8))),
+    ]:
+        raise ArithmeticError("Degree-three hull profiles")
+    m1, e, N = m(k, 1), MODELS[k][2], lines(k)
+    x = support(k, r, d) - i
+    if 2 * (m1 - 1) != x + 1 or x != 7:
+        raise ArithmeticError("Degree-three slopes")
+    # For distinct targets the relative scalar is fixed when both row
+    # images survive. With just one image left projectivize the graph.
+    a = m1 - 2
+    both = comb(2 * a - 1, 2) - 2 * comb(a - 1, 2)
+    one = a * (a - 1)
+    ordinary = both + 2 * one
+    on_line = 2 * both + 3 * one
+    distinct = (e - 4) * ordinary + 4 * on_line
+    # On a repeated target also remove the shear. A rank-two mark
+    # has trivial projective stabilizer.
+    rank_one = one - 1
+    rank_two = comb(2 * a - 1, 2) - 2 * comb(a - 1, 2)
+    repeated = (e - 2) * rank_one + 2 * (2 * rank_one + rank_two)
+    # A conic and the two kinds of line targets have different signs.
+    conic = (2 * e + 2) * comb(5, 2) + comb(5, 2)
+    dims = (2 * (6 - 2), 2 * (2 * a - 2) - 1, 2 * (2 * a - 2) - 3)
+    new = (2 + 2 * (5 - 2), 1 + 2 * a, 1 + 1 + 2 * a - 1)
+    if tuple(old + 3 - h + 1 for old, h in zip(dims, (4, 4, 2))) != new or new[0] != x + 1:
+        raise ArithmeticError("Point smoothing dimensions")
+    return (
+        sign(new[0]) * conic * C
+        + sign(new[1]) * (distinct + 2 * 2) * comb(N, 2)
+        + sign(new[2]) * (repeated + 2 * 2) * N
+    )

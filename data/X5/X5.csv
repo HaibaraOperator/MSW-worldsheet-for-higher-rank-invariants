@@ -26,7 +26,7 @@ X5,2,3,7,3,1,29/20,-263/60,263/60,7,11,0,0,0,below first allowed level,Z,full co
 X5,2,3,7,3,2,49/20,-203/60,203/60,7,10,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,2,3,7,3,3,69/20,-143/60,143/60,7,9,5483250,0,5483250,maximum-genus flags,D,full coefficient in stated window
 X5,2,3,7,3,4,89/20,-83/60,83/60,7,8,-3577694250,8625/4,-14310768375/4,quadrics with two generated sections and marked limits,G,full coefficient in stated window
-X5,2,3,7,3,5,109/20,-23/60,23/60,7,7,548933500750,0,548933500750,fixed quadric and matrix incidences,L2,conditional on the low-rank local charts and their weights
+X5,2,3,7,3,5,109/20,-23/60,23/60,7,7,548933500750,0,548933500750,marked conic and two line targets on a quadric,G,full coefficient in stated window
 X5,2,4,6,4,0,4/5,-151/30,151/30,6,11,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,2,4,6,4,1,9/5,-121/30,121/30,6,10,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,2,4,6,4,2,14/5,-91/30,91/30,6,9,77625,0,77625,maximum-genus flags,D,full coefficient in stated window

@@ -52,6 +52,7 @@ from line_ideals import curve_factor, separates
 from line_marks import joined, quadric_joined
 from low_rank import (
     extra,
+    marked_cubic_targets,
     marked_line_column,
     neutral_check,
     octic_graph_check,
@@ -265,7 +266,11 @@ def low_two(k, d, i):
             if value != assemble(k, 2, d, i, short_curves(k, d)) + marked_line_column(k):
                 raise ArithmeticError("Marked rank-two line targets")
             return value, "marked two-column kernels and residual graphs", "G"
-        return value, "fixed quadric and matrix incidences", "L2"
+        if (k, d, i) == (5, 3, 2):
+            if value != assemble(k, 2, d, i, short_curves(k, d)) + marked_cubic_targets(conics()):
+                raise ArithmeticError("Marked conic and repeated-line targets")
+            return value, "marked conic and two line targets on a quadric", "G"
+        raise ArithmeticError("Unclassified rank-two count", k, d, i)
     return None
 
 
