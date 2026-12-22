@@ -1,6 +1,6 @@
 # X10 coverage and remaining work through rank 50
 
-[Data](X10.csv) · [All ranks (CSV)](X10_coverage.csv) · [Index conventions and flags](../README.md#reading-the-indices) · [Ranks](#by-rank) · [Degrees](#by-degree) · [Detailed ranges](#all-rank-and-degree-pairs)
+[Data](X10.csv) · [All ranks (CSV)](X10_coverage.csv) · [Index conventions and flags](../../README.md#reading-the-indices) · [Ranks](#by-rank) · [Degrees](#by-degree) · [Detailed ranges](#all-rank-and-degree-pairs)
 
 The original 222 rows at ranks 1–10 remain byte-identical. The tables below cover the extension only. The coverage CSV includes all 50 ranks. At ranks 11–50 the CSV has 640 independent series, 24,261 nonzero entries and 66,862 initial zeros. Every series has at least one nonzero entry and has open higher polar grades. There are 1,359,273 open positions out of 1,450,396. All counts below use one representative per charge-conjugate pair. The degree is the column `d`, with residue $\mu=-d\bmod r$.
 
