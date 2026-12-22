@@ -9,6 +9,8 @@ These tables give polar coefficients for smooth generic Calabi–Yau hypersurfac
 | [X8 · octic](X8/X8.csv) | 1–6 | 27 | 130 | 79 | 51 | 305 | [CSV](X8/X8_coverage.csv) |
 | [X10 · decantic](X10/X10.csv) | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](X10/X10_coverage.csv) · [Ranks 11–50](X10/X10-coverage.md) |
 
+For curve counts, see [GV and PT data and the MSW worldsheet comparison](GV%26PT/README.md). That calculation uses wall crossing to convert a primitive MSW index to a framed stable-pair index. The D4 tables above were evaluated separately.
+
 ## Reading the indices
 
 The row key is `(X, r, d, j)`. The representative degree satisfies $0\le d\le\lfloor \kappa r/2\rfloor$, and $\mu=-d\bmod(\kappa r)$. For X5, X6, X8 and X10, $\kappa$ is 5, 3, 2 and 1 respectively.
