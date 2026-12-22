@@ -39,8 +39,8 @@ def graph_term(k, r, d, i):
 
 
 def octic_fibre(r, d, nonplanar):
-    """X8 even complement. Assume the proper-section stratum has the sign of
-    the adjacent full family. A mark along the vertical fibre is the excess."""
+    """X8 even complement. The resolution check is in cover_matrices.py.
+    A mark along the vertical fibre is the excess."""
     k, s = 2, 4
     D = k * r - d
     a, b = D // 2, d // 2

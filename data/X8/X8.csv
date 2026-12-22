@@ -26,7 +26,7 @@ X8,3,1,5,1,4,55/12,-19/6,19/6,8,14,-16688465536,0,-16688465536,marked graph penc
 X8,3,2,4,2,0,1/3,-89/12,89/12,7,17,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,3,2,4,2,1,4/3,-77/12,77/12,7,16,-96,0,-96,maximum-genus flags,D,full coefficient in stated window
 X8,3,2,4,2,2,7/3,-65/12,65/12,7,15,39960,0,39960,marked complete intersection,Q,full coefficient in stated window
-X8,3,2,4,2,3,10/3,-53/12,53/12,7,14,-7900828,0,-7900828,complementary fibre and proper sections,V,conditional on vertical and proper-section strata and their common weight
+X8,3,2,4,2,3,10/3,-53/12,53/12,7,14,-7900828,0,-7900828,vertical pair and resolution on projective space,G,full coefficient in stated window
 X8,3,3,3,3,0,1/4,-15/2,15/2,6,16,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,3,3,3,3,1,5/4,-13/2,13/2,6,15,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,3,3,3,3,2,9/4,-11/2,11/2,6,14,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -46,7 +46,7 @@ X8,4,2,6,2,0,1/4,-149/12,149/12,14,32,0,0,0,below first allowed level,Z,full coe
 X8,4,2,6,2,1,5/4,-137/12,137/12,14,31,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,2,6,2,2,9/4,-125/12,125/12,14,30,-180,0,-180,maximum-genus flags,D,full coefficient in stated window
 X8,4,2,6,2,3,13/4,-113/12,113/12,14,29,77256,0,77256,one point on a flag hull,D,full coefficient in stated window
-X8,4,2,6,2,4,17/4,-101/12,101/12,14,28,-15802572,0,-15802572,complementary fibre and proper sections,V,conditional on vertical and proper-section strata and their common weight
+X8,4,2,6,2,4,17/4,-101/12,101/12,14,28,-15802572,0,-15802572,vertical pair and resolution on projective space,G,full coefficient in stated window
 X8,4,3,5,3,0,9/16,-581/48,581/48,13,30,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,3,5,3,1,25/16,-533/48,533/48,13,29,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,3,5,3,2,41/16,-485/48,485/48,13,28,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -90,7 +90,7 @@ X8,5,4,6,4,2,14/5,-1007/60,1007/60,21,48,0,0,0,below first allowed level,Z,full 
 X8,5,4,6,4,3,19/5,-947/60,947/60,21,47,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,4,6,4,4,24/5,-887/60,887/60,21,46,-1104,0,-1104,maximum-genus flags,D,full coefficient in stated window
 X8,5,4,6,4,5,29/5,-827/60,827/60,21,45,519480,0,519480,one point on a flag hull,D,full coefficient in stated window
-X8,5,4,6,4,6,34/5,-767/60,767/60,21,44,-118469988,0,-118469988,complementary fibre and proper sections,V,conditional on vertical and proper-section strata and their common weight
+X8,5,4,6,4,6,34/5,-767/60,767/60,21,44,-118469988,0,-118469988,vertical pair and resolution on projective space,G,full coefficient in stated window
 X8,5,5,5,5,0,3/4,-113/6,113/6,20,48,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,5,5,5,1,7/4,-107/6,107/6,20,47,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,5,5,5,2,11/4,-101/6,101/6,20,46,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -163,7 +163,7 @@ X8,6,6,6,6,5,11/2,-47/2,47/2,30,72,0,0,0,below first allowed level,Z,full coeffi
 X8,6,6,6,6,6,13/2,-45/2,45/2,30,71,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,6,6,6,7,15/2,-43/2,43/2,30,70,-2800,0,-2800,maximum-genus flags,D,full coefficient in stated window
 X8,6,6,6,6,8,17/2,-41/2,41/2,30,69,1368408,0,1368408,one point on a flag hull,D,full coefficient in stated window
-X8,6,6,6,6,9,19/2,-39/2,39/2,30,68,-324875984,0,-324875984,complementary fibre and proper sections,V,conditional on vertical and proper-section strata and their common weight
+X8,6,6,6,6,9,19/2,-39/2,39/2,30,68,-324875984,0,-324875984,vertical pair and resolution on projective space,G,full coefficient in stated window
 X8,7,0,0,0,0,0,-497/12,497/12,49,140,-140,0,-140,surface with points,F,full coefficient in stated window
 X8,7,0,0,0,1,1,-485/12,485/12,49,139,41144,0,41144,surface with points,F,full coefficient in stated window
 X8,7,0,0,0,2,2,-473/12,473/12,49,138,-5943384,0,-5943384,surface with points,F,full coefficient in stated window

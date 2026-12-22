@@ -178,7 +178,7 @@ For X5 use the strengthened quintic bound in the charged calculation. At absolut
 
 ## Evaluation at a fixed polynomial
 
-The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the regular marked incidence argument below. `J` uses the local arguments below for missed evaluations on a graph, the two pair calculations, generated pencil quotients and quintic degrees seven and twelve. `Y` includes the first pair of nonzero curve degrees and the possible loss of point evaluation. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. `I` uses the conjugate surface ideal and the explicit local tangent calculation on isolated curves. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
+The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the regular marked incidence argument below. `J` uses the local arguments below for missed evaluations on a graph, the two pair calculations, generated pencil quotients and quintic degrees seven and twelve. `Y` includes the first pair of nonzero curve degrees and the possible loss of point evaluation. `G` treats complementary matrices on a graph, an elliptic curve or the double cover. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. `I` uses the conjugate surface ideal and the explicit local tangent calculation on isolated curves. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
 
 ### Maximal curves
 
@@ -489,7 +489,7 @@ Two further bounds in [filtration.py](filtration.py) use the same arguments. At 
 
 ## Vertical marks and proper sections on X8, flag V
 
-The following extension is conditional on completeness of the three strata below, on the first low-row hypotheses and on the indicated **common sign** at the proper-section boundary. In particular the dimension of the proper stratum alone does not determine its Behrend weight.
+This section records the original three-stratum model. The [even-degree argument](#even-complements-on-the-double-octic-flag-g) below gives the deformation and sign calculation in the four even sectors. The odd cases have separate qualifications. In particular the dimension of the proper stratum alone does not determine its Behrend weight.
 
 Let $D=2a$, $d=2b$, $r=a+b$ and $W=V_D-2$ with $V_D=m_r-rD+P(D)$. The pairs $(a,b)$ used are $(2,1),(3,1),(3,2),(3,3)$. The inequality on the middle slope is strict in these rows.
 
@@ -497,7 +497,7 @@ Let $D=2a$, $d=2b$, $r=a+b$ and $W=V_D-2$ with $V_D=m_r-rD+P(D)$. The pairs $(a,
 2. In the opposite orientation a proper section has degree $r-1$. At the missing vertical direction the original extension has kernel $\mathcal O_S(1-a)$ and quotient $I_{Z/P'}$ with $P'$ of degree $r-1$ through $Z$. The surface contributes $m_{r-1}-\tau$ where $\tau=1$ for $r-1<4$ and 2 otherwise. The extra extension component is the functional on the length-two fibre killing constants. It must be nonzero, leaving an affine choice of the ordinary extension after scaling. There are $12(m_{r-1}-\tau)$ such incidences. With the preceding excess this is $12W$.
 3. A full section without a complementary hyperplane gives the nonplanar family of degree four or six, contributing $3W$ or $46W$ respectively.
 
-Multiply their sum by $(-1)^{W-1}$. This assumes the proper stratum has the sign of the full family. Their dimension difference is three for $a=2$ and seven for $a=3$. A local analysis of the smoothing directions is required to remove this assumption.
+Multiply their sum by $(-1)^{W-1}$. The difference between the full and proper stratum dimensions is three for $a=2$ and seven for $a=3$. The resolution below computes the dimension of the entire germ in both cases.
 
 For $(r,d,i)=(3,3,1)$ use also the graph calculation in the opposite orientation. There are four missed point incidences per graph, each with three low choices and nine choices of a quadric through that point on the proper branch. The disjoint graph and pencil give twelve further choices. The sign is negative. This produces the same additional term as the correction in the first orientation.
 
@@ -1222,7 +1222,7 @@ H+\epsilon a'&\epsilon b\\
 x&y
 \end{pmatrix}.
 $$
-The two minors involving the last row give $\epsilon f$ by a linear combination. The limit contains $(H\mathfrak m_p,f)$, and equality follows from the Hilbert polynomial. For general nonzero parameter no common factor divides the minors, since it would divide the irreducible $f$. Pullback inserts exactly the length-two fibre as the embedded quotient. High forms through it lift and the relative dual has the required marked limit. The dimension argument again removes any extra term in the reverse variable. The signed calculation retains the actual ranks of both low equations, giving 12 extra incidences compared with independent evaluation, followed by the nonplanar contribution 3 or 46. This proves the indicated J rows. The low-rank cases with an additional defective high row have separate flags.
+The two minors involving the last row give $\epsilon f$ by a linear combination. The limit contains $(H\mathfrak m_p,f)$, and equality follows from the Hilbert polynomial. For general nonzero parameter no common factor divides the minors, since it would divide the irreducible $f$. Pullback inserts exactly the length-two fibre as the embedded quotient. High forms through it lift and the relative dual has the required marked limit. The dimension argument again removes any extra term in the reverse variable. The signed calculation retains the actual ranks of both low equations, giving 12 extra incidences compared with independent evaluation, followed by the nonplanar contribution 3 or 46. This proves the indicated J rows. The [low-rank cases with both evaluations](#even-complements-on-the-double-octic-flag-g) require a further local analysis.
 
 ## Generated pencil quotients at loss two, flag J
 
@@ -2247,3 +2247,98 @@ Use the local residual presentation with two normal coordinates of $E$ and the g
 For a general pencil divisor disjoint from the residual curve take the perturbation and change of target of [the determinant limit](#a-limit-of-nonzero-determinants). The quotients $T|_E/p$ and $U|_E/p$ now have twists one and $b$, so they still lift. The ideal $(\epsilon,p)$ on the smooth elliptic curve gives the very same specialization, including the two lost values in the conjugate ideal chart. Hence the closure and transverse rank test applies on the entire singular family with the sign $(-1)^{l+V_d-1}$. This calculation concerns the common weight, which is not determined by the Euler identities alone.
 
 For each cover the matrix base and the remaining vector rank are $(6,12),(20,25),(20,51)$ in Euler number and rank. The deleted zero determinants require both lower entries to vanish on $E$, and the upper entries to be their products with $p$. Their Euler numbers $2,12,28$ equal twice the respective numbers $1,6,14$ of ground choices. Each is restored by the extra value along the pencil. This gives the three additional contributions above with negative sign. The verifier obtains the ordinary summand from rank ten and the projective rank from the smoothing dimension independently of these vector counts.
+
+## Even complements on the double octic, flag G
+
+Consider $r=a+b$, $D=2a$, $d=2b$, $i=2$ on X8. Both orientations have to be considered. We retain the [fixed-polynomial count](#vertical-marks-and-proper-sections-on-x8-flag-v) and give a separate argument for its weights. In particular we need the germ at a proper section, including the directions which smooth it. [cover_matrices.py](cover_matrices.py) checks the bounds, resolution polynomials, dimensions and signed counts in this argument.
+
+| $(a,b)$ | $(r,d,j)$ | $V_d$ | $W=V_D-2$ | Correction | $\overline\Omega$ |
+|---|---|---:|---:|---:|---:|
+| $(2,1)$ | $(3,2,3)$ | 16 | 12 | −180 | −7,900,828 |
+| $(3,1)$ | $(4,2,4)$ | 30 | 22 | −1,276 | −15,802,572 |
+| $(3,2)$ | $(5,4,6)$ | 46 | 40 | −2,320 | −118,469,988 |
+| $(3,3)$ | $(6,6,9)$ | 70 | 68 | −3,944 | −324,875,984 |
+
+### The rank-one sheaf of the complementary section
+
+Write $F$ for the positive CM hull and $G$ for its surface dual twisted by one. Suppose $F$ has no section. Either-orientation section existence is tested separately. For a full section of $G$ the curve has no hyperplane equation and uses both units of loss by the [double-cover classification](#full-double-fibres-on-x8). Write $\pi:X\to\mathbb P^3$ for the projection. Thus $F=I_{C'/P}(1)$ with $C'=\pi^{-1}C_0$ and $C_0$ one of the nonplanar curves classified there.
+
+For a proper section of $G$ the support $T$ has degree $r-1$. The upper limits on its saturation gain are $2/3,3/2,4/5,0$. In the second case gain one would require three more characteristic units than available. At gain zero the primitive CM quotient hull is $\mathcal O_S(1-b)$ on a hyperplane $S$. There is no CM loss through cost two. The [proper-section extension test](#sheaves-without-an-ordinary-section) requires a missed evaluation of forms of degree $a$. This only occurs on the full double fibre $Z$ over some $p\in\Pi$, where $S=\pi^{-1}\Pi$. The two points, possibly coincident, use up the loss and must lie in $T$. The single functional annihilating constants pairs the fibre algebra perfectly, including at a double branch point. Dualizing gives
+$$
+ 0\longrightarrow\mathcal O_S(1-a)\longrightarrow F
+ \longrightarrow I_{Z/T}\longrightarrow0 .
+$$
+
+In both cases the section of $G$ specifies an extension
+$$
+ 0\longrightarrow\mathcal O(1-r)\longrightarrow K\longrightarrow F\longrightarrow0.
+$$
+For the full section $K=\pi^* I_{C_0}(1)$. For the proper one pull the preceding sequence back from $I_{Z/T}$ to $I_Z$. Its class cannot vanish, since a lift from $I_Z$ to $F$ would extend to a section by depth. The single nonzero class up to scale is pulled back from
+$$
+ 0\longrightarrow\mathcal O_\Pi(1-a)\longrightarrow K_0
+ \longrightarrow I_p\longrightarrow0
+ \qquad\text{on }\mathbb P^3 .
+$$
+Indeed the ordinary Ext group is one-dimensional by the point sequence and vanishing of the first and second cohomology on the plane in these twists. Pullback is injective by the unit summand of the cover. The group on $X$ has dimension one by the evaluation defect above. This also shows that $K$ has no section. The image of $\mathcal O(1-r)$ in $I_Z$ is the equation of $T$, and every lift of a nonzero such equation is allowed, subject to stability as checked below.
+
+### Resolutions at the proper boundary
+
+Both forms of $K_0$ have the following resolutions on ordinary projective space.
+$$
+\begin{array}{ll}
+ a=2:&0\to\mathcal O(-3)\to\mathcal O(-2)^4\to\mathcal O(-1)^4\to K_0\to0,\\
+ a=3:&0\to\mathcal O(-2)^2\to\mathcal O(-1)^3\to K_0\to0.
+\end{array}
+$$
+In the proper case take variables $h,x,y,t$ with $\Pi=(h)$ and $p=(h,x,y)$. Lift the three ideal generators to $H,X',Y'$ and denote the plane generator by $v$. The relations are
+$$
+ hX'-xH,\quad hY'-yH,\quad yX'-xY'-t^{3-a}v,\quad hv .
+$$
+They give the nonsplit extension since the coefficient in the third relation is a unit at the point. For $a=3$ eliminate $v$ and its last relation. For $a=2$ the unique relation between the four has entries $-y,x,h,t$ up to signs, spanning all four variables. The presentations are exact by the ordinary Koszul relations and the single plane relation. They have depth at least two at closed points, also after finite flat pullback.
+
+For a skew pair use the product of the two linear ideals. On a ribbon write the ideal as $(x^2,xy,y^2,xB-yA)$ with $x,y,A,B$ independent. There are the two relations of the square and the two obtained by multiplying the last generator by $x,y$. The last relation between them again has all four independent entries. Exactness follows also by first taking the square ideal and adjoining the last generator, whose annihilator modulo the square is $(x,y)$. For a cubic use its three minors as above.
+
+In each case the sheaf on ordinary space is simple. At the proper limit the plane torsion is intrinsic, the two factors are simple with no cross Hom, and the extension equates the scalars. The groups $H^{>0}(K_0(j))$ vanish for $j=1,2,3$ by the resolutions. For $a=2$ the map $H^0(K_0(2))^4\to H^0(K_0(3))$ is onto because the relation entries span all variables and the generators have degree one. Consequently $\operatorname{Ext}^2(K_0,K_0)=0$ in both cases. The tangent dimensions from $1-\chi(K_0,K_0)$ are eight and twelve. There are no extra first-order directions on $X$. By projection the extra group is $\operatorname{Ext}^1(K_0,K_0(-4))$, dual to the vanishing second Ext. Thus pullback of the smooth ordinary germ is the full smooth germ, by the tangent-space isomorphism and formal smoothness of the source.
+
+The same resolutions on $X$ give $h^0(K(r-1))=W$ with no higher cohomology. For $a=2,r=3$ the two top cohomology groups cancel by the four independent variables. By CY duality and the sequence with quotient $F$, the extension class is unique up to scale and $\operatorname{Ext}^2(F,\mathcal O(1-r))=0$. Hence it lifts with $F$, and the quotient chart really is smooth of dimension $4a+W-1$ even on the proper locus. In particular the germ has the full dimension at every proper section. The allowed maps to $K$ in this locus have projective Euler number $W-B$, where $B=m_b-m_{b-1}$ counts the maps into the plane torsion. This is $m_{r-1}-\tau$, with $\tau=1$ for $r<5$ and two otherwise.
+
+### The stability checks
+
+For a full nonplanar section, removal of any hyperplane from $C'$ leaves at least two curve degrees. Indeed its equation is pulled back from ordinary space, where the residual is nonempty in dimension one by purity. This exceeds each saturation limit. For a proper presentation the kernel has slope $1-2a$ in degree units, below $\mu=-r+d/r$ except at $r=d=6$. There its characteristic ten is less than $68/6$. As in the graph test, an image on $T$ of degree at most $r-2$ has slope at most $-r$. A subsheaf disjoint from the kernel with image of degree $r-1$ must lose at least one curve degree by depth. Indeed an ideal missing only points would give an ordinary section.
+
+At $(r,d)=(4,2)$ even a loss of one must be excluded. Such a subsheaf would split the extension over the preimage ideal $I_Y\subset I_Z$ on $X$, where $Y$ has a degree-one curve part and possibly finite torsion. The degree-one part is a graph, meeting a vertical fibre in length at most one. Thus $H^0(\mathcal O_Y(3))\to H^0(\mathcal O_Z(3))$ is onto. The finite torsion supplies the kernel of restriction to the intersection with the graph, and ambient ordinary forms supply the remaining value. Applying the hypersurface resolution of $S$ gives a surjection on $\operatorname{Ext}^1(\mathcal O_S(-2),-)$ from $\mathcal O_Y$ to $\mathcal O_Z$. Its dual injects the obstruction class into $\operatorname{Ext}^2(\mathcal O_Y,\mathcal O_S(-2))$. Hence the class over $I_Y$ could not split.
+
+For the ordinary section at middle slope $r=d=6$, a proper degree-five section would have characteristic at least $60-2$ on that part, too large for stability. For a full section, on a subsupport of degree $t$ the slope is at most $t-2r+d/t$. Equality with the target requires $t=1$ and the whole low curve in that hyperplane. Its maximum subsheaf is then $\mathcal O_S(1-r+b)$, by restriction of the ideal to the hyperplane and duality. Its characteristic is ten, again strictly below the required constant term. This is why the positive chart is used at this middle slope.
+
+### The high and low singular families
+
+The low ground curve is $(H,f)$ of degrees $1,b$ and the support is
+$$
+ P=HU+fT_a .
+$$
+Here $T_a$ denotes a form of degree $a$. The only other low CM cases occur for $b=2,3$ at loss two. Their restrictions in degrees $r,r-4$ are onto, using $r-4\ge1$ and the resolutions of the projected curves. There are no marks left in these cases. Write $l$ for the ground dimension and $n=l+V_d-1$. Use the actual low factor from rank ten. We now determine the changes to its usual support multiplier.
+
+For $b=1$ use the conjugate ideal presentation, valid at strict slope. At a quotient of the pencil ideal on a cyclic pair both linear generators have multiples of degree $a$. Off the full vertical locus they separate the pair. On a vertical pair a missed value requires the two images to have constant projective ratio, by generation of the two-dimensional fibre algebra. Choose the distinguished $H$ killing the quotient and normalize the image of $f$ to one. In a neighbourhood write the image of $H$ as $\alpha$. The equations in the pair algebra are
+$$
+ H=\alpha f,\qquad T_a+\alpha U=0 .
+$$
+The first eliminates the plane value and one normal difference. The constant part of $\alpha$ can equivalently be absorbed by changing the distinguished generator. The second equation eliminates a scalar value of $T_a$. Its remaining component pairs the two differences in the plane with the two plane derivatives of $T_a$, and the nonconstant coefficient of $\alpha$ with the value of $U$. In writing that value use the representative of $T_a$ whose normal derivative is zero at the projected point, adjusting $U$ correspondingly. This gives transverse rank six. The independent coordinates can be taken from actual variations of the ordinary forms, including the two first derivatives in the plane. At a split quotient the two images are independent and the two linear forms and the two high coefficients vary independently at the point. Thus there is no split defect. In Euler number the extra value occurs $6(2+2\cdot2)=36$ times, from a pencil and a point off or on its line.
+
+For $b=2,3$ use the positive chart. A cyclic quotient with images $\alpha,\beta$ of the ambient unit and the second generator of $D_C$ must satisfy
+$$
+ T_a\alpha+H\beta=0,\qquad U\alpha-f\beta=0 .
+$$
+Off a vertical pair all four entries separate the pair. At a split quotient they give four independent point conditions. At a vertical pair first take $\alpha$ invertible and normalize it to one. The second equation evaluates freely since $r-1\ge4$. For the first equation the only loss in support values is at $H(p)=0$. This gives one extra value per choice of projected point, plane through it and low form modulo the plane, or $12B$ in Euler number. This statement remains true at $f(p)=0$. In the support and lift count the kernel in the $\beta$ variables is then retained, and the rank of the support equation before projecting away $\beta$ still drops by exactly one.
+
+At a singular point $\beta$ is constant, since varying $H(p)$ supplies the nonconstant component otherwise. Lift the plane form $T_a$ with normal derivative zero at $p$ and adjust $U$ and $\beta$. In this convention the constant part of $\beta$ vanishes at singularity. After eliminating the scalar value, the remaining equation pairs the three projected differences with the three derivatives of $T_a+H\beta$ and pairs $H(p)$ with the nonconstant part of $\beta$. The third derivative is supplied by the constant part of $\beta$. Thus the rank is eight. In both calculations the singular conditions on the support are a singular plane form and $U|_Z=0$ in the indicated lift. These calculations are valid on the branch by the cyclic coordinates of the [full-fibre argument](#full-double-fibres-on-x8).
+
+If $\alpha$ is a nonzero nonunit, normalize $\beta$ to one. Constants and $\alpha$ span the fibre algebra, so the two pairs of entries already give all values. At $\alpha=0$ only the low defect remains. The [low calculation](#full-double-fibres-on-x8) applies with $f$ as plane form. In particular $U$ supplies both paired values and the high defect is disjoint from this singular family. The support lifts in the low smoothing because the two missing values on the embedded fibre are supplied by the multiples of $H$. This also explains the use of the low calculation without correction at $b=1$, where two independent linear equations have independent derivatives.
+
+Finally the high singular family is irreducible, with dimension
+$$
+ m=3+2+(B-1)+(V_d-1-3-\tau)
+   =n+5-2(2+\tau)=4a+W-2 .
+$$
+Over a general member the fibre $Z$ is disjoint from the low curve. Use the ordinary deformations of a singular plane conic or cubic given above, now applied to $(H\mathfrak m_p,T_a)$. After pullback the embedded quotient is supported on $Z$. The support belongs to the limiting ideal since $U|_Z=0$. All such supports lift. When $b>1$ the two values are independent. When $b=1$ the whole support is ordinary and the ordinary embedded point imposes just one additional condition. In the latter case one can lift entirely in ordinary space.
+
+Taking the quotient of the twisted ideal by the lifted support specializes to the marked ordinary sheaf. Indeed replacing the embedded ideal by $(H,T_a)$ gives the ordinary $D_C$ by the two-generator presentation, and the smaller ideal loses its generator $H$ over $Z$. At $b=1$ take the relative dual as in the [matrix limit](#a-limit-of-nonzero-determinants). This puts the high singular family in the closure of a CM component of dimension $m+1$. The one-reverse calculation therefore gives the regular sign throughout. Both off-plane families have the same sign as the corresponding marked calculation. The high excess $12B$ together with the proper $12(W-B)$ restores $12W$. Adding the remaining $3W$ or $46W$ and applying the sign gives the corrections in the table. [verify.py](verify.py) recovers them by transport from rank ten and by the dimension of this singular family.

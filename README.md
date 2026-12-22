@@ -38,7 +38,7 @@ For X5, X6 and X8 the `cell` column records the calculation used. The [rank and 
 | `Q`, `H` | Marked incidences, including the [pencil integrals](code/python/fixed_msw/CALCULATION.md#three-marks-on-a-linear-pencil-flag-q) and [X8 branch calculation](code/python/fixed_msw/CALCULATION.md#degree-two-on-x8-through-loss-five-flag-q) |
 | `J` | Missed evaluations for [one](code/python/fixed_msw/CALCULATION.md#a-single-missed-evaluation-on-a-graph-flag-j), [two or three](code/python/fixed_msw/CALCULATION.md#a-divisor-of-two-or-three-points-on-the-graph-flag-j) points on a graph, [elliptic and double-fibre pairs](code/python/fixed_msw/CALCULATION.md#two-further-pair-calculations-flag-j), [two marks on a graph pencil](code/python/fixed_msw/CALCULATION.md#two-marks-on-a-graph-pencil-flag-j) and [generated pencil quotients](code/python/fixed_msw/CALCULATION.md#generated-pencil-quotients-at-loss-two-flag-j) |
 | `J` | [Two marks on a graph quadric](code/python/fixed_msw/CALCULATION.md#two-marks-on-a-graph-quadric-flag-j), [quintic degree seven](code/python/fixed_msw/CALCULATION.md#quintic-degree-seven-at-the-second-loss-flag-j) and [degree twelve](code/python/fixed_msw/CALCULATION.md#degree-twelve-on-the-quintic-flag-j), [X6 triple fibres](code/python/fixed_msw/CALCULATION.md#sextic-degrees-six-and-nine-flag-j), [neutral alternating nets](code/python/fixed_msw/CALCULATION.md#rank-two-neutral-three-point-terms-flag-j) and the [first charged X8 mark](code/python/fixed_msw/CALCULATION.md#rank-two-on-the-octic-with-one-charged-mark-flag-j) |
-| `G` | [First complementary graph matrices](code/python/fixed_msw/CALCULATION.md#first-complementary-graph-matrices-flag-g), [elliptic matrices on X6](code/python/fixed_msw/CALCULATION.md#elliptic-matrices-on-x6-flag-g) and the missing support value |
+| `G` | [First complementary graph matrices](code/python/fixed_msw/CALCULATION.md#first-complementary-graph-matrices-flag-g), [elliptic matrices on X6](code/python/fixed_msw/CALCULATION.md#elliptic-matrices-on-x6-flag-g) and [even complements on X8](code/python/fixed_msw/CALCULATION.md#even-complements-on-the-double-octic-flag-g) |
 | `Y` | [First pair of nonzero curve degrees](code/python/fixed_msw/CALCULATION.md#first-pair-of-nonzero-curve-degrees-flag-y), including the jump in point evaluation |
 | `S2` | [Two marks on the rank-two middle square](code/python/fixed_msw/CALCULATION.md#marked-square-flag-s2) and the extension count at one polynomial |
 | `S4`, `L2`, `P`, `R`, `M`, `V` | Conditional on local signs, classification of boundary families, or both. See `scope` for each row. |
@@ -57,13 +57,13 @@ For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Her
 
 ### X5, X6 and X8 through rank 10
 
-**All 300 sectors have at least three nonzero coefficients when conditional predictions are included.** Of these, 272 reach three without extra local assumptions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) identifies the 28 sectors that rely on predictions to reach three. The extension retains all 866 original polar rows.
+**All 300 sectors have at least three nonzero coefficients when conditional predictions are included.** Of these, 276 reach three without extra local assumptions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) identifies the 24 sectors that rely on predictions to reach three. The extension retains all 866 original polar rows.
 
 | Model | Primitive coefficients through grade 1,000 | ≥3 without extra assumptions | ≥3 with predictions | Still short |
 |---|---|---:|---:|---:|
 | X5 | [3 series](data/X5/X5_primitive_j1000.csv) | 137/145 | 145/145 | 0 |
 | X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 85/90 | 90/90 | 0 |
-| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 50/65 | 65/65 | 0 |
+| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 54/65 | 65/65 | 0 |
 
 The revision tables list previous and updated values for [sixteen X5 coefficients](code/python/fixed_msw/CALCULATION.md#revision-of-sixteen-x5-values) and [eight X6 coefficients](code/python/fixed_msw/CALCULATION.md#revision-of-eight-x6-values) at ranks 3–10. They include the repeated-line contributions.
 

@@ -363,6 +363,23 @@ def audit_matrices(k, c, h, rows, tally):
     for (r, d, i), row in rows.items():
         if row["cell"] != "G" and (k, r, d, i) != (2, 6, 5, 2):
             continue
+        if k == 2 and i == 2 and d % 2 == 0:
+            # At the two even complementary degrees the other rank
+            # supplies the entire low factor, including its lost values.
+            require((r, d) in ((3, 2), (4, 2), (5, 4), (6, 6)), "cover matrix", row)
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            a = r - d // 2
+            # Dimension of the singular family plus one, then remove
+            # the ordinary deformation parameters to recover the fibre.
+            lost = 1 if r < 5 else 2
+            dim = (3 + 2 + width(d // 2) - 1) + (x + 2 - 1 - 3 - lost) + 1
+            base = 8 if a == 2 else 12
+            total = ordinary + (-1) ** dim * (dim - base + 1) * (15 if a == 2 else 58)
+            require(total == Q(row["bar_Omega"]), "even cover and rank ten", row, total)
+            tally["cover matrices"] += 1
+            continue
         elliptic = k == 3 and 3 * r - d == 8 and i == 2
         a = 2 if elliptic else i + 1
         b = r - a

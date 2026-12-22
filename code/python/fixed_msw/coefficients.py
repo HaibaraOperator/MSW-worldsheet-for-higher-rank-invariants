@@ -25,6 +25,7 @@ from complement import (
     octic_middle_first,
     quintic_eight,
 )
+from cover_matrices import cover_term
 from five_points import point_five
 from fixed_quiver import quiver
 from geometry import (
@@ -417,7 +418,11 @@ def extension(k, r, d, i):
         else:
             B = intersection(k, d) if d == 2 else first_boundary(k, d, i)
             nonplanar = 3 if a == 2 else twisted_cubic_fixed()
-            additional = octic_fibre(r, d, nonplanar)
+            additional = cover_term(r, d, nonplanar)
+            if additional != octic_fibre(r, d, nonplanar):
+                raise ArithmeticError("Cover comparison")
+            v = assemble(k, r, d, i, B) + additional
+            return (v, "vertical pair and resolution on projective space", "G"), ""
         v = assemble(k, r, d, i, B) + additional
         return (v, "complementary fibre and proper sections", "V"), ""
     if r == 3 and d == k - 1 and i == 2:
