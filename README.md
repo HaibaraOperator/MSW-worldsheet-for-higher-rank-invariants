@@ -1,10 +1,10 @@
 # MSW worldsheets and higher-rank invariants
 
-**Contents** · [D4 indices](#higher-rank-d4-indices) · [GV and PT data](#gv-and-pt-data) · [Worldsheet comparison](#worldsheet-comparison) · [Lean code](#lean-code) · [Sources](#sources)
+**Contents** · [D4 indices](#higher-rank-d4-indices) · [X10 modular forms](#x10-modular-forms) · [GV and PT data](#gv-and-pt-data) · [Worldsheet comparison](#worldsheet-comparison) · [Lean code](#lean-code) · [Sources](#sources)
 
 This repository contains Maldacena–Strominger–Witten (MSW) indices for D4–D2–D0 states on Calabi–Yau threefolds, Gopakumar–Vafa (GV) and Pandharipande–Thomas (PT) invariants, and a comparison with MSW worldsheet predictions.
 
-**The higher-rank D4 calculation uses neither GV data nor wall crossing.** In the curve comparison, wall crossing converts a primitive MSW index to a D6-framed PT index. The PT/GV correspondence then gives the GV invariant.
+**The direct D4 tables use neither GV data nor wall crossing.** The separate X10 rank-3 reconstruction uses wall crossing to recover missing polar terms. In the curve comparison, wall crossing converts a primitive MSW index to a D6-framed PT index. The PT/GV correspondence then gives the GV invariant.
 
 ## Higher-rank D4 indices
 
@@ -37,6 +37,31 @@ For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Her
 | 2,300 | `D` | Direct formula |
 | 5,050 | `A`, `Q`, `L`, `E`, `T`, plus `R` only at $i=2$ | Deformation arguments requiring review |
 | 16,911 | All remaining nonzero entries | Conditional on intersection weights. Of these, 4,546 (`S` or `T7`–`T50`) also require a rank-two boundary assumption. |
+
+</details>
+
+### X10 modular forms
+
+[`modular_form_X10.csv`](data/X10/modular_form_X10.csv) gives **five independent series at ranks 1–3**. Their expressions determine every grade under the MSW modular anomaly and the stated geometric assumptions. The two preview arrays use grades 0–16, with exponent `q_lead + j`. The direct coverage counts above remain unchanged.
+
+- [Rank 1](https://arxiv.org/pdf/2301.08066#page=35) uses the two primitive coefficients $3,-575$.
+- Rank 2 uses the [Hurwitz class number formula](https://arxiv.org/pdf/2312.12629#page=17). Our fixed-stability incidence calculations supply the three polar terms absent from `X10.csv`, subject to local sign assumptions.
+- The [rank-3 reconstruction](https://arxiv.org/pdf/2612.02600#page=17) uses four direct entries and seven more polar terms obtained by [wall crossing](https://doi.org/10.5281/zenodo.24757092) from the [X10 PT file](data/GV%26PT/X10/PT_X10.json). The last neutral pole is 248,116,927,923 from `PT(21,-100)`. Subsequent coefficients require no additional curve data.
+
+<details>
+<summary>Formula conventions and remaining boundary conditions</summary>
+
+The row key `(r,d)` uses charge conjugation, so `(3,1)` covers both nonzero residues. `h` generates `bar_Omega` and `Omega_series` removes multicovers. `M(r,d)` is the weakly holomorphic part in that row. The columns `A` and `B` use $\Delta=\eta^{24}$ and `D_theta` is the Serre derivative. The mock terms use Hurwitz class numbers and the [rank-three Vafa–Witten series](https://arxiv.org/pdf/1709.10098#page=45). The weight is $-3/2$ and the mock depth is $r-1$.
+
+Even with lower ranks fixed, the [modular constraints](https://arxiv.org/pdf/2204.02207#page=28) leave the following freedom. Grade ranges list all missing direct polar entries, including those related by a constraint.
+
+| Rank | Polar entries | Direct entries | Modular constraints | Independent inputs still needed | Missing grades by degree |
+|---:|---:|---:|---:|---:|---|
+| 4 | 26 | 10 | 1 | 15 | `d=0` 4–8, `d=1` 3–8, `d=2` 3–7 |
+| 5 | 37 | 13 | 0 | 24 | `d=0` 5–12, `d=1,2` 4–11 |
+| 6 | 71 | 21 | 1 | 49 | `d=0` 6–17, `d=1,2` 5–17, `d=3` 5–16 |
+
+At ranks 4 and 6 the single constraint can fix the last neutral pole once the other missing poles and the lower ranks are known. For example, at rank 4 the allowed addition $E_4^{11}E_6\,\eta^{-104}\sum_{k\in\mathbb Z}q^{(4k+\mu)^2/8}$ preserves the ten direct entries and changes the neutral coefficient at grade 4.
 
 </details>
 
