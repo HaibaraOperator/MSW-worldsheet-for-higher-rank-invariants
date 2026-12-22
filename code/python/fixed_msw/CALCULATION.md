@@ -319,7 +319,7 @@ The following sections record the original local models. The flags in `qualified
 
 ### Isolated quadric calculations, flag L2
 
-[low_rank.py](low_rank.py) treats exceptional low charges. It assumes the indicated ideal, generated two-column and point-kernel strata exhaust the fixed sheaves, and that their local critical weights agree with the signs in these formulas also on their intersections. The conditions are significant, in particular for a jumping relation on an elliptic curve. The two neutral three-point rows have the separate alternating-net argument at the end and use J. We keep L2 even where an individual weight has a direct smoothness check.
+[low_rank.py](low_rank.py) treats exceptional low charges. It assumes the indicated ideal, generated two-column and point-kernel strata exhaust the fixed sheaves, and that their local critical weights agree with the signs in these formulas also on their intersections. The conditions are significant, in particular for a jumping relation on an elliptic curve. The two neutral three-point rows have the separate alternating-net argument at the end and use J. The [two-section calculation](#rank-two-with-two-generated-sections-flag-g) below replaces L2 by G for X5 at $(d,i)=(2,2),(3,1)$ and X6 at $(1,2)$. The other two-mark cases in the table retain their separate flags.
 
 A quadric through $W$ of degree $d$ has a projective space of equations with Euler number $m_2-2d-\chi(\mathcal O_W)+h^1(I_W(2))$. Use this actual incidence for $I_{W/P_2}(1)$. For another presentation with a plane of columns in a fixed relation space, **delete the zero determinants**. The two spaces are counted at the same polynomial. The program keeps the projective excess and the deleted families visible in separate variables.
 
@@ -335,7 +335,7 @@ The following cases then use these strata.
 
 * X5 at $(d,i)=(2,2)$ gives $-8(BC-(e+4)U-2N)-6NC+10T$. The last two terms come from an injective projection with a nonzero second map up to scale and from $\mathrm{Gr}(2,5)$ respectively. The exceptional conic quotients are length-two divisors on a residual elliptic cubic. Both this locus and the elliptic pencils have Euler number zero.
 * X5 at $(3,1)$ gives $-8(T-eC)+2C+D_3+(15-2)C$. The jump is a point on the residual conic, and the deleted planes have a common direction in the two equations of its plane.
-* X6 at $(1,2)$ gives $-6BN+D_2+6C-4N$. The ranks on the smooth elliptic residual curve are constant except at $A=\mathcal O_R(1)$ in $\operatorname{Pic}^2 R$. Away from it the Euler factor is $6-2$ after deleting a projective line. At the jump use the local critical model $t\,z\cdot y+y^t Q|_U y$ with Picard coordinate $t$, extra relation coordinate $z$, and determinant form $Q$ on the ordinary four-space. The ordinary planes give $-(6-2)$ by the coordinate-plane test. A plane using the extra direction meets the four-space in a line. Its isotropic locus has Euler number four, its complement zero. The transverse product with a square has Milnor Euler number zero, giving the remaining $-4$. This last chart is an explicit hypothesis.
+* X6 at $(1,2)$ gives $-6BN+D_2+6C-4N$. The ranks on the smooth elliptic residual curve are constant except at $A=\mathcal O_R(1)$ in $\operatorname{Pic}^2 R$. Away from it the Euler factor is $6-2$ after deleting a projective line. At the jump use the local critical model $t\,z\cdot y+y^t Q|_U y$ with Picard coordinate $t$, extra relation coordinate $z$, and determinant form $Q$ on the ordinary four-space. The ordinary planes give $-(6-2)$ by the coordinate-plane test. A plane using the extra direction meets the four-space in a line. Its isotropic locus has Euler number four, its complement zero. The transverse product with a square has Milnor Euler number zero, giving the remaining $-4$. The [elliptic potential](#the-elliptic-potential-on-x6) below derives this chart.
 
 For the remaining four two-mark rows a residual rational curve $J$ meets the original curve $C_0$. For each residual support let $b$ be the Euler number of the choices of plane, $u$ the integrated $e(C_0)$, $t$ the Euler number of contact incidences and $v$ the vertical excess.
 
@@ -2973,3 +2973,104 @@ $$
  \overline\Omega=2\,320\,024\,427\,520+11\,119\,467\,520
                =2\,331\,143\,895\,040 .
 $$
+
+## Rank two with two generated sections, flag G
+
+Consider these three quadric coefficients. The incidence sums are the original ones in [low_rank.py](low_rank.py). The tests `quintic_two_columns` and `sextic_two_columns` implement the complementary target calculation below. [verify.py](verify.py) reconstructs the ordinary factors from rank ten and the small-curve counts from the primitive series.
+
+| Model | $d$ | $i$ | $j$ | $\chi$ | $\overline\Omega$ |
+|---|---:|---:|---:|---:|---:|
+| X5 | 2 | 2 | 5 | 8 | $-106\,923\,470\,750$ |
+| X5 | 3 | 1 | 4 | 8 | $-14\,310\,768\,375/4$ |
+| X6 | 1 | 2 | 4 | 6 | $-1\,029\,182\,382$ |
+
+### Recovering a two-column presentation
+
+Write $s=m_1$, $j'=k-d$ and let $F$ be the positive hull. Its slope is $-k+d/2$, and the slope of $G=F^\vee_P(1)$ is $-d/2$. Suppose $F$ has no unit. The projection lists have no profile at smaller cost. Hence the sheaf is CM and all the allowed profiles have zero slack. The plane bundles of the successive factors are as follows, with $V=\Omega^1_{\mathbb P^2}(1)$ and $a[n]=\mathcal O_{\mathbb P^2}(a)^n$.
+$$
+\begin{array}{c|l}
+ (k,d)&\text{factors}\\ \hline
+ (5,2)&-1[3],-2[3],-3[2],-4[2]\\
+ (5,3)&-1[4],-2[2],-3[2],-4[2]\\
+ (3,1)&-1[2],-2[2],-4[2]\quad\text{or}\quad V,V(-2),-4[2].
+\end{array}
+$$
+This uses the minimal plane bundles from the Euler sequence and the zero discriminant trivial bundles after twisting. The factors give $h^1 F=0$, $h^2 F=2s-2$, and $h^0G=2$ by finite duality. In the last equality dualize the plane bundle and twist by $-4$, starting with the dual of the last quotient.
+
+Use both classes of $\operatorname{Ext}^1(F,\mathcal O_X(-1))=H^0(G)$ to form the extension
+$$
+ 0\longrightarrow\mathcal O_X(-1)^2\longrightarrow A
+       \longrightarrow F\longrightarrow0 .
+$$
+The two sections generate $G$ at the generic points of its support. Otherwise their image has surface degree one, hence is supported on a primitive hyperplane. Its degree there is at most $\lfloor j'/2\rfloor=1$ by semistability. A nonzero section in degree zero gives the unit and in degree one gives a graph with at most its single canonical section, since the degree-one curve is rigid and its dual quotient has negative twist. Saturating cannot supply two sections. This argument also treats a repeated supporting plane. Thus the extension is torsion-free. At each generic divisor this follows by dualizing over the discrete valuation ring, and higher-codimension torsion would map to a smaller-dimensional subsheaf of $F$.
+
+There are at least two independent maps $A\to\mathcal O_X$ since $2s-h^2 F=2$. Any two independent maps have nonzero wedge. Otherwise their common saturated line in $A^\vee$ would have positive degree and map into $\mathcal O(1)^2$. After taking the double dual it must be $\mathcal O(1)$ by Picard rank one. This would give a constant relation between the two extension classes, which are a basis. Consequently the wedge is a nonzero constant. We recover
+$$
+ A=\ker[\mathcal O_X^2\longrightarrow W],\qquad \deg W=j',\qquad \chi(W)=2 .
+$$
+There is no finite subsheaf of $W$ by depth, and the two generator images are independent since $H^0(A)=0$. This also proves uniqueness of the free target up to basis.
+
+Use the [generated pencil classification](#the-pencil-and-its-quotient). At degree two the possibilities are a conic with its intrinsic degree-one bundle, two line units, or on X6 the double elliptic residual with a degree-two line bundle. The two units may be copies on one line. At degree three on X5 they are a twisted cubic with its intrinsic degree-one bundle, a line and a conic with their units, or the plane elliptic residual with a degree-two line bundle. The two sections in each case generate $W$. Write $E$ for either elliptic residual and $L=\mathcal O_E(1)$.
+
+### Stability and lifts of the two columns
+
+The two columns in $H^0(A(1))$ must span a plane of nonzero determinant. The resulting sheaf is CM by depth. To test rank-one subsheaves enlarge $F$ to the cokernel $B$ of the same matrix in $\mathcal O_X^2$. The saturated quotient of $B$ by a primitive subsupport is generated and has nonnegative degree on its plane. If it has positive degree with two sections it has degree at least two, already sufficient for strict stability. A generated quotient with one section is the plane unit. Such a quotient comes from a constant row, and its complementary column direction maps to $W$. More explicitly the projected row is proportional to the plane equation, so after column changes the kernel in $B$ is a hyperplane unit. Its intersection with $F$ loses the degree of the image of the corresponding generator in $W$. This is the entire degree for a line bundle on an integral curve.
+
+For two line units each individual loss of one gives equality, including the characteristic $s-1$. Thus the allowed planes have both projections nonzero for different targets. For identical targets this is the equal-dimension semistability test for the two-by-two linear matrix. A zero determinant would require a constant direction, excluded for identical targets and impossible for different ones with both projections nonzero. The latter assertion uses that two distinct lines have fewer than two common hyperplanes. At a line and conic the direction losing just the line is destabilizing. Thus projection to the two-space of equations of the conic plane is injective, and the other map must be nonzero. Conversely these tests exclude every destabilizing primitive subsupport.
+
+The free target lifts with $A$ because $\operatorname{Ext}^1(A,\mathcal O_X)=H^1(W)^*=0$. The line and conic supports and the twisted cubics are rigid, and on the two elliptic supports the single smooth parameter is the line bundle. The plane cubic is recovered as the residual of its rigid conic and the sextic elliptic curve as the residual of its rigid graph. These are also infinitesimal identifications by lifting the linear equations of their spans. For a repeated line use $\operatorname{Ext}^1_X(\mathcal O_R,\mathcal O_R)=0$. The two sections give a basis of $H^0(W)$ and have no further parameters after changing basis. Except at $W=L$ on the sextic, multiplication by linear forms is onto $H^0(W(1))$. This follows from the generated pencil sequence, including for the plane elliptic cubic where $\deg(LW^{-1})=1$. Hence $H^{>0}(A(1))=0$. The negative line columns lift with $F$ since $\operatorname{Ext}^2(F,\mathcal O(-1))=0$, and the space of columns lifts over these smooth target families. In particular these are full deformation charts, including the stack charts at equality.
+
+### The fixed counts and the ordinary marked limit
+
+The usual column space has dimension $2s-2-j'$. In the rational integral cases take its two-planes. On the twisted cubic this gives ten. On the quintic conic it gives $15-2$, removing the planes with a fixed constant direction and both equations vanishing on the conic. On the sextic conic it gives six. For a fixed direction, only one ordinary linear form vanishes on the twisted cubic or sextic conic, so there is no such deleted plane. The line and conic give all nonzero maps from a two-space to a three-space up to scale, contributing $-6$ per pair. For the two line targets use the [fixed-polynomial logarithm](#isolated-quadric-calculations-flag-l2), with distinct and identical contributions $-a^2(a-1)$ and $\overline K_{a,2}$ respectively for $a=s-2$. In particular the latter values are $-21/4,-1/2$ on X5 and X6. The plane elliptic Picard family on X5 has constant column and deletion ranks, so integrates to zero.
+
+For $d<k$ use the conjugate ideal chart as in the [small-curve argument](#small-curve-ideals-flag-i). In the ordinary sector the low factor is the rank-ten value divided by its signed support multiplicity. There is only one possible excess. In the pencil $(h_1,h_2)$ let $C$ be the ground curve and $J$ the residual. In order down the table, $J$ is the elliptic cubic, the conic or the elliptic double cover of a line. The ideal of $C$ modulo the pencil is a line bundle on $J$. Its canonical generator has degrees two, three and two respectively. On a length-$i$ divisor of $J$ the quadrics miss exactly one value. For the two elliptic cases only constants multiply the remaining generator and in the conic case there is no such multiplier. All other quotients evaluate. Indeed the plane generators admit arbitrary linear multiples separating pairs on X5. On X6 in the graph case they have ordinary linear multiples. On a vertical pair a nonzero image of the weight-two graph generator together with either independent linear image suffices. If all the images are proportional by constants the Koszul relations and the nonconstant graph equation on that fibre force the linear equations to vanish and have zero image. This leaves precisely the divisor quotient on $J$. At smaller remaining lengths the other quintic curves need only the quadrics through two skew lines at a single point, or unmarked restriction, as in the low calculation.
+
+The integral of this excess is zero on the two elliptic symmetric squares and two on the conic. To check the sign use the remaining generator as unit at the missed quotient. Two normal displacements to $J$ eliminate its two relations. The remaining support equation eliminates $i-1$ values and gives the perfect pairing of the two pencil images against the two linear coefficients on the divisor. These coefficients restrict independently, including at a double point on the sextic elliptic curve when its projection has length two. For the exceptional double-cover divisors on that curve an additional argument is given below.
+
+At a general singular flag the support is $h_1 U_2-h_2 U_1$ with both $U_i$ vanishing on the divisor. Let $l$ cut it out, and $b$ be a second generator of $W=\mathcal O_J(\mathrm{div}(l))$. Write $U_i|_J=l t_i$ and take $a_i|_J=-b t_i$, possible by linear restriction. Then the matrix with columns $(h_i+\epsilon a_i,U_i)$ and quotient row $(l,\epsilon b)$ gives the smoothing. At zero its image on $J$ has the value of $l$ and one extra value at each zero, by the flat ideal $(l,\epsilon)$. Killing the first image leaves the positive dual of the curve ideal, and the extra values remove precisely the marks. This is the same local residual identity as for the [one-mark octic](#a-mark-on-the-conjugate-graph). Taking the relative dual gives the negative ideal limit. In the elliptic cases use a general divisor with two distinct projected points. With $V=m_2-2d+P(d)$ the singular dimension is $i+V-(i-1)-2i-1$. The smooth column families have dimensions seven, eight and five, respectively, exactly one greater. This proves the regular sign off the exceptional sextic divisors.
+
+### The exceptional double-cover divisor
+
+At the rank-two graph on X6 use the ideal $(h_1,h_2,g)$, with $g$ the weight-two graph equation. The support equation is $h_1U_1+h_2U_2+\lambda g$. Work near a full fibre in $J=E$. Use a centered cyclic basis $1,\xi$ with $g=\gamma+\xi$ and $\xi^2$ scalar. This basis works because the graph equation is nonconstant on the fibre. Normalize the generator images to $(\alpha,\beta,1)$. The relations include $h_1=g\alpha,h_2=g\beta$. The third is the residual monic quadratic equation shifted by the two normal coefficients times $\alpha,\beta$. It solves for the two structure parameters $\gamma,\xi^2$ at the fibre. Indeed modulo the normal equations it is the ordinary quadratic defining $E$ on the projected line, with linear coefficient of the centered generator equal to $2\gamma$ plus a function of the line coordinate, and constant coefficient having derivative one in $\xi^2$. Thus the remaining coordinates are the four images and the two entries of the line coordinate $t_0+d\xi$.
+
+Use $X=(x,y)=((h_1)_1,(h_2)_1)$ in place of $\alpha_0,\beta_0$. Here $(h_1)_1=\alpha_0+\gamma\alpha_1$ and likewise for $h_2$. Eliminate $\lambda$ by the scalar equation. The remaining equation is
+$$
+ \alpha_1\big((U_1)_0-\gamma(U_1)_1\big)
+ +\beta_1\big((U_2)_0-\gamma(U_2)_1\big)
+ +x(U_1)_1+y(U_2)_1=0 .
+$$
+Each last coefficient is the sum of its line derivative times $d$ and its two normal derivatives times $x,y$. The ordinary linear forms give arbitrary coefficients. In a redundant frame the single Koszul shift of the $U_i$ removes just the skew part of the matrix of normal derivatives. Thus this is a rank-four pairing $Q_4$ plus
+$$
+ q=d\,X\cdot u+X^t M X,
+$$
+where $u$ is a free two-vector and $M$ a free symmetric two-by-two matrix. As usual the projective scaling can be retained as a smooth parameter.
+
+On $X=0,u=0$ the general point with $d\ne0$ has the rank-eight pairing and the dimension-five smoothing above. On $X=0,d=0$ a general point has $u\ne0$ and $D=w^t M w\ne0$, where $w=(-u_2,u_1)^t$. The rank is seven with the four other variables included. Here $W=L$ and the smoothing above uses the extra column direction since the two restrictions of $U_i$ are not both zero. Its dimension is six. Indeed the plane now varies in a five-space and can be taken to project nontrivially onto the extra direction. It has the smooth six-dimensional germ described below. The singular dimensions are four and five respectively.
+
+For completeness the order argument in the one reverse variable $\tau$ needs care because the gradient ideal at the intersection need not be reduced. Divide by $\tau$ and eliminate the transverse $Q_4$ variables by the formal Morse lemma with parameters. Suppose the first remaining additional order is $\tau^j$, $j\ge1$. The constant in $X$ vanishes for $u=0$ and for $d=0$ by the general smoothings just proved. Its coefficients are therefore in $(d u_1,d u_2)$. Remove them by changes of $X$ at order $j$, using the linear term in $q$, and remove terms quadratic in $X$ by changes of $M$. A term linear in $X$ with coefficient divisible by $d$ uses a change in $u$. It remains to remove $\tau^j R\cdot X$ with $R$ evaluated at $d=X=0$.
+
+At general $u,M$ in the second component eliminate $X,d$ by their transverse derivatives. At order $2j$ the change in the restricted critical value from the linear term is $-(R\cdot w)^2/(4D)$. All other contributions at that order are regular. Indeed the new transverse displacements begin in order $j$, and the terms at intervening orders have zero contribution from such a displacement through order $2j$. The restricted critical value vanishes by the dimension-six smoothing. Hence $D$ divides $(R\cdot w)^2$. It is reduced, being a primitive linear polynomial in the three entries of $M$ with coefficients $u_2^2,-2u_1u_2,u_1^2$. This gives divisibility by $D$ itself, also locally on the degeneracy locus by reducedness. Now shift $X$ by a multiple of $\tau^j w$ to remove the projection onto $w$ without affecting $d X\cdot u$. The remaining vector is a multiple of $u$ by the two-variable syzygy, and is removed by a change of $d$. These operations have no poles at $u=0$. Iteration gives $\tau(Q_4+q)$. Give the four pairing variables, $X$ and $d$ weight one, $\tau$ weight minus two and the other coordinates weight zero. This proves the regular sign throughout the double-cover divisor.
+
+### The elliptic potential on X6
+
+To finish the complementary count we derive the exceptional column germ. Put $W=L=\mathcal O_E(1)$ on the sextic elliptic residual. The plane of columns now lies in the five-space
+$$
+ V_5=V_4\oplus\mathbb C,\qquad
+ V_4=H^0(I_E(1))\otimes\mathbb C^2 .
+$$
+There is one extra skew relation and one missing value in $H^1(A(1))$. For a single column consider the cyclic deformation chart for $\mathcal O_X(-1)[1]$ and $A$. The shifted groups give five forward arrows and one reverse. There are no negative or off-diagonal degree-zero maps, by $H^2(A(1))=0$ and the sheaf degrees. The only diagonal parameter is the Picard direction $\delta$ for $A$. The latter lifts exactly the elliptic bundle by the double dual and the plane of sections. The first-order equation for the reverse arrow is the simple jump $\delta$ times the fifth entry, by the [elliptic pencil sequence](#the-special-sextic-pencil).
+
+For two columns write their map as $\phi$ and the two reverse entries as $y$. Cyclic composition implies that the same potential is a function of $\delta$ and $w=\phi y$ only. Between successive visits to $A$ the path must enter and leave the shifted free vertex once, contracting the two column indices. There is no diagonal degree-one entry on that vertex. This is the matrix extension of the one-column calculation. In these coordinates the potential starts with $\delta w_5$ and has no term independent of $w$.
+
+At $\delta=w_5=0$ the quadratic part on $V_4$ is a nonzero multiple of the determinant. To verify this, take a single column $(h_1,h_2)$ whose entries form a basis of the two plane equations. Its cone is the twisted ideal of the pencil curve with the elliptic quotient used in the [special sextic pencil](#the-special-sextic-pencil). Indeed the map from the free two-space to the pencil ideal by $(h_2,-h_1)$ sends the kernel of the graph row onto the kernel of the corresponding elliptic quotient. That calculation gives Hilbert tangent dimension five. The single-column chart after removing scale has dimension six with zero differential of $\delta w_5$ at this column. Its remaining quadratic coefficient in the reverse parameter must be nonzero. This holds for every basis. The quadratic polynomial in the column entries therefore has zero locus contained in the determinant divisor, forcing a scalar multiple of its irreducible equation.
+
+This quadratic identification suffices at all orders. Absorb the terms containing $w_5$ into a new $\delta$, writing the rest as $w_{\rm ord}^t B(\delta,w_{\rm ord})w_{\rm ord}$ before the change of parameter. The matrix of this quadratic form is invertible at zero. A formal congruence with parameters changes it to the constant determinant form, by applying the same invertible linear operation to the ordinary parts of both columns. This is a coordinate change on the full chart, since dependence on $w$ has zero forward derivative at $y=0$. It respects change of column basis. The resulting potential on the Grassmannian chart is exactly
+$$
+ \delta\,z\cdot y+\det(\phi_{\rm ord} y),
+$$
+where $z$ is the row of fifth entries. Its ambient dimension is $6+1+2=9$.
+
+When the plane lies in $V_4$ and $\delta=0$, localize on ordinary matrix entries by the weights $(1,3,-3,-1)$ in row order. This preserves the determinant and the excluded planes of zero support. The local model therefore has constant weight along the torus orbits. At each coordinate plane the two reverse weights are nonzero, giving zero fixed potential and sign $-1$. Four of the six planes survive, contributing $-4$. At $\delta\ne0$ only ordinary columns occur. The Euler number of the punctured elliptic Picard space is $-1$ and the smooth dimension is five, giving $+4$.
+
+For a plane projecting nontrivially to the last coordinate use columns $v$ and $e_5+w'$. Eliminate the paired reverse and $\delta$. The result is the square of the remaining reverse times $\det v$. In particular the reduced column locus has the six parameters of this Grassmannian open. Where $\det v\ne0$ the critical scheme is smooth of dimension six, and the general rank-seven smoothing of the preceding subsection lands here. More explicitly, on the vertical singular family the restrictions of the two linear coefficients are multiples of the same linear form. The kernel column of this pair has two independent ordinary normal entries for general data, so its determinant is nonzero. Where $\det v=0$ its derivative is nonzero on the projective line-direction space and the product with the square has zero Milnor Euler number. The complement of the rank-one quadric in $\mathbb P^3$ has Euler number zero and that quadric has Euler number four. The remaining lifts are affine. All these planes have nonzero support since the skew relation restricts to two independent entries on the projected line. The extra integral is $-4$. Together the three terms give $-4$ per graph as in the direct formula.

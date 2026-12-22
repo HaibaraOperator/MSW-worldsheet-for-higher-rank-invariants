@@ -2,7 +2,7 @@ X,r,d,mu,first_E,last_E,last_j,computed,zeros,all_polar,uncomputed,first_uncompu
 X6,1,0,0,0,1,1,2,0,2,0,,0,2,1000,1001,yes,0,1001,yes,,,primitive,primitive expansion
 X6,1,1,2,5/3,5/3,1,2,1,2,0,,1,1,1000,1000,yes,0,1000,yes,,,primitive,primitive expansion
 X6,2,0,0,0,3,3,4,0,5,1,4,0,4,3,4,yes,0,4,yes,,3,original window / fixed presentation,low-rank incidence or stack weight
-X6,2,1,5,25/12,49/12,4,5,2,5,0,,2,3,4,3,yes,0,2,short,4,,original window / fixed presentation,end of polar window
+X6,2,1,5,25/12,49/12,4,5,2,5,0,,2,3,4,3,yes,0,3,yes,,4,original window / fixed presentation,end of polar window
 X6,2,2,4,7/3,13/3,4,5,2,5,0,,2,3,4,3,yes,0,2,short,4,,original window / fixed presentation,end of polar window
 X6,2,3,3,3/4,11/4,2,3,0,4,1,3,0,3,2,3,yes,0,3,yes,,,original window / fixed presentation,low-rank incidence or stack weight
 X6,3,0,0,0,2,2,3,0,9,6,3,0,3,2,3,yes,0,3,yes,,,original window,outside the tested window

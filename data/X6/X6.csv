@@ -11,7 +11,7 @@ X6,2,1,5,1,0,1/12,-53/12,53/12,5,10,0,0,0,below first allowed level,Z,full coeff
 X6,2,1,5,1,1,13/12,-41/12,41/12,5,9,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,2,1,5,1,2,25/12,-29/12,29/12,5,8,-63072,0,-63072,degree-one graph,D,full coefficient in stated window
 X6,2,1,5,1,3,37/12,-17/12,17/12,5,7,11147976,0,11147976,one point on a graph hull,D,full coefficient in stated window
-X6,2,1,5,1,4,49/12,-5/12,5/12,5,6,-1029178440,-3942,-1029182382,fixed quadric and matrix incidences,L2,conditional on the low-rank local charts and their weights
+X6,2,1,5,1,4,49/12,-5/12,5/12,5,6,-1029178440,-3942,-1029182382,quadrics and degree-two bundles on the elliptic residual,G,full coefficient in stated window
 X6,2,2,4,2,0,1/3,-25/6,25/6,4,9,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,2,2,4,2,1,4/3,-19/6,19/6,4,8,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,2,2,4,2,2,7/3,-13/6,13/6,4,7,55188,0,55188,maximum-genus flags,D,full coefficient in stated window

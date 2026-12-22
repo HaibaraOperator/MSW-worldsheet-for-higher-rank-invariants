@@ -1,4 +1,4 @@
-"""Rank-two local incidence models, flags L2 and J in the data.
+"""Rank-two local incidence models, flags L2, G and J in the data.
 
 Euler counts at the prescribed polynomial. Restrict all matrix families to
 nonzero determinant. No enumeration in a second stability condition.
@@ -125,7 +125,7 @@ def cubic_pair_terms(e, N):
 
 
 def extra(k, d, i, conics, twisted, h13):
-    """Return a full conditional index, or None when this chart is unavailable."""
+    """Return the incidence count, or None outside the supported charts."""
     e = MODELS[k][2]
     N = lines(k)
     p2 = points(e, 2)
@@ -219,3 +219,101 @@ def octic_graph_check():
     if dim != base + 1:
         raise ArithmeticError("First charged mark dimension")
     return lines(k) * (marked + comb(space, 2) - 2)
+
+
+def quintic_two_columns(d, i, C, T):
+    """No-section locus in ambient rank two. Return the correction to
+    the rank-ten low factor in the two zero-slack quintic cases.
+    """
+    from geometry import P, start, support
+
+    k = 5
+    s = m(k, 1)
+    if (d, i) not in ((2, 2), (3, 1)):
+        raise ValueError((d, i))
+    j = k - d
+    expected = ((d + 1, -d - 1), (5 - d, -2 * (5 - d)), (2, -6), (2, -8))
+    if profiles(k, 2, d, start(k, 2, d) + i) != [(0, expected)] or profiles(
+        k, 2, d, start(k, 2, d) + i - 1
+    ):
+        raise ArithmeticError("Quintic plane list")
+    # Pushforwards of the hull and its twisted dual to the plane.
+    h2 = sum(n * comb(-p // n - 1, 2) for n, p in expected)
+    dual = sum(n for n, p in expected if -p == 4 * n)
+    x = support(k, 2, d) - i
+    if (
+        x != h2
+        or 2 * s - h2 != 2
+        or dual != 2
+        or any(2 * P(k, t) >= 2 * t for t in range(1, d + 1))
+    ):
+        raise ArithmeticError("Two independent lifts")
+    # Length i divisor on the degree j residual. All its marks give
+    # one remaining equation of rank 4i after eliminating i-1 values.
+    rank = 2 * s - (2 + j)
+    V = x + i
+    ell = int(j == 3)
+    singular = i + V - (i - 1) - 2 * i - 1
+    if singular + 1 != ell + 2 * (rank - 2):
+        raise ArithmeticError("Picard and support dimensions")
+    N = lines(k)
+    if j == 3:
+        # The elliptic Picard factor and the symmetric square of the
+        # elliptic curve have Euler number zero. The line-conic pair
+        # uses the nonzero map between the two spaces of linear forms.
+        matrix = comb(rank, 2) * T
+        pair = (s - 2) * (s - 3)
+        return matrix + sign(pair - 1) * pair * N * C
+    # Two distinct lines, or two copies. Equal-polynomial logarithm.
+    a = s - 2
+    deleted = 2 * comb(s - 3, 2)
+    restored = 2
+    if deleted != restored or 2 * (s - 1) != x:
+        raise ArithmeticError("Restored conic determinant")
+    return (
+        (comb(rank, 2) - deleted + restored) * C
+        + two_targets(a) * comb(N, 2)
+        + quiver(a, 2)[2][0] * N
+    )
+
+
+def sextic_two_columns(C):
+    """X6 rank two, charged elliptic jump. Coordinate weights on the
+    ordinary four-space and the open fifth-coordinate chart separately.
+    """
+    from geometry import start, support
+
+    k = 3
+    x = support(k, 2, 1) - 2
+    if (
+        profiles(k, 2, 1, start(k, 2, 1) + 2)
+        != [(0, ((2, -2), (2, -4), (2, -8))), (0, ((2, -1), (2, -5), (2, -8)))]
+        or profiles(k, 2, 1, start(k, 2, 1) + 1)
+        or x != 2 * (m(k, 1) - 1)
+    ):
+        raise ArithmeticError("Two elliptic profiles")
+    # Two dimensional columns in the four normal entries. A plane
+    # supported on a single row has identically zero determinant.
+    ordinary = 0
+    for plane in combinations(range(4), 2):
+        if len({i // 2 for i in plane}) < 2:
+            continue
+        if any((1, 3, -3, -1)[i] == 0 for i in plane):
+            raise ArithmeticError("Reverse fixed direction")
+        ordinary += sign(9)
+    # With a nonzero fifth projection the ordinary line belongs to P^3.
+    # The rank-one quadric is the product of two projective lines.
+    isotropic = 2 * 2
+    nonisotropic = 4 - isotropic
+    additional = sign(9) * (isotropic - nonisotropic)
+    smooth_dimension = 1 + 2 * (4 - 2)
+    if smooth_dimension != 2 + (x + 2) - 1 - 2 * 2 or ordinary != -4 or additional != -4:
+        raise ArithmeticError("Elliptic germ")
+    generic = -sign(smooth_dimension) * (comb(4, 2) - 2)
+    N = lines(k)
+    a = m(k, 1) - 2
+    return (
+        comb(4, 2) * C
+        + two_targets(a) * comb(N, 2)
+        + (quiver(a, 2)[2][0] + generic + ordinary + additional) * N
+    )

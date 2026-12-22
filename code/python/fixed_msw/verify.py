@@ -428,6 +428,26 @@ def audit_matrices(k, c, h, rows, tally):
             require(total == Q(row["bar_Omega"]), "rank-three relation and rank ten", row, total)
             tally["pencil matrices"] += 1
             continue
+        if (k, r, d, i) == (3, 2, 1, 2):
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            C = h[1][2] - 202 * N
+            total = ordinary + 6 * C - 4 * comb(N, 2) - Q(9, 2) * N
+            require(total == Q(row["bar_Omega"]), "rank-two elliptic", row)
+            tally["rank-two elliptic"] += 1
+            continue
+        if k == 5 and r == 2 and (d, i) in ((2, 2), (3, 1)):
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            C = -h[2][2] // 2
+            pairs = comb(N, 2)
+            T = h[2][3] - 198 * C - pairs
+            delta = 10 * T - 6 * N * C if d == 2 else 15 * C - 18 * pairs - Q(21, 4) * N
+            require(Q(row["bar_Omega"]) == ordinary + delta, "rank-two targets", row)
+            tally["rank-two targets"] += 1
+            continue
         if (k, r, d, i) == (2, 5, 5, 2):
             other = rows[10, d, i]
             x, y = int(row["chi"]), int(other["chi"])

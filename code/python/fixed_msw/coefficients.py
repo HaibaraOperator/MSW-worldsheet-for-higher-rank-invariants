@@ -50,7 +50,13 @@ from graph_incidence import (
 from graph_matrices import check_matrix, degree_twelve, elliptic_matrix, marked_matrix
 from line_ideals import curve_factor, separates
 from line_marks import joined, quadric_joined
-from low_rank import extra, neutral_check, octic_graph_check
+from low_rank import (
+    extra,
+    neutral_check,
+    octic_graph_check,
+    quintic_two_columns,
+    sextic_two_columns,
+)
 from marked_square import marked_square
 from marked_square import tests as square_tests
 from middle_octic import adjacent, cubic, first_middle_cubic
@@ -242,6 +248,16 @@ def low_two(k, d, i):
             if value != octic_graph_check():
                 raise ArithmeticError("First charged octic comparison")
             return value, "octic graph quotient and its marked limit", "J"
+        if k == 5 and (d, i) in ((2, 2), (3, 1)):
+            check = quintic_two_columns(d, i, conics(), twisted_cubics())
+            if value != assemble(k, 2, d, i, short_curves(k, d)) + check:
+                raise ArithmeticError("Two-column targets")
+            return value, "quadrics with two generated sections and marked limits", "G"
+        if (k, d, i) == (3, 1, 2):
+            check = sextic_two_columns(small_conics(k))
+            if value != assemble(k, 2, d, i, short_curves(k, d)) + check:
+                raise ArithmeticError("Sextic two-column targets")
+            return value, "quadrics and degree-two bundles on the elliptic residual", "G"
         return value, "fixed quadric and matrix incidences", "L2"
     return None
 
