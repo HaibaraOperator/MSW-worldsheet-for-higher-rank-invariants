@@ -14,7 +14,13 @@ from bounds import (
     primitive_eval,
     section_gap,
 )
-from complement import graph_term, octic_fibre, octic_middle_first
+from complement import (
+    complementary_excess,
+    first_pair,
+    graph_term,
+    octic_fibre,
+    octic_middle_first,
+)
 from fixed_quiver import quiver
 from geometry import (
     MODELS,
@@ -133,7 +139,7 @@ def intersection(k, d):
 
 
 def short_curves(k, d):
-    """Signed CM families with their marked points, up to total cost two."""
+    """Signed CM families with their marked points in the tested range."""
     N = lines(k)
     e = MODELS[k][2]
     if d == 1:
@@ -143,10 +149,18 @@ def short_curves(k, d):
         return [C, 2 * C - comb(N, 2), 3 * C - 4 * comb(N, 2) - 2 * N]
     if k == 3 and d == 2:
         C = small_conics(k)
-        return [N, -C, comb(N, 2) - 2 * C]
+        U = comb(N, 2)
+        return [N, -C, U - 2 * C, -3 * C + 4 * U + 2 * N]
     if k == 5 and d == 3:
         C, T = conics(), twisted_cubics()
-        return [C, -T, N * C - 2 * T]
+        W = comb(N, 3)
+        return [
+            C,
+            -T,
+            N * C - 2 * T,
+            -3 * T + 4 * N * C - W,
+            -4 * T + 10 * N * C - 6 * W - 2 * N * (N - 1),
+        ]
     if k == 5 and d == 4:
         # Rank stratification on length-two quotients of a line ideal.
         return [3 * N, (e + 2) * N, prim(k)[1][3] - (points(e, 2) + 2 * e + 3) * N]
@@ -206,6 +220,10 @@ def cutoff(k, r, d):
             return r - 1 if r >= 6 else 3
         if k == 2 and r >= 6:
             return r - 3 if r >= 7 else 2
+    if (k, d) in ((5, 3), (3, 2)):
+        return 4 if k == 5 else 3
+    if d >= 3 * k and d % k == 0:
+        return 4
     return 2
 
 
@@ -282,6 +300,21 @@ def extension(k, r, d, i):
             additional = octic_fibre(r, d, nonplanar)
         v = assemble(k, r, d, i, B) + additional
         return (v, "complementary fibre and proper sections", "V"), ""
+    if i == 2 and (k, r, d) in ((3, 3, 4), (3, 4, 5), (5, 4, 9), (2, 5, 5)):
+        blockers = (
+            projection_test(k, r, d, i, either=True) if by_plane else both_orientations(k, r, d, i)
+        )
+        if blockers:
+            return None, " / ".join(blockers)
+        D = k * r - d
+        low = fixed_low_row(k, d, i)
+        regular = planar(k, D, i)
+        high = fixed_low_row(k, D, i)
+        correction = complementary_excess(k, r, d, regular, high)
+        if (k, D) == (3, 5) and correction != first_pair(small_conics(k)):
+            raise ArithmeticError("Second-order conic comparison")
+        value = assemble(k, r, d, i, low) + correction
+        return (value, "complementary section and primitive excess", "M"), ""
     if ell == 1 and a in (2, 3) and i == a - 1:
         blockers = (
             projection_test(k, r, d, i, either=True) if by_plane else both_orientations(k, r, d, i)
@@ -327,6 +360,15 @@ def extension(k, r, d, i):
         B = short_curves(k, d)
         method = "rigid graph with points" if d == 1 else "small curve families"
         cell = "F" if d == 1 else "Q"
+    elif d % k == 0 and i > 2:
+        if section_gap(k, d) <= i:
+            return None, "nonplanar complete-intersection competitor"
+        if not all_twists(k, d, i) or not all_twists(k, k * r - d, i):
+            return None, "evaluation on a modified primitive sheaf"
+        B = planar(k, d, i)
+        if B[:3] != intersection(k, d):
+            raise ArithmeticError(("Inconsistent neutral prefix", k, r, d))
+        method, cell = "neutral primitive series with finite modifications", "H"
     elif d % k == 0:
         if section_gap(k, d) <= i:
             return None, "nonplanar complete-intersection competitor"

@@ -2,7 +2,7 @@
 
 from math import comb
 
-from geometry import lines, m, sign, support
+from geometry import MODELS, P, lines, m, sign, support
 
 
 def graph_term(k, r, d, i):
@@ -68,3 +68,39 @@ def octic_middle_first():
     if low + partial != W:
         raise ArithmeticError("Middle incidence mismatch")
     return -lines(2) * (base * low + base * partial + W)
+
+
+def first_pair(C):
+    """X6, rank three, degree four. Correct the low evaluation at loss two."""
+    k, r, d = 3, 3, 4
+    D = k * r - d
+    N = lines(k)
+    h = m(k, 1) + P(k, d) - d
+    V = support(k, r, D) - 2
+    # The conic at one mark gives a high excess and a proper image.
+    high = (h - 1) * 2 * C
+    proper = (m(k, r - 1) - 1) * 2 * C
+    if high + proper != V * 2 * C:
+        raise ArithmeticError("Conic support rank")
+    nonplanar = -2 * C + 4 * comb(N, 2) + N
+    return sign(V - 1) * (V * nonplanar - high - proper)
+
+
+def complementary_excess(k, r, d, ordinary, boundary):
+    """Complementary section correction with the tested support rank, flag M.
+
+    The inputs are signed coefficient vectors on the complementary curve
+    side. Subtract the regular primitive contribution, mark by remaining
+    free points and include its complementary support multiplicity.
+    """
+    D = k * r - d
+    if (k, r, d) not in ((3, 3, 4), (3, 4, 5), (5, 4, 9), (2, 5, 5)):
+        raise ValueError((k, r, d))
+    delta = [boundary[c] - ordinary[c] for c in range(3)]
+    e = MODELS[k][2]
+    V = support(k, r, D)
+    if delta[0] != 0:
+        raise ArithmeticError("Ground count cannot be corrected")
+    if D == 2 * k + 1 and sign(V - 1) * (V - 1) * delta[1] != graph_term(k, r, d, 1):
+        raise ArithmeticError("First graph comparison")
+    return sign(V - 1) * (V - 2) * (delta[2] + e * delta[1])

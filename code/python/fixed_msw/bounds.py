@@ -276,11 +276,13 @@ def lift_bound(k, A, cost):
 
 
 def primitive_eval(k, degree, cost, length):
-    """Sufficient bounds to evaluate any length <= 2 scheme, even at singularities."""
+    """Sufficient evaluation tests for finite schemes, even at singularities."""
     if not length:
         return True
-    if length > 2 or cost > 1:
-        return False
+    if cost + length > 2:
+        # A finite quotient of a primitive CM sheaf stays on the same
+        # degree lattice. Apply the rank-two numerical test to its kernel.
+        return lift_bound(k, degree - k, cost + length)
     w = MODELS[k][3]
     h = degree % k
     if 2 * h > k:
@@ -306,7 +308,7 @@ def primitive_eval(k, degree, cost, length):
 
 
 def proper_lift(k, h, loss):
-    if loss < 0 or loss > 2:
+    if loss < 0:
         return False
     for c in range(loss + 1):
         if not lift_bound(k, -h, c):
@@ -377,6 +379,12 @@ def both_orientations(k, r, d, offset):
             sig = (0, 1, r)
         else:
             if not x or (not y and not budget):
+                continue
+            if (k, r, d, offset, x, y, h, budget) == (5, 4, 9, 2, 1, 0, -5, 1) and proper_lift(
+                k, k * (2 - r) - h, budget
+            ):
+                # Q(r-1) has degree ten and cost at most one. Push the
+                # class to the unit before lifting the complementary map.
                 continue
             sig = (0, 0, r - 1)
         # Only the large signatures still need the individual-factor bound.

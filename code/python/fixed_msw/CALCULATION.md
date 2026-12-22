@@ -466,3 +466,128 @@ Let $D=2a$, $d=2b$, $r=a+b$ and $W=V_D-2$ with $V_D=m_r-rD+P(D)$. The pairs $(a,
 Multiply their sum by $(-1)^{W-1}$. This assumes the proper stratum has the sign of the full family. Their dimension difference is three for $a=2$ and seven for $a=3$. A local analysis of the smoothing directions is required to remove this assumption.
 
 For $(r,d,i)=(3,3,1)$ use also the graph calculation in the opposite orientation. There are four missed point incidences per graph, each with three low choices and nine choices of a quadric through that point on the proper branch. The disjoint graph and pencil give twelve further choices. The sign is negative. This produces the same additional term as the correction in the first orientation.
+
+## Regular incidences through four modifications
+
+This extension of flags `F`, `Q` and `H` uses the same fixed-polynomial sign convention. It concerns selected coefficients at larger ranks. An allowed length in one argument does not make all sectors available at that length.
+
+### Evaluation of primitive quotients
+
+Let $J$ be rank one torsion-free on $S$ of degree $k+A$, with $A>0$. Write its energy as $\eta(A)+c$. A length $z$ quotient gives a kernel of the same degree and cost $c+z$. The numerical part of `lift_bound` applies to this **kernel**. Indeed, nonzero first cohomology would give an extension of the kernel twisted by $-1$ by the unit, by Serre duality on the Gorenstein surface. The middle term is still torsion-free. If slope semistable, its rank-two energy is
+
+$$
+\eta(A)+c+z+k/4-A^2/(4k).
+$$
+
+This must be at least the bound in residue $A+k$ modulo $2k$. At equal slope the same comparison follows by applying the rank-one bounds to the factors. A strictly smaller quotient slope requires a rank-one quotient of degree $0\le x<A/2$ receiving the unit. If $x=0$, composition with its double dual splits the extension. Otherwise one needs
+
+$$
+\eta(x)+\eta(A-x)+x(A-x)/k\le \eta(A)+c+z.
+$$
+
+Failure of all these tests gives $H^1=0$ on the kernel and hence evaluation onto the quotient. This argument does not assume that the modified sheaf is CM. For a proper-section test the same computation is made at each intermediate CM cost. For the hyperplane computation it is made in both degrees $d$ and $kr-d$. The other incidence tests, including separation by the high multiples of the hyperplane equation, are still needed. In the longer neutral rows $r-1$ is always at least the standard-monomial bound for the indicated length.
+
+### Point weights for the longer rows
+
+Here are further details for the regular deformation test above. All finite modules of length at most four have the required factor one in the trace chart.
+
+* For a direct sum, conjugate the summands by different circle characters. Euler localization on the Milnor fibre gives the restricted sum of traces, and the product rule for $1-\chi$ reduces the assertion to indecomposables.
+* For a cyclic or dual cyclic module use transposition and the cyclic framing. Except for the first infinitesimal neighbourhood of a point at length four the local algebra is planar. After a local volume coordinate change one coordinate acts as zero. The trace potential is linear in that matrix. At the zero section the Milnor fibre projects with contractible fibres onto a ball with a small tube of the zero locus of its coefficient removed. Its Euler number is zero by conical structure and the vanishing Euler number of the complex link in the boundary sphere. The nonplanar case is the monomial ideal $\mathfrak m^2$ and has the usual sign by the isolated fixed-point calculation of [Behrend and Fantechi](https://arxiv.org/abs/math/0512556).
+* An indecomposable with top and socle both of dimension at least two now has length four with radical equal to socle. If the three maps from the two-dimensional top to the two-dimensional socle are dependent, use the zero-coordinate argument. Otherwise the span is a hyperplane of two-by-two matrices. Reduce its annihilator by row and column operations to rank one or two in diagonal form. Choose opposite off-diagonal units and a diagonal matrix as the three arrows. There is a circle with coordinate weights $(1,-1,0)$ fixing this triple up to conjugation. In its fixed locus the potential pairs the diagonal blocks with $UV,-VU$ for the two opposite maps $U,V$ between the two weight spaces. Near this point $U,V$ have rank one on the zero locus of the products. This incidence is smooth, specified by their two image lines and two nonzero maps on the quotients. With one entry in each map invertible, the two kernel-equals-image conditions hold scheme-theoretically. Eliminating the independent equations and their dual coordinates leaves zero potential. The fixed Milnor Euler number, and hence the original one, is zero.
+
+For a smooth curve the two normal variations on any finite curvilinear quotient can be lifted to divergence-free vector fields by integration in the tangent direction. Their finite jets are spanned by the shears used in the deformation test. Indeed an element of the dual annihilating all $v\otimes\ell^j$ with $\ell(v)=0$ is a polynomial divisible by $\ell(v)$, the dual of the divergence map. This suffices for all the smooth marked small curves below.
+
+### Further small curves
+
+On X5 at $d=3$ set $W=\binom N3$. The additional signed factors are
+
+$$
+B_3=-3T+4NC-W,\qquad
+B_4=-4T+10NC-6W-2N(N-1).
+$$
+
+For X6 at $d=2$ the new factor is $B_3=-3C+4U+2N$. These use the same geometric counts as the degree-two table. The two elliptic families contribute zero at positive marking length. A smooth rational component contributes $1/(1-t)^2$ for its marks. Three disjoint lines cost three and a disjoint line with a minimal ribbon costs four. The ribbon on X6 already occurs at cost three. No positive-length quotient on a ribbon is required in these two formulas.
+
+For completeness, the reduced possibilities in quintic degree three are a plane cubic, a twisted cubic, a conic and a line, or three lines. A plane cubic is residual to a conic. The isolated lines and conics are disjoint from one another on a general threefold, by imposing containment of an intersecting pair on the equation. The same dimension count excludes singular residual cubics. For sextic degree two, projection gives a conic graph or the double curve over a line residual to a graph, in addition to the two-line case. For double structures on an isolated line the nilpotent quotient is a line bundle of degree at least one. A triple structure on a single line has characteristic at least five. In the filtration by the ideal of the reduced line each nonzero successive generic layer is a quotient of a sum of positive line bundles and zero-dimensional torsion only raises the characteristic. This leaves exactly the minimal ribbons above. The conormal quotient for the minimal ribbon is $\mathcal O(1)$. Its unmarked deformation space is the smooth pencil used at cost two on the quintic.
+
+On X5 the plane cubic ideal is generated in degrees one and three, the twisted cubic ideal by quadrics. Products generate the ideal of disjoint components locally and the component restrictions separate in the stated degrees. For an unmarked ribbon one uses the conormal quotient as well. On X6 the double curve ideal modulo the two linear equations is supported on the graph with twist $-4$. The remaining degree $r-4$ on that line separates length three for $r\ge6$. The conic is cut out by a plane, a quadric and a weight-two graph equation. The line pair can be treated by products. These checks give the high-row variations used with `regular_small`.
+
+### Neutral primitive reduction
+
+Use the neutral primitive formula only when $d$ is a multiple of $k$, the nonplanar gap is strictly greater than $i$, and both evaluation tests pass. At $i=3$ or $4$ this gives
+$B_c=(-1)^{L-1}(L-c)h_{1,0}[c]$. Here the unit has the only CM chart of cost less than three. A cost equal to $i$ is used with its intrinsic primitive index and no residual marks.
+
+For the unit and a low quotient of length at most four, one must vary the equation of $S$ on that quotient. One can see the required transversality by working over the space of ambient hyperplanes first. Stratify the finite configurations in a smooth ambient hyperplane by abstract local algebra and multiplicities. Through length four there are finitely many types. Besides the curvilinear types and square-zero algebras the only case has Hilbert function $(1,2,1)$ and a symmetric form of rank one or two. The stratum for a fixed type is a smooth orbit of local coordinate jets at each point with moving supports. The ambient hypersurface equation evaluates freely on it. On an ordinary affine chart this follows by the standard-monomial bound, using $w=1,2,4$ and ambient degrees $5,6,8$ respectively. In the weighted case one uses $y^k$ reduced by the equation on the chosen scheme. A general hypersurface misses the weighted vertex.
+
+Thus by generic smoothness the incidence of these configurations in the hyperplane section of a fixed general threefold has its expected differential rank on every such stratum. Equivalently, work with the configurations in the threefold and vary the hyperplane. The two ambient equations are transverse on the same configuration stratum, first imposing one equation and then the other. In the threefold the motions on that stratum are available by volume-preserving coordinate changes. For embedding dimension below three correct the volume in an unused normal coordinate. For the square-zero algebra of embedding dimension three the ideal is $\mathfrak m^2$ and only translations are needed. This proves the required variation on the low quotient, including vertical configurations and singular hyperplane sections. The high-row conditions and the other low equation use the evaluation tests separately.
+
+Only cost-three CM terms with one further mark need an additional check at $i=4$. Let $K$ be the degree-zero primitive CM sheaf. A nontrivial such $K$ has no section. Since $\chi(K)=s-3>0$, $K^\vee(1)$ has a section. This gives a nonplanar degree-$k$ curve of characteristic $3-k$ inside the primitive hyperplane. A second independent hyperplane containing the curve would give the complete intersection and cost zero.
+
+* On the quintic the curve has genus three and spans a three-space. The strict split bound $P(x)+P(5-x)<2$ gives constant functions. Its plane section has five points spanning the plane, with Hilbert values at least $3,4,5$ in degrees one to three. Equality at genus three forces equality throughout and saturation in the section estimate. In particular there are two independent quadrics through the curve. They have a plane factor in common, since a proper intersection has degree four. Residuation by the plane leaves a line, and the plane part is a quartic residual to another line. The primitive class is the difference of the two lines up to sign. Coincident lines would give the trivial class. For distinct lines their span is the unique hyperplane, smooth on the general quintic by varying the equation through two skew lines.
+* On X6 the genus-one curve has degree three. A component covering a projected line twice is residual to a graph. A further line meeting it would have to project to a line meeting that graph's projected line. Distinct graph projections are skew on the general sextic by the dimension count for a pair, and the same pencil gives the trivial class. The split and multiple line cases do not have characteristic zero. The remaining curve projects birationally to a plane cubic. Equality of arithmetic genera identifies it with that cubic and the extra coordinate is a section of degree two.
+* On X8 the genus-zero degree-two curve projects to a conic, since the whole double fibre over a line has the wrong genus. Distinct projected graph lines are skew and the two sheets over the same line give the full pencil. A ribbon has characteristic at least three. The extra coordinate is a section of degree four on the conic.
+
+The cubic and conic graphs are isolated and smooth on a general hypersurface. For the sextic their parameter count is $3+9+6=18$ and for the octic it is $3+5+9=17$. Restriction of the defining equation is onto and has these dimensions. Singular members have smaller parameter count. The primitive supporting section is smooth for a general equation through the graph, and restriction of its hyperplane forms to the graph is an isomorphism. The same smoothness argument works through the pair of lines on the quintic.
+
+One can also check the primitive tangent space here. For an isolated smooth graph $R$ the connecting map from $H^0(\mathcal O_R(1))$ to $H^1(N_{R/S})$ is an isomorphism by the normal sequence and the vanishing of both cohomology groups of $N_{R/X}$. The obstruction to lifting its divisor class is restriction to $R$, followed by this connecting map and the boundary to $H^2(\mathcal O_S)$. The last map is dual to restriction by adjunction. For the two skew lines the two restrictions together form an isomorphism. Taking their difference gives two nondegenerate blocks with opposite signs. No supporting-section tangent survives in either case. As $H^1(\mathcal O_S)=0$, the cost-three charts are isolated and reduced. A single mark on them uses just a smooth surface equation. At cost four the primitive term itself is used without a smoothness assumption on its CM locus.
+
+## Complementary contributions at the next loss, flag M
+
+These are **conditional predictions**. They use the completeness and sign assumptions of flags B, P and R in the indicated degrees. They also require the common signed incidence dimensions on the proper-section and high-row strata. The finite-rank identities below check the multiplicities under those assumptions. They do not establish Behrend signs at singular intersections.
+
+| Model | $r$ | $d$ | $D=kr-d$ | Low term at $i=2$ | Extra contribution | $\overline\Omega$ |
+|---|---:|---:|---:|---:|---:|---:|
+| X6 | 3 | 4 | 5 | 86,893,193,556 | −1,202,318,640 | 85,690,874,916 |
+| X6 | 4 | 5 | 7 | −447,587,940,564 | −1,621,013,472 | −449,208,954,036 |
+| X5 | 4 | 9 | 11 | 921,527,947,500 | −1,760,650,000 | 919,767,297,500 |
+| X8 | 5 | 5 | 5 | 2,320,024,427,520 | 11,119,467,520 | 2,331,143,895,040 |
+
+Use $V_x=m_r-rx+P(x)$, $L_x=m_1+P(x)-x$. Write $B_x$ for the signed marked curve factors including the stated boundary model, and $B_x^0$ for the regular primitive reduction. With $\delta_j=B_D[j]-B_D^0[j]$, the extra contribution in [complement.py](complement.py) is
+
+$$
+(-1)^{V_D-1}(V_D-2)(\delta_2+e\delta_1).
+$$
+
+This expression subtracts the planar part already included in the original orientation. It is used only in the four rows above. In the three graph cases the check at the preceding grade is $(-1)^{V_D-1}(V_D-1)\delta_1$ equal to the independently assembled graph matrix. The first row instead has $\delta_1=0$ and a second calculation by counting conic flags.
+
+### Section and support conditions
+
+Let $F_0$ be the CM hull. Use the section test in either orientation for $F_0$ and $G=\mathcal Hom_P(F_0,\mathcal O_P)(1)$. A full section of $G$ gives $F_0=I_{C'/P}(1)$ with $\deg C'=D$. Absence of a section of $F_0$ is equivalent to absence of a hyperplane through $C'$. For the additional proper map at $(k,r,d)=(5,4,9)$, the only positive intersection still to check is $x=1,y=0$ with primitive quotient $Q$ of degree $-5$ at remaining cost at most one. Push the extension out to the unit on its degree-three support. The vanishing $H^1(Q(3))=0$ follows by degree-ten evaluation, since the only possible primitive CM part is the unit up to twist. Thus the pushed-out class lifts from the ambient unit. Multiplication by the linear equation annihilating $Q$ gives the desired map to $\mathcal O_P(1)$. This is the extra numerical case in `both_orientations`.
+
+In all four rows set $\Delta=k/2-d/r$. Then $0\le(r-1)\Delta<1$. A proper image of the unit in $G$ has degree $r-1$, with no curve gain on saturation. Equivalently on the original side a missing section gives
+
+$$
+0\longrightarrow K\longrightarrow F\longrightarrow I_Z/(P')\longrightarrow0,
+\qquad K=\ker(T\to W),\qquad \deg T=d-k(r-1),
+$$
+
+where $T$ is primitive CM on $S$, $P'$ has degree $r-1$ and $W,Z$ are finite. The primitive cost plus the two lengths equals two. No finite gain on the unit is possible by depth. At the middle charge the constant-term inequality is also strict. A subsheaf on a surface of smaller degree already has smaller slope. On a degree-$(r-1)$ part a single lost curve degree suffices for strict inequality. Thus in the full case an equality would require the omitted hyperplane, and in the proper case it would require the extension to split on some finite-colength ideal after pushout to $T$. The latter condition is excluded by a nonzero image in $\operatorname{Ext}^1_X(I_Z,T)$, since restriction to a smaller finite-colength ideal is injective by depth.
+
+For the nonplanar full case the number of support sections is $V_D-2$ after marks. In the graph family the ideal $H I_R+(Q)$ has sufficient degree for a single further evaluation. At loss two one uses the unmarked ideal. In the sextic pencil family, quadratic forms restrict onto the conic or the two skew lines. In the special elliptic pencil they give the two summands of the double cover, of degrees two and zero on the projected line. Multiplying by the two generating sections of degree one covers the two summands in degree three. The elementary one-point identity for the ideal is the free-point count plus the canonical generator count. Indeed at a point of a CM curve its ideal needs one more generator than its canonical module. This gives the nonplanar part of the displayed correction.
+
+### High evaluation and proper sections
+
+Put $K_d=T(r-1)$ and $K_D=T^\vee(1)$. Their sections give the low curve and the high support modulo the hyperplane. A finite quotient of $K_D$ with a missed evaluation accounts for extra high supports. For the proper image, pull back to $I_Z$ and push out to $T$. The nonzero direction must belong to
+
+$$
+\ker\left(\operatorname{Ext}^1_X(I_Z,T)\longrightarrow
+             \operatorname{Ext}^1_X(I_Z,W)\right).
+$$
+
+For each projective direction the remaining lifts are affine if nonempty. Restriction from the ambient unit and threefold duality identify the finite functionals with the annihilator of the evaluation on $K_D\otimes\mathcal O_Z$. A CM primitive has a two-term local resolution, so this identification applies even at a nonfree point. An ordinary $H^1(T)$ obstruction is counted at primitive cost itself. The same functional measures the missing equation for the high support, using the presentation transposed under duality. If a low mark is present its effect is to keep only the kernel above. Equivalently, the translation of a relation by the affine lift of the low quotient removes any functional pairing nontrivially with it.
+
+At length two, first take $W$ empty and $\ell Z=2$. Separate functionals with minimal support a point $p$ from those with minimal support all of $Z$. The latter give exactly the same length-two quotient on $S$ as the low primitive defect, using finite duality for a length-two local algebra or for two distinct points. For minimal support $p$ the choices of $Z$ have Euler number $e-1+3=e+2$ since the colliding choices form a plane. The rest of this comparison involves $\ell W=\ell Z=1$. For $q\ne p$ the quotient $T\to k_q$ is unrestricted. At $q=p$ let $b$ be the local minimal number of generators of $T$, equal to that of $K_D$, and $v$ the rank of the linear entries of the relation selected by the functional. The obstruction to lifting into $K$ keeps $b-v$ quotient choices in Euler number. Indeed the map to $\operatorname{Ext}^1_X(I_p,k_p)$ sends the selected relation to its entries paired with the quotient, modulo the square of the maximal ideal.
+
+On the primitive side take $J=\ker(K_D\to k_p)$ for the same functional. Its fibre has dimension $b-1+3-v$. There are $b-1$ unchanged generators and the three coordinate multiples of the remaining generator modulo the $v$ linear relations. The identity $2+(b-v)=b-1+3-v$ accounts for the two extra colliding choices. In this comparison the data are projective functionals, so a higher evaluation deficiency is counted with its dimension. The Euler counts away from $p$ agree because the CM module and its transpose have the same number of generators there. This proves the free-point convolution for the defect at this length.
+
+For a primitive CM cost $a$, put $w=\ell W$ and $z=\ell Z$. The high jump is multiplied by $L_d-a-w$ choices of the low section, and the proper extension by $m_{r-1}-z$ choices of $P'$. Their sum is $V_D-2$ because $a+w+z=2$ and $V_D=m_{r-1}+L_d$. The signs agree by $V_d+L_d=V_D+L_D$ under the common sign hypothesis. Extra low sections and failures to lift $P'$ must be paired before using this identity. The three relevant checks are as follows.
+
+* **X6, rank three.** At degree five the ground module $I_L(2)$ on $S$ fails to separate a length-two scheme only along the residual elliptic double curve. In the chart of the graph equation the two low generators have ratio $t$ and the contraction is $t=0$. The residual equation there is the quadratic defining that double curve. In the other chart the ordinary coordinates and the ratio recover the point and tangent. Thus the deficient pairs form a symmetric square of Euler number zero. At cost one $K_D=D_C(1)$ for a smooth conic and all sections come from the unit. The two missed directions in Euler number on the conic have $L_d-1=2$ low sections and $m_2-1=10$ quadratic supports. This gives $4C+20C$. The nonplanar contribution is $-12(-2C+4U+N)$ under the degree-five pencil assumptions. The total is $-12(-4C+4U+N)$, checked by `first_pair`.
+* **X5 and X6, rank four.** The first missed direction on the high side is on the graph. The other module is $I_L(2)$, which is generated. The quintic line has no cost-one CM term. On the sextic the cost-one conic gives $I_C(3)$ on the high side, also generated. Thus no simultaneous failure occurs. The terms at the second loss are those of the residual quadric computation. The low calculation is respectively the primitive reduction in degree nine or the pencil computation in degree five.
+* **X8, rank five.** Write $L,L'$ for the graph and its conjugate on $S$. Then $T=I_L(-1)$, $K_d=I_L(3)$ and $K_D=D_L(2)$. A high miss at $p\in L$ and a low miss at $q\in L'$ can occur together. The high extension on $S$ is represented by
+$$
+0\to I_L(-1)\to I_L\oplus\mathcal O_S(-1)\xrightarrow{(1,A)} I_{p/S}\to0 ,
+$$
+where the restriction of the linear form $A$ to $L$ cuts out $p$. The map is onto since $I_{p/S}$ is generated by $I_L$ and $A$. Pull this sequence back from $I_{p/S}$ to $I_p$. If $p=q$ the selected relation maps nontrivially to the cotangent space, so there is no simultaneous lift. At a nonfree point write $x\ell=yz$ on $S$, with $I_L=(x,y)$ and $I_{L'}=(x,z)$. The first relation $(-y,x)$ paired with the low quotient killing $x$ has entry $x$ modulo the square of the maximal ideal. This also checks the singular chart. For $p\ne q$ the right support equation now has one extra linear condition for each lift. After twisting by four, the middle entries $I_L(4)$ and $\mathcal O_S(3)$ generate at $q$, including the weight-four graph direction. The sections of $I_{p/S}(4)$ lift to $I_p(4)$. Thus evaluation against the lifted quotient at $q$ is onto, and the resulting map to the one-dimensional $H^1(K(4))$ has rank one. The lost support dimension cancels the extra low section.
+
+For clarity the degree-five sextic calculation retains the hypothesis from the pencil model that there is no further unmarked primitive excess. One test for this statement uses a pair of conjugate primitive CM sheaves $K_1,K_2$ in degrees one and two at cost two. Neither has a section. A degree-one curve has the wrong characteristic and the two lines with the required characteristic in degree two have skew projections. Both sheaves have Euler characteristic zero, so both are acyclic. If $H^1(K_2(1))$ were nonzero, restriction to every general pencil curve $B$ would force $H^0(K_1|_B)\ne0$. Indeed $K_2(1)$ has Euler characteristic two and $K_2$ is acyclic. Riemann–Roch on $B$ gives this conclusion by duality. The resulting degree-one divisor specifies a rationally varying point over each line in the projected plane. A dominant image would make $S$ unirational, impossible for an ADE surface with $p_g>0$. For a general sextic all these supporting surfaces have at worst isolated type A singularities. At a singularity the Hessian has corank at most one by the dimension count with free jets through order three, and the further condition of vanishing cubic in the null direction leaves only finitely many points in the universal family of hyperplanes of that fixed threefold. This excludes a positive-dimensional singular locus. A curve image would be a graph line. Indeed the incidence of lines with a point on the image curve is irreducible, and the rational section forces its generic degree to be one. Thus $K_1$ and the line class agree on a general pencil member. Choose a pencil avoiding every reducible fibre, possible since a reducible section projects to a line supporting a graph and there are finitely many. On the blown-up pencil a divisor trivial on the generic member is vertical. All fibres are integral, so comparison of degrees gives the original graph class, contradicting cost two. This test concerns unmarked evaluation only. It does not settle the intersection weights of the pencil model.
