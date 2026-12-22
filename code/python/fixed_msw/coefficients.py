@@ -58,7 +58,13 @@ from middle_octic import correction as octic_middle_second
 from octic_five import excess as octic_five
 from pairs import correction as pair_correction
 from pairs import loss as pair_loss
-from pencil import correct, pencil_checks, quintic_seven, seven_boundary
+from pencil import (
+    complementary_pencil,
+    correct,
+    pencil_checks,
+    quintic_seven,
+    seven_boundary,
+)
 from pencil_marks import octic_low, three_marks, three_marks_check
 from primitive import expand
 from projection import projection_test
@@ -382,8 +388,12 @@ def extension(k, r, d, i):
         if i == 2:
             regular = planar(k, D, i)
             high = correct(k, D, i, regular, conics(), twisted_cubics())
-            value += assemble(k, r, D, i, high) - assemble(k, r, D, i, regular)
-            return (value, "pencil quotients in both orientations", "P"), ""
+            if low[2] - planar(k, d, 2)[2] != seven_boundary(r, conics()):
+                raise ArithmeticError("Degree-seven low factors")
+            correction = assemble(k, r, D, i, high) - assemble(k, r, D, i, regular)
+            if correction != complementary_pencil(k, conics(), twisted_cubics()):
+                raise ArithmeticError("Degree-eight pencil check")
+            return (value + correction, "pencil quotients in both orientations", "G"), ""
         return (value, "quintic pencil with distinct or repeated targets", "J"), ""
     if (k, r, d, i) == (2, 3, 3, 2):
         B = line_join(k, i)
@@ -461,9 +471,15 @@ def extension(k, r, d, i):
         regular = planar(k, D, i)
         high = fixed_low_row(k, D, i)
         correction = complementary_excess(k, r, d, regular, high)
-        if (k, D) == (3, 5) and correction != first_pair(small_conics(k)):
-            raise ArithmeticError("Second-order conic comparison")
         value = assemble(k, r, d, i, low) + correction
+        if (k, D) == (3, 5):
+            if correction != first_pair(small_conics(k)) or correction != complementary_pencil(
+                k, small_conics(k)
+            ):
+                raise ArithmeticError("Second-order conic comparison")
+            if low[2] - planar(k, d, i)[2] != joined(k, r):
+                raise ArithmeticError("Degree-four low factors")
+            return (value, "pencil quotient and complementary generated relations", "G"), ""
         return (value, "complementary section and primitive excess", "M"), ""
     if ell == 1 and a in (2, 3) and i == a - 1:
         blockers = (

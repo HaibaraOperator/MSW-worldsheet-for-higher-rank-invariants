@@ -363,6 +363,21 @@ def audit_matrices(k, c, h, rows, tally):
     for (r, d, i), row in rows.items():
         if row["cell"] != "G":
             continue
+        if (k, r, d, i) in ((5, 3, 7, 2), (3, 3, 4, 2)):
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            if k == 5:
+                C = -h[2][2] // 2
+                T = h[2][3] - 198 * C - comb(N, 2)
+                root = 5 * T - 6 * N * C
+            else:
+                C = h[1][2] - 202 * N
+                root = -4 * C + 2 * N * N
+            total = ordinary + (-1) ** x * (x - 1) * root
+            require(total == Q(row["bar_Omega"]), "rank-three relation and rank ten", row, total)
+            tally["pencil matrices"] += 1
+            continue
         if k == 2 and i == 2 and d % 2 == 0:
             # At the two even complementary degrees the other rank
             # supplies the entire low factor, including its lost values.
@@ -458,7 +473,7 @@ def check_model(root, name, k, c, grade):
             i = j - floor(first)
             if i >= 0:
                 supported[r, d, i] = row
-            if row["cell"] in ("M", "V", "G") or (k, r, d, i) == (5, 3, 7, 2):
+            if row["cell"] in ("M", "V", "G"):
                 paired.append((r, d, i, z + correction))
             if row["cell"] in ("Q", "H", "J", "Y", "G"):
                 marked.append(str(j))

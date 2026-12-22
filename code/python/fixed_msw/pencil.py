@@ -4,6 +4,7 @@ For the degree-eight quintic and degree-five sextic the direct tests are
 in pencil_checks and CALCULATION.md. Flag P retains additional assumptions.
 """
 
+from fractions import Fraction
 from math import comb
 
 from bounds import primitive_bound
@@ -160,7 +161,7 @@ def quintic_seven(r, values, C, T):
 
 def seven_boundary(r, C):
     """Check the three residual types at the second loss in degree seven."""
-    if r < 4 or r > 10:
+    if r < 3 or r > 10:
         raise ValueError(r)
     e = MODELS[5][2]
     N = lines(5)
@@ -196,4 +197,61 @@ def seven_boundary(r, C):
     total = simple * C + pair * comb(N, 2) + (repeat + ribbon) * N
     if total != second_quintic(e, N, C, comb(N, 2)):
         raise ArithmeticError("Independent degree-seven integral")
+    return total
+
+
+def complementary_pencil(k, C, T=0):
+    """Two generated sections in rank three. Separate full, proper and high
+    directions and check their sum against the complementary curve factor.
+    """
+    if k not in (5, 3):
+        raise ValueError(k)
+    a = 3 if k == 5 else 2
+    s = m(k, 1)
+    r = 3
+    d = 2 * k - a
+    D = k + a
+    V, W = support(k, r, d), support(k, r, D) - 2
+    L = s + P(k, d) - d
+    delta = Fraction(D, r) - Fraction(k, 2)
+    if 2 * delta != Fraction(1, 3) or W - m(k, 2) - primitive_bound(k, D - 2 * k) != -2:
+        raise ArithmeticError("Proper zero saturation")
+    if any(2 * P(k, t) >= r * t for t in range(1, d + 1)):
+        raise ArithmeticError("Ordinary embedding")
+    if -Fraction(k, 2) - a >= -Fraction(k * r, 2) + Fraction(d, r):
+        raise ArithmeticError("Primitive kernel slope")
+    # Two-section kernel M. After a linear relation its quotient
+    # K has W independent quadratic sections.
+    if W != 2 * m(k, 2) - (2 * a + 2) - s or W != L + m(k, 2) - 2:
+        raise ArithmeticError("Quadratic section count")
+    n = 2 * s - (a + 2)
+    for length in (1, 2):
+        cost = 2 - length
+        ground = (length - 1) + (L - cost - 1)
+        singular = ground + length + (V - cost - (length - 1) - 2 * length - 1)
+        dim = n - cost + W - 1
+        if singular + 1 != dim or L - cost + m(k, 2) - length != W:
+            raise ArithmeticError("Generated pencil smoothing")
+    N = lines(k)
+    rational = T if k == 5 else C
+    # A rational residual, one deficient point. Its spanning hyperplane
+    # is unique. The two proper directions are projective sections.
+    regular = (n - 2) * W
+    proper = 2 * (m(k, 2) - 1)
+    high = 2 * (L - 1)
+    total = sign(n - 1 + W - 1) * (regular + proper + high) * rational
+    if k == 5:
+        # Distinct line and conic. The elliptic Picard family has Euler zero.
+        total += sign(2 + 1 + W - 1) * (s - 2) * (s - 3) * N * C * W
+    else:
+        # Ordinary and extra relations at the special elliptic bundle.
+        # The proper strata cancel after the local sign calculation.
+        open_picard = -2 * 2 * (m(k, 2) - 2)
+        special_proper = 2 * 2 * (m(k, 2) - 2)
+        elliptic = open_picard + special_proper + W
+        split = 4 * comb(N, 2) * W
+        repeated = N * W
+        total += sign(W - 1) * (elliptic * N + split + repeated)
+    if total != sign(W - 1) * W * pencil_checks(k, r, D, C, T):
+        raise ArithmeticError("Two-orientation pencil count")
     return total

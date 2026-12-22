@@ -88,7 +88,7 @@ def tangent_cones(bound=5):
 def joined(k, r):
     """Signed excess in B_2, including the locus of one extra mark."""
     d = k + 1
-    if r < {5: 3, 3: 4, 2: 6}[k] or r > 10:
+    if r < {5: 3, 3: 3, 2: 6}[k] or r > 10:
         raise ValueError((k, r))
     s, e, w = m(k, 1), MODELS[k][2], MODELS[k][3]
     z = s - 2

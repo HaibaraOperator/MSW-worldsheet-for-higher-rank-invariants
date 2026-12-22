@@ -44,7 +44,7 @@ X6,3,4,5,4,1,17/9,-485/72,485/72,19/2,17,0,0,0,below first allowed level,Z,full 
 X6,3,4,5,4,2,26/9,-413/72,413/72,19/2,16,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,3,4,5,4,3,35/9,-341/72,341/72,19/2,15,-709560,0,-709560,maximum-genus flags,D,full coefficient in stated window
 X6,3,4,5,4,4,44/9,-269/72,269/72,19/2,14,347936904,0,347936904,one marked graph and its smoothing,J,full coefficient in stated window
-X6,3,4,5,4,5,53/9,-197/72,197/72,19/2,13,85690780308,0,85690780308,complementary section and primitive excess,M,"conditional on complementary presentations, low-row and intersection weights"
+X6,3,4,5,4,5,53/9,-197/72,197/72,19/2,13,85690780308,0,85690780308,pencil quotient and complementary generated relations,G,full coefficient in stated window
 X6,4,0,0,0,0,0,-15,15,24,46,-46,0,-46,surface with points,D,full coefficient in stated window
 X6,4,0,0,0,1,1,-14,14,24,45,9180,0,9180,surface with points,D,full coefficient in stated window
 X6,4,0,0,0,2,2,-13,13,24,44,-893112,0,-893112,surface with points,D,full coefficient in stated window
