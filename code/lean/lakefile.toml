@@ -1,0 +1,10 @@
+name = "msw"
+version = "0.1.0"
+defaultTargets = ["MSW"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "MSW"
+roots = ["MSW", "Charged", "Neutral", "Genus", "Decantic", "Projection", "Effects", "Worldsheet", "Incidence", "Reconstruction", "MainResults", "Local"]
