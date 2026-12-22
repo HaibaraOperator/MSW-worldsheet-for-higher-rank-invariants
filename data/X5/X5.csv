@@ -31,7 +31,7 @@ X5,2,4,6,4,0,4/5,-151/30,151/30,6,11,0,0,0,below first allowed level,Z,full coef
 X5,2,4,6,4,1,9/5,-121/30,121/30,6,10,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,2,4,6,4,2,14/5,-91/30,91/30,6,9,77625,0,77625,maximum-genus flags,D,full coefficient in stated window
 X5,2,4,6,4,3,19/5,-61/30,61/30,6,8,-18293625,0,-18293625,quartic quotient and moving line,L,full coefficient in stated window
-X5,2,4,6,4,4,24/5,-31/30,31/30,6,7,28015012000,0,28015012000,fixed quadric and matrix incidences,L2,conditional on the low-rank local charts and their weights
+X5,2,4,6,4,4,24/5,-31/30,31/30,6,7,28015012000,0,28015012000,marked two-column kernels and residual graphs,G,full coefficient in stated window
 X5,2,5,5,5,0,1/4,-67/12,67/12,5,11,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,2,5,5,5,1,5/4,-55/12,55/12,5,10,-40,5/4,-155/4,linear square,S,full coefficient in stated window
 X5,2,5,5,5,2,9/4,-43/12,43/12,5,9,10800,0,10800,one point on a linear square,S,full coefficient in stated window

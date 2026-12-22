@@ -317,3 +317,78 @@ def sextic_two_columns(C):
         + two_targets(a) * comb(N, 2)
         + (quiver(a, 2)[2][0] + generic + ordinary + additional) * N
     )
+
+
+def marked_line_column(k):
+    """Rank two, degree k-1, two losses. Count point fibres and new
+    kernels directly from the dimensions of evaluation on the line.
+    """
+    from geometry import start, support
+
+    if k not in (2, 3, 5):
+        raise ValueError(k)
+    s, e = m(k, 1), MODELS[k][2]
+    d = k - 1
+    V = support(k, 2, d)
+    n = 2 * (s - 4) + V - 1
+    expected = {
+        5: [(1, ((2, -1), (2, -2), (2, -4), (2, -6), (2, -8)))],
+        3: [(0, ((3, -3), (2, -6), (1, -4))), (1, ((2, -1), (2, -4), (2, -8)))],
+        2: [(1, ((2, -1), (2, -8)))],
+    }
+    if V != 2 * s - 1 or profiles(k, 2, d, start(k, 2, d) + 2) != expected[k]:
+        raise ArithmeticError("Rank-two projected line")
+    z = s - 2
+    r1 = 2 * s - 3
+    r2 = 2 * z
+    if n != 2 * (r1 - 2) or n != 2 + 2 * (r2 - 2):
+        raise ArithmeticError("Generated line targets")
+    # Integrate the difference between planes in the full column
+    # space and those in a hyperplane, only at missed directions.
+    miss = {5: 0, 3: 0, 2: 2}[k]
+    points = (2 * e + 2) * comb(r1 - 1, 2) + miss * (r1 - 1)
+    # Complement of the common-root divisor in Gr(2,3).
+    generated = (comb(3, 2) - 2) * comb(r2, 2)
+    if k == 5:
+        return sign(n) * lines(k) * (points + generated)
+    # Unit-valued proper pair. Ext^1(I_Z,B) has dimension b-1,
+    # Ext^1(B,I_Z) has dimension b+2, where b is the fibre length.
+    for b in (2, 3):
+        dim = 6 + 1 + (b - 1) - 1 - (b + 2)
+        if dim != 3 or dim + 4 - 1 != n or n + 5 - 6 + 1 != n:
+            raise ArithmeticError("Vertical extension dimensions")
+    if k == 2:
+        vertical = (s - 2) * (s - 3)
+    else:
+        contacts = 4
+        vertical = (e - (2 - contacts)) + (2 - contacts) * 2 + contacts
+    return sign(n) * lines(k) * (points + generated + 4 * vertical)
+
+
+def check_fibre_relations():
+    """Polynomial checks in the residual cubic algebra on X6 and the
+    cyclic chart meeting the lifted graph. No nonzero-root assumption.
+    """
+    from octic_five import symbols
+
+    a, b, Y, h, u, g, d, q, T, c, v, W, j = symbols(13)
+    z = -Y * h
+    R = z * z + a * z + b
+    coeff = -R * h
+    g0 = (a + z) * h
+    # In the algebra u^2=-(a+z)u-R the second generator is g0+h*u.
+    square = -(a + z) * u - R
+    if (
+        z * R != Y * coeff
+        or u * g0 + square * h != coeff
+        or Y * (g0 + h * u) != square + a * u + b
+    ):
+        raise ArithmeticError("Exceptional vertical quotient")
+    # Support value algebra alpha^2=u+v*alpha. Given the two entries
+    # of A and V, eliminate the alpha coefficient, then compare the
+    # constant entry at a lifted-line or vertical collision.
+    A1 = d * q + j * T + c * h
+    A0 = -v * A1 - c * g
+    if A0 + v * A1 + c * g or u * A1 + c * W != c * (W + u * h) + u * (d * q + j * T):
+        raise ArithmeticError("Cyclic fibre collision")
+    return True

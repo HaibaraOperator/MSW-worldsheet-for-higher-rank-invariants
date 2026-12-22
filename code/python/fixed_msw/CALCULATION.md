@@ -3074,3 +3074,121 @@ where $z$ is the row of fifth entries. Its ambient dimension is $6+1+2=9$.
 When the plane lies in $V_4$ and $\delta=0$, localize on ordinary matrix entries by the weights $(1,3,-3,-1)$ in row order. This preserves the determinant and the excluded planes of zero support. The local model therefore has constant weight along the torus orbits. At each coordinate plane the two reverse weights are nonzero, giving zero fixed potential and sign $-1$. Four of the six planes survive, contributing $-4$. At $\delta\ne0$ only ordinary columns occur. The Euler number of the punctured elliptic Picard space is $-1$ and the smooth dimension is five, giving $+4$.
 
 For a plane projecting nontrivially to the last coordinate use columns $v$ and $e_5+w'$. Eliminate the paired reverse and $\delta$. The result is the square of the remaining reverse times $\det v$. In particular the reduced column locus has the six parameters of this Grassmannian open. Where $\det v\ne0$ the critical scheme is smooth of dimension six, and the general rank-seven smoothing of the preceding subsection lands here. More explicitly, on the vertical singular family the restrictions of the two linear coefficients are multiples of the same linear form. The kernel column of this pair has two independent ordinary normal entries for general data, so its determinant is nonzero. Where $\det v=0$ its derivative is nonzero on the projective line-direction space and the product with the square has zero Milnor Euler number. The complement of the rank-one quadric in $\mathbb P^3$ has Euler number zero and that quadric has Euler number four. The remaining lifts are affine. All these planes have nonzero support since the skew relation restricts to two independent entries on the projected line. The extra integral is $-4$. Together the three terms give $-4$ per graph as in the direct formula.
+
+## Rank-two residual lines with two marks, flag G
+
+These three rows have $r=2$, $d=k-1$, $i=2$, $j=4$. Here $V=2s-1$, $s=m_1$, $z=s-2$ and $n=2(s-4)+V-1$. The ordinary ground curve $C$ is residual to a graph $L$ in the pencil $(h_1,h_2)$. We give the deformation tests for the [original two-mark counts](#isolated-quadric-calculations-flag-l2). They apply to the following coefficients.
+
+| Model | $d$ | Ground dimension with support $n$ | $\overline\Omega$ |
+|---|---:|---:|---:|
+| X5 | 4 | 10 | $28\,015\,012\,000$ |
+| X6 | 2 | 6 | $7\,018\,729\,218$ |
+| X8 | 1 | 6 | $6\,162\,707\,008$ |
+
+### Classification at the two losses
+
+The projection test forces a section in at least one orientation of the hull. The slope is $-(k+1)/2$. Its strict inequality with the slope of a hyperplane unit excludes a proper positive section. Conversely the ordinary hull with a full section satisfies the proper-support test, since even allowing all $k-1$ degrees on one hyperplane gives at most $-3k/2+k-1<-(k+1)/2$. Use the conjugate ideal chart to count modifications there.
+
+Suppose there is no ordinary section. A full complementary section requires a nonplanar curve of degree $k+1$, namely the [pencil with graph quotient](#cm-curves-and-their-deformations). At losses one and two, respectively, the two entries of the quotient are coprime of degrees one and two on the line. The complementary ideals on the quadric are precisely cokernels of
+$$
+ \mathcal O(-1)^2\longrightarrow
+ A_j=\ker[\mathcal O^2\longrightarrow\mathcal O_L(j)],\qquad j=1,2 .
+$$
+Indeed the generators of the pencil give the first column with Koszul signs. A quadric through the curve written in those generators gives the second column, satisfying the same graph quotient relation. At loss one there is still one mark.
+
+For a proper section the bound on saturation gain is $1/2$. Let $S$ be the remaining plane and $T$ the support of the section, also a plane. The primitive quotient has degree one. The [primitive calculation for a graph pencil](#cm-curves-and-their-deformations) gives vanishing of the first cohomology after twisting by one, and the sextic conic at cost one has a generated quadratic ideal. Thus one needs the primitive graph dual $D_{L/S}$ and a missed evaluation on the point quotient. The ordinary multiples of its unit in twist one and the quotient $\mathcal O_L(-2)$ give exactly these possibilities.
+
+* One canonical point or a canonical pair $Z$ on $L$. In the dual extension over $I_Z$ the kernel is $B=I_{L/S}$. The class is obtained by dividing on $L$ by the polynomial cutting $Z$, then multiplying by a second polynomial of the same degree. This gives all the classes by the evaluation defect. Coprimality is the depth condition. In the displayed target take one column a constant vector times the equation of $S$. Projection to the other coordinate gives exactly this extension modulo the first column.
+* On X6 and X8 the unit may evaluate on an entire vertical pair, where the ambient linear forms have only constant multiples. A generating functional of the finite dual must kill its image. Thus the unit image is either zero, already treated, or a generator. Indeed a nonzero nonunit on a pair generates a simple ideal on which such a functional cannot vanish. The quotient is cyclic by the depth sequence. Normalize the unit image to one. The resulting additional presentations are described next.
+
+The matrices with $A_j$ are stable. In the rank-two test above any constant direction generating a primitive subobject loses at least the graph degree one, greater than $1/2$. They are smooth by the earlier lifting proof. For $A_2$ one needs only note that the two coprime quadratics times linears generate the four cubics, $H^1(\mathcal O_L(2))=0$, and the two-space of quadratics has a smooth open in $\operatorname{Gr}(2,3)$. This gives dimensions $2(2s-3-2)$ and $2+2(2z-2)$, both $n$. The relevant projective space of complementary sections has dimension one. In particular a formula counting a *unique* complementary section, such as the higher-rank two-orientation formula, would not compute these rows. The verifier uses the actual planes.
+
+### The unit-valued vertical pair
+
+Write the extension corresponding to the proper image as
+$$
+ 0\longrightarrow B\longrightarrow K\longrightarrow I_Z\longrightarrow0,\qquad
+ 0\longrightarrow\mathcal O(-1)\longrightarrow K\longrightarrow F\longrightarrow0.
+$$
+Here $Z$ projects to $p\in\pi S$. On X8 we need $p\notin\ell=\pi L$, by the socle test for the [marked cubic](#the-three-extra-families). Thus the first choices are a plane through $\ell$ and a point off the line in it, Euler number two. The full fibre is unique and the functional annihilating the constant is unique projectively.
+
+On X6 a vertical pair is the residual of one lift $\zeta$ in the cubic fibre. Off $\ell$ the remaining lift fixes $S$ and the extension. Near $\ell$ write $Y$ for the equation of the line in the ordinary plane, $t$ a coordinate on it and $u$ the weight-two coordinate translated to vanish on the graph. The equation on $S$ and the dual graph relations are
+$$
+ uR(u)=bY,\qquad R(u)=u^2+\alpha u+\beta,\qquad
+ u g=b,\qquad Y g=R(u) .
+$$
+Here the unit is normalized, $g$ denotes the other generator image, and $b,\alpha,\beta$ are ordinary coefficients. Division by $u-\zeta$ gives $u^2+(\alpha+\zeta)u+R(\zeta)=0$ on $Z$. With $g=g_0+g_1 u$ the equations reduce to
+$$
+ g_0=(\alpha+\zeta)g_1,\qquad Yg_1=-\zeta,\qquad b+R(\zeta)g_1=0 .
+$$
+They imply the fibre equation at $\zeta$. At $Y=0$ the first two solve for $g_0,\zeta$. The third solves for $g_1$ if $\beta\ne0$, or for the angle of the plane by smoothness of the threefold if $\beta=0$. There are four simple contacts. This is a smooth three-dimensional incidence, with the off-line part dense. Off the line its Euler number is $e-(2+0-4)=e+2$. On the line we have $(2-4)2+4=0$, since the angle is free at an ordinary point and the extra value is affine at contact.
+
+Here is a tangent-space check for the extension, especially at a singular plane. Let $b_0$ be the length of $B\otimes\mathcal O_Z$, two except possibly three at a singular contact. The two-term presentation and its transpose have cokernels of the same vector dimension over the pair algebra by the perfect trace pairing. In particular $\dim\operatorname{Hom}(B,\mathcal O_Z)=\dim\operatorname{Ext}^1(B,\mathcal O_Z)=b_0$. The exact sequence with $I_Z$ and $H^1(B)=0$ gives
+$$
+ \dim\operatorname{Ext}^1(I_Z,B)=b_0-1,\qquad
+ \dim\operatorname{Ext}^1(B,I_Z)=b_0+2 .
+$$
+Indeed $\operatorname{Ext}^1(B,\mathcal O_X)=H^0(D_{L/S}(1))$ has three sections and the restriction has rank one. Both cross Hom groups vanish by torsion and depth. The deformation spaces of $I_Z,B$ are smooth of dimensions six and one. For $B$ the support and line are recovered by the plane-unit lift, with the line rigid.
+
+The incidence just computed is the full first-order space of the projective extensions. To see the scheme conditions, identify a class by duality with the functional on $\operatorname{Ext}^1(B,\mathcal O_Z)$ annihilating the three unit multiples. The unit-valued condition is open. The functional on the length-two algebra is then perfect. It kills the constant and forces each ordinary coordinate to be scalar on the algebra. It also forces the plane equation to annihilate the algebra. The remaining relations are exactly the equations for $g$ above. The same description holds over the dual numbers by the two-term resolution and the free trace pairing.
+
+Consequently the map from the seven diagonal deformation directions to $\operatorname{Ext}^2(I_Z,B)$ obtained by composing with the extension class is onto. Indeed the dimension three of the incidence is $7+(b_0-2)-(b_0+2)$. By CY duality the reverse first Ext maps injectively to the diagonal second Ext groups. In the two-step filtration of the endomorphism complex of the extension this kills every reverse tangent. Equivalently a first-order deformation failing to lift $B$ would give a nonzero class in $\operatorname{Ext}^1(B,I_Z)$ whose two products with the original extension vanish. Thus the smooth extension family supplies the full germ of $K$.
+
+The torsion section space $H^0(B(1))$ has dimension one and the ordinary linear forms through $p$ have dimension three. They lift since $H^1(B(1))=0$. Hence $h^0(K(1))=4$. This gives three choices in Euler number after omitting the torsion maps. Although $H^1(I_Z(1))$ has dimension one, its connecting map to $H^2(B(1))$ is nonzero. Its dual evaluates the unit against the given functional on the fibre modulo constants. One can also check the lift directly on $F$. The dual section of $G=F^\vee_P(1)$ is unique since the primitive quotient lost its unit. Also $\chi(G)=4$ and $h^2G=h^0(F(1))=3$. Thus $H^1G=0$, so the section and the extension by $\mathcal O(-1)$ lift. The germ has dimension six. Stability follows since $B$ has slope $-k/2-1$ and the nonzero class over $I_Z$ cannot split on a finite-colength subsheaf by depth.
+
+In the count just made, restoring the deleted torsion map in the projectivization of this four-dimensional space adds one more per vertical flag. Below this is supplied by the extra high evaluation on the same pair. In particular the gross vertical contribution after restoration is four per flag.
+
+### A point on the first two-column kernel
+
+The target $A_1$ has a local free generator and the two generators of $I_L$. If the mark kills $I_L$ it makes the two scalar coefficients of the skew linear relation vanish. After those two equations the ideal relation pairs the two normal coordinates with the two ideal images, as in the marked matrix proof. To smooth the rank-four miss let $a,b$ be the original two linear graph values, $l$ a linear form vanishing at the mark and take the graph row $(la+\epsilon c,lb+\epsilon d')$, with $ad'-bc$ nonzero at that point. The kernel specializes to $A_1$ with its free value removed. Both columns lift since all their entries vanish on the line. This is the dimension-$n$ family with $A_2$.
+
+For a nonzero ideal image use the blowup of the line. The linear forms through $L$ generate there on X5. On the covers they cut out the strict residual $C$ transversely, including at the four contacts by the two normal equations $y,uv$ with $L=(y,v)$ and $C=(y,u)$. The two mark equations are a two-by-three matrix times the column of the free-generator value and the two strict sections. The two rows vary freely by the coefficients in the column plane before quotienting by basis changes. The rank-zero stratum is impossible since both columns would then have entries in the same constant direction. At rank one eliminate one equation, leaving the ordinary four-variable pairing.
+
+At a general such mark $p'$ on $C$ the column giving the zero row has the form of a constant vector times the equation of a plane $S$ through $L$. The constant vector annihilates the normalized graph row at the point $p$ on $L$ over the same base. Modulo that column, $A_1$ is the extension of $I_p$ by $B$. The point at $p'$ removes the value in the $I_p$ quotient. Move the projected point inside $\pi S$ off the line and move the two lifts with it. For the new vertical pair use the class above, represented by the difference of the two evaluations of the unit. At the limit the primitive unit vanishes at $p$ in its graph dual fibre. The limiting class is supported at $p$ alone. More explicitly, on the punctured disc the unit image is one on each lift. At $p$ the value of the other local generator has a simple pole, by the local equation of the Cartier graph on the general plane. Multiplying the functional by the disc parameter gives a nonzero limit concentrated at $p$. This is precisely the extension over $I_p$ pulled back to $I_{\{p,p'\}}$. All the last columns lift as well, since the four-dimensional space at the limit is still the sum of the three linear values vanishing at the projected point and the one torsion section. This gives the vertical smoothing of dimension six. The singular families in both cases have dimension $n+3-4$ and are closures of the stated general points by the free-row calculation. This proves the sign of the first target with a mark.
+
+### The residual ideal and the two ordinary marks
+
+Use the ideal of $C$ on the quadric. The point count before correcting the number of supporting quadrics is the rank-ten low calculation. Indeed the other quintic curves at loss two require only unmarked restriction, as in the [small-curve classification](#small-curve-ideals-flag-i). The extra sextic conic at loss one is generated through degree two, and two skew graph lines at loss two have the free quadratic restrictions on their projections. At the ground the quadric is
+$$
+ h_1 U+h_2 V' .
+$$
+Modulo the two pencil forms the ideal is a line bundle on $L$ generated in degree four. A quotient entirely on this generator is the canonical length-one or length-two quotient on $L$. On cyclic marks the two images $\alpha,\beta$ of the pencil forms cut the lifted line transversely in the blowup of $C$. This follows also by taking the last generator as unit and eliminating the two normal coordinates to $L$ in the two relations of the residual ideal. At two pure canonical values the linear entries $U,V'$ restrict independently to their divisor. Thus the two canonical mark calculation, including its double-point limit, applies. A single such value smooths to $A_1$ by the construction with the row $(l,\epsilon b)$ in the [two-column argument](#the-fixed-counts-and-the-ordinary-marked-limit). For the pair take a quadratic $l$ on the graph. The two normal coefficients now vanish identically on the graph at a singularity, so the same columns lift for the row $(l,\epsilon b)$ with $b$ a coprime quadratic. This gives the dimension-$n$ simultaneous smoothing to $A_2$.
+
+Off the canonical values the only further loss occurs over a vertical pair for which the pencil images have constant ratio. Normalize the first image to one and write the other as $k_0+l\xi$ in the fibre algebra. The defect equations are $l=0$ and zero projected differences in the two coordinates on the distinguished plane $h_2-k_0 h_1=0$. These three equations are independent. In fact their scheme is exactly the smooth unit-valued incidence above. On the plane the ideal of $C$ modulo its equation is $D_{L/S}(-1)$, with that equation here meaning the defining linear form of the plane. The surviving pencil generator is its unit up to twist, so the relations at the exceptional points are exactly the equations for $g_0,g_1,\zeta$ already checked. The space of framed point quotients after cancelling the free cyclic frame is smooth of dimension six here. The ground curve on each cover is smooth and this is the open chart of pairs in its blowup projecting isomorphically to the pair on $X$. Hence the three equations cut dimension three with the required rank.
+
+Eliminating the constant support value leaves the three differences paired with the two plane derivatives and the remaining entry of the support. These are independent linear coefficients, giving rank six. At the general singularity the quadric is $ST$, with $S$ the distinguished plane and $T$ another plane through the projected point. To see the smoothing, the unmarked positive dual fits into the extension of $\mathcal O_T$ by $I_{L/S}$ by the plane residual identity. Removing the pair on the quotient gives an extension over $I_{Z/T}$ with zero pullback to $I_Z$. Add a nonzero multiple of the vertical class in this extension. It lifts from the ambient ideal since $H^1(B(1))=0$. This is a CM smoothing and gives the negative ideal limit by relative duality, since the general points are off the graph and its residual. Its dimension is six, one more than $n+5-6$.
+
+Here are the collision checks linking these two computations. When $\alpha,\beta$ span a simple image in the top failure and are not both identically zero, choose the first with nonzero linear entry. In a local trivialization use the basis $1,\alpha$ and set
+$$
+ \alpha^2=u+v\alpha,\qquad \beta=k_0\alpha+c,\qquad
+ h_1=\lambda\alpha,\quad h_2=\lambda\beta .
+$$
+The last two equations use the tautological ideal generator $\lambda$ on the blowup. They also hold on disjoint charts at distinct marks. Let $A=U+k_0 V'$. Eliminate $A_0$ from the linear entry of the support equation. Its remaining equation is
+$$
+ c V'_0+u A_1=0 .
+$$
+In a nonvertical pair the pairing is regular at a miss since the first differences are supplied by linear forms. For the covers write $d$ for the difference of the coordinate along the line and $j$ for the difference of $h_1$. Since $(h_2)_1=k_0 j+c\lambda_1$, absorb the term in $c$ into $V'_0$. The equation is exactly
+$$
+ c W+u(d R+j T')=0
+$$
+with independent derivative coefficients $R,T'$. At $u=c=d=j=0$ the four quantities are independent. At two distinct lifts the first mark supplies the two lifted-line normals and the position along the line, while motion of the exceptional divisor coordinate at the second supplies the normal difference. At a double contact use $\alpha,\beta$ and the line coordinate on the blowup. Then $j=\lambda_0+v\lambda_1$ has a free derivative in the line coordinate, by simple intersection of the graph and the residual. In this last check $\lambda$ is the chosen local generator of the exceptional ideal and has a simple zero on the lifted line. This proves independence also at a collision. As in the [full-fibre argument](#the-full-fibre-at-the-graph) the reduced gradient ideal has two components, with a general single canonical miss and a general vertical pair. Their smoothings have dimensions $n+2$ and $n$, giving the regular sign throughout. On X5 the nonvertical argument suffices. At off-line marks variation of the two plane forms through the graph supplies the two normal equations. On the line their normal coefficients vary freely. Thus even a singular member of the plane quartic family causes no omitted normal equation.
+
+At a split pair on $C$ the pencil images are independent unless at the intersection with $L$. Use a local frame $y,uv$ for the pencil, with $I_C=(y,u)$ and $I_L=(y,v)$. On X5 use a plane parameter for the value of $u$ if the intersection is tangent. In detail the two linear forms through $L$ have at least one independent normal, and the restriction of the other after eliminating that normal has coefficient on $v$ varying by the remaining plane choice. The three translations needed below are then supplied by two coordinates and the plane parameter. Normalize the images of $y,u$ to $e_1,e_2$. The equations are
+$$
+ y e_2=u e_1,\qquad U e_1+v V' e_2=0 .
+$$
+The first two entries and the first high value use translations and the constant of $U$. On X5 the last is the ordinary free-gradient split chart, since linear forms on the embedded threefold have all jets.
+
+On the covers use the position along the line, $y$ and $u$ for the three coordinates. The functions $U,V'$ are ordinary functions of the first two and $uv$ after a local change of ordinary normals. In matrix entries, $(uv)_{21}=y_{21}v_{12}+y_{22}v_{22}$ by the first relation modulo commutators. Consequently the last equation is
+$$
+ L_{0,1} B_1+L_{0,2} B_2+v_{22} D_0=0 .
+$$
+Here $L_0$ denotes the lower vector as in the [split calculation in degree five](#the-split-pair-in-degree-five). Both ordinary derivatives and the value of $V'$ vary independently. Use that split proof with $C=(B_1,B_2,0)$. For clarity the collinear-vector test is still integral, since the extra equation in the rank-one parametrization is $h_1 B_1+h_2 B_2=0$, a primitive irreducible bilinear form. With a factor of the third lower entry use the same shears and minors to discard $B_1,B_2$ and the first two entries of both other vectors. The remaining test with nonzero vertical lower entry is the rank-six vertical pair. Indeed at commuting vertical matrices the relations give a common projected point with constant pencil ratio, and the two ordinary derivatives and $D_0$ vanish. The general member is away from the projected line, since $y_{22}$ equals the vertical lower entry in this frame. Thus after eliminating two transverse pairs of the trace the vertical smoothing forces the same vanishing. The circle weights are those of (4) with the pair $a_1,c$ omitted. This proves the sign at the split marks as well.
+
+### Integration of the residual terms
+
+For each line, before deleting zero determinants the marked $A_1$ count is
+$$
+ (2e+2)\binom{2s-4}{2}+(2s-4)\,\nu ,
+$$
+where $\nu=0,0,2$ on X5, X6, X8. The first term uses the ordinary fibre ranks of the target and removes one column condition. The second restores that condition on the strict residual of Euler number zero on X6 and two on X8. There is no strict base on X5. The coprime two-space has Euler number $3-2=1$ and adds $\binom{2z}2$. The vertical family adds $4(e+2)$ or $4\cdot2$ on the covers. As in [the point-flag count](#isolated-quadric-calculations-flag-l2), the deleted marked determinants are cancelled by the first canonical loss, the deleted coprime determinants by the double loss and the deleted vertical columns by the full-fibre excess. Thus the net corrections per line are $30e+45,16e+26,12e+34$. The code compares the counts using the individual strata and the independent gross ranks, then checks the sum against transport of the ordinary term from rank ten.

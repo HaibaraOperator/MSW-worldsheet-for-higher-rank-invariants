@@ -16,7 +16,7 @@ X6,2,2,4,2,0,1/3,-25/6,25/6,4,9,0,0,0,below first allowed level,Z,full coefficie
 X6,2,2,4,2,1,4/3,-19/6,19/6,4,8,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,2,2,4,2,2,7/3,-13/6,13/6,4,7,55188,0,55188,maximum-genus flags,D,full coefficient in stated window
 X6,2,2,4,2,3,10/3,-7/6,7/6,4,6,-45741888,0,-45741888,conic and residual branches,L,full coefficient in stated window
-X6,2,2,4,2,4,13/3,-1/6,1/6,4,5,7018729218,0,7018729218,fixed quadric and matrix incidences,L2,conditional on the low-rank local charts and their weights
+X6,2,2,4,2,4,13/3,-1/6,1/6,4,5,7018729218,0,7018729218,marked two-column kernels and residual graphs,G,full coefficient in stated window
 X6,2,3,3,3,0,3/4,-15/4,15/4,3,8,-16,-1,-17,linear square,S,full coefficient in stated window
 X6,2,3,3,3,1,7/4,-11/4,11/4,3,7,4284,0,4284,one point on a linear square,S,full coefficient in stated window
 X6,2,3,3,3,2,11/4,-7/4,7/4,3,6,-490212,153,-490059,fixed square with two marks,S2,full coefficient in stated window

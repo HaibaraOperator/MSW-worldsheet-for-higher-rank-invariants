@@ -321,9 +321,12 @@ def audit_two_sides(k, c, h, genus, seen, paired, tally):
 
     Positive saturation gains, simultaneous missing evaluations and the
     equal-slope square need different formulas, as detailed in the notes.
+    Rank two has planes of sections. Audit them in audit_matrices.
     """
     e = {5: -200, 3: -204, 2: -296}[k]
     for r, d, i, observed in paired:
+        if r == 2:
+            continue
         if (
             (r - 1) * (Q(k, 2) - Q(d, r)) >= 1
             and (k, r, d) != (3, 4, 4)
@@ -427,6 +430,15 @@ def audit_matrices(k, c, h, rows, tally):
             total = ordinary + (-1) ** x * (x - 1) * root
             require(total == Q(row["bar_Omega"]), "rank-three relation and rank ten", row, total)
             tally["pencil matrices"] += 1
+            continue
+        if r == 2 and d == k - 1 and i == 2:
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            e = {5: -200, 3: -204, 2: -296}[k]
+            jump = {5: 30 * e + 45, 3: 16 * e + 26, 2: 12 * e + 34}[k]
+            require(Q(row["bar_Omega"]) == ordinary + N * jump, "two-point line", row)
+            tally["rank-two line"] += 1
             continue
         if (k, r, d, i) == (3, 2, 1, 2):
             other = rows[10, d, i]
@@ -624,7 +636,9 @@ def main():
     parser.add_argument("--grade", default=1000, type=int)
     args = parser.parse_args()
     from line_ideals import DEPTH, edge_check
+    from low_rank import check_fibre_relations
 
+    require(check_fibre_relations(), "rank-two projection relations")
     checked = sum(edge_check(edge) for edge in DEPTH)
     print(checked, "fixed curve ideal signs checked.")
     from line_marks import tangent_cones

@@ -52,6 +52,7 @@ from line_ideals import curve_factor, separates
 from line_marks import joined, quadric_joined
 from low_rank import (
     extra,
+    marked_line_column,
     neutral_check,
     octic_graph_check,
     quintic_two_columns,
@@ -258,6 +259,12 @@ def low_two(k, d, i):
             if value != assemble(k, 2, d, i, short_curves(k, d)) + check:
                 raise ArithmeticError("Sextic two-column targets")
             return value, "quadrics and degree-two bundles on the elliptic residual", "G"
+        if d == k - 1 and i == 2:
+            if projection_test(k, 2, d, i, either=True):
+                raise ArithmeticError("Missing either-orientation section on the quadric")
+            if value != assemble(k, 2, d, i, short_curves(k, d)) + marked_line_column(k):
+                raise ArithmeticError("Marked rank-two line targets")
+            return value, "marked two-column kernels and residual graphs", "G"
         return value, "fixed quadric and matrix incidences", "L2"
     return None
 

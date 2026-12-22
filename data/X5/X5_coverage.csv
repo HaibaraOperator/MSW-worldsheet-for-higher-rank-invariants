@@ -6,7 +6,7 @@ X5,2,0,0,0,3,3,4,0,6,2,4,0,4,3,4,yes,0,4,yes,,,original window / fixed presentat
 X5,2,1,9,41/20,81/20,4,5,2,6,1,5,2,3,4,3,yes,0,3,yes,,,original window / fixed presentation,low-rank incidence or stack weight
 X5,2,2,8,16/5,26/5,5,6,3,6,0,,3,3,5,3,yes,0,3,yes,,5,original window / fixed presentation,end of polar window
 X5,2,3,7,69/20,109/20,5,6,3,6,0,,3,3,5,3,yes,0,2,short,5,4,original window / fixed presentation,end of polar window
-X5,2,4,6,14/5,24/5,4,5,2,6,1,5,2,3,4,3,yes,0,2,short,4,,original window / fixed presentation,low-rank incidence or stack weight
+X5,2,4,6,14/5,24/5,4,5,2,6,1,5,2,3,4,3,yes,0,3,yes,,4,original window / fixed presentation,low-rank incidence or stack weight
 X5,2,5,5,5/4,13/4,3,4,1,6,2,4,1,3,3,3,yes,0,3,yes,,,original window / fixed presentation,low-rank incidence or stack weight
 X5,3,0,0,0,4,4,5,0,12,7,5,0,5,4,5,yes,0,5,yes,,,original window / Chern inequality,outside the tested window
 X5,3,1,14,38/15,68/15,4,5,2,12,7,5,2,3,4,3,yes,0,3,yes,,,original window / plane projection,outside the tested window
