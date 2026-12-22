@@ -19,7 +19,6 @@ from primitive import expand
 # Grades in these cells depend on additional, explicit local hypotheses.
 # A lower-rank conditional input would also qualify the integer index.
 QUALIFIED = {
-    "S2": "conditional on the marked square chart",
     "S4": "conditional on the equal-slope incidence, extensions and intersection weights",
     "B": "conditional on the boundary stratification and its weights",
     "L2": "conditional on the low-rank local charts and their weights",

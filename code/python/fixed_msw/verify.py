@@ -201,6 +201,16 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
     V = int(rows[0]["chi"])
     p = inverse_points(e, len(rows))
     reduced = []
+    if r == 2 and d == k:
+        from marked_square import fixed_log
+
+        require(len(rows) >= 3 and rows[2]["cell"] == "S2", "square grading", rows)
+        distinct, same, vertical = fixed_log((2 * k + c) // 12)
+        v = {2: 4, 3: e, 5: 0}[k]
+        expected = distinct * e * (e - 1) / 2 + same * e + v * vertical
+        require(Q(rows[2]["bar_Omega"]) == expected, "square residue", rows[2])
+        tally["two marks"] += 1
+        return
     for i, row in enumerate(rows):
         if row["cell"] == "Y":
             audit_first_pair(k, c, r, d, i, V, h, e, row)

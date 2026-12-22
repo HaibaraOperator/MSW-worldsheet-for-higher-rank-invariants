@@ -49,6 +49,7 @@ from graph_incidence import (
 from line_ideals import curve_factor, separates
 from low_rank import extra, neutral_check, octic_graph_check
 from marked_square import marked_square
+from marked_square import tests as square_tests
 from middle_octic import adjacent, cubic
 from middle_octic import correction as octic_middle_second
 from pairs import correction as pair_correction
@@ -204,6 +205,7 @@ def low_two(k, d, i):
     if d == k and i == 1:
         return -(2 * s - 1) * comb(s - 1, 2) * e, "one point on a linear square", "S"
     if d == k and i == 2:
+        square_tests(k)
         return marked_square(k), "fixed square with two marks", "S2"
     if k == 5 and d == 0 and i == 3:
         return sign(m(k, 2) - 1) * (m(k, 2) - 3) * points(e, 3), "quadric with three points", "D"

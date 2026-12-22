@@ -19,7 +19,7 @@ X6,2,2,4,2,3,10/3,-7/6,7/6,4,6,-45741888,0,-45741888,conic and residual branches
 X6,2,2,4,2,4,13/3,-1/6,1/6,4,5,7018729218,0,7018729218,fixed quadric and matrix incidences,L2,conditional on the low-rank local charts and their weights
 X6,2,3,3,3,0,3/4,-15/4,15/4,3,8,-16,-1,-17,linear square,S,full coefficient in stated window
 X6,2,3,3,3,1,7/4,-11/4,11/4,3,7,4284,0,4284,one point on a linear square,S,full coefficient in stated window
-X6,2,3,3,3,2,11/4,-7/4,7/4,3,6,-490212,153,-490059,fixed square with two marks,S2,conditional on the marked square chart
+X6,2,3,3,3,2,11/4,-7/4,7/4,3,6,-490212,153,-490059,fixed square with two marks,S2,full coefficient in stated window
 X6,3,0,0,0,0,0,-69/8,69/8,27/2,24,-24,0,-24,surface with points,D,full coefficient in stated window
 X6,3,0,0,0,1,1,-61/8,61/8,27/2,23,4692,0,4692,surface with points,D,full coefficient in stated window
 X6,3,0,0,0,2,2,-53/8,53/8,27/2,22,-446556,0,-446556,surface with points,D,full coefficient in stated window

@@ -265,13 +265,31 @@ For degree four the residual plane quartics have parameter space $\mathbb P^2$ p
 
 For a complete intersection take zero, one or two marks on the threefold and then the defining equations through the marks. A length-two vertical fibre has Euler multiplicity $0,e,4$ respectively. It decreases the linear rank from two to one. The second rank drops only below degree $w$. This gives `intersection`, including the pencil Grassmannian when the two degrees coincide. The program also compares with the hyperplane reduction when both computations apply.
 
-## Additional local hypotheses
+## Marked square, flag S2
 
-The following flags have their own entries in `qualified_grades`. The numbers in these rows are conditional full coefficients, never a partial contribution with unknown terms set to zero. The tests outside the local models are the same as in the rest of the table.
+[marked_square.py](marked_square.py) computes the third coefficient at $r=2,d=k$ by a connected count at one reduced Hilbert polynomial. We retain the label S2 to distinguish these three values. They were originally conditional on the marked chart. The projection and deformation tests and the separate flag count below remove that additional hypothesis.
 
-### Marked square, flag S2
+### Why the hull is a square
 
-[marked_square.py](marked_square.py) works with a single two-by-two square at the middle residue. Take $s=m_1$ arrows. Impose two marks by requiring the column plane to lie in the kernel of the evaluation to the length-two module. Exclude a common image line or kernel and require each one-dimensional subrepresentation to receive at least one mark. For this calculation assume the fixed incidence with the trace chart and stack normalization below gives the whole local signed sheaf germ, including its split diagonal.
+The threshold is $E=k/4$ and the two marks give $\chi=2s-2$ with $s=m_1$. The CM hull has the same slope $-1/2$ and is slope semistable. Its normalized dual has slope $-3/2$ so cannot have a section, even on a proper subsupport. The sectionless plane lists are empty up to cost one. At cost two there is only one list, with zero slack,
+$$
+ (2,0),(2,-2w),\ldots,(2,-2(k-1)w).
+$$
+The top bundle $A$ is a saturated subsheaf of a bundle on the plane, hence locally free. It has no maps to the unit. Indeed a nonzero map would have degree-zero image by semistability and the saturated kernel would be the unit, contradicting absence of sections. All lower plane factors are sums of the indicated line bundle by the discriminant equality. Thus neither remaining coordinate can take $A$ out of itself. Even the maximal drop $w$ would require a map from $A$ to the unit. This contradicts slope semistability on the threefold. The hull has a section.
+
+For a full section the CM curve has degree $k$ and loss at most two. The off-hyperplane gap is four on every model. On a containing hyperplane its ideal twisted by one is primitive and neutral. The primitive sectionless lists through loss two are empty, so this CM module or its dual has a section. Degree zero forces an isomorphism by depth. The curve is a linear pencil and the full hull has cost zero.
+
+For a proper section the image is the unit of a hyperplane. A saturation gain in dimension one would violate slope semistability and a gain only at points is impossible by depth. The quotient is primitive neutral. At least one of the two losses must be a point removed from the unit, since its characteristic $s$ would otherwise destabilize. Thus the primitive quotient is either a unit or a unit with one point removed. In the latter case an extension by the first unit cannot be CM. To see this, write the units as $\mathcal O_H,\mathcal O_S$ and the quotient as $I_{p/S}$. Every extension pulls back from $\mathcal O_S$. The map $\operatorname{Ext}^2(k_p,\mathcal O_H)\to\operatorname{Ext}^2(\mathcal O_S,\mathcal O_H)$ is injective, since the dual map evaluates linear forms at $p$ when $p\in H$, and the source is zero otherwise. The pullback has finite colength one in a CM module. This proves the assertion.
+
+The resulting CM hull is a square of linear forms $\mathcal O_X(-1)^2\to\mathcal O_X^2$, by the pencil presentation or the extension of units. These presentations lift with the hull by vanishing of first cohomology of the hull and rigidity of the free kernel. The quotient of the hull by the original sheaf is a length-two module. A proper quotient in dimension two has a generated rank-one image on a hyperplane, hence slope at least $-1/2$ and equality only for a unit. Equivalently its kernel comes from a one-dimensional subrepresentation of the square. Every such line must receive at least one mark, and this suffices for semistability. A common kernel or common image line gives zero determinant. These exhaust zero determinants of two-by-two linear squares, as one sees by evaluating the determinant on the span of the coefficient matrices.
+
+### Germs at the two marks
+
+With two independent generator values in the length-two module, varying each column supplies all relations, even at the split module. With dependent values the module is cyclic and the same holds unless the ordinary linear forms have evaluation rank one. This last condition is exactly the vertical locus of the regular incidence calculation. Normalize the generator values to $(1,0)$. The two entries of the first row are independent linear forms through the projected point. A dependence would give an unmarked subrepresentation or a zero determinant. Varying the vertical length-two scheme in the three directions normal to the vertical locus gives both missing values independently. This uses the scheme-theoretic description by the three ordinary coordinate differences, including at ramification.
+
+The local deformation test for finite quotients therefore applies to the whole stack. It also works with automorphisms, since the two vanishings from depth give uniqueness of lifts up to isomorphism over the sheaf, and automorphisms extend to the CM hull. In the cyclic case the stack is smooth of dimension $4s-4$. At the split module the smooth ambient stack of the trace chart has dimension $4s$. Its nonconstant potential at the origin is the determinant of three traceless matrices viewed as three vectors. Its Milnor Euler number is zero, for instance by scaling two columns oppositely. Hence the stack Behrend function is $+1$ throughout, including all extensions at this polynomial.
+
+### The fixed-polynomial logarithm
 
 Here $q$ denotes the affine-line class and $G(l)$ the class of $\mathrm{Gr}(2,l)$. Independent generator vectors leave a space of dimension $2s-2$ for each column. After quotienting the columns, start with $G(2s-2)$. Write $\delta$ for the evaluation rank of linear forms on a cyclic length-two quotient.
 
@@ -281,7 +299,23 @@ Here $q$ denotes the affine-line class and $G(l)$ the class of $\mathrm{Gr}(2,l)
 | Curvilinear | $G(s-1)+qG(s-\delta)$ | $q(q-1)$ |
 | Split at one point | $(q+1)G(s-1)$ | $[\mathrm{GL}_2]$ |
 
-For dependent generator vectors exclude a common marked kernel line. The graph contribution for a cyclic quotient is $(q^{2s}-q)G(s-\delta)/(q(q-1)^2)$. Use the normalizing factor $(-q^{1/2})^{-D}$ with $D=4s-4$ for cyclic, $4s$ for split and $s$ for each primitive mark. At the zero triple the determinant Milnor fibre has class divisible by $(q-1)^2$. Subtract the product of two equal-polynomial constituents once for distinct positions and with weight one half on the diagonal. The double pole cancels. Use $G(l)(1)=\binom l2$ and $G'(l)(1)=(l-2)\binom l2$ to extract the negative simple residue. The three weights returned by `weights` multiply $\binom e2$, $e$ and the vertical multiplicity. There is no variation of slope or exchange of constituent order.
+For dependent generator vectors exclude a common marked kernel line. The first row then spans a two-plane in the kernel of evaluation. The second row is a graph, with the scalar multiples removed. Its contribution for a cyclic quotient is $(q^{2s}-q)G(s-\delta)/(q(q-1)^2)$.
+
+To take the connected coefficient, subtract one half the stack of flags of two equal-polynomial primitive factors. A factor is a hyperplane with a point removed. At a fixed point its class is $[\mathbb P^{s-2}]/(q-1)$. The extension fibre has class $q^{s-2}$ for different points and $q^s$ for coincident points. Indeed compute the dimension of $\operatorname{Ext}^1$ minus that of Hom from one off-diagonal block at the direct sum. There are $s$ matrix variations, two changes of row and column basis, and one quotient value paired with one relation. For coincident points add the three tangent coordinates and subtract the change of point basis. The trace equations have zero differential at the split point. This is a count of the flag fibre at the given polynomial. No slopes are varied.
+
+For unordered distinct points the two flag orders cancel the half. One may compute on the ordered cover and divide by two at this residue. The transposition term has at worst a simple pole because swapping two scalar groups gives denominator $q^2-1$, and the trace at one on the base vanishes by freeness. At coincident points subtract half a flag at the split module. A curvilinear module contributes only a simple pole. The double poles cancel at both position types. Taking the negative simple residue gives weights
+$$
+\begin{array}{c|rrr}
+s&\text{distinct}&\text{one point, including tangents}&\text{vertical increment}\\\hline
+5&-72&-131&-24\\
+4&-24&-183/4&-12 .
+\end{array}
+$$
+Multiply by $\binom e2,e$ and the vertical Euler number, respectively. The latter is $0,e,4$ on X5, X6 and X8. `fixed_log` implements this calculation with ordered column frames and the explicit extension stack. The older derivative calculation in `weights` gives the same result. It absorbs the two extension powers by multiplying the cyclic and split terms by $q^{-2s+2},q^{-2s}$ and the product by $q^{-s}$. These changes leave the simple residues unchanged precisely because the double poles cancel in each case.
+
+## Additional local hypotheses
+
+The following flags have their own entries in `qualified_grades`. The numbers in these rows are conditional full coefficients, never a partial contribution with unknown terms set to zero. The tests outside the local models are the same as in the rest of the table.
 
 ### Isolated quadric calculations, flag L2
 
