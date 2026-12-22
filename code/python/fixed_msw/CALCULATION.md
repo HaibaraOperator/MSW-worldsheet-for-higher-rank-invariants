@@ -1,0 +1,452 @@
+# Direct MSW windows on X5, X6 and X8
+
+[Repository guide](../../../README.md) · [Generator](build.py) · [Coverage by rank and degree](COVERAGE.md)
+
+These are research calculations on **generic** hypersurfaces, in the same convention as *Higher-Rank D4 Counting* (sections on fixed flux, projection and charged residues). The program regenerates the tables from the weights, Chern numbers and the indicated geometric rules. It reads no reference coefficients, GV/PT archive or X10 output. Every D4 count uses the given reduced Hilbert polynomial. The tests on filtrations bound possible sheaves at a fixed charge. No change of stability, wall term or inversion of a curve series enters the count.
+
+The geometric arguments and their limits are given below so the numerical certificates can be audited separately from the local sign assumptions. In particular, **a row marked conditional is a prediction of the indicated local model**. It should be excluded when testing that model. A failed sufficient test leaves an empty interval in the data. It never produces a zero.
+
+## Files and usage
+
+Run from the repository root with Python 3.10 or newer and the standard library.
+
+```sh
+python code/python/fixed_msw/build.py --output new-data
+```
+
+This creates three directories inside `new-data`. Use a fresh destination since existing files of the same names will be replaced. `--grade 32` makes a short primitive expansion for development. This option changes only the rank-one preview file and the corresponding availability fields.
+
+* `X*.csv` is the contiguous polar prefix in each charge sector, including the rank-one polar part.
+* `X*_primitive_j1000.csv` gives every independent rank-one sector through absolute Fourier grade 1,000, including the polar part **again**. Join on `(X,r,d,j)` to avoid duplication.
+* `X*_coverage.csv` gives one record per series. `last_j` is the last polar grade written. `last_available_j` also takes account of the primitive file. `three_terms` counts nonzero rational MSW coefficients, including qualified terms. `qualified_grades` lists the absolute grades requiring additional assumptions, separated by spaces. `three_without_extra_assumptions` omits these. The original geometric hypotheses and rank-one modularity apply throughout. `reason` records the first obstruction or the end of the chosen window.
+
+## Lattice and first allowed grade
+
+Write $H$ for the hyperplane class and $k=H^3$. The projection to ordinary projective three-space has one extra coordinate of weight $w$.
+
+| Model | $k$ | $c=c_2 H$ | $e=e(X)$ | $w$ | $\eta(d)$ in order of $d\bmod k$ |
+|---|---:|---:|---:|---:|---|
+| X5 | 5 | 50 | −200 | 1 | $0,8/5,12/5,12/5,8/5$ |
+| X6 | 3 | 42 | −204 | 2 | $0,5/3,5/3$ |
+| X8 | 2 | 44 | −296 | 4 | $0,7/4$ |
+
+For $a>0$ set $m_a=(2ka^3+ca)/12$, with $m_0=1$ and $m_a=0$ for $a<0$. Define
+
+$$
+P(d)=d/2+d^2/(2k)-\eta(d),\qquad
+E_0=rd/2+d^2/(2kr)-P(d),\qquad
+M_r=(kr^3+cr)/24 .
+$$
+
+The representatives satisfy $0\le d\le\lfloor kr/2\rfloor$ and $\mu=-d\bmod kr$. Write $\delta=\{d^2/(2kr)-rd/2\}$ and $i=j-\lfloor E_0\rfloor$. Then $E=j+\delta$, $\widehat q_0=M_r-E$, $q_1=kr^2/2-d$ and the term in the series is $\overline\Omega\,q^{-\widehat q_0}$. Only $E<M_r$ is polar. The finite tests below give the lower bound $E\ge E_0$. Thus a zero below threshold is different from an open grade. The quintic primitive $d=2$ series first contributes at $j=2$, outside its polar window.
+
+The conversion to integers tests divisibility of $r$, $\chi=\widehat q_0+cr/24+q_1^2/(2kr)$ and the shifted flux lattice. For a divisor $a$ use $u=r/a$, the conjugacy class of $ku^2/2-q_1/a\bmod ku$, and $\widehat q_0/a$. Subtract $\Omega_{\rm lower}/a^2$ from the rational index for each valid divisor $a>1$. The build fails on a missing constituent or a nonintegral result.
+
+## Primitive modular calculation
+
+[primitive.py](primitive.py) uses the rank-one theta and Serre derivative basis of [Alexandrov, Feyzbakhsh, Klemm, Pioline and Schimannek](https://arxiv.org/abs/2301.08066) with its normalization fixed by the polar inputs. In the program's normalization set
+
+$$
+\theta_d=\sum_{t\equiv k+2d\bmod 2k} A(t)q^{t^2/(8k)},\qquad
+A(t)=
+\begin{cases}
+(t/2)(-1)^{(t-1)/2}&k\ {\rm odd},\\
+(-1)^{t/2}&k\ {\rm even}.
+\end{cases}
+$$
+
+Start at weight $3/2$ for odd $k$ and $1/2$ otherwise. Apply $D_\nu=q\partial_q-\nu E_2/12$, increasing $\nu$ by two at each step. The columns are
+
+$$
+\eta_{\rm Dedekind}^{-4k-c} E_4^a E_6^b D^\ell\theta_d,\qquad
+4a+6b=2k+c/2-3-2\ell+[2\mid k],\quad 0\le\ell\le\lfloor k/2\rfloor .
+$$
+
+`orders(k)` and `fit(k)` give the exact exponents and coefficients in corresponding order. In addition to the absence of negative absolute grades, impose only the polar vacuum, point and line counts. The rank-one positive and negative charge conventions are related by conjugation. The solver checks uniqueness, every redundant equation and integrality throughout the expansion. No higher-rank modular completion is used.
+
+The line multiplicities $N$ are 2,875, 7,884 and 29,504. [geometry.py](geometry.py) integrates the top Chern class of $\mathrm{Sym}^5 U^\vee$ on the quintic Grassmannian. For a weighted graph, with Chern roots of $\mathrm{Sym}^{kw}U^\vee$ denoted by $x$ and of $\mathrm{Sym}^wU^\vee$ by $y$, take the degree-four part of $k^{kw+1}\prod(1+x/k)/\prod(1+y)$ on $\mathrm{Gr}(2,4)$. The quintic conic count 609,250 is the top Chern number of the quotient of quintics on the plane by conic multiples of cubics over $\mathbb P(\mathrm{Sym}^2 U^\vee)$. The implementation evaluates it by localization with distinct weights.
+
+## Finite support tests
+
+[bounds.py](bounds.py) checks the genus bound $p_a(C)-1\le P(n)$ up to degrees 36, 24 and 18 respectively, including auxiliary curves. The following are sufficient tests. A rejected sector may still be computable with stronger information.
+
+### Genus and hyperplane containment
+
+Cut a Cohen–Macaulay (CM) curve by a general $S\in|H|$ and let $Z$ have length $n$. On this $S$ any hyperplane curve $B$ is integral. A reducible plane quintic would contain a line or conic. A split degree-three or degree-two cover over a line would contain a graph. Their finite sets are avoided by the general $S$. We have $\omega_B=\mathcal O_B(2)$ and $p_a(B)=k+1$.
+
+On $B$ the bound $b(t)$ on sections of a rank-one torsion-free sheaf of degree $t$ vanishes for $t<0$ and obeys $b(t)=t-k+b(2k-t)$ for $t>k$. Through degree $k$ the rows are $(1,1,1,1,2,3)$, $(1,1,1,2)$ and $(1,1,2)$ respectively. A section dualizes to an ideal of length $t$. Use the independent conditions on canonical quadrics on the quintic, the canonical embedding on the sextic slice, and the degree-two pencil on the octic slice. Thus $h_Z(i)\ge b(ki)-b(ki-n)$ on a pencil curve.
+
+`tail` bounds $\sum_{i\ge l}(n-h_Z(i))$, taking $h_Z(i)=0$ for $i<0$. For a largest proper linear cut of length $j$, use the pencil bound on the cut plus the residual tail starting at $l-1$ with next cut at most $j$. Maximality forces the cut to span its hyperplane, giving at least $m_1-2$ conditions from degree one on, increasing by at least one until saturation for the ordinary plane quintic. For a curve with first equation of degree $a$ this yields
+
+$$
+p_a(C)-1\le(a-1)n-m_{a-1}+\mathrm{tail}(n,a,n).
+$$
+
+Test $a=2,3,4,5$ and use the same estimate at 6 for no equation through degree 5. On $aH$ a semistable ideal gives $an/2+n^2/(2ka)-E_{\min}$. Use the original rank-two threshold for quadrics and the weaker Chern bound $E_{\min}\ge-ka\gamma$ otherwise. An unstable ideal has a residual split with $0<x<bn/a-kb(a-b)/2$ for $0<b<a$ and upper bound $P(x)+(a-b)x+P(n-x)$. With nonconstant global functions subtract an eigenvalue of a nonconstant function. Its image and quotient give the bound $\max_x(P(x)+P(n-x))$ after removing finite torsion. With constant functions a linear equation on the slice lifts. These comparisons give `gap`, the guaranteed genus loss off a hyperplane.
+
+`section_gap` also tests the following refinements.
+
+* On the sextic at degrees 4 and 5 filter the finite slice by $1,z,z^2$ in the weight-two variable. For a nonplanar cut the lengths $u\ge v\ge t$ satisfy $u\ge3$. The tail is at most $u-1+\binom{u-2}2+2v+\binom v2+4t+\binom t2$. Take also every split from nonconstant functions.
+* At $2k$ on X5 and X6 the rank-two neutral CM ideal through cost two is the unit up to twist, hence has a hyperplane equation. Check the residual split and the no-quadric bound separately.
+* For X5 degrees 18 and 21 test the no-cubic loss, the original quadratic and cubic thresholds, and the possible splits. In a minimal cubic split the component on the quadric still needs a quadratic equation, so subtract its own hyperplane gap.
+
+### Fixed-charge map test
+
+At the test grade put
+
+$$
+b=-r/2+d/(kr),\qquad q_* =r^2/4-6(E_0+i)/(kr)-6\gamma .
+$$
+
+Use $\gamma=0$ on the [quintic](https://arxiv.org/abs/1810.03434) and $\gamma=2/9,1/3$ on the [sextic and octic](https://arxiv.org/abs/2007.00044) respectively. Only the numerical Chern inequalities are used. When $q_*>\{b\}(1-\{b\})$, test the filtration at a single auxiliary point immediately below this bound. A torsion-free factor of rank $j$ and first Chern class $uH$ has rounded upper bound
+
+$$
+Z(j,u)=u/2+\lfloor k(u^2/(2j)-u/2)\rfloor/k-bu+jb^2/2 .
+$$
+
+Let $Z_\pm(N,a)$ maximize the sum over decompositions of $(N,a)$ with slopes $>b$ or $\le b$, respectively. For a positive-rank map of rank $N$, torsion degree $t$ and image degree $s$, `maps` tests
+
+$$
+1\le N\le r^2/(4q_*),\quad 0\le t<s\le r,\quad 0<a-Nb\le s-t,
+$$
+
+$$
+L=k[Z_+(N,a)-Nq_*/2]\ge\{k(t/2+bt)\},\quad
+R=k[Z_-(N,a+t-s)-Nq_*/2]\ge\{k(s/2+bs)\}.
+$$
+
+These are necessary inequalities obtained by adding ordinary Bogomolov bounds on both sides of the map. A surviving unclassified signature blocks extraction. For rank one and full image the two curve degrees $x\le L,y\le R$ obey $y-x=d-kra$ and cost at least $r\min(x,y)+P(|y-x|)-P(x)-P(y)$. When $a=0,x=0$ this gives the desired section. For $a=1$ a hyperplane equation of the complementary curve produces a section in the required orientation.
+
+For a proper image or primitive kernel set $h=d-k(r-1)+x-y$ and $C(h)=m_1+(h^2-kh)/(2k)-\eta(h)$. The upper bound is
+
+$$
+\chi(F)\le m_{r-1}+P(x)+P(y)-(r-1)y+C(h),
+$$
+
+to compare with $m_r-rd+P(d)-i$. The proper case has $y\le x$. At the middle residue the constant-term gap is at least $k(r-2)/24+\eta(d)/r-i/(r(r-1))$. The square at $r=2$ is treated separately.
+
+For a primitive kernel, the unit must lift. A finite residual obstruction dualizes to evaluation of the dual primitive kernel twisted by one on the cyclic image of the unit. Surjectivity excludes it by CM depth. For the remaining $H^1$ test a nonzero class in degree $k+A$ (or dually $-A$) gives a nonsplit extension with the unit, of degree $A$. Its rank-two energy would be $\eta(A)+c'+k/4-A^2/(4k)$ for CM cost $c'$. Compare with the rank-two threshold in class $A+k\bmod 2k$. A destabilizing quotient of positive degree $x<A/2$ requires $\eta(x)+\eta(A-x)+x(A-x)/k\le\eta(A)+c'$. The degree-zero case splits. `lift_bound` uses this test and the low primitive classifications.
+
+At cost zero these are the unit, line or conic ideal and their duals up to twist. In the neutral class the CM unit is rigid through cost two. At cost one there is no new CM module for a quintic or octic line. A sextic conic, a quintic twisted cubic or a pair of disjoint quintic lines can occur in the other classes. For the pair the exceptional first cohomology occurs at $A=2$. At $(k,A,c')=(5,4,2)$ use the connected elliptic quartic ideal. The small-degree arguments use the primitive classification in *Higher-Rank D4 Counting* and the associated neutral and line calculations. `primitive_eval` uses the degrees of the ideal generators and the sequence $\mathcal O_S(a)\to D_R(a)\to\omega_R(a-1)$ for the dual. Both the divisor and the complementary high row must pass the required evaluations.
+
+### Filtered projection for small ranks
+
+[projection.py](projection.py) adapts the filtered projection in *Higher-Rank D4 Counting* to all three weights. For a general projection forgetting coordinates $x,z$ of weights $1,w$, the CM hull gives a bundle on the plane. Let $G$ denote its surface dual before projection. The plane dual is twisted by $-r-3$. Write $V(a)=(a^3-a)/12$, $N=kr$ and $m=-(r+3)/2+d/N$. The filtered plane terms of rank $n_i$, slope $\alpha_i$ and discriminant $\Delta_i$ obey
+
+$$
+2E=kV(r)+rw^2 V(k)-\sum_i n_i(\alpha_i-m)^2+\sum_i\Delta_i/n_i .
+$$
+
+A slope gap greater than $w$ would make a destabilizing prefix invariant under $x,z$. For a prefix of rank $g$, degree $u$ and last slope $\alpha$, generate by weighted monomials and saturate. If the successive increments are $a_j$ with $a_0=g$ and total $ks$, test
+
+$$
+u+(ks-g)\alpha-\sum_j ja_j\le ksm,\qquad
+\sum_{l\le j}a_l\le\sum_{\alpha_i\ge\alpha-j} n_i .
+$$
+
+A generator gives a quotient of the weighted binary complete intersection of degrees $kw,s$. Substitute $z=y^w$ and sum the shifted Hilbert functions through shift $w-1$. Ratios to the ordinary binary complete-intersection dimensions are nonincreasing, by growth of a space of binary forms and the dual growth in complementary degrees. The code combines $g$ such vectors. It discards only dominated cumulative vectors. These weaken neither test. The first slope is at most $d/N$, with equality only for one generator on full support.
+
+`plane_norm` uses the plane Euler inequalities on the two neighboring twists. The search joins prefixes of the bundle and its dual at the central slope. It keeps suboptimal predecessors whenever they can still reach the required energy. Empty lists with neither section force a section. Otherwise a first dual term $(1,-1)$ or positive Euler surplus after one twist forces a section of $G(1)$. Its full image must lie on a complementary curve of degree $kr-d$. The hyperplane gap then gives the required section of the original hull. For a proper section `projection_test` tests the primitive remainder and the lifting bound separately.
+
+There are three additional kernel tests. If both $F$ and $G(1)$ have no sections, subtract the unused allowance from the sum of the two first-twist Euler bounds. This leaves at least $h$ independent sections of $F(1)$.
+
+| $(k,r,d,i)$ | $h$ |
+|---|---:|
+| $(5,3,2,2)$ | 4 |
+| $(3,4,2,1)$ | 3 |
+| $(3,4,3,2)$ | 3 |
+
+Write $K$ for the kernel of $\mathcal O_X^h\to J\subset F(1)$ with image of surface degree $s$. Then $c_1(K)=-sH$, $1\le s\le r$ and $H\mathrm{ch}_2(K)\ge s[k(r/2-1)-d/r]$. A first factor of degree zero in $K$ gives a constant relation. A first factor of degree $-1$ and rank at least two has linear Plücker coordinates. A constant span gives at most one section on a primitive support by restriction to the pencil curve. Otherwise, since no quadratic relation holds among the ordinary coordinates, the linear space in the Grassmannian either fixes a vector or comes from a row of at least three independent linear forms. This gives an ideal mapping into $F$ with finite base locus except possibly for one quintic line. Depth handles a finite base locus. For the line, a proper image violates slope and full image costs at least three.
+
+For X5 use the strengthened quintic bound in the charged calculation. At absolute slope $x\le1$ the upper bound on $H\mathrm{ch}_2/(5\,\mathrm{rank})$ is $x/2-\min(v,1/8+2v/5,2/7)$ for $v=\min(x,1-x)$. At $s=3$ the semistable upper bound is 3. The split $(3,-2)+(1,-1)$ gives at most $1+5/2$. Both are below $11/2$. Smaller $s$ is excluded by the same test. On X6 ordinary Bogomolov excludes $s<4$ and at $s=4$ gives at most 9. Equality requires $d=3$ and factors $\mathcal O(-1)^2,\mathcal O(-2)$. Then $J$ is CM, and $\chi(J)=19$ while $\chi(F(1))=20$. The difference would be a finite quotient, impossible by depth.
+
+## Evaluation at a fixed polynomial
+
+The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the additional marked incidence argument below. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
+
+### Maximal curves
+
+Write $d=ka+h$ with the nearest multiple, choosing $h=-1$ at an octic tie other than $d=1$. Let $s=m_1$, $b=m_a-m_{a-1}$ and $V=m_r-rd+P(d)$. For a complete intersection use $\mathrm{Gr}(2,s)$ when $a=1$ and a projective bundle of vector rank $b$ over $\mathbb P^{s-1}$ when $a>1$. For $h\ne0$ the residual curve has degree $\ell=|h|$ and is a rigid line or quintic conic. At $a=0$ take this curve alone. At $a=1,h<0$ take $\mathrm{Gr}(2,z)$ for $z=s-\ell-1$. Otherwise take a hyperplane through the residual curve, followed by a projective choice of vector rank
+
+$$
+L_0=b+\max(0,(a-1)\ell-1)\quad (h>0),\qquad L_0=b-a\ell-1\quad(h<0).
+$$
+
+These spaces parametrize inclusions on the primitive support. The exceptional Grassmannian avoids counting the same pencil twice. At the first level multiply the Euler number by $V$ and the sign $(-1)^{\dim(\mathrm{base})+V-1}$. The middle rank-two case instead has two sections. [fixed_quiver.py](fixed_quiver.py) excludes positive dimension deficiency by inclusion and exclusion on flags, divides by the two general linear groups and takes the connected logarithm at that single slope. `quiver(s,n)[n][0]` gives the rational index.
+
+### Finite modifications
+
+Set $p_j=[t^j]\prod_{l\ge1}(1-t^l)^{-le}$, the point Euler numbers. For the neutral sector use $(-1)^{m_r-1}(m_r-i)p_i$ whenever the hull and evaluation tests hold. For a length $n>0$ scheme the maximum degree needed for a standard monomial is bounded by
+
+$$
+\max_{0\le j<\min(k,n)}\left(wj+\lfloor n/(j+1)\rfloor-1\right).
+$$
+
+Indeed the exponent of the extra coordinate is less than $k$. Every divisor of a standard monomial is also standard. Work on an ordinary affine chart meeting the finite support. For a rigid graph use its ideal generated by the ordinary linear equations and the graph equation of weight $w$. On X6 the quotient by the linear equations is the residual elliptic double cover with twist $-2$. Degree $r-2$ evaluates on every length $i<2(r-2)$ there. On X8 it is the conjugate graph with twist $-4$, requiring $i\le r-3$. For X5 only linear equations are needed. The graph factor is $N/(1-t)^2$.
+
+For clarity, use the CM hull $D_C=\mathcal Hom_{P_r}(I_{C/P_r},\mathcal O_{P_r})$ on the degree-$r$ surface. The curve has genus loss $\alpha=P(d)+1-p_a(C)$ and the quotient $D_C\to Q$ has length $i-\alpha$. Apart from the explicitly separated cases $2P(x)<rx$ for $1\le x\le d$, so the section is unique up to scale. The determinant lifts the surface, $H^1(I_C(r))=0$ lifts the section by duality, and CM duality recovers the curve ideal. These arguments work over small extensions as well.
+
+The unit in $Q$ has image $\mathcal O_Z$ of length $z$. The remainder is a quotient $B=L/A$ of $L=\omega_C(-r)$ of length $v=i-\alpha-z$. Write $h(U,W)=\dim\operatorname{Hom}(U,W)$. The Euler number of the support and lifts over $Z,A$ is
+
+$$
+V-i+h(I_Z,B)-h(A,\mathcal O_Z).
+$$
+
+Indeed present $L$ locally by a matrix with $b$ columns and $b-1$ rows. The square presentation of $D_C$ adds one row for the support equation. Let $J$ be the kernel of the $b-1$ generators mapping to $B$. A lift is a map $J\to\mathcal O_Z$ restricting on the columns to the negative support row. This imposes $bz-h(J,\mathcal O_Z)+h(A,\mathcal O_Z)$ conditions on a vector space of dimension $V-\alpha$ when the high row evaluates onto the restricted ideal. The remaining choices are affine. Apply the two Hom sequences and finite-length duality to get the displayed formula.
+
+The two Hom terms cancel in the same incidence. A nonzero map $I_Z\to L/A$ up to scale has kernel $I_{Z'}$ and image $A'/A$. Invert its isomorphism on the image to obtain a nonzero map $A'\to\mathcal O_{Z'}$ with kernel $A$ and image $I_Z/I_{Z'}$. This is reversible, preserving $z+v$. Thus for the signed curve-and-mark count $B_c$ at $c=\alpha+v$ one obtains
+
+$$
+\overline\Omega_i=(-1)^{V-1}(V-i)\sum_{c=0}^i p_{i-c} B_c .
+$$
+
+For $\alpha=0$ and a smooth rigid rational curve, $B_c=c+1$ per curve. Direct point weights can also be checked with the point calculation of [Behrend and Fantechi](https://arxiv.org/abs/math/0512556) and the smooth rigid curve Quot calculation in [Ricolfi, Theorem 4.1](https://arxiv.org/abs/1610.08403). Only the Hilbert and Quot geometry is used here.
+
+### Local sign test for the regular marked incidences
+
+This is the length-at-most-two version of the deformation test used in the longer X10 calculation. Let $F\subset D$ have quotient $Q$ of finite length, with $D$ simple CM on a smooth hull chart. In local volume coordinates let $T_Q$ be the infinitesimal translations and shears of the point module. The sufficient test is surjectivity of
+
+$$
+\operatorname{Ext}^1(D,D)\oplus T_Q\longrightarrow\operatorname{Ext}^1(D,Q),
+\qquad (a,b)\longmapsto\rho_*a-\rho^* b,\qquad \rho:D\to Q.
+$$
+
+To see the test, lift $F$ across a small extension and choose any lift of $D$. Modulo changing the latter, the obstruction to lifting the inclusion maps to $\operatorname{Ext}^2(Q,D)$ and pairs trivially with $\rho_*\operatorname{Ext}^1(D,D)$. Its pushforward to $\operatorname{Ext}^2(Q,Q)$ is the obstruction to lifting $Q$, by squaring a lifted mapping-cone differential. In a Koszul resolution for three commuting matrices this obstruction consists of their lifted commutators. The trace pairing with a shear vanishes by $\operatorname{tr}(Y^j[Y,Z])=0$. Duality and surjectivity kill the obstruction. The two groups $\operatorname{Hom}(Q,D)$ and $\operatorname{Ext}^1(Q,D)$ vanish by depth, giving uniqueness up to the isomorphism over $F$.
+
+For a square presentation of size $b$ and a quotient of length $n$, the $bn$ generator entries and $bn$ equations cancel in the signed dimension. The test is exactly the surjectivity of the equations after allowing the hull to move, changing generators and adding shears as smooth parameters. The remaining point chart is the commuting triple with the frame removed. Its intrinsic sign factor is $1-\chi(\mathrm{MF}(\operatorname{tr} X[Y,Z]))$ by the [critical-locus formula](https://arxiv.org/abs/math/0507523). For a cyclic length at most two the point scheme is smooth of the expected even dimension after the frame correction. At the split length-two module the traceless potential is a determinant of order three with Milnor fibre of Euler number zero. Both give factor one. For the larger neutral and graph windows the point or rigid ideal version gives the integrated sign. Evaluation makes the supports a projective bundle over the point or curve-ideal incidence. One may use the conjugate representative $I_{W/P_r}$ in those two cases.
+
+The high row of the presentation supplies all relations on the cyclic bottom image. Modulo that image one needs surjectivity for the curve generators on $B$. The following checks explain the flags `Q` and `H`.
+
+* For a complete intersection the two low equations are the two defining forms of the curve. For an ordinary separated pair, or for one point, they evaluate independently. A vertical length-two scheme imposes only one condition on linear forms. Its locus in $\mathrm{Hilb}^2 X$ is smooth of codimension three. For X6 it is $X$ by residual length one in a triple fibre, and for X8 it is the base $\mathbb P^3$ by the full double fibre. Scheme-theoretically these are exactly the loci on which all ordinary coordinate differences vanish. Their three differentials span the missing linear conditions. Two independent linear forms therefore give two independent missing equations when needed. For a second form of degree at least $w$ there is no missing equation. Nonlinear second forms below weight four on X8 are kept separate at length two. Motions of one or two points on a smooth threefold, including a double point with its tangent, are supplied by translations and trace-free linear motions.
+* For a smooth rigid small curve the same motions give the two normal directions on every mark. A residual plane quartic is allowed to be singular. Vary the quintic through the line in a chosen plane. The residual quartic varies freely, so the incidence over the relative Hilbert scheme of at most two points in that plane is smooth of the expected dimension for a general quintic. The marked family is transverse also at singular members.
+* For the hyperplane reduction let $S$ be the unique hyperplane, $K=\mathcal Hom_S(I_{C/S},\mathcal O_S)$ of degree $d$. The sequence $\mathcal O_S\to K\to\omega_C(-1)$ identifies a low mark with a quotient of $K$ on which the chosen section vanishes. Section evaluation supplies those vanishing conditions. It remains to check the primitive relations. At CM cost zero or one and with positive marking length, the primitive hull is a unit, a small curve ideal or its dual up to twist. These rigid curves are smooth, possibly disjoint. At CM cost two there are no marks left, so one uses the intrinsic primitive index itself.
+* For an ideal, a cyclic quotient is a lifted subscheme in the blowup along the small curve $R$, projecting isomorphically onto its length-one or length-two image. Work first inside the **ambient** hyperplane through $R$. The blowup of this smooth ambient space along $R$ is smooth. The strict-transform equation of $X$ evaluates freely on these lifted schemes. In fact the ambient ideal generators together with the complementary degrees in the hypersurface equation supply a unit on each chosen lift and separate two points or a tangent. The generators are ordinary linear forms and quadrics for lines, conics, twisted cubics and skew lines, with a graph equation of weight $w$ where needed. The available complementary degree is at least $w$. One can also work chart by chart with an invertible generator and the ratio of the other generator to it.
+* For the dual, use normal equations $a,b$ of $R$ in the ambient hyperplane and write the hypersurface equation as $ap+bq$. Locally the quotient in the chart with unit generator has equations $p=bt,\ q=-at$ after choices of sign. The coefficients $p,q$ vary independently on the marked scheme. In the other chart write $b=pt,\ a=-qt$. At $t=0$ the two normal motions suffice, also over a curvilinear scheme by reduction at the closed point. At a split quotient of length two one needs all four entries $a,b,p,q$ to vanish. Two normal motions and the two coefficient variations are independent. The same four-entry test applies to the ideal.
+* These universal incidence checks descend to a general $X$ by generic smoothness in characteristic zero. The small curves deform with the generic equation and are isolated and reduced for that equation. The nonsplit two-point case needs only the ordinary motion of a curvilinear subscheme. The split case needs translations and variations of the defining equations. Thus the test uses the allowable local motions also when the primitive quotient is noncyclic.
+
+For the hyperplane contribution put $L=m_1+P(d)-d$ and $\ell=\min(d\bmod k,-d\bmod k)$. The primitive section dimension is $L-\alpha$ by the vanishing tests. Imposing the low mark leaves $L-c$. The high section dimension before marking is $V-\alpha$. The two shifts by $\alpha$ cancel in the parity, giving
+
+$$
+B_c=(-1)^{L-1}(L-c)h_{1,\ell}[\lfloor E_0(1,\ell)\rfloor+c].
+$$
+
+The same vanishing tests lift the hyperplane and the complementary section over infinitesimal extensions. This explains why an intrinsic primitive index suffices at cost two even without a smooth primitive CM chart there.
+
+### Small curve counts
+
+Let $C$ count conics, $T$ quintic twisted cubics and $U=\binom N2$. For a fixed rigid line the length-two point factor is $B=p_2+2e+3$. In the following table the primitive coefficients are entries of the series computed above, including their signs.
+
+| Model and degree | $B_0$ | $B_1$ | $B_2$ |
+|---|---:|---:|---:|
+| X5, 2 | $C$ | $2C-U$ | $3C-4U-2N$ |
+| X5, 3 | $C$ | $-T$ | $NC-2T$ |
+| X5, 4 | $3N$ | $(e+2)N$ | $h_{1,1}[3]-BN$ |
+| X6, 2 | $N$ | $-C$ | $U-2C$ |
+
+Here $C=h_{1,1}[2]+(e+2)N$ on the sextic and $T=h_{1,2}[3]+(e+2)C-U$ on the quintic. These are fixed primitive incidences. A conic or twisted cubic is rigid by the generated restriction of the hypersurface equation on the parameter space. Two disjoint lines have a unique spanning three-space on the quintic. The residual quintic plane cubic and the residual sextic double cover over a projected line are smooth elliptic curves, so their positive symmetric powers have Euler number zero. The disjoint line and conic contribute $NC$ in degree three. A ribbon on a rigid line of smallest possible characteristic comes from a surjection $\mathcal O(1)^2\to\mathcal O(1)$. Its choices form $\mathbb P^1$ and its normal bundle has just the one tangent direction on the nilpotent part, hence the term $-2N$.
+
+For degree four the residual plane quartics have parameter space $\mathbb P^2$ per line. The once-marked family is the blowup along the line. At cost two also allow a rigid elliptic quartic, a complete intersection of two quadrics in its span. In the primitive calculation a length-two quotient of the line ideal generically leaves one hyperplane. When the three linear equations have image of rank one it leaves two, and the extra choice is precisely the length-two scheme on the residual quartic. The rank cannot be zero since the linear equations generate the ideal. The marked family is transverse as above. Thus removing the ordinary factor $BN$ leaves exactly the sum of the elliptic quartics and the twice-marked plane quartics.
+
+For a complete intersection take zero, one or two marks on the threefold and then the defining equations through the marks. A length-two vertical fibre has Euler multiplicity $0,e,4$ respectively. It decreases the linear rank from two to one. The second rank drops only below degree $w$. This gives `intersection`, including the pencil Grassmannian when the two degrees coincide. The program also compares with the hyperplane reduction when both computations apply.
+
+## Additional local hypotheses
+
+The following flags have their own entries in `qualified_grades`. The numbers in these rows are conditional full coefficients, never a partial contribution with unknown terms set to zero. The tests outside the local models are the same as in the rest of the table.
+
+### Marked square, flag S2
+
+[marked_square.py](marked_square.py) works with a single two-by-two square at the middle residue. Take $s=m_1$ arrows. Impose two marks by requiring the column plane to lie in the kernel of the evaluation to the length-two module. Exclude a common image line or kernel and require each one-dimensional subrepresentation to receive at least one mark. For this calculation assume the fixed incidence with the trace chart and stack normalization below gives the whole local signed sheaf germ, including its split diagonal.
+
+Here $q$ denotes the affine-line class and $G(l)$ the class of $\mathrm{Gr}(2,l)$. Independent generator vectors leave a space of dimension $2s-2$ for each column. After quotienting the columns, start with $G(2s-2)$. Write $\delta$ for the evaluation rank of linear forms on a cyclic length-two quotient.
+
+| Position type | Excluded common image | Automorphism class of the quotient |
+|---|---|---|
+| Two distinct points | $2G(s-1)+(q-1)G(s-\delta)$ | $(q-1)^2$ |
+| Curvilinear | $G(s-1)+qG(s-\delta)$ | $q(q-1)$ |
+| Split at one point | $(q+1)G(s-1)$ | $[\mathrm{GL}_2]$ |
+
+For dependent generator vectors exclude a common marked kernel line. The graph contribution for a cyclic quotient is $(q^{2s}-q)G(s-\delta)/(q(q-1)^2)$. Use the normalizing factor $(-q^{1/2})^{-D}$ with $D=4s-4$ for cyclic, $4s$ for split and $s$ for each primitive mark. At the zero triple the determinant Milnor fibre has class divisible by $(q-1)^2$. Subtract the product of two equal-polynomial constituents once for distinct positions and with weight one half on the diagonal. The double pole cancels. Use $G(l)(1)=\binom l2$ and $G'(l)(1)=(l-2)\binom l2$ to extract the negative simple residue. The three weights returned by `weights` multiply $\binom e2$, $e$ and the vertical multiplicity. There is no variation of slope or exchange of constituent order.
+
+### Isolated quadric calculations, flag L2
+
+[low_rank.py](low_rank.py) treats exceptional low charges. It assumes the indicated ideal, generated two-column and point-kernel strata exhaust the fixed sheaves, and that their local critical weights agree with the signs in these formulas also on their intersections. The conditions are significant, in particular for a jumping relation on an elliptic curve. We keep the flag even where an individual weight has a direct smoothness check.
+
+A quadric through $W$ of degree $d$ has a projective space of equations with Euler number $m_2-2d-\chi(\mathcal O_W)+h^1(I_W(2))$. Use this actual incidence for $I_{W/P_2}(1)$. For another presentation with a plane of columns in a fixed relation space, **delete the zero determinants**. The two spaces are counted at the same polynomial. The program keeps the projective excess and the deleted families visible in separate variables.
+
+For three neutral points the excess on X6 is four, from a full triple fibre. Add $\mathrm{Gr}(3,6)$ with its four zero determinants removed in Euler number. The wedge chart has weight $(-1)^{9+a}$ at radical dimension $a$. All twenty coordinate planes have rank zero or two, giving positive integrated sign. On X8 the exceptional flags are a double fibre followed by another point. Their Euler number is $4e+2e$, since the fibre has three normal generators at a point on it. The extra planes with one mark give $3\binom52 e-6e$. Use the overall sign $(-1)^{m_2-1}$, including the parity of the three marks. For one mark on the X8 graph the ordinary Euler factor is $6(e+2)+2$ and the moving planes give $\binom52-2$ per graph.
+
+For two distinct line targets, let $a=m_1-2$. Both projections of the column plane must be nonzero. With $G$ as above the numerator is $G(2a)-2G(a)$ over $(q-1)^2$, normalized by $q^{-(2a-3)}$. The constant numerator is $a^2$. Subtract the product of the two primitive normalized projective spaces and take the negative simple residue. This gives $-a^2(a-1)$ per unordered pair. Identical targets instead use the connected square with $a$ arrows. Write
+
+$$
+D_a=-a^2(a-1)U+\overline K_{a,2}N .
+$$
+
+The following cases then use these strata.
+
+* X5 at $(d,i)=(2,2)$ gives $-8(BC-(e+4)U-2N)-6NC+10T$. The last two terms come from an injective projection with a nonzero second map up to scale and from $\mathrm{Gr}(2,5)$ respectively. The exceptional conic quotients are length-two divisors on a residual elliptic cubic. Both this locus and the elliptic pencils have Euler number zero.
+* X5 at $(3,1)$ gives $-8(T-eC)+2C+D_3+(15-2)C$. The jump is a point on the residual conic, and the deleted planes have a common direction in the two equations of its plane.
+* X6 at $(1,2)$ gives $-6BN+D_2+6C-4N$. The ranks on the smooth elliptic residual curve are constant except at $A=\mathcal O_R(1)$ in $\operatorname{Pic}^2 R$. Away from it the Euler factor is $6-2$ after deleting a projective line. At the jump use the local critical model $t\,z\cdot y+y^t Q|_U y$ with Picard coordinate $t$, extra relation coordinate $z$, and determinant form $Q$ on the ordinary four-space. The ordinary planes give $-(6-2)$ by the coordinate-plane test. A plane using the extra direction meets the four-space in a line. Its isotropic locus has Euler number four, its complement zero. The transverse product with a square has Milnor Euler number zero, giving the remaining $-4$. This last chart is an explicit hypothesis.
+
+For the remaining four two-mark rows a residual rational curve $J$ meets the original curve $C_0$. For each residual support let $b$ be the Euler number of the choices of plane, $u$ the integrated $e(C_0)$, $t$ the Euler number of contact incidences and $v$ the vertical excess.
+
+| $(k,d)$ | $b$ | $u$ | $t$ | $v$ | Point flags | Pencils | Fibre family |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| $(5,3)$ | 1 | 0 | 6 | 0 | $20e+20$ | 10 | 0 |
+| $(5,4)$ | 3 | $e+2$ | 4 | 0 | $30e+30$ | 15 | 0 |
+| $(3,2)$ | 1 | 0 | 4 | $e+2$ | $12e+12$ | 6 | $4(e+2)$ |
+| $(2,1)$ | 1 | 2 | 4 | 2 | $12e+20$ | 6 | 8 |
+
+A first quotient at a point of $J$ followed by one further quotient has Euler number $f=2((e+2)b+u)-t$. At the first point the kernel adds two generators off the original curve and one at a contact. Double divisors on $J$ add $2b$. Thus the excess is $f+2b+v$. For the deleted planes the direction is in $\mathbb P^1$. Off $J$ the number of marks is two with two more on $C_0$. On $J$ it is four with one more at contact. Integrating gives $2((e-2)b+u-t)+8b+t$. The coprime quadratic pencils delete $2b$ and the vertical maps delete $v$. The vertical bases are the blowup of X6 along the graph with the strict elliptic residual removed, and ordinary three-space minus a line on X8. This gives the identity checked in `residual_marks`.
+
+For the X5 point flags the evaluation kernel has dimensions 4 and 3 off and on the conic, or 5 and 4 off and on the line. A second direction contributes 5 or 6. When the distinguished direction vanishes include all 15 or 21 planes on that curve. On X6 the ranks on the complement, residual curve alone, line alone and intersection give weights $12,16,18,22$. On X8 they give $12,18,16,22$. For X5 degree three one must also impose the subobject test on both line components. For distinct targets this gives $20(e-4)+4(10+6+18)$, and for a repeated target $5(e-2)+2(3+15)$. The last terms 18 and 15 are nonzero graphs modulo the relative scalar or the shear at a vanishing column direction. Each of these two types has four further choices from a line and point or ribbon direction and point, with negative sign. The ordinary ideal factors for the four rows in order are
+
+$$
+7(p_2 C-(e+2)T+NC),\quad
+7(h_{1,1}[3]+(e^2+2p_2-3)N),\quad
+5(U-(e+2)C+p_2 N),\quad 5BN .
+$$
+
+Add the marked families per conic in the first row and per line in the other three. In particular the quarter contributions in the rank-two data arise from the equal-polynomial logarithm and the charge-lattice conversion.
+
+### First losses of section independence, flag B
+
+Here we assume both completeness of the listed strata at the stated loss and the indicated signed weights at nontransverse intersections. In particular a smooth piece alone would not justify exporting a coefficient. `first_boundary` handles only the stated exceptions to the ordinary hyperplane test.
+
+* **X8 in degrees four and six at loss two.** The hyperplane calculation for two marks retains the actual rank of both low rows on each of the four vertical pairs in Euler number. Off the hyperplane the models are full inverse images of skew lines or a degree-three curve with a Hilbert–Burch presentation. For skew lines use the Euler number 3 of unordered skew pairs. Double lines with the same Hilbert polynomial have an isomorphism of two-dimensional spaces up to scale, of Euler number zero. For cubics enumerate the monomial three-spaces of quadrics with no common factor and two linear syzygies. The test is that the twelve products by the variables give ten distinct monomials. There are 46 such spaces. The calculation assumes the signed incidence extends over the degenerations and the dependent vertical marks.
+* **A residual curve at the first missing evaluation.** For $d=2k+1$ at $i=1$, $d=3k+1$ at $i=2$, and $(k,d,i)=(3,8,2)$ put $d=ak+\ell$. The model for the extra curves is $I_C=H I_R+(T_a)$ with $T_a\in I_R$ and $H\nmid T_a$. Here $R$ is the graph for $\ell=1$, and the residual elliptic curve for $(k,d)=(3,8)$. The degree-$ak$ part lies on $H$. The dimension for $T_a$ modulo $H I_R(a-1)$ is $b-\ell$ with $b=m_a-m_{a-1}$. The deleted choices for $H$ through $R$ have Euler number $(s-2)h$, $h=a$ for a line and $h=2$ for the elliptic case. The missed direction in evaluation of $D_R(a)$ is the canonical quotient on the line or the special degree-two pencil on the elliptic curve. These marks restore $(s-2)h$. Add $(-1)^{s+b-\ell-2+i}Ns(b-\ell)$ to the last $B_i$.
+* **Degree $k+1$.** Here the low sections are just the unit times the hyperplane sections. With $z=s-2$, the first missed direction along the graph has Euler number $2z$. A disjoint pencil curve adds one. Subtract $N(2z+1)$ from the regular $B_1$. At the second loss let $Y=(2,-2,0)$ be the Euler number of the base locus over a projected line and $J=(2,4,4)$ the extra generator incidences in X5, X6, X8 order. A first primitive quotient has factor $M=(z-1)e+Y+J$. The code verifies it with the primitive series, adding the sextic conic when appropriate. For two marks first force a quotient along the graph that kills the unit. The next quotient contributes $2M+2z-J$, the double divisor contributes $2z$, and the cyclic vertical failure contributes respectively $0,e-Y,z$. On the sextic the ordinary vertical count off the projected line is $e-Y$. Over the line the lost simple points and the four singular lifts cancel after integrating the hyperplanes. Off the hyperplane the marked disjoint line and pencil have factor $e-Y+2$. The nilpotent cases use coprime pairs in the quotient of $\mathcal O_R(-1)^2$, with Euler number zero. Subtract $N$ times the sum of the listed factors from $B_2$. The common sign, the absence of other components and the treatment of the singular lifts are part of the boundary hypothesis.
+
+### A pencil subcurve with a small residual quotient, flag P
+
+[pencil.py](pencil.py) concerns X5 at degrees 7 and 8 and X6 at degree 5. This is a separate conditional extension. Its hypotheses are that the pencil subcurve and the residual types listed below exhaust the exceptional loci, that the displayed compactifications give their signed dimensions, and that the same signs extend to the incident marks and singular intersections. In particular the argument does not establish a general formula for singular or nonreduced curves.
+
+Let $B$ be a pencil curve cut by two independent linear forms. For $d=k+q$ a CM curve containing $B$ gives a pure quotient
+
+$$
+I_B\longrightarrow A(-1),\qquad \deg A=q,\qquad \chi(A)=-P(q)+\alpha .
+$$
+
+The two generators of $I_B$ generate $A$. Their single Koszul relation requires a linear relation between these sections. A one-dimensional span gives the planar configuration. For independent sections retain only a relation whose two linear entries are independent. Conversely the kernel of this map recovers the curve. The pencil is unique in the ranges used. Two plane quintics in distinct planes have at most a line in common. Distinct projected lines on the sextic meet at most in a point.
+
+One way to detect the pencil is a section of $\omega_C(-2)$. Its image on its CM support of degree $x$ requires $P(x)\ge x$. Only the full pencil can do this at the nonplanar losses considered here. For a connected curve with constant functions, compare the Hilbert function in degree two with $2d-P(d)+\alpha$. For X5 degree 8 a spanning cut has at least six quadratic values. For X6 degree 5 it has at least four, since the linear values already span three dimensions and the weight-two coordinate occurs. For X5 degree 7 at loss one, five quadratic values on the cut suffice. The degree-seven loss-two case additionally assumes exclusion of a nonplanar genus-five curve without such a pencil. The corresponding restriction uses the small-curve argument for the quintic cubic charge in the earlier local calculation. When functions are nonconstant, also check the equality splits in the genus bound.
+
+For a simple residual with its generating pencil fixed, let $p$ be the rank of multiplication by the ordinary coordinates, and $z$ the number of independent linear forms through its support. The relation space has dimension $n=2s-p$. Dependent entries account for $2z$ in Euler number, giving $(-1)^{n-1}(n-2z)$ when the parameter base is zero dimensional. The sign in $B_\alpha$ also includes the parity of the lost high sections. The simple relations used below have odd dimension at loss one and even contribution to the total parity there. In `simple` the degree-seven simple term has its sign adjusted for this shift.
+
+At cost two in degree 8 on X5 there are the following corrections to the regular primitive expression. A mark on the twisted cubic loses a direction at each point. Its independent presentation uses $(p,z)=(5,1)$. A line and conic have disjoint spans, with $3\cdot2$ choices in Euler number and odd dimension. The elliptic pencils have constant relation rank and Euler number zero. The total correction is $5T-6NC$. For X6 degree 5 the corresponding conic mark and relation $(4,1)$ both contribute $-2C$. Two lines give $4U$. At the special degree-two bundle on each residual elliptic curve the extra relation gives an affine family of Euler number one. Hence the correction is $-4C+4U+N$.
+
+For X5 degree 7 the cost-one conic has $2(s-3)$ missed marked directions on the ground family and two independent relations per conic. The skew pair family is the blowup of $\mathbb P^2\times\mathbb P^2$ at the pair of equal hyperplanes. Its exceptional $\mathbb P^3$ is the dependent limit. Count $-12U$ and undo the $-3U$ already in the primitive expression. Altogether add $6C-9U$. At cost two the corrections are as follows.
+
+* For a conic the two possible low hyperplane directions have fixed base of Euler number $-4$ and six extra generator incidences. Thus $M=e-4+6$. The ground marked excess is $2M+8-6$. In the cost-one independent family the pencil points integrate to $2(e+4)+2$. Residual points away from the pencil and the extra canonical generators give $2+(2-6)$. In fact away from the fixed base the restriction parameter is a linear form on the abstract conic up to scale. On the conic itself it must vanish at the marked point. Vanishing of the normal differential then fixes the two lifts except at the six contacts. A coprime pencil of quadratics contributes one more. The total is $(4e+15)C$.
+* For two lines, their common hyperplane section has Euler number $S=55$. The pencil-point Euler numbers over the complement, the surface away from the lines and the lines are $4,6,8$ respectively. This gives $4e+2S+8$. On each line there are eight residual points in Euler number and four extra generator incidences. Undo the regular primitive term by adding $2S$ per pair. The choice of which line has a degree-one pencil and its zero contributes $-4$. The net correction is $(-4e-36)U$.
+* A ribbon is specified by a conormal quotient direction. The projective three-space of sections occurs where the three linear normal restrictions to the line become dependent. Their determinant has three simple roots for generic coefficients. Count $3\cdot4$ dependent choices. In the independent case choose the direction, a zero on the line and a hyperplane in the remaining pencil, deleting the dependent lift over each root. This leaves $2\cdot2\cdot2-3\cdot2=2$. The ordinary primitive term was $-6$, so the net change is $-8N$. The assumed weights include rigidity at the three simple roots and the dimension-five incidence across both types.
+
+These formulas are restricted to ranks where the complementary section and the high evaluations are available. For the generated quotient the high test uses restriction of forms of degree $r-1$ to the small residual curves and their pencils.
+
+### Residual quadrics at cost two, flag R
+
+[quadric.py](quadric.py) treats $d=2k+1$ and quintic degree 12. Here $b=m_2-s$, $s=m_1$. Assume the residual types below exhaust the exceptional CM loci, including the nonreduced supports, and that their indicated signed dimensions apply across intersections. The closed simplifications in the code check the arithmetic of this model. They are not independent checks of its hypotheses.
+
+A nonplanar curve at these losses must lie on a quadric by the no-quadric estimate. The rank-two bound costs at least $q$ for $d=2k+q$. At equality the ideal on the quadric is a twist of the minimal residual ideal. An unstable split leaves a line at $q=1$ or a line or conic at $q=2$. The other component at the allowed loss contains a complete intersection $D$ of degrees one and two. This uses the absence of a cost-one neutral primitive CM defect and the description of a maximal curve of degree $2k+1$ on a hyperplane. We count the pure quotient $I_D/I_C$. The applicable primitive CM vanishing and the absence of extra support types are part of this extension's hypotheses.
+
+#### A residual graph
+
+At loss one $I_C=H I_R+(Q)$ with a graph $R$ and a quadric $Q$ through it modulo $H I_R(1)$. Put $h=b-1$ and $z=s-2$. The loss-two marked integral has the following contributions before the common sign $(-1)^{s+b}$. Here $Y,J$ are the base and generator numbers of the degree-$k+1$ boundary, $A=(z-1)e+Y$ and $M=A+J$.
+
+* The ground low-section defect is $2M+4z-J$, with $z$ further vertical quotients on X8. The residual quotient of $D_R(2)$ is $\mathcal O_R(-1)$, so only sections of the unit contribute. On X6 the weight-two coordinate now separates the entire fibre.
+* Integrating a point on $D$ gives $(b-2)(s-1)e+(s-1)e_{\rm base}-2A$. The base of quadrics through $R$ has Euler number 2 on X5 and X6, and 0 on X8 where the conjugate graph meets $R$ four times. The subtraction removes multiples of $H$.
+* Along $R$ add $2h+2(s-1)(h-2)-2z-J$. Off $H$ a point has $h$ choices. On $H$ the extra canonical generator requires the two normal derivatives of the quadric to vanish. For the deleted multiples of $H$ the derivative vanishes if the other factor vanishes there or $H$ is singular. On X8 the four branch points lower the normal rank by one, adding $4(s-1)$.
+* At loss two the surjection to $\mathcal O_R$ uses a linear and quadratic section without common zero. For nonzero restriction to $R$ this gives the disjoint union of $D$ and the graph, with Euler number two per graph. When both equations vanish identically on the graph, the coprime choices have Euler number zero.
+* On X8 one must also allow a nonplanar quadratic residual in the ordinary projection. For a degree-five curve filter $\pi_*\mathcal O_C$ by the unit and the extra generator of weight four. The high-genus nonplanar case has projected degree three and residual degree two. A planar residual already gives $D$. For a skew residual the two lines meet the projected graph in distinct points and have distinct plane directions about that line. Each ordered choice has affine fibres. Unordered choices have Euler number $2\cdot2/2=2$. The ribbon stratum has Euler number zero from the projective isomorphism of conormal directions, also with one incidence prescribed.
+
+Combining gives the correction to the regular $B_2$
+
+$$
+(-1)^{s+b} N\left((s-1)(b-2)e+2s(b-1)+10[k=2]\right).
+$$
+
+The earlier cost-one correction is retained separately.
+
+#### A residual conic or two lines
+
+On X5 at $d=12$, the ground conic has one extra low section restricting to the constant on the conic. It fails to separate a length-two quotient there. This adds the signed $3(s-3)$ incidences deleted from the quadratic family. Together the two contributions give $-s(b-2)C$.
+
+For the two-line strata the quotient $(I_D/I_C)(1)$ has degree two, Euler characteristic one and generators of degrees zero and one. For different lines its summands are $\mathcal O_\ell$ and $\mathcal O_{\ell'}(-1)$. Choose which line is which, a hyperplane through the second, and the quadric through the first modulo multiples of the hyperplane. Delete two choices at the common hyperplane. This gives $2((s-2)(b-1)-2)$ per unordered pair. The four missed directions in the once-marked primitive pair bring this to 54.
+
+For a repeated line use an extension of $\mathcal O_\ell(-1)$ by $\mathcal O_\ell$. Its two normal parameters $v$ satisfy $Q|_\ell=\partial_v H$. This leaves $b-1$ projective choices in Euler number for each hyperplane through the line. Delete the three dependent cases from the simple roots of the conormal determinant. In the cyclic limit the ribbon has one additional section because $h^0(\mathcal O_{\rm ribbon}(-1))=1$. Under the incidence sign hypothesis this restores three. Thus the repeated line gives 27 and the net correction is $27N^2-40C$.
+
+## Two refinements of the section test
+
+These use only inequalities at the **same** auxiliary point as the first test.
+
+1. Take the whole strictly positive part of the auxiliary filtration. The last ordinary slope factor of its torsion-free quotient is a tilted quotient of that part. The first ordinary factor of the shifted kernel is a subobject of the nonpositive part after shifting. Thus classical Bogomolov bounds every ordinary slope on the two sides by $b+\sqrt{q_*}$ from below and $b-\sqrt{q_*}$ from above, respectively. In the lattice rounding also use the quintic inequality above, or [Koseki, Theorem 1.1](https://arxiv.org/abs/2007.00044). With $x$ the fractional slope and $v=\min(x,1-x)$ the latter subtracts $3v/2-v^2$ for $v\le1/4$ and $3/8-v/4$ otherwise from the chord bound. Semistable factors use the same bound by additivity at equal slope. The recursive maximum permits any ordering of the ordinary factors, including the ordering ending at the requisite extreme factor.
+2. [filtration.py](filtration.py) bounds $\chi$ of the positive part and of its quotient separately. For a tilted factor of rank $n$, first Chern class $aH$ and $H\mathrm{ch}_2=h$ let $x=a-bn>0$, $u=\lvert h/k-ba+(b^2-q_*)n/2\rvert$, and $\varepsilon$ be the sign on the part under consideration. Substitution into the Chern inequality gives
+
+$$
+\mathrm{ch}_3^b/k\le(q_*/6+\gamma)x+
+\frac{((q_*-3\gamma)n\varepsilon+2u)u}{3x}.
+$$
+
+Undo the twist, add $ca/12$ and round down on the Euler lattice. The classical tilted discriminant $ka^2\ge2nh$ bounds each absolute rank by $2u/q_*+x/\sqrt{q_*}$. The implementation weakens the denominator $\sqrt{q_*}$ to $\min(1,q_*)$ to stay rational. The absolute numerators sum on each part, and their two totals agree. All factors have positive denominator since a factor of infinite slope would give such a subobject of the original pure sheaf. These finite inequalities allow the limit to $q_*$ from below, including zero numerators. A recursion on the remaining rank, first Chern class and numerator maximizes the sum of the integer bounds over all possible lists.
+
+For an ordinary rank-one source take the smaller of this bound and the ideal estimate plus the upper bound for its torsion. The torsion bound adds the earlier support estimates on all ordinary slope factors at slopes at most $b$. A signature is discarded only if the joint maximum is below $m_r-rd+P(d)-i$. This procedure never attaches enumerative weights to filtration factors.
+
+## Complementary graph matrices, flag M
+
+[complement.py](complement.py) concerns a first high-row failure at $D=kr-d=ka+1$, $a=2,3$, $i=a-1$. Put $b=r-a$ so $d=kb-1$. This is a conditional calculation. It assumes that the two orientations and the matrices below exhaust the exceptional sheaves, with the signed dimension valid on the compact incidence including deficient pivots. Any low-row qualification in `fixed_low_row` also applies.
+
+The section test now needs a section of either the hull or its surface dual twisted by one. In the full two-ideal description a hyperplane through the positive curve gives a section of the twisted dual. If the positive curve vanishes, dualize the inclusion into the unit. The same argument works on the degree-$(r-1)$ quotient in the primitive kernel case. For a proper image at zero remaining loss and zero positive curve, lift the dual section using the extremal primitive $H^1$ vanishing. The program retains any other numerical possibility unless the individual-factor bound excludes it.
+
+Let $R$ be a graph, $s=m_1$, $A=m_a-m_{a-1}$, $B=m_b-m_{b-1}$ and $M=m_{r-1}-r$. A complementary curve at this first failure has ideal $H I_R+(Q_a)$. A support equation through it is $H g_{r-1}-Q_a F_b$. The presentation is
+
+$$
+\mathcal O(-a)\oplus\mathcal O(1-r)
+\xrightarrow{\left(\begin{smallmatrix}Q_a&g_{r-1}\\H&F_b\end{smallmatrix}\right)}
+I_R\oplus\mathcal O(1-a).
+$$
+
+The upper row vanishes on the graph. Modulo row and column operations, the dimensions of the $Q_a,F_b,g_{r-1}$ choices after fixing $H$ are $A-1,B,M$. Retain also the proper-section limits. If $F_b$ vanishes modulo $H$, the degree-$(r-1)$ subobject has slope $-k(r-1)/2-1/(r-1)$. If $Q_a$ vanishes modulo $H I_R(a-1)$, the primitive subobject has slope $k(1/2-a)$. Comparing both with $-kr/2+d/r$ requires the first pivot $F_b$ for $b<a$ and $Q_a$ for $b\ge a$ in these rows. For $b=1$ the independent linear equations span a pencil. Quotient by their change of basis.
+
+| Regime | Parameter Euler number per graph before deleting zero determinants | Dimension |
+|---|---:|---:|
+| $b=1$ | $\binom s2(M+A-1)$ | $2(s-2)+M+A-2$ |
+| $1<b<a$ | $sB(M+A-1)$ | $s+B+M+A-4$ |
+| $b\ge a$ | $s(A-1)(M+B)$ | $s+B+M+A-4$ |
+
+A zero determinant at a fixed nonzero pivot requires $Q_a=Ht$ and $g_{r-1}=tF_b$, with the restriction of $t$ to $R$ nonzero. Thus $H,F_b$ vanish on $R$ and the remaining choice is a projective degree-$(a-1)$ section on the line. The deleted Euler number is $a\binom{s-2}2$ for the pencil and $a(s-2)(B-b-1)$ otherwise. In the original incidence the high row misses one dimension on a length-$(a-1)$ quotient on the graph. Those schemes are exactly the zero divisors of these line sections, with the same low equations through the graph. Their excess restores the deleted number under the common sign hypothesis. The code checks the two parities and adds only the resulting correction to the low-row calculation.
+
+## Further projection exclusions
+
+The additional entries of `kernel_test` use the same first-twist test, now allowing a section in either orientation. The minimum numbers of independent sections checked are
+
+| $k$ | $(r,d,i)$ | $h$ |
+|---:|---|---:|
+| 5 | $(3,3,2)$ | 4 |
+| 5 | $(3,6,1)$ | 5 |
+| 3 | $(4,2,2)$ | 2 |
+| 3 | $(4,4,1)$ | 3 |
+| 3 | $(4,5,2)$ | 3 |
+| 3 | $(4,6,2)$ | 4 |
+| 2 | $(5,5,2)$ | 3 |
+
+A linear relation on two independent sections produces a map of the pencil ideal into $F$, hence an ideal of degree at most $k$. Three independent linear entries leave at most a quintic line, and only a finite locus on the two covers. For a degree-$x$ ideal mapping to the orientation $d'$ use $0\le X\le x$ for the intersection degree. A full image has loss at least $rX+P(d')-P(X)-P(d'+X)$. A hyperplane on the positive curve gives the opposite section. For a proper image of surface degree $s$, its positive curve degree satisfies $0\le y\le X+s(d'/r-k(r-s)/2)$. When $s=r-1$ compare with $m_s+P(X)+P(y)-sy+C(d'-ks+X-y)$. If $y=0$, use the unit in the dual and the primitive lifting test on the complement, of degree $k-d'-X$. All these estimates refer to the actual CM hull.
+
+* At $(5,3,3,2)$ the full-support kernel needs $H\mathrm{ch}_2\ge9/2$. The same bounds as for degree two give at most $3$ or $7/2$. A degree-one map with positive intersection leaves a maximal quartic, hence gives the opposite section. At $(5,3,6,1)$ the rank-five kernel has upper bound $3/8$ in the semistable case, below $3/2$. The possible split after excluding first degree $-1$ is $(4,-2)+(1,-1)$, with upper bound $-1+5/2$. Equality leaves only a finite cokernel of $J\to F(1)$. The last factor maps to $\mathcal O(-1)$. Dualizing gives a section of $G(1)$ since a finite cokernel contributes no second Ext. Smaller surface degrees fail the same bounds.
+* At $(3,4,4,1)$ the three sections need $H\mathrm{ch}_2(K)\ge2s$. Only $s=4$ can reach this, with upper bound 9 and a last factor mapping to $\mathcal O(-2)$. In the semistable case the shifted bound at slope $-1/3$ is already too small. Duality yields a map to $G(1)$ from an ideal of degree at most one, the degree of the possible curve cokernel. At $(3,4,5,2)$ the corresponding bound is $7s/4$. The semistable bound at $s=4$ is below 7. A split starting with a linear relation gives the pencil ideal test, with $X\le3$. Otherwise the last factor gives a map from an ideal of degree at most two to $G(1)$. For these two tests every surviving full image has planar positive curve. At proper degree the surviving cases have $y=0$ with the lift as above. At $(3,4,6,2)$ one needs $3s/2$. At $s=4$ a split with first degree $-2$ and rank three contributes at most zero, so the last degree $-2$ forces equality and the opposite section. The semistable equality kernel is $\mathcal O(-1)^4$. This follows by flatness at discriminant zero and simple connectivity. It gives $\chi(J)=16$ instead of 17 with only a finite difference, impossible by depth.
+* At $(3,4,2,2)$ a rank-two kernel needs $5s/2$. The unstable case gives the pencil ideal test. The only full-image exception has $X=1$ and a planar cubic. If semistable one needs $s=4$, with $U=K(2)$ reflexive of first Chern class zero and $Hc_2(U)\le2$. Such a $U$ cannot be stable. A nonsplit extension by $\mathcal O(-1)$ would be stable of rank three, since a same-rank lift off codimension two would split it by depth. The strengthened slope bound excludes that Chern character. Hence $H^2(U(1))=0$ by duality. Riemann–Roch gives at least six sections of $U(1)$. A section cuts a curve of degree $n=3+Hc_2(U)$ with $p_a-1\ge n$, since $\chi(U)\ge0$ by reflexivity and rank-two self-duality. In this degree range such a curve has a hyperplane equation, giving a section of $U$ and contradicting stability. For a strictly semistable $U$ a saturated unit leaves an ideal. At second Chern degree two the curve cokernel of $J\to F(1)$ has degree zero, so duality already gives the opposite section. A degree-one ideal has no nontrivial such extension since a line has no canonical sections. For $U=\mathcal O^2$ the cokernel has degree two and Euler characteristic $-2$. Its second Ext into $\mathcal O(-2)$ would be a generated curve quotient of degree two and Euler characteristic $-2$. This contradicts the degree-two genus bound, applied successively to its generators.
+* At $(2,5,5,2)$ the bound is $2s$. After excluding first degree $-1$ of rank at least two by the Plücker test, the only possibilities at $s=5$ require a linear relation or an initial rank-two term of degree $-2$ with second Chern degree at most one after twisting. In the latter case the rank-three extension bound above and Riemann–Roch exclude stability. Indeed a section would cut degree two or three with $p_a-1$ at least its degree, giving a hyperplane as before. A linear relation with $X\le2$ supplies a planar positive curve or the dual unit lift. Smaller $s$ fails the bound without a linear relation.
+
+Two further bounds in [filtration.py](filtration.py) use the same arguments. At rank two and first Chern class $-2H$ the source with no torsion and defect at most one has double dual $\mathcal O(-1)^2$. A quotient supported on at most a line has nonnegative Euler characteristic after this twist, since it is generated before twisting. In rank one at full image with saturated right bound, the residual finite sheaf would split off the shifted line kernel by vanishing of second Ext. This contradicts the absence of an infinite-slope subobject. Use the actual line Euler characteristic in that case.
+
+## Vertical marks and proper sections on X8, flag V
+
+The following extension is conditional on completeness of the three strata below, on the first low-row hypotheses and on the indicated **common sign** at the proper-section boundary. In particular the dimension of the proper stratum alone does not determine its Behrend weight.
+
+Let $D=2a$, $d=2b$, $r=a+b$ and $W=V_D-2$ with $V_D=m_r-rD+P(D)$. The pairs $(a,b)$ used are $(2,1),(3,1),(3,2),(3,3)$. The inequality on the middle slope is strict in these rows.
+
+1. A deficient high evaluation needs a vertical pair $Z$ and a hyperplane $S$ through it. This has Euler number $4\cdot3=12$. With $B=m_b-m_{b-1}$ there are $12B$ excess incidences. In the pencil case count the ratio of the two generators on the vertical quotient. It is fixed off the projected line and has a projective line of choices on that line. This gives $6(2+2\cdot2)=36$.
+2. In the opposite orientation a proper section has degree $r-1$. At the missing vertical direction the original extension has kernel $\mathcal O_S(1-a)$ and quotient $I_{Z/P'}$ with $P'$ of degree $r-1$ through $Z$. The surface contributes $m_{r-1}-\tau$ where $\tau=1$ for $r-1<4$ and 2 otherwise. The extra extension component is the functional on the length-two fibre killing constants. It must be nonzero, leaving an affine choice of the ordinary extension after scaling. There are $12(m_{r-1}-\tau)$ such incidences. With the preceding excess this is $12W$.
+3. A full section without a complementary hyperplane gives the nonplanar family of degree four or six, contributing $3W$ or $46W$ respectively.
+
+Multiply their sum by $(-1)^{W-1}$. This assumes the proper stratum has the sign of the full family. Their dimension difference is three for $a=2$ and seven for $a=3$. A local analysis of the smoothing directions is required to remove this assumption.
+
+For $(r,d,i)=(3,3,1)$ use also the graph calculation in the opposite orientation. There are four missed point incidences per graph, each with three low choices and nine choices of a quadric through that point on the proper branch. The disjoint graph and pencil give twelve further choices. The sign is negative. This produces the same additional term as the correction in the first orientation.

@@ -1,6 +1,6 @@
 # MSW worldsheets and higher-rank invariants
 
-**Contents** · [D4 indices](#higher-rank-d4-indices) · [X10 modular forms](#x10-modular-forms) · [GV and PT data](#gv-and-pt-data) · [Worldsheet comparison](#worldsheet-comparison) · [Lean code](#lean-code) · [Sources](#sources)
+**Contents** · [D4 indices](#higher-rank-d4-indices) · [X5, X6 and X8](#x5-x6-and-x8-through-rank-10) · [X10 modular forms](#x10-modular-forms) · [GV and PT data](#gv-and-pt-data) · [Worldsheet comparison](#worldsheet-comparison) · [Lean code](#lean-code) · [Sources](#sources)
 
 This repository contains Maldacena–Strominger–Witten (MSW) indices for D4–D2–D0 states on Calabi–Yau threefolds, Gopakumar–Vafa (GV) and Pandharipande–Thomas (PT) invariants, and a comparison with MSW worldsheet predictions.
 
@@ -8,13 +8,13 @@ This repository contains Maldacena–Strominger–Witten (MSW) indices for D4–
 
 ## Higher-rank D4 indices
 
-The first column links to polar coefficients for smooth generic hypersurfaces. The last gives coverage by rank and degree.
+The polar tables include explicitly marked conditional predictions. Each coverage file lists the computed interval and first open grade for every charge sector.
 
 | Hypersurface (CSV) | κ | Ranks | Series | Computed | Zeros | Nonzero | Open | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| [X5 · quintic](data/X5/X5.csv) | 5 | 1–6 | 57 | 518 | 442 | 76 | 1,260 | [CSV](data/X5/X5_coverage.csv) |
-| [X6 · sextic](data/X6/X6.csv) | 3 | 1–6 | 36 | 218 | 163 | 55 | 529 | [CSV](data/X6/X6_coverage.csv) |
-| [X8 · octic](data/X8/X8.csv) | 2 | 1–6 | 27 | 130 | 79 | 51 | 305 | [CSV](data/X8/X8_coverage.csv) |
+| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,475 | 2,972 | 503 | 12,336 | [CSV](data/X5/X5_coverage.csv) |
+| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,411 | 1,084 | 327 | 4,738 | [CSV](data/X6/X6_coverage.csv) |
+| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 745 | 510 | 235 | 2,437 | [CSV](data/X8/X8_coverage.csv) |
 | [X10 · decantic](data/X10/X10.csv) | 1 | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](data/X10/X10_coverage.csv) |
 
 The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise grade intervals, assumptions and revisions for all 640 series in the extension.
@@ -28,7 +28,9 @@ The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise g
 <details>
 <summary>Calculation flags and conditional entries</summary>
 
-For all X5, X6 and X8 rows and the first ten X10 ranks, `D` denotes direct geometry, `S` a rational matrix-stack calculation, `L` a local chart or branch argument, `A` additional incidence assumptions and `T` conditional neutral entries.
+For X5, X6 and X8, `D`, `S` and `L` retain the original direct, matrix-stack and local chart conventions. `F` extends the fixed-stability calculation. `Q` and `H` use the [marked incidence argument](code/python/fixed_msw/CALCULATION.md). `S2`, `L2`, `B`, `P`, `R`, `M` and `V` are conditional. Their assumptions concern local signs, the classification of boundary families, or both. The `scope` field marks each such row.
+
+For the first ten X10 ranks, `D` denotes direct geometry, `S` a rational matrix-stack calculation, `L` a local chart or branch argument, `A` additional incidence assumptions and `T` conditional neutral entries.
 
 For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Here $i=j-\lfloor(r-1)d(r-d)/(2r)\rfloor$.
 
@@ -39,6 +41,25 @@ For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Her
 | 16,911 | All remaining nonzero entries | Conditional on intersection weights. Of these, 4,546 (`S` or `T7`–`T50`) also require a rank-two boundary assumption. |
 
 </details>
+
+### X5, X6 and X8 through rank 10
+
+Every sector has a nonzero term. Of 300 sectors, **179 reach three nonzero coefficients without extra local assumptions**. The count rises to **283** with the conditional predictions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) lists every short sector, including those that depend on predictions to reach three. The extension retains all 866 original polar rows.
+
+| Model | Primitive coefficients through grade 1,000 | ≥3 without extra assumptions | ≥3 with predictions | Still short |
+|---|---|---:|---:|---:|
+| X5 | [3 series](data/X5/X5_primitive_j1000.csv) | 96/145 | 139/145 | 6 |
+| X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 54/90 | 84/90 | 6 |
+| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 29/65 | 60/65 | 5 |
+
+Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows include the rank-one polar entries already in the main tables. In coverage, `three_terms=short` identifies a series below the target even with predictions. `qualified_grades` lists the absolute grades with extra hypotheses. `three_without_extra_assumptions` excludes them. Computed zeros never count toward three.
+
+The [calculation notes](code/python/fixed_msw/CALCULATION.md) give the geometric inputs, rank-one modular basis and boundary assumptions. The [Python generator](code/python/fixed_msw/build.py) reads no reference tables. The [verifier](code/python/fixed_msw/verify.py) checks the lattice and multicover sums and rebuilds the files in a temporary directory. Run from the repository root with Python 3.10 or newer.
+
+```sh
+python code/python/fixed_msw/build.py --output new-data
+python code/python/fixed_msw/verify.py --data data
+```
 
 ### X10 modular forms
 

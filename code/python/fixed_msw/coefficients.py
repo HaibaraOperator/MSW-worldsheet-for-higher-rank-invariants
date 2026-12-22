@@ -1,0 +1,427 @@
+"""Fixed-polynomial MSW calculation. No reference table is read.
+
+Each row gives the complete rational coefficient in the specified regime.
+Stop before a competing family or evaluation failure that is not resolved.
+"""
+
+from functools import cache
+from math import comb, floor
+
+from bounds import (
+    both_orientations,
+    check_maps,
+    lift_bound,
+    primitive_eval,
+    section_gap,
+)
+from complement import graph_term, octic_fibre, octic_middle_first
+from fixed_quiver import quiver
+from geometry import (
+    MODELS,
+    P,
+    conics,
+    curve_family,
+    lines,
+    m,
+    points,
+    sign,
+    start,
+    support,
+)
+from low_rank import extra
+from marked_square import marked_square
+from pencil import correct
+from primitive import expand
+from projection import projection_test
+from quadric import conic as residual_conic
+from quadric import graph as residual_graph
+
+
+@cache
+def prim(k):
+    return expand(k, 6)
+
+
+def small_conics(k):
+    if k == 5:
+        if prim(k)[2][2] != -2 * conics():
+            raise ArithmeticError("Primitive conic consistency failure")
+        return conics()
+    if k == 3:
+        return prim(k)[1][2] + (MODELS[k][2] + 2) * lines(k)
+    raise ValueError(k)
+
+
+def twisted_cubics():
+    e = MODELS[5][2]
+    return prim(5)[2][3] + (e + 2) * conics() - comb(lines(5), 2)
+
+
+def point_degree(k, n):
+    """Maximum weight of a standard monomial on a scheme of length n."""
+    if n == 0:
+        return 0
+    w = MODELS[k][3]
+    return max(j * w + n // (j + 1) - 1 for j in range(min(n, k)))
+
+
+def ground(k, r, d):
+    if d == 0:
+        return sign(m(k, r) - 1) * m(k, r)
+    if r == 2 and d == k:
+        return quiver(m(k, 1), 2)[2][0]
+    base, dim = curve_family(k, d)
+    V = support(k, r, d)
+    return sign(dim + V - 1) * base * V
+
+
+def known(k, r, d, i):
+    """Previous fixed-slope windows, including exceptional low ranks."""
+    e = MODELS[k][2]
+    V = support(k, r, d)
+    if d == 0:
+        if i > max(2, r - 2):
+            return None
+        x = sign(V - 1) * (V - i) * points(e, i)
+        if k == 2 and r in (2, 3) and i == 2:
+            corr = -comb(6, 3) if r == 2 else quiver(4, 3)[3][0]
+            return x + corr, "surface incidence and extra presentation", "L"
+        return x, "surface with points", "D"
+    if not i:
+        if r == 2 and d == k:
+            return ground(k, r, d), "linear square", "S"
+        label = "degree-one graph" if d == 1 else "maximum-genus flags"
+        return ground(k, r, d), label, "D"
+    if i != 1:
+        return None
+    if d == 1 and (r >= 4 or k != 2):
+        return sign(V - 1) * lines(k) * (V - 1) * (e + 2), "one point on a graph hull", "D"
+    if k == 2 and r >= 4 and d % 2 == 0:
+        return assemble(k, r, d, 1, intersection(k, d)), "one point on a flag hull", "D"
+    return None
+
+
+def assemble(k, r, d, i, B):
+    """Point convolution, projective support dimension and its sign."""
+    e = MODELS[k][2]
+    V = support(k, r, d)
+    if V <= i or len(B) <= i:
+        raise ValueError((k, r, d, i))
+    return sign(V - 1) * (V - i) * sum(points(e, i - c) * B[c] for c in range(i + 1))
+
+
+def intersection(k, d):
+    """Marks of length 0,1,2 on a family of complete intersections."""
+    s = m(k, 1)
+    e = MODELS[k][2]
+    a = d // k
+    b = m(k, a) - m(k, a - 1)
+
+    def count(h1, ha):
+        if a == 1:
+            return comb(s - h1, 2)
+        return sign(s + b - 2) * (s - h1) * (b - ha)
+
+    # Defective pairs for H are contained in one projection fibre.
+    contracted = {5: 0, 3: e, 2: 4}[k]
+    low = 1 if a < MODELS[k][3] else 2
+    return [
+        count(0, 0),
+        e * count(1, 1),
+        (points(e, 2) - contracted) * count(2, 2) + contracted * count(1, low),
+    ]
+
+
+def short_curves(k, d):
+    """Signed CM families with their marked points, up to total cost two."""
+    N = lines(k)
+    e = MODELS[k][2]
+    if d == 1:
+        return [N * (i + 1) for i in range(12)]
+    if k == 5 and d == 2:
+        C = conics()
+        return [C, 2 * C - comb(N, 2), 3 * C - 4 * comb(N, 2) - 2 * N]
+    if k == 3 and d == 2:
+        C = small_conics(k)
+        return [N, -C, comb(N, 2) - 2 * C]
+    if k == 5 and d == 3:
+        C, T = conics(), twisted_cubics()
+        return [C, -T, N * C - 2 * T]
+    if k == 5 and d == 4:
+        # Rank stratification on length-two quotients of a line ideal.
+        return [3 * N, (e + 2) * N, prim(k)[1][3] - (points(e, 2) + 2 * e + 3) * N]
+    raise ValueError((k, d))
+
+
+def planar(k, d, i):
+    """Hyperplane reduction with signed primitive coefficients."""
+    ell = min(d % k, -d % k)
+    j0 = floor(start(k, 1, ell))
+    L = m(k, 1) + P(k, d) - d
+    return [sign(L - 1) * (L - c) * prim(k)[ell][j0 + c] for c in range(i + 1)]
+
+
+def low_two(k, d, i):
+    """Isolated, low-rank fixed-stability calculations."""
+    e, s = MODELS[k][2], m(k, 1)
+    N = lines(k)
+    if d == k and i == 1:
+        return -(2 * s - 1) * comb(s - 1, 2) * e, "one point on a linear square", "S"
+    if d == k and i == 2:
+        return marked_square(k), "fixed square with two marks", "S2"
+    if k == 5 and d == 0 and i == 3:
+        return sign(m(k, 2) - 1) * (m(k, 2) - 3) * points(e, 3), "quadric with three points", "D"
+    if k == 5 and (d, i) in ((1, 2), (2, 1)):
+        return assemble(k, 2, d, i, short_curves(k, d)), "ideal on a quadric", "F"
+    if (k, d, i) == (5, 4, 1):
+        flag = 32 * (e - 2) + 2 * 43
+        moving = comb(7, 2) - 2 * comb(3, 2)
+        return (flag + moving) * N, "quartic quotient and moving line", "L"
+    if (k, d, i) == (3, 2, 1):
+        flag = 6 * (e - 2) + 2 * 7
+        moving = comb(5, 2) - 2
+        return -6 * small_conics(k) + (flag + moving) * N, "conic and residual branches", "L"
+    value = extra(
+        k, d, i, small_conics(k) if k != 2 else 0, twisted_cubics() if k == 5 else 0, prim(k)[1][3]
+    )
+    if value is not None:
+        return value, "fixed quadric and matrix incidences", "L2"
+    return None
+
+
+def cutoff(k, r, d):
+    """Numerical ceiling to test. These are upper limits, not promises."""
+    if r == 2:
+        return 3 if d == 0 else 2
+    if d == 0:
+        return {
+            5: r + 1,
+            3: r + 1 if r >= 5 else min(3, r - 1),
+            2: r + 1 if r >= 7 else (5 if r == 6 else r - 2),
+        }[k]
+    if d == 1:
+        if k == 5 and r >= 3:
+            return r if r >= 4 else 2
+        if k == 3 and r >= 5:
+            return r - 1 if r >= 6 else 3
+        if k == 2 and r >= 6:
+            return r - 3 if r >= 7 else 2
+    return 2
+
+
+def regular_small(k, r, d, i):
+    """Sufficient high-row evaluation on the low-degree hulls."""
+    if point_degree(k, i) > r - 1:
+        return False
+    if d == 1:
+        if k == 5:
+            return True
+        if k == 3:
+            return i < 2 * (r - 2)
+        return i <= r - 3
+    if k == 5:
+        return r >= d + i - 1
+    if k == 3:
+        return r >= 3 + i
+    return False
+
+
+def all_twists(k, D, i):
+    """Vanishing and evaluation for primitive CM sheaves of degree D."""
+    for c in range(i + 1):
+        if not lift_bound(k, D - k, c):
+            return False
+        if not primitive_eval(k, D, c, i - c):
+            return False
+    return True
+
+
+def use_plane(k, r, d):
+    return d and (r < {5: 4, 3: 5, 2: 6}[k] or (k, r, d) == (2, 6, 3))
+
+
+def section_test(k, r, d, i):
+    if r == 1:
+        return "primitive"
+    if r <= 6 and known(k, r, d, i) is not None:
+        return "original window"
+    if r == 2:
+        return "fixed presentation"
+    return "plane projection" if use_plane(k, r, d) else "Chern inequality"
+
+
+def extension(k, r, d, i):
+    """Return a value and its method, or None and the first unclosed step."""
+    if r <= 6:
+        v = known(k, r, d, i)
+        if v is not None:
+            return v, ""
+    if r == 2:
+        v = low_two(k, d, i)
+        if v:
+            return v, ""
+        return None, "low-rank incidence or stack weight"
+    if i > cutoff(k, r, d):
+        return None, "outside the tested window"
+    by_plane = use_plane(k, r, d)
+    a, ell = divmod(k * r - d, k)
+    if k == 2 and (
+        (r, d, i) == (3, 3, 1) or (i == 2 and (r, d) in ((3, 2), (4, 2), (5, 4), (6, 6)))
+    ):
+        blockers = (
+            projection_test(k, r, d, i, either=True) if by_plane else both_orientations(k, r, d, i)
+        )
+        if blockers:
+            return None, " / ".join(blockers)
+        if d == 3:
+            B = line_join(k, i)
+            additional = octic_middle_first()
+        else:
+            B = intersection(k, d) if d == 2 else first_boundary(k, d, i)
+            nonplanar = 3 if a == 2 else twisted_cubic_fixed()
+            additional = octic_fibre(r, d, nonplanar)
+        v = assemble(k, r, d, i, B) + additional
+        return (v, "complementary fibre and proper sections", "V"), ""
+    if ell == 1 and a in (2, 3) and i == a - 1:
+        blockers = (
+            projection_test(k, r, d, i, either=True) if by_plane else both_orientations(k, r, d, i)
+        )
+        if blockers:
+            return None, " / ".join(blockers)
+        B = fixed_low_row(k, d, i)
+        value = assemble(k, r, d, i, B) + graph_term(k, r, d, i)
+        return (value, "complementary graph matrix", "M"), ""
+    blockers = projection_test(k, r, d, i) if by_plane else check_maps(k, r, d, i)
+    if blockers:
+        return None, " / ".join(blockers)
+    if d == 0:
+        if point_degree(k, i) > r:
+            return None, "point separation"
+        return (assemble(k, r, d, i, [1] + [0] * i), "surface with points", "F"), ""
+    if i == 0:
+        kind = "degree-one graph" if d == 1 else "maximum-genus flags"
+        return (ground(k, r, d), kind, "F"), ""
+    special = first_boundary(k, d, i)
+    if i == 2 and (d == 2 * k + 1 or (k, d) == (5, 12)):
+        if r < 5 or not all_twists(k, k * r - d, i):
+            return None, "quadric residual evaluation"
+        B = first_boundary(k, d, 1)
+        regular = planar(k, d, i)
+        if B is not None:
+            regular[1] = B[1]
+        regular[2] += lines(k) * residual_graph(k) if d == 2 * k + 1 else residual_conic(conics())
+        B = regular
+        method, cell = "residual quadric and marked incidence", "R"
+    elif (k, d) == (5, 7) or (i == 2 and (k, d) in ((5, 8), (3, 5))):
+        if r < 4 or not all_twists(k, k * r - d, i):
+            return None, "pencil residual evaluation"
+        B = correct(k, d, i, planar(k, d, i), small_conics(k), twisted_cubics() if k == 5 else 0)
+        method, cell = "pencil subcurve with a generated quotient", "P"
+    elif special is not None:
+        if not all_twists(k, k * r - d, i) or r < 3:
+            return None, "complementary support evaluation"
+        B, method, cell = special, "residual curves and exceptional marks", "B"
+    elif d < k:
+        if not regular_small(k, r, d, i):
+            return None, "low-degree quotient evaluation"
+        B = short_curves(k, d)
+        method = "rigid graph with points" if d == 1 else "small curve families"
+        cell = "F" if d == 1 else "Q"
+    elif d % k == 0:
+        if section_gap(k, d) <= i:
+            return None, "nonplanar complete-intersection competitor"
+        if point_degree(k, i) > r - d // k:
+            return None, "high row does not separate marks"
+        B = intersection(k, d)
+        method, cell = "marked complete intersection", "Q"
+        if d > k and d // k >= point_degree(k, i) and B[: i + 1] != planar(k, d, i):
+            raise ArithmeticError(("Inconsistent marked intersection", k, r, d, i))
+    else:
+        if section_gap(k, d) <= i:
+            return None, "additional curves outside a hyperplane"
+        if not all_twists(k, d, i):
+            return None, "primitive section evaluation"
+        if not all_twists(k, k * r - d, i):
+            return None, "dual section evaluation"
+        B = planar(k, d, i)
+        method, cell = "primitive series on a hyperplane", "H"
+    if assemble(k, r, d, 0, B) != ground(k, r, d):
+        raise ArithmeticError(("Family mismatch", k, r, d))
+    return (assemble(k, r, d, i, B), method, cell), ""
+
+
+def twisted_cubic_fixed():
+    """Monomial 3-spaces of quadrics with no common factor and two linear syzygies."""
+    from itertools import combinations, combinations_with_replacement
+
+    x = range(4)
+    count = 0
+    for tri in combinations(combinations_with_replacement(x, 2), 3):
+        if set.intersection(*(set(f) for f in tri)):
+            continue
+        products = {tuple(sorted(f + (y,))) for f in tri for y in x}
+        if len(products) == 10:
+            count += 1
+    return count
+
+
+def line_join(k, i):
+    """Degree k+1. See the separate sign qualification for this boundary."""
+    N, s, e = lines(k), m(k, 1), MODELS[k][2]
+    z = s - 2
+    B = planar(k, k + 1, i)
+    # One missed direction along the marked line, then a disjoint pencil.
+    B[1] -= (2 * z + 1) * N
+    if i == 2:
+        Y = {5: 2, 3: -2, 2: 0}[k]  # e of the fixed base locus
+        J = {5: 2, 3: 4, 2: 4}[k]  # extra generator incidences
+        M = (z - 1) * e + Y + J
+        # The primitive point term has this independent fibre count.
+        extra = small_conics(k) if k == 3 else 0
+        if sign(z - 1) * N * M + extra != prim(k)[1][2]:
+            raise ArithmeticError("Marked primitive line mismatch")
+        vertical = {5: 0, 3: e - Y, 2: z}[k]
+        defect = 2 * M + (2 * z - J) + 2 * z + vertical
+        off_plane = e - Y + 2
+        B[2] -= N * (defect + off_plane)
+    return B
+
+
+def first_boundary(k, d, i):
+    """The residual family at the first loss of independent sections."""
+    if d == k + 1:
+        return line_join(k, i)
+    if i == 2 and k == 2 and d in (4, 6):
+        B = intersection(k, d)
+        B[2] += comb(4, 2) // 2 if d == 4 else twisted_cubic_fixed()
+        return B
+    if (d == 2 * k + 1 and i == 1) or (d == 3 * k + 1 and i == 2) or (k, d, i) == (3, 8, 2):
+        a, ell = divmod(d, k)
+        s, b = m(k, 1), m(k, a) - m(k, a - 1)
+        B = planar(k, d, i)
+        # Graph for ell=1, residual elliptic double cover for (k,d)=(3,8).
+        z = s - 2
+        H = a if ell == 1 else 2
+        nonplanar = s * (b - ell) - z * H
+        excess = z * H
+        B[i] += sign(s + b - ell - 2 + i) * lines(k) * (nonplanar + excess)
+        return B
+    return None
+
+
+def fixed_low_row(k, d, i):
+    """Low-row value for the complementary calculation, with its own marks."""
+    if d < k:
+        return short_curves(k, d)
+    special = first_boundary(k, d, i)
+    if special is not None:
+        return special
+    regular = planar(k, d, i)
+    if i == 2 and d == 2 * k + 1:
+        regular[1] = first_boundary(k, d, 1)[1]
+        regular[2] += lines(k) * residual_graph(k)
+    elif i == 2 and (k, d) == (3, 5):
+        regular = correct(k, d, i, regular, small_conics(k), 0)
+    elif section_gap(k, d) <= i or not all_twists(k, d, i):
+        raise ArithmeticError(("Low-row boundary still open", k, d, i))
+    return regular
