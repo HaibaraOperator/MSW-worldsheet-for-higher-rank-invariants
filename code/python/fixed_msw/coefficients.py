@@ -16,10 +16,12 @@ from bounds import (
 )
 from complement import (
     complementary_excess,
+    degree_two_residual,
     first_pair,
     graph_term,
     octic_fibre,
     octic_middle_first,
+    quintic_eight,
 )
 from fixed_quiver import quiver
 from geometry import (
@@ -300,6 +302,20 @@ def extension(k, r, d, i):
             additional = octic_fibre(r, d, nonplanar)
         v = assemble(k, r, d, i, B) + additional
         return (v, "complementary fibre and proper sections", "V"), ""
+    if i == 2 and (k, r, d) in ((5, 3, 3), (3, 3, 1), (5, 4, 8)):
+        blockers = (
+            projection_test(k, r, d, i, either=True) if by_plane else both_orientations(k, r, d, i)
+        )
+        if blockers:
+            return None, " / ".join(blockers)
+        if r == 3:
+            low = short_curves(k, d)
+            correction = degree_two_residual(k, conics() if k == 5 else 0)
+        else:
+            low = correct(k, d, i, planar(k, d, i), conics(), twisted_cubics())
+            correction = quintic_eight(conics())
+        value = assemble(k, r, d, i, low) + correction
+        return (value, "degree-two complementary residual and proper sections", "M"), ""
     if i == 2 and (k, r, d) in ((3, 3, 4), (3, 4, 5), (5, 4, 9), (2, 5, 5)):
         blockers = (
             projection_test(k, r, d, i, either=True) if by_plane else both_orientations(k, r, d, i)

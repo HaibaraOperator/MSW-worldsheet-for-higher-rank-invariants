@@ -104,3 +104,73 @@ def complementary_excess(k, r, d, ordinary, boundary):
     if D == 2 * k + 1 and sign(V - 1) * (V - 1) * delta[1] != graph_term(k, r, d, 1):
         raise ArithmeticError("First graph comparison")
     return sign(V - 1) * (V - 2) * (delta[2] + e * delta[1])
+
+
+def degree_two_residual(k, conics=0):
+    """Rank three. Check two independent counts of the exceptional pencil.
+
+    X5 has simple conics, distinct graph lines and coincident graph lines.
+    X6 has the elliptic residual to a graph. All are conditional on the
+    exhaustion and intersection assumptions of flag M.
+    """
+    if k not in (3, 5) or (k == 5 and conics <= 0):
+        raise ValueError(k)
+    s = m(k, 1)
+    N = lines(k)
+    simple = conics if k == 5 else N
+    # Value of h^0(O_R(1)), h^0(I_R(2)) and h^0(I_R(1)).
+    a = 3 if k == 5 else 2
+    q = m(k, 2) - (5 if k == 5 else 4)
+    z = s - a
+    h = s * q  # proper directions use the degree-two residual
+    pivot = 2 * q - z
+    mat = comb(s, 2) * pivot
+    # Mark one of the two complementary sections. This doubles the Euler
+    # number before the missing directions in the original calculation.
+    full = (s * (q - z) - z * a) * (s - 1)
+    residual = h * (s - 1)
+    proper = z * a * (m(k, 2) - 2 - q)
+    deleted = comb(z, 2) * a
+    if full + residual + proper != 2 * (mat - deleted):
+        raise ArithmeticError("Residual pencil and marked directions")
+    total = sign(pivot - 1) * mat * simple
+    if k == 5:
+        # The distinct pair is ordered. The normal extension survives
+        # for coincident lines and increases the row automorphism as well.
+        q = m(k, 2) - 3
+        z = s - 2
+        rank = 2 * q - z
+        if rank != 2 * q + 2 - s:
+            raise ArithmeticError("Conormal parameter count")
+        pairs = comb(z, 2) * rank
+        proper = z * q * (z - 1)
+        different = (z * (q - z) - 2) * (z - 1) + proper + 2 * (m(k, 2) - 1 - q)
+        coincident = (z * (q - z) - 3) * (z - 1) + proper + 3 * 2
+        if different != coincident or different != 2 * pairs:
+            raise ArithmeticError("Two-line pencil and marked directions")
+        total += sign(rank - 1) * pairs * N * N
+    return total
+
+
+def quintic_eight(conics):
+    """Rank four, degree eight. The proper image can gain one graph."""
+    k, r, D = 5, 4, 12
+    W = support(k, r, D) - 2
+    s, N = m(k, 1), lines(k)
+    M = m(k, r - 1) - r
+    z = s - 2
+    b = m(k, 2) - s
+    # The full nonplanar pair loses the supports divisible by its
+    # hyperplane. A positive saturation contributes separate extensions.
+    ordinary = z * (b - 1) - 2
+    repeated = z * (b - 1) - 3
+    extensions = z * (b - 3)
+    if W - M != b - 3:
+        raise ArithmeticError("Independent pivot rank")
+    separate = ordinary * (W - M) + extensions * M + 2 * W
+    coincident = repeated * (W - M) + extensions * M + 3 * W
+    unsigned = separate * N * (N - 1) + coincident * N - s * (b - 2) * conics * W
+    alt = (27 * N * N - 40 * conics) * W - M * (4 * N * N - N)
+    if unsigned != alt:
+        raise ArithmeticError("Positive saturation check")
+    return sign(W - 1) * unsigned
