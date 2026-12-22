@@ -40,6 +40,7 @@ from geometry import (
     support,
 )
 from graph_incidence import double_fibre, elliptic_pair, first_graph, larger_graph
+from line_ideals import curve_factor, separates
 from low_rank import extra
 from marked_square import marked_square
 from middle_octic import adjacent, cubic
@@ -231,8 +232,8 @@ def cutoff(k, r, d):
             return r - 1 if r >= 6 else 3
         if k == 2 and r >= 6:
             return r - 3 if r >= 7 else 2
-    if (k, d) in ((5, 3), (3, 2)):
-        return 4 if k == 5 else 3
+    if (k, d) in ((5, 2), (5, 3), (3, 2)):
+        return {(5, 2): max(2, r - 1), (5, 3): max(4, r - 2), (3, 2): max(3, r - 3)}[k, d]
     if d >= 3 * k and d % k == 0:
         return 5 if r == 10 and d == 5 * k else 4
     if d == 4 * k + 1:
@@ -489,6 +490,15 @@ def extension(k, r, d, i):
             if intersection(k, d)[2] - planar(k, d, 2)[2] != double_fibre(r, d):
                 raise ArithmeticError("Vertical pair comparison")
             method, cell = "vertical pair and smoothing over the double cover", "J"
+    elif (k, d) in ((5, 2), (5, 3), (3, 2)) and i >= len(short_curves(k, d)):
+        if not separates(k, r, d, i, point_degree):
+            return None, "small curve ideal evaluation"
+        T = twisted_cubics() if k == 5 and d == 3 else 0
+        B = [curve_factor(k, d, j, small_conics(k), T) for j in range(i + 1)]
+        prefix = short_curves(k, d)
+        if B[: len(prefix)] != prefix:
+            raise ArithmeticError("Small curve ideal prefix")
+        method, cell = "fixed curve ideals and punctual tangent signs", "I"
     elif d < k:
         if not regular_small(k, r, d, i):
             return None, "low-degree quotient evaluation"

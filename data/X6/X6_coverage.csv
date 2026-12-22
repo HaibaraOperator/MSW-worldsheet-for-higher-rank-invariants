@@ -37,7 +37,7 @@ X6,6,8,10,115/9,133/9,14,15,12,37,22,15,12,3,14,3,yes,0,2,short,14,13,original w
 X6,6,9,9,45/4,53/4,13,14,11,38,24,14,11,3,13,3,yes,0,3,yes,,12 13,original window / Chern inequality,competing two-curve hull / complementary curve / primitive kernel / proper image
 X6,7,0,0,0,8,8,9,0,56,47,9,0,9,8,9,yes,0,9,yes,,,Chern inequality,outside the tested window
 X6,7,1,20,95/21,221/21,10,11,4,55,44,11,4,7,10,7,yes,0,7,yes,,,Chern inequality,outside the tested window
-X6,7,2,19,149/21,212/21,10,11,7,56,45,11,7,4,10,4,yes,0,4,yes,,8 9 10,Chern inequality,outside the tested window
+X6,7,2,19,149/21,233/21,11,12,7,56,44,12,7,5,11,5,yes,0,5,yes,,8 9 10,Chern inequality,outside the tested window
 X6,7,3,18,54/7,68/7,9,10,7,55,45,10,7,3,9,3,yes,0,3,yes,,8 9,Chern inequality,outside the tested window
 X6,7,4,17,239/21,281/21,13,14,11,55,41,14,11,3,13,3,yes,0,2,short,13,12,Chern inequality,outside the tested window
 X6,7,5,16,275/21,317/21,15,16,13,56,40,16,13,3,15,3,yes,0,3,yes,,14 15,Chern inequality,outside the tested window
@@ -48,7 +48,7 @@ X6,7,9,12,108/7,122/7,17,18,15,55,37,18,15,3,17,3,yes,0,3,yes,,16 17,Chern inequ
 X6,7,10,11,365/21,407/21,19,20,17,55,35,20,17,3,19,3,yes,0,3,yes,,18 19,Chern inequality,outside the tested window
 X6,8,0,0,0,9,9,10,0,78,68,10,0,10,9,10,yes,0,10,yes,,,Chern inequality,outside the tested window
 X6,8,1,23,241/48,577/48,12,13,5,78,65,13,5,8,12,8,yes,0,8,yes,,,Chern inequality,outside the tested window
-X6,8,2,22,97/12,133/12,11,12,8,78,66,12,8,4,11,4,yes,0,4,yes,,9 10 11,Chern inequality,outside the tested window
+X6,8,2,22,97/12,157/12,13,14,8,78,64,14,8,6,13,6,yes,0,6,yes,,9 10 11,Chern inequality,outside the tested window
 X6,8,3,21,147/16,179/16,11,12,9,78,66,12,9,3,11,3,yes,0,3,yes,,10 11,Chern inequality,outside the tested window
 X6,8,4,20,40/3,46/3,15,16,13,78,62,16,13,3,15,3,yes,0,2,short,15,14,Chern inequality,outside the tested window
 X6,8,5,19,745/48,841/48,17,18,15,78,60,18,15,3,17,3,yes,0,3,yes,,16 17,Chern inequality,outside the tested window
@@ -61,7 +61,7 @@ X6,8,11,13,1081/48,1177/48,24,25,22,78,53,25,22,3,24,3,yes,0,3,yes,,23 24,Chern 
 X6,8,12,12,21,24,24,25,21,78,53,25,21,4,24,4,yes,0,4,yes,,22 23 24,Chern inequality,complementary curve
 X6,9,0,0,0,10,10,11,0,107,96,11,0,11,10,11,yes,0,11,yes,,,Chern inequality,outside the tested window
 X6,9,1,26,149/27,365/27,13,14,5,107,93,14,5,9,13,9,yes,0,9,yes,,,Chern inequality,outside the tested window
-X6,9,2,25,245/27,326/27,12,13,9,107,94,13,9,4,12,4,yes,0,4,yes,,10 11 12,Chern inequality,outside the tested window
+X6,9,2,25,245/27,407/27,15,16,9,107,91,16,9,7,15,7,yes,0,7,yes,,10 11 12,Chern inequality,outside the tested window
 X6,9,3,24,32/3,38/3,12,13,10,107,94,13,10,3,12,3,yes,0,3,yes,,11 12,Chern inequality,outside the tested window
 X6,9,4,23,413/27,467/27,17,18,15,107,89,18,15,3,17,3,yes,0,2,short,17,16,Chern inequality,outside the tested window
 X6,9,5,22,485/27,539/27,19,20,17,106,86,20,17,3,19,3,yes,0,3,yes,,18 19,Chern inequality,outside the tested window
@@ -75,7 +75,7 @@ X6,9,12,15,80/3,89/3,29,30,26,107,77,30,26,4,29,4,yes,0,4,yes,,27 28 29,Chern in
 X6,9,13,14,773/27,854/27,31,32,28,107,75,32,28,4,31,4,yes,0,4,yes,,29 30 31,Chern inequality,outside the tested window
 X6,10,0,0,0,11,11,12,0,143,131,12,0,12,11,12,yes,0,12,yes,,,Chern inequality,outside the tested window
 X6,10,1,29,361/60,901/60,15,16,6,143,127,16,6,10,15,10,yes,0,10,yes,,,Chern inequality,outside the tested window
-X6,10,2,28,151/15,196/15,13,14,10,143,129,14,10,4,13,4,yes,0,4,yes,,11 12 13,Chern inequality,outside the tested window
+X6,10,2,28,151/15,256/15,17,18,10,143,125,18,10,8,17,8,yes,0,8,yes,,11 12 13,Chern inequality,outside the tested window
 X6,10,3,27,243/20,283/20,14,15,12,143,128,15,12,3,14,3,yes,0,3,yes,,13 14,Chern inequality,outside the tested window
 X6,10,4,26,259/15,289/15,19,20,17,143,123,20,17,3,19,3,yes,0,2,short,19,18,Chern inequality,outside the tested window
 X6,10,5,25,245/12,269/12,22,23,20,143,120,23,20,3,22,3,yes,0,3,yes,,21 22,Chern inequality,outside the tested window

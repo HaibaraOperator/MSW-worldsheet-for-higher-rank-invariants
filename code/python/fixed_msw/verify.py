@@ -11,7 +11,7 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
-from math import ceil, floor
+from math import ceil, comb, floor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -115,6 +115,37 @@ def inverse_points(e, length):
     return out
 
 
+def ideal_curve_factor(k, d, i, h, e):
+    """Independent finite product check using only exported primitive values."""
+    N = abs(h[1][1]) // (3 if k == 5 else 2)
+    C = -h[2][2] // 2 if k == 5 else h[1][2] + (e + 2) * N
+
+    # Coefficient of a product of geometric series, one for each weight.
+    def parts(shift, *weights):
+        if shift > i:
+            return 0
+        coeff = [1] + [0] * (i - shift)
+        for w in weights:
+            for j in range(w, len(coeff)):
+                coeff[j] += coeff[j - w]
+        return coeff[-1]
+
+    if d == 2 and k in (5, 3):
+        shift = -1 if k == 5 else 0
+        value = -C * parts(shift + 1, 1, 1) + comb(N, 2) * parts(shift + 2, 1, 1, 1, 1)
+        value += 2 * N * parts(shift + 3, 1, 1, 2, 2)
+        if k == 3 and i == 0:
+            value += N
+        return -value if k == 5 else value
+    require((k, d) == (5, 3), "ideal charge", k, d)
+    T = h[2][3] + (e + 2) * C - comb(N, 2)
+    value = C * int(i == 0) - T * parts(1, 1, 1) + N * C * parts(2, 1, 1, 1, 1)
+    value -= comb(N, 3) * parts(3, 1, 1, 1, 1, 1, 1)
+    value -= 2 * N * (N - 1) * parts(4, 1, 1, 1, 1, 2, 2)
+    value -= N * (parts(5, 1, 1, 1, 1, 3, 3) + 2 * parts(6, 1, 1, 2, 2, 3, 3))
+    return value
+
+
 def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
     """Invert the point contribution after reading the exported coefficients.
 
@@ -131,7 +162,7 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
     for i, row in enumerate(rows):
         if (k, r, d, i) in ((5, 3, 7, 2), (3, 4, 4, 2)):
             break  # additional term in the opposite orientation
-        if row["cell"] not in ("D", "F", "H", "Q", "J", "B", "P", "R"):
+        if row["cell"] not in ("D", "F", "H", "Q", "J", "I", "B", "P", "R"):
             break
         require(V > i, "support dimension", row)
         reduced.append(Q(row["bar_Omega"]) * (-1) ** (V - 1) / (V - i))
@@ -150,6 +181,9 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             s = (2 * k + c) // 12
             N = Q(abs(h[1][1]), s - 2)
             require(b == (i + 1) * N, "graph factor", row, b)
+        elif (k, d) in ((5, 2), (5, 3), (3, 2)):
+            require(b == ideal_curve_factor(k, d, i, h, e), "ideal factor", row, b)
+            tally["local product"] += 1
         elif row["cell"] == "H":
             genus = Q(r * d, 2) + Q(d * d, 2 * k * r) - first
             dim = (2 * k + c) // 12 + genus - d
@@ -301,6 +335,10 @@ def main():
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("--grade", default=1000, type=int)
     args = parser.parse_args()
+    from line_ideals import DEPTH, edge_check
+
+    checked = sum(edge_check(edge) for edge in DEPTH)
+    print(checked, "fixed curve ideal signs checked.")
     for name, (k, c) in PARAMETERS.items():
         check_model(args.data, name, k, c, args.grade)
     with TemporaryDirectory() as folder:

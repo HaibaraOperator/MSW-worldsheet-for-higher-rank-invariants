@@ -112,6 +112,7 @@ X5,4,2,18,2,4,41/10,-527/30,527/30,38,62,0,0,0,below first allowed level,Z,full 
 X5,4,2,18,2,5,51/10,-497/30,497/30,38,61,37164250,0,37164250,maximum-genus flags,D,full coefficient in stated window
 X5,4,2,18,2,6,61/10,-467/30,467/30,38,60,-7485772500,0,-7485772500,small curve families,Q,full coefficient in stated window
 X5,4,2,18,2,7,71/10,-437/30,437/30,38,59,734446543500,0,734446543500,small curve families,Q,full coefficient in stated window
+X5,4,2,18,2,8,81/10,-407/30,407/30,38,58,-46731397543500,0,-46731397543500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,4,3,17,3,0,9/40,-2573/120,2573/120,37,64,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,3,17,3,1,49/40,-2453/120,2453/120,37,63,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,3,17,3,2,89/40,-2333/120,2333/120,37,62,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -219,6 +220,8 @@ X5,5,2,23,2,5,127/25,-18827/600,18827/600,121/2,115,0,0,0,below first allowed le
 X5,5,2,23,2,6,152/25,-18227/600,18227/600,121/2,114,-69454500,0,-69454500,maximum-genus flags,D,full coefficient in stated window
 X5,5,2,23,2,7,177/25,-17627/600,17627/600,121/2,113,14098204875,0,14098204875,small curve families,Q,full coefficient in stated window
 X5,5,2,23,2,8,202/25,-17027/600,17027/600,121/2,112,-1394203608000,0,-1394203608000,small curve families,Q,full coefficient in stated window
+X5,5,2,23,2,9,227/25,-16427/600,16427/600,121/2,111,89434226333250,0,89434226333250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,5,2,23,2,10,252/25,-15827/600,15827/600,121/2,110,-4179602248525000,0,-4179602248525000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,5,3,22,3,0,17/25,-21467/600,21467/600,119/2,117,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,3,22,3,1,42/25,-20867/600,20867/600,119/2,116,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,3,22,3,2,67/25,-20267/600,20267/600,119/2,115,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -389,6 +392,9 @@ X5,6,2,28,2,6,91/15,-1543/30,1543/30,88,193,0,0,0,below first allowed level,Z,fu
 X5,6,2,28,2,7,106/15,-1513/30,1513/30,88,192,-116976000,0,-116976000,maximum-genus flags,D,full coefficient in stated window
 X5,6,2,28,2,8,121/15,-1483/30,1483/30,88,191,23829709125,0,23829709125,small curve families,Q,full coefficient in stated window
 X5,6,2,28,2,9,136/15,-1453/30,1453/30,88,190,-2365166835000,0,-2365166835000,small curve families,Q,full coefficient in stated window
+X5,6,2,28,2,10,151/15,-1423/30,1423/30,88,189,152279898891750,0,152279898891750,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,6,2,28,2,11,166/15,-1393/30,1393/30,88,188,-7143320206570000,0,-7143320206570000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,6,2,28,2,12,181/15,-1363/30,1363/30,88,187,259917838051056625,0,259917838051056625,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,6,3,27,3,0,3/20,-1147/20,1147/20,87,196,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,3,27,3,1,23/20,-1127/20,1127/20,87,195,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,3,27,3,2,43/20,-1107/20,1107/20,87,194,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -668,6 +674,10 @@ X5,7,2,33,2,7,247/35,-66347/840,66347/840,241/2,301,0,0,0,below first allowed le
 X5,7,2,33,2,8,282/35,-65507/840,65507/840,241/2,300,-182775000,0,-182775000,maximum-genus flags,F,full coefficient in stated window
 X5,7,2,33,2,9,317/35,-64667/840,64667/840,241/2,299,37304099625,0,37304099625,small curve families,Q,full coefficient in stated window
 X5,7,2,33,2,10,352/35,-63827/840,63827/840,241/2,298,-3709577457000,0,-3709577457000,small curve families,Q,full coefficient in stated window
+X5,7,2,33,2,11,387/35,-62987/840,62987/840,241/2,297,239296983972750,0,239296983972750,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,7,2,33,2,12,422/35,-62147/840,62147/840,241/2,296,-11246929686940000,0,-11246929686940000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,7,2,33,2,13,457/35,-61307/840,61307/840,241/2,295,410030814037763125,0,410030814037763125,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,7,2,33,2,14,492/35,-60467/840,60467/840,241/2,294,-12051557759453971500,0,-12051557759453971500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,7,3,32,3,0,22/35,-71747/840,71747/840,239/2,304,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,3,32,3,1,57/35,-70907/840,70907/840,239/2,303,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,3,32,3,2,92/35,-70067/840,70067/840,239/2,302,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -683,6 +693,7 @@ X5,7,3,32,3,11,407/35,-62507/840,62507/840,239/2,293,128643517875,0,128643517875
 X5,7,3,32,3,12,442/35,-61667/840,61667/840,239/2,292,-22320138652000,0,-22320138652000,small curve families,Q,full coefficient in stated window
 X5,7,3,32,3,13,477/35,-60827/840,60827/840,239/2,291,2083174930394250,0,2083174930394250,small curve families,Q,full coefficient in stated window
 X5,7,3,32,3,14,512/35,-59987/840,59987/840,239/2,290,-129766720309542500,0,-129766720309542500,small curve families,Q,full coefficient in stated window
+X5,7,3,32,3,15,547/35,-59147/840,59147/840,239/2,289,5963340746198810625,0,5963340746198810625,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,7,4,31,4,0,8/35,-72083/840,72083/840,237/2,301,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,4,31,4,1,43/35,-71243/840,71243/840,237/2,300,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,4,31,4,2,78/35,-70403/840,70403/840,237/2,299,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1066,6 +1077,11 @@ X5,8,2,38,2,8,161/20,-6917/60,6917/60,158,444,0,0,0,below first allowed level,Z,
 X5,8,2,38,2,9,181/20,-6857/60,6857/60,158,443,269897750,0,269897750,maximum-genus flags,F,full coefficient in stated window
 X5,8,2,38,2,10,201/20,-6797/60,6797/60,158,442,-55145190750,0,-55145190750,small curve families,Q,full coefficient in stated window
 X5,8,2,38,2,11,221/20,-6737/60,6737/60,158,441,5489676706500,0,5489676706500,small curve families,Q,full coefficient in stated window
+X5,8,2,38,2,12,241/20,-6677/60,6677/60,158,440,-354514050330000,0,-354514050330000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,8,2,38,2,13,261/20,-6617/60,6617/60,158,439,16680412610022500,0,16680412610022500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,8,2,38,2,14,281/20,-6557/60,6557/60,158,438,-608791513723865250,0,-608791513723865250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,8,2,38,2,15,301/20,-6497/60,6497/60,158,437,17913369866943488250,0,17913369866943488250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,8,2,38,2,16,321/20,-6437/60,6437/60,158,436,-435925048893360614000,0,-435925048893360614000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,8,3,37,3,0,9/80,-29573/240,29573/240,157,448,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,3,37,3,1,89/80,-29333/240,29333/240,157,447,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,3,37,3,2,169/80,-29093/240,29093/240,157,446,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1083,6 +1099,8 @@ X5,8,3,37,3,13,1049/80,-26453/240,26453/240,157,435,190989523125,0,190989523125,
 X5,8,3,37,3,14,1129/80,-26213/240,26213/240,157,434,-33174452654000,0,-33174452654000,small curve families,Q,full coefficient in stated window
 X5,8,3,37,3,15,1209/80,-25973/240,25973/240,157,433,3099707027012750,0,3099707027012750,small curve families,Q,full coefficient in stated window
 X5,8,3,37,3,16,1289/80,-25733/240,25733/240,157,432,-193307666116284000,0,-193307666116284000,small curve families,Q,full coefficient in stated window
+X5,8,3,37,3,17,1369/80,-25493/240,25493/240,157,431,8893425126684039375,0,8893425126684039375,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,8,3,37,3,18,1449/80,-25253/240,25253/240,157,430,-319539509853489982500,0,-319539509853489982500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,8,4,36,4,0,1/5,-1847/15,1847/15,156,444,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,4,36,4,1,6/5,-1832/15,1832/15,156,443,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,4,36,4,2,11/5,-1817/15,1817/15,156,442,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1662,6 +1680,12 @@ X5,9,2,43,2,9,407/45,-58169/360,58169/360,401/2,627,0,0,0,below first allowed le
 X5,9,2,43,2,10,452/45,-57809/360,57809/360,401/2,626,-381390500,0,-381390500,maximum-genus flags,F,full coefficient in stated window
 X5,9,2,43,2,11,497/45,-57449/360,57449/360,401/2,625,77976796875,0,77976796875,small curve families,Q,full coefficient in stated window
 X5,9,2,43,2,12,542/45,-57089/360,57089/360,401/2,624,-7767705816000,0,-7767705816000,small curve families,Q,full coefficient in stated window
+X5,9,2,43,2,13,587/45,-56729/360,56729/360,401/2,623,501959666717250,0,501959666717250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,9,2,43,2,14,632/45,-56369/360,56369/360,401/2,622,-23633750896205000,0,-23633750896205000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,9,2,43,2,15,677/45,-56009/360,56009/360,401/2,621,863149611923562375,0,863149611923562375,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,9,2,43,2,16,722/45,-55649/360,55649/360,401/2,620,-25414849696807695000,0,-25414849696807695000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,9,2,43,2,17,767/45,-55289/360,55289/360,401/2,619,618893590057317018500,0,618893590057317018500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,9,2,43,2,18,812/45,-54929/360,54929/360,401/2,618,-12683098171747934526000,0,-12683098171747934526000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,9,3,42,3,0,3/5,-6801/40,6801/40,399/2,631,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,3,42,3,1,8/5,-6761/40,6761/40,399/2,630,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,3,42,3,2,13/5,-6721/40,6721/40,399/2,629,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1680,6 +1704,9 @@ X5,9,3,42,3,14,73/5,-6241/40,6241/40,399/2,617,270897783375,0,270897783375,small
 X5,9,3,42,3,15,78/5,-6201/40,6201/40,399/2,616,-47086319896000,0,-47086319896000,small curve families,Q,full coefficient in stated window
 X5,9,3,42,3,16,83/5,-6161/40,6161/40,399/2,615,4402586193101250,0,4402586193101250,small curve families,Q,full coefficient in stated window
 X5,9,3,42,3,17,88/5,-6121/40,6121/40,399/2,614,-274747469896755500,0,-274747469896755500,small curve families,Q,full coefficient in stated window
+X5,9,3,42,3,18,93/5,-6081/40,6081/40,399/2,613,12648885388996093125,0,12648885388996093125,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,9,3,42,3,19,98/5,-6041/40,6041/40,399/2,612,-454786465186827603000,0,-454786465186827603000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,9,3,42,3,20,103/5,-6001/40,6001/40,399/2,611,13239477008612425705875,0,13239477008612425705875,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,9,4,41,4,0,8/45,-61361/360,61361/360,397/2,627,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,4,41,4,1,53/45,-61001/360,61001/360,397/2,626,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,4,41,4,2,98/45,-60641/360,60641/360,397/2,625,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2462,6 +2489,13 @@ X5,10,2,48,2,10,251/25,-32869/150,32869/150,248,855,0,0,0,below first allowed le
 X5,10,2,48,2,11,276/25,-32719/150,32719/150,248,854,-520299500,0,-520299500,maximum-genus flags,F,full coefficient in stated window
 X5,10,2,48,2,12,301/25,-32569/150,32569/150,248,853,106422732375,0,106422732375,small curve families,Q,full coefficient in stated window
 X5,10,2,48,2,13,326/25,-32419/150,32419/150,248,852,-10605906018000,0,-10605906018000,small curve families,Q,full coefficient in stated window
+X5,10,2,48,2,14,351/25,-32269/150,32269/150,248,851,685662401888250,0,685662401888250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,10,2,48,2,15,376/25,-32119/150,32119/150,248,850,-32296926465875000,0,-32296926465875000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,10,2,48,2,16,401/25,-31969/150,31969/150,248,849,1180054783451053875,0,1180054783451053875,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,10,2,48,2,17,426/25,-31819/150,31819/150,248,848,-34760955714343428000,0,-34760955714343428000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,10,2,48,2,18,451/25,-31669/150,31669/150,248,847,846854395441918440500,0,846854395441918440500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,10,2,48,2,19,476/25,-31519/150,31519/150,248,846,-17362299438994745322000,0,-17362299438994745322000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,10,2,48,2,20,501/25,-31369/150,31369/150,248,845,303103218038713542287500,0,303103218038713542287500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,10,3,47,3,0,9/100,-68723/300,68723/300,247,860,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,3,47,3,1,109/100,-68423/300,68423/300,247,859,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,3,47,3,2,209/100,-68123/300,68123/300,247,858,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2482,6 +2516,10 @@ X5,10,3,47,3,16,1609/100,-63923/300,63923/300,247,844,-370563580500,0,-370563580
 X5,10,3,47,3,17,1709/100,-63623/300,63623/300,247,843,64437934533000,0,64437934533000,small curve families,Q,full coefficient in stated window
 X5,10,3,47,3,18,1809/100,-63323/300,63323/300,247,842,-6027605812343500,0,-6027605812343500,small curve families,Q,full coefficient in stated window
 X5,10,3,47,3,19,1909/100,-63023/300,63023/300,247,841,376323488897673250,0,376323488897673250,small curve families,Q,full coefficient in stated window
+X5,10,3,47,3,20,2009/100,-62723/300,62723/300,247,840,-17332893518363325000,0,-17332893518363325000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,10,3,47,3,21,2109/100,-62423/300,62423/300,247,839,623473601783902547250,0,623473601783902547250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,10,3,47,3,22,2209/100,-62123/300,62123/300,247,838,-18158235242581362915750,0,-18158235242581362915750,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,10,3,47,3,23,2309/100,-61823/300,61823/300,247,837,438698836179399408059250,0,438698836179399408059250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,10,4,46,4,0,4/25,-34351/150,34351/150,246,855,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,4,46,4,1,29/25,-34201/150,34201/150,246,854,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,4,46,4,2,54/25,-34051/150,34051/150,246,853,0,0,0,below first allowed level,Z,full coefficient in stated window
