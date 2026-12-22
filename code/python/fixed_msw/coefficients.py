@@ -49,6 +49,7 @@ from primitive import expand
 from projection import projection_test
 from quadric import conic as residual_conic
 from quadric import graph as residual_graph
+from quadric import quintic_twelve
 from two_end import quintic as quintic_sections
 from two_end import sextic_five, sextic_four
 
@@ -445,6 +446,10 @@ def extension(k, r, d, i):
         regular[2] += lines(k) * residual_graph(k) if d == 2 * k + 1 else residual_conic(conics())
         B = regular
         method, cell = "residual quadric and marked incidence", "R"
+        if (k, d) == (5, 12):
+            if B[2] - planar(k, d, 2)[2] != quintic_twelve(r, conics()):
+                raise ArithmeticError("Degree twelve comparison")
+            method, cell = "residual conic, line pair and ribbon on a quadric", "J"
     elif (k, d) == (5, 7) or (i == 2 and (k, d) in ((5, 8), (3, 5))):
         if r < 4 or not all_twists(k, k * r - d, i):
             return None, "pencil residual evaluation"

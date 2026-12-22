@@ -1,12 +1,15 @@
-"""Loss two on a residual quadric, flag R.
+"""Loss two on a residual quadric, flags R and J.
 
 Separate the exceptional marked evaluations from contributions off the
 hyperplane. Assumptions about their common strata are in CALCULATION.md.
 """
 
-from math import comb
+from fractions import Fraction as Q
+from math import ceil, comb
 
-from geometry import MODELS, lines, m, sign
+from bounds import tail
+from geometry import MODELS, P, lines, m, sign, start, support
+from projection import profiles
 
 
 def graph(k):
@@ -52,3 +55,48 @@ def conic(C):
     if total != 27 * N * N - 40 * C:
         raise ArithmeticError("Residual conic sum")
     return total
+
+
+def quintic_twelve(r, C):
+    """Independent checks on the quadric, the two smoothing dimensions and the ribbon."""
+    k, d = 5, 12
+    if r < 5 or 2 * d > r * k:
+        raise ValueError(r)
+    s, b = m(k, 1), m(k, 2) - m(k, 1)
+    target = P(k, d) - 2
+    if (
+        max((a - 1) * d - m(k, a - 1) + tail(k, d, a, d) for a in range(3, 7)) >= target
+        or max(P(k, x) + P(k, d - x) for x in range(1, d)) >= target
+    ):
+        raise ArithmeticError("Degree twelve quadric not forced")
+    if d + Q(d * d, 4 * k) - start(k, 2, 2) != target or profiles(k, 2, 2, start(k, 2, 2)):
+        raise ArithmeticError("Ground conic on a quadric")
+    splits = [
+        (x, P(k, x) + x + P(k, d - x))
+        for x in range(1, ceil(Q(d - k, 2)))
+        if P(k, x) + x + P(k, d - x) >= target
+    ]
+    if splits != [(1, target), (2, target)]:
+        raise ArithmeticError("Degree twelve residual split")
+
+    # Planar marked hulls and generated off-plane limits.
+    V = support(k, r, d)
+    low = s + P(k, d) - d
+    conic_chart = (s - 3 - 1) + (low - 1) + V - 1
+    pair_chart = low - 2 + V - 2
+    opened_conic = (s - 1) + (b - 2 - 1) + V - 3
+    opened_line = (s - 2 - 1) + (b - 1 - 1) + V - 3
+    if conic_chart - 2 != opened_conic or pair_chart != opened_line:
+        raise ArithmeticError("Degree twelve marked smoothing dimensions")
+
+    # The coincident target has two extension parameters. Three ordinary
+    # restrictions fix the quadric, including when the hyperplane contains
+    # the ribbon. The latter three boundary points restore one each.
+    N = lines(k)
+    width = b + 2 - 3
+    if width != low - 2 or (s - 2 - 1) + (width - 1) != b:
+        raise ArithmeticError("Repeated line incidence")
+    return (
+        sign(opened_line - (V - 1)) * (s - 2) * width * N * N
+        + sign(opened_conic - (V - 1)) * s * (b - 2) * C
+    )

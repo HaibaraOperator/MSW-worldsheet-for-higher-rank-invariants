@@ -178,7 +178,7 @@ For X5 use the strengthened quintic bound in the charged calculation. At absolut
 
 ## Evaluation at a fixed polynomial
 
-The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the regular marked incidence argument below. `J` uses the first missed evaluation on a graph, for a divisor of one to three points, the two further pair calculations the generated pencil quotients and the first degree-seven calculation below. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
+The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the regular marked incidence argument below. `J` uses the local arguments below for missed evaluations on a graph, the two pair calculations, generated pencil quotients and quintic degrees seven and twelve. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
 
 ### Maximal curves
 
@@ -360,7 +360,7 @@ These formulas are restricted to ranks where the complementary section and the h
 
 ### Residual quadrics at cost two, flag R
 
-[quadric.py](quadric.py) treats $d=2k+1$ and quintic degree 12. Here $b=m_2-s$, $s=m_1$. Assume the residual types below exhaust the exceptional CM loci, including the nonreduced supports, and that their indicated signed dimensions apply across intersections. The closed simplifications in the code check the arithmetic of this model. They are not independent checks of its hypotheses.
+[quadric.py](quadric.py) treats $d=2k+1$ and quintic degree 12. Here $b=m_2-s$, $s=m_1$. The degree-twelve argument is given in detail below under J. For R assume the residual types below exhaust the exceptional CM loci, including the nonreduced supports, and that their indicated signed dimensions apply across intersections. The closed simplifications in the code check the arithmetic of this model. They are not independent checks of its hypotheses.
 
 A nonplanar curve at these losses must lie on a quadric by the no-quadric estimate. The rank-two bound costs at least $q$ for $d=2k+q$. At equality the ideal on the quadric is a twist of the minimal residual ideal. An unstable split leaves a line at $q=1$ or a line or conic at $q=2$. The other component at the allowed loss contains a complete intersection $D$ of degrees one and two. This uses the absence of a cost-one neutral primitive CM defect and the description of a maximal curve of degree $2k+1$ on a hyperplane. We count the pure quotient $I_D/I_C$. The applicable primitive CM vanishing and the absence of extra support types are part of this extension's hypotheses.
 
@@ -1346,3 +1346,52 @@ Against `d34a7a9` the signed curve factors change by $-3N$ at loss one and $-(e+
 | 9 | 7 | 28 | 901,160,768,592,500 | −1,330,952,500 | 901,159,437,640,000 |
 | 10 | 7 | 30 | −1,890,730,046,250 | −6,986,250 | −1,890,737,032,500 |
 | 10 | 7 | 31 | −1,244,093,962,101,250 | 1,837,441,250 | −1,244,092,124,660,000 |
+
+## Degree twelve on the quintic, flag J
+
+At $r=5$ through 10 set $V=m_r-12r+18$. We supply the tests for the degree-twelve part of [quadric.py](quadric.py), in particular the three boundary points of the repeated-line parameter. The ranks with a complementary degree twelve still have their own section and weight tests.
+
+### Existence and lifting of the quadric configuration
+
+At loss two $g-1=16$. The largest no-quadric bound is 13. The maximum for nonconstant global functions is 15. If the ideal on the quadric is semistable it has the minimal charge after one twist. The rank-two ground calculation gives $I_{R/Q}$ for a conic $R$. A map to $\mathcal O_Q(1)$ is a linear multiplication since the residual $\omega_R(-1)$ has no sections. Thus $I_C=H I_R+(Q)$ for $Q$ through $R$. For an unstable ideal the section bounds permit only the splits with small degrees one or two, both at equality. The larger subcurve is a maximal degree-eleven flag or a complete intersection of type $(1,2)$. Either contains such a complete intersection $D=(H,Q)$.
+
+Put $A=(I_D/I_C)(1)$. The polynomial gives degree two and characteristic one. Write the two generators $a,b$ in degrees zero and one, the images of $H,Q$, with $Qa=Hb$. Off the hyperplane locus $a\ne0$. If the submodule it generates has degree two, the characteristic bound on double and disjoint curves forces $A=\mathcal O_R$ for a conic. If it has degree one, its characteristic is at least one and the quotient has characteristic at least zero since it is generated in degree one. Finite torsion in the quotient would also raise its characteristic. This leaves
+$$
+0\longrightarrow\mathcal O_L\longrightarrow A\longrightarrow\mathcal O_{L'}(-1)\longrightarrow0 .
+$$
+In each case multiplication by ambient forms gives $H^0(A(j))$ from $a,b$ for $j\ge1$. The quadric generator supplies the constant on the negative line after the first twist. Therefore ambient forms restrict onto $C$ in degrees at least two. In particular the unique section of $\omega_C(-3)$ lifts, and its multiples give the sections in twists $-2,-1$ because $H^1(A(j))=0$ for $j\ge0$. Its annihilators recover $H$ and $Q$ modulo $H$. Duality on $D$ then lifts the residual quotient over small extensions. The rank test therefore describes the germ even where a quadric acquires extra components.
+
+For a conic one has eight quadratic choices in vector dimension for each $H$, modulo $H I_R(1)$. Delete the multiples of $H$ for the two hyperplane choices in Euler number through $R$. This is the smooth open locus of dimension eleven and Euler number $5\cdot8-2\cdot3=34$ per conic. For two distinct lines the extension splits, and after normalizing the two images the ideal is $H I_L+Q I_{L'}$, where $H$ vanishes on $L'$ and $Q$ on $L$. The choice has dimension ten and Euler number $3\cdot9-2=25$ per ordering of the lines.
+
+For a repeated line the filtration persists uniquely in deformations. Its relative tangent and obstruction groups $\operatorname{Hom}(\mathcal O_L,\mathcal O_L(-1))$ and $\operatorname{Ext}^1(\mathcal O_L,\mathcal O_L(-1))$ vanish. Both line factors are rigid. A choice of lift of the negative generator can be absorbed into $Q$ by adding a multiple of $H$. With the two generators fixed the extension parameter is $v$ in the two-space of conormal maps $\mathcal O_L(1)^2\otimes\mathcal O_L(-1)\to\mathcal O_L$. The condition is $H|_L=0$ and $Q|_L=\partial_v H$. Projectivize the combined $Q,v$ coordinates after quotienting $Q$ by multiples of $H$. This has vector dimension $10+2-3=9$ over the plane of $H$. The three deleted points with zero quadratic coordinate are determined by the conormal determinant below. The open repeated family is smooth of dimension ten with Euler number $3\cdot9-3=24$.
+
+### The ribbon and the hyperplane boundary
+
+On a supporting hyperplane $S$ write the primitive module as $J(2)$ with $\deg J=2$. At cost two $\chi(J)=0$. A section of $J^\vee(1)$ would give a degree-three curve of genus $-1$ on $S$, excluded by the small-curve classification. In particular the disjoint line and conic span the full four-space. If $J$ also has no section, all its cohomology vanishes. Restrict to integral cuts as for degree eight. The dual restriction for $J(1)$ has degree three, so $h^1(J(1))\le1$. Every integral cut gives a surjection onto $H^1(J(2))$. A nonzero last group would force every cut in a codimension-one subsystem to be nonintegral, which is impossible. Thus the primitive calculation in this case has no exceptional section.
+
+A section of $J$ gives the dual ideal of a degree-two curve of characteristic three, necessarily the minimal ribbon $Y$ on a line $L$. To see the genericity of its hyperplanes, the conormal sequence gives a surjective matrix of quadratics
+$$
+\mathcal O_L(-1)^3\longrightarrow\mathcal O_L(1)^2 .
+$$
+Its minors are the three first normal quartics defining the quintic along the line. Conversely a general such matrix gives the sequence by its minors. These quartics can be prescribed in the equation along a fixed line. For a general matrix, contracting by a direction in $\mathbb P^1$ gives a pencil of three-by-three matrices on quadratic coefficients. The determinant has three simple roots, each of rank two. This is an open nonempty condition, as is pointwise surjectivity. The roots correspond to the three pairs of a ribbon and a hyperplane that contains it. The same three pairs are deleted in the nonplanar repeated family.
+
+At each root $Y$ is Cartier on $S$. Locally write $I_Y=(x,y^2)$ in transverse coordinates, so $H=xA+y^2B$. At zeros on $L$ of $A$ the coefficient $B$ is nonzero generically. Indeed the complementary conormal quadratic $A|_L$ is nonzero and the second normal jets in the quintic equation can be prescribed independently of the first. This gives the claim even at those zeros.
+
+The primitive divisor is isolated and reduced. Here is the tangent check on the possibly singular surface. The normal bundle $N_{Y/X}$ has exactly one global section, changing the ribbon direction. Its restriction to $L$ is an extension of the two negative line bundles of degrees $-1,-2$ from the generators $x,y^2$. Tensoring this restriction by the square-zero ideal $\mathcal O_L(1)$ gives just one section. The map to $H^0(\mathcal O_Y(1))$ is injective and its image is complementary to the restrictions of $H^0(\mathcal O_S(1))$ by the simple determinant root. The latter subspace has dimension four in a five-space.
+
+The connecting map from this five-space in the normal sequence lands in $H^1(N_{Y/S})$, dual to $H^0(\mathcal O_Y(1))$ by adjunction. Its kernel is the one-dimensional ribbon direction. Its image annihilates that same direction, by duality of the normal sequence using $\det N_{Y/X}=\omega_Y$. Hence restriction from $H^0(\mathcal O_S(1))$, followed by this map and then dual restriction to $H^2(\mathcal O_S)$, is an isomorphism. This is the obstruction to lifting the divisor line bundle. It is obtained by first lifting its local equations and then the transition functions. Since $H^1(\mathcal O_S)=0$, there is no other tangent.
+
+Here $h^1(J(2))=h^0(\mathcal O_Y(-1))=1$ by duality and the ideal sequence. Thus there are ten low sections instead of nine, all multiples of the unit by quadrics. The corresponding curve ideal is $H+Q I_Y$ in generator notation. In a first-order embedded deformation, the image of $H$ modulo ordinary linear forms belongs to a one-space, the extra value in $H^0(\mathcal O_Y(-1))$ from the quadratic generator. If this image is zero the hyperplane lifts. Its tangent in the incidence has dimension nine, the projective choice of $Q$ on the rigid primitive chart. The full tangent has dimension at most ten.
+
+The tenth parameter is realized in the generated quotient. Keep $A=\mathcal O_Y(-1)$ with $b$ its cyclic generator after twist. Vary the ribbon direction and the hyperplane through $L$, and take $a=\alpha$ times the nilpotent section of $A$. The relation in this chart reads $\partial_v H=\alpha Q|_L$ with $v$ a normalized direction. By the simple root this solves for the two hyperplane parameters and $v$ near $\alpha=0$. For $\alpha\ne0$ this is precisely the repeated open family. Since it is ten dimensional, the tangent bound proves smoothness at the boundary. The sign is positive and one extra choice at each of the three roots restores the three deleted contributions.
+### The two marked loci
+
+On the ground $D_R(2)$ of a conic, the canonical sections are the constants. The missed pair is the canonical divisor quotient over any $Z\in\operatorname{Sym}^2 R$. Quadrics separate the two points including double points, so the two-point argument gives the rank-eight transverse form. Let $T$ be a linear form cutting $Z$ on $R$. At general contact factor the low quadratic as $f|_R=-KT|_R$. Set $H_\epsilon=H+\epsilon K$ and $Q_\epsilon=H_\epsilon T+\epsilon f$. The limiting ideal of $H_\epsilon I_R+(Q_\epsilon)$ is $H I_Z+f I_R$ by the argument for divisors on a graph. The high entry vanishes on $Z$ and lifts. The relative dual gives the marked limit. The hull has dimension $1+10+V-1=V+10$. The singular family has dimension $V+7$ and the additional CM family has dimension $11+V-3=V+8$. This removes the higher reverse terms. Thus $2\cdot3$ marked choices restore the deleted conic terms with the same sign.
+
+At cost one $I_T(3)$ for a twisted cubic is generated. On the unique hyperplane of a skew pair, the twisted dual ideal has only unit multiples since the canonical term on each line is $\mathcal O_L(-1)$. It misses one direction at a canonical quotient over either line. At a marked point on $L$ take $T$ linear cutting the point and choose $K$ with $f|_L=-KT|_L$ and $K|_{L'}=0$. The skew condition allows these prescriptions. With the same perturbation the ideal $H_\epsilon I_L+Q_\epsilon I_{L'}$ limits to $H I_p+f I_{L\cup L'}$. Indeed $H I_L+HT I_{L'}$ gives $H I_p$, and subtracting the multiples of $H_\epsilon T$ gives the last generators after division. The high forms and relative dual lift as before. The unmarked dimension is $9+V-2=V+7$, one more than the singular dimension. The extra CM dimension is $10+V-3=V+7$, as required for the one-point equation. This restores four choices per pair.
+
+Finally the total correction at loss two is
+$$
+-(34+6)C+(2\cdot25+4)\binom N2+(24+3)N=27N^2-40C .
+$$
+The coefficients agree with the earlier R calculation. The new argument addresses the six low-side applications of this correction.

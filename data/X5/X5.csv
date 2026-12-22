@@ -359,7 +359,7 @@ X5,5,12,13,12,12,322/25,-14147/600,14147/600,101/2,85,0,0,0,below first allowed 
 X5,5,12,13,12,13,347/25,-13547/600,13547/600,101/2,84,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,12,13,12,14,372/25,-12947/600,12947/600,101/2,83,-1112490500,0,-1112490500,maximum-genus flags,D,full coefficient in stated window
 X5,5,12,13,12,15,397/25,-12347/600,12347/600,101/2,82,582232185000,0,582232185000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,5,12,13,12,16,422/25,-11747/600,11747/600,101/2,81,602502676903125,0,602502676903125,residual quadric and marked incidence,R,conditional on quadric residual classification and intersection weights
+X5,5,12,13,12,16,422/25,-11747/600,11747/600,101/2,81,602502676903125,0,602502676903125,"residual conic, line pair and ribbon on a quadric",J,full coefficient in stated window
 X5,6,0,0,0,0,0,-115/2,115/2,90,205,205,0,205,surface with points,D,full coefficient in stated window
 X5,6,0,0,0,1,1,-113/2,113/2,90,204,-40800,0,-40800,surface with points,D,full coefficient in stated window
 X5,6,0,0,0,2,2,-111/2,111/2,90,203,3958500,0,3958500,surface with points,D,full coefficient in stated window
@@ -566,7 +566,7 @@ X5,6,12,18,12,18,92/5,-391/10,391/10,78,153,0,0,0,below first allowed level,Z,fu
 X5,6,12,18,12,19,97/5,-381/10,381/10,78,152,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,12,18,12,20,102/5,-371/10,371/10,78,151,-2023928500,0,-2023928500,maximum-genus flags,D,full coefficient in stated window
 X5,6,12,18,12,21,107/5,-361/10,361/10,78,150,1065058875000,0,1065058875000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,6,12,18,12,22,112/5,-351/10,351/10,78,149,1108307393315625,0,1108307393315625,residual quadric and marked incidence,R,conditional on quadric residual classification and intersection weights
+X5,6,12,18,12,22,112/5,-351/10,351/10,78,149,1108307393315625,0,1108307393315625,"residual conic, line pair and ribbon on a quadric",J,full coefficient in stated window
 X5,6,13,17,13,0,49/60,-3401/60,3401/60,77,168,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,13,17,13,1,109/60,-3341/60,3341/60,77,167,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,13,17,13,2,169/60,-3281/60,3281/60,77,166,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -880,7 +880,7 @@ X5,7,12,23,12,24,842/35,-52067/840,52067/840,221/2,251,0,0,0,below first allowed
 X5,7,12,23,12,25,877/35,-51227/840,51227/840,221/2,250,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,12,23,12,26,912/35,-50387/840,50387/840,221/2,249,-3337471500,0,-3337471500,maximum-genus flags,F,full coefficient in stated window
 X5,7,12,23,12,27,947/35,-49547/840,49547/840,221/2,248,1760897340000,0,1760897340000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,7,12,23,12,28,982/35,-48707/840,48707/840,221/2,247,1837261249321875,0,1837261249321875,residual quadric and marked incidence,R,conditional on quadric residual classification and intersection weights
+X5,7,12,23,12,28,982/35,-48707/840,48707/840,221/2,247,1837261249321875,0,1837261249321875,"residual conic, line pair and ribbon on a quadric",J,full coefficient in stated window
 X5,7,13,22,13,0,32/35,-71507/840,71507/840,219/2,271,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,13,22,13,1,67/35,-70667/840,70667/840,219/2,270,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,13,22,13,2,102/35,-69827/840,69827/840,219/2,269,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1315,7 +1315,7 @@ X5,8,12,28,12,29,149/5,-1403/15,1403/15,148,384,0,0,0,below first allowed level,
 X5,8,12,28,12,30,154/5,-1388/15,1388/15,148,383,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,12,28,12,31,159/5,-1373/15,1373/15,148,382,5120137000,0,5120137000,maximum-genus flags,F,full coefficient in stated window
 X5,8,12,28,12,32,164/5,-1358/15,1358/15,148,381,-2705249542500,0,-2705249542500,primitive series on a hyperplane,H,full coefficient in stated window
-X5,8,12,28,12,33,169/5,-1343/15,1343/15,148,380,-2826555768187500,0,-2826555768187500,residual quadric and marked incidence,R,conditional on quadric residual classification and intersection weights
+X5,8,12,28,12,33,169/5,-1343/15,1343/15,148,380,-2826555768187500,0,-2826555768187500,"residual conic, line pair and ribbon on a quadric",J,full coefficient in stated window
 X5,8,13,27,13,0,9/80,-29573/240,29573/240,147,410,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,13,27,13,1,89/80,-29333/240,29333/240,147,409,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,13,27,13,2,169/80,-29093/240,29093/240,147,408,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1947,7 +1947,7 @@ X5,9,12,33,12,35,178/5,-5401/40,5401/40,381/2,557,0,0,0,below first allowed leve
 X5,9,12,33,12,36,183/5,-5361/40,5361/40,381/2,556,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,12,33,12,37,188/5,-5321/40,5321/40,381/2,555,-7438942500,0,-7438942500,maximum-genus flags,F,full coefficient in stated window
 X5,9,12,33,12,38,193/5,-5281/40,5281/40,381/2,554,3933617445000,0,3933617445000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,9,12,33,12,39,198/5,-5241/40,5241/40,381/2,553,4113382473178125,0,4113382473178125,residual quadric and marked incidence,R,conditional on quadric residual classification and intersection weights
+X5,9,12,33,12,39,198/5,-5241/40,5241/40,381/2,553,4113382473178125,0,4113382473178125,"residual conic, line pair and ribbon on a quadric",J,full coefficient in stated window
 X5,9,13,32,13,0,17/45,-61289/360,61289/360,379/2,588,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,13,32,13,1,62/45,-60929/360,60929/360,379/2,587,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,13,32,13,2,107/45,-60569/360,60569/360,379/2,586,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2785,7 +2785,7 @@ X5,10,12,38,12,41,1036/25,-28159/150,28159/150,238,775,0,0,0,below first allowed
 X5,10,12,38,12,42,1061/25,-28009/150,28009/150,238,774,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,12,38,12,43,1086/25,-27859/150,27859/150,238,773,-10360905500,0,-10360905500,maximum-genus flags,F,full coefficient in stated window
 X5,10,12,38,12,44,1111/25,-27709/150,27709/150,238,772,5481503010000,0,5481503010000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,10,12,38,12,45,1136/25,-27559/150,27559/150,238,771,5734932887559375,0,5734932887559375,residual quadric and marked incidence,R,conditional on quadric residual classification and intersection weights
+X5,10,12,38,12,45,1136/25,-27559/150,27559/150,238,771,5734932887559375,0,5734932887559375,"residual conic, line pair and ribbon on a quadric",J,full coefficient in stated window
 X5,10,13,37,13,0,69/100,-68543/300,68543/300,237,811,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,13,37,13,1,169/100,-68243/300,68243/300,237,810,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,13,37,13,2,269/100,-67943/300,67943/300,237,809,0,0,0,below first allowed level,Z,full coefficient in stated window
