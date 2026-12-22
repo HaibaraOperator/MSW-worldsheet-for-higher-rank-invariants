@@ -178,7 +178,7 @@ For X5 use the strengthened quintic bound in the charged calculation. At absolut
 
 ## Evaluation at a fixed polynomial
 
-The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the regular marked incidence argument below. `J` uses the first missed evaluation on a graph, for a divisor of one to three points, the two further pair calculations and the generated pencil quotients below. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
+The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the regular marked incidence argument below. `J` uses the first missed evaluation on a graph, for a divisor of one to three points, the two further pair calculations the generated pencil quotients and the first degree-seven calculation below. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
 
 ### Maximal curves
 
@@ -334,7 +334,7 @@ For rows marked B we assume both completeness of the listed strata at the stated
 
 ### A pencil subcurve with a small residual quotient, flag P
 
-[pencil.py](pencil.py) concerns X5 at degrees 7 and 8 and X6 at degree 5. Flag P is a conditional extension. The later section on generated pencil quotients treats the regular opposite-row cases of quintic degree eight and sextic degree five under flag J. Its hypotheses are that the pencil subcurve and the residual types listed below exhaust the exceptional loci, that the displayed compactifications give their signed dimensions, and that the same signs extend to the incident marks and singular intersections. In particular the argument does not establish a general formula for singular or nonreduced curves.
+[pencil.py](pencil.py) concerns X5 at degrees 7 and 8 and X6 at degree 5. Flag P is a conditional extension. The later section on generated pencil quotients treats the regular opposite-row cases of quintic degree eight and sextic degree five under flag J. The first loss in degree seven is also treated separately below. The extra hypotheses of P are that the pencil subcurve and the residual types listed below exhaust the exceptional loci, that the displayed compactifications give their signed dimensions, and that the same signs extend to the incident marks and singular intersections. In particular the argument does not establish a general formula for singular or nonreduced curves.
 
 Let $B$ be a pencil curve cut by two independent linear forms. For $d=k+q$ a CM curve containing $B$ gives a pure quotient
 
@@ -350,11 +350,11 @@ For a simple residual with its generating pencil fixed, let $p$ be the rank of m
 
 At cost two in degree 8 on X5 there are the following corrections to the regular primitive expression. A mark on the twisted cubic loses a direction at each point. Its independent presentation uses $(p,z)=(5,1)$. A line and conic have disjoint spans, with $3\cdot2$ choices in Euler number and odd dimension. The elliptic pencils have constant relation rank and Euler number zero. The total correction is $5T-6NC$. For X6 degree 5 the corresponding conic mark and relation $(4,1)$ both contribute $-2C$. Two lines give $4U$. At the special degree-two bundle on each residual elliptic curve the extra relation gives an affine family of Euler number one. The repeated-line target contributes a second copy of $N$. The correction is $-4C+4U+2N$. See the revision below.
 
-For X5 degree 7 the cost-one conic has $2(s-3)$ missed marked directions on the ground family and two independent relations per conic. The skew pair family is the blowup of $\mathbb P^2\times\mathbb P^2$ at the pair of equal hyperplanes. Its exceptional $\mathbb P^3$ is the dependent limit. Count $-12U$ and undo the $-3U$ already in the primitive expression. Altogether add $6C-9U$. At cost two the corrections are as follows.
+For X5 degree 7 the cost-one conic has $2(s-3)$ missed marked directions on the ground family and two independent relations per conic. The skew pair family is the blowup of $\mathbb P^2\times\mathbb P^2$ at the pair of equal hyperplanes. Its exceptional $\mathbb P^3$ is the dependent limit. Count $-12U$ and undo the $-3U$ already in the primitive expression. A repeated line contributes $-3N$, so add $6C-9U-3N$. At cost two the corrections are as follows.
 
 * For a conic the two possible low hyperplane directions have fixed base of Euler number $-4$ and six extra generator incidences. Thus $M=e-4+6$. The ground marked excess is $2M+8-6$. In the cost-one independent family the pencil points integrate to $2(e+4)+2$. Residual points away from the pencil and the extra canonical generators give $2+(2-6)$. In fact away from the fixed base the restriction parameter is a linear form on the abstract conic up to scale. On the conic itself it must vanish at the marked point. Vanishing of the normal differential then fixes the two lifts except at the six contacts. A coprime pencil of quadratics contributes one more. The total is $(4e+15)C$.
 * For two lines, their common hyperplane section has Euler number $S=55$. The pencil-point Euler numbers over the complement, the surface away from the lines and the lines are $4,6,8$ respectively. This gives $4e+2S+8$. On each line there are eight residual points in Euler number and four extra generator incidences. Undo the regular primitive term by adding $2S$ per pair. The choice of which line has a degree-one pencil and its zero contributes $-4$. The net correction is $(-4e-36)U$.
-* A ribbon is specified by a conormal quotient direction. The projective three-space of sections occurs where the three linear normal restrictions to the line become dependent. Their determinant has three simple roots for generic coefficients. Count $3\cdot4$ dependent choices. In the independent case choose the direction, a zero on the line and a hyperplane in the remaining pencil, deleting the dependent lift over each root. This leaves $2\cdot2\cdot2-3\cdot2=2$. The ordinary primitive term was $-6$, so the net change is $-8N$. The assumed weights include rigidity at the three simple roots and the dimension-five incidence across both types.
+* A ribbon is specified by a conormal quotient direction. The projective three-space of sections occurs where the three linear normal restrictions to the line become dependent. Their determinant has three simple roots for generic coefficients. Count $3\cdot4$ dependent choices. In the independent case choose the direction, a zero on the line and a hyperplane in the remaining pencil, deleting the dependent lift over each root. This leaves $2\cdot2\cdot2-3\cdot2=2$. The ordinary primitive term was $-6$, so the net change for the ribbon is $-8N$. The marked repeated target adds $-(e+10)N$ separately. The assumed weights include rigidity at the three simple roots and the dimension-five incidence across both types.
 
 These formulas are restricted to ranks where the complementary section and the high evaluations are available. For the generated quotient the high test uses restriction of forms of degree $r-1$ to the small residual curves and their pencils.
 
@@ -1287,3 +1287,62 @@ Relative to `b8c5d24`, including the repeated graph target changes the degree-fi
 | 8 | 5 | 17 | −3,812,214,528,252 | 1,947,348 | −3,812,212,580,904 |
 | 9 | 5 | 19 | 5,463,659,688,264 | −2,790,936 | 5,463,656,897,328 |
 | 10 | 5 | 22 | 7,531,824,655,008 | −3,847,392 | 7,531,820,807,616 |
+
+## Degree seven on the quintic
+
+### The first loss, flag J
+
+This is the charge represented by $d=7$ for ranks three through ten. In the first loss $P(7)-1=5$, strictly above all nonconstant-function splits. A spanning cut must give at least five independent quadratic values. Together with the five linear values this exceeds $\chi(\mathcal O_C(2))=9$. Consequently the nonplanar locus contains a pencil quintic $B$, by the dualizing-sheaf argument above. For the quotient $I_B/I_C=A(-1)$ one has $\deg A=2$ and $\chi(A)=2$.
+
+The generated possibilities with two independent sections are the conic with its intrinsic degree-one bundle, the units on two distinct lines, and the two-dimensional trivial bundle on a single line. Indeed the cyclic rank-two support on one line already has characteristic at least three. For noncyclic rank two the normal ideal annihilates the whole module by purity. The two generators trivialize it. Include also the limit of dependent generators for the skew pair.
+
+In every case multiplication of the two generators by linear forms surjects onto $H^0(A(1))$. This includes the dependent limit because linear forms give all four values on the skew pair. The quadrics therefore lift $H^0(\mathcal O_C(2))$. The unique generator of $H^0(\omega_C(-2))$ lifts, as do all sections of $\omega_C(-1)$ by multiplication, since these are just the sections from $B$. Its two linear annihilators lift and give the pencil. Thus the quotient description gives the full germ, including the dependent limit. The targets are rigid. For the conic this follows from rigidity of the curve and $H^1(\mathcal O_{\mathbb P^1})=0$. For the other targets use the vanishing of the first self-extension of the line and disjointness. The high forms restrict onto $C$ for $r\ge3$ by the same multiplication argument.
+
+* On the conic the generated open locus is a smooth five-dimensional relation space of Euler number $6-2\cdot2=2$ after deleting dependent entries. The sign in $B_1$ is positive.
+* On skew lines specifying the two quotient maps is equivalent to choosing two hyperplanes, one through each line, inside a common two-plane of linear forms. Away from equality they determine that two-plane. At equality the two hyperplanes specialize to the unique one through both lines. The incidence of the remaining direction is the blowup at this point. Indeed the difference of the two hyperplane coordinates has invertible differential onto the four directions modulo the common form, since the lines are skew. This gives a smooth fourfold of Euler number $9-1+4=12$.
+* For $A=\mathcal O_L^2$, both forms vanish on $L$ and the quotient is unique up to change of basis. Its kernel is $I_B I_L$. The two-plane of linear forms is arbitrary in the three-space through $L$. The resulting $\mathrm{Gr}(2,3)$ is smooth of Euler number three. This contributes $-3N$ to $B_1$.
+
+On the hyperplane side the cost-one primitive alternatives are the twisted cubic ideal in degree two, the skew pair just included, and a single mark of the ground conic module. The twisted cubic imposes seven independent conditions on the ten quadrics of its unique hyperplane. It gives $-3T$. On the conic the canonical quotient in $D_R(1)$ is $\omega_R$, with no global section. Thus the point quotient misses one direction exactly along $R$, giving $2\cdot2=4$ additional choices in Euler number per conic. The four-variable local equation is the single-mark equation of the graph argument. To smooth, use the rational perturbation in the generated pencil calculation. Here $Z$ is a point and $v$ has intrinsic degree one. The hull has dimension $n_0=1+3+V-1$, the singular locus has dimension $n_0-1$, and the generated family with high sections has dimension $5+V-2=n_0$. The same argument eliminates the higher reverse term, checking the sign at the intersection.
+
+Together these give the first-loss check in `quintic_seven` in [pencil.py](pencil.py),
+$$
+B_1=(3e+12)C-12\binom N2-3N-3T.
+$$
+At rank three the opposite degree eight has no new family at loss one and the two-orientation section argument above applies.
+
+### The second loss and the repeated line, flag P
+
+The ribbon at loss two and the point on the curve with repeated target at loss one have different CM hulls. In the latter case a general point of $L$ has multiplicity three in the hull. Let the quintic pencil be $B$. Near $L$ choose coordinates with $I_L=(h,y)$ and $I_B=(h,yq)$ after a change of the two generators. Such a choice exists since at least one of the two linear equations has nonzero differential on $X$. Then
+$$
+I_B I_L=(h^2,hy,y^2q).
+$$
+It has three minimal generators everywhere on $L$, even where $q=0$. Thus the quotient of the canonical module by the maximal ideal has dimension two there. Off $L$ the complete intersection has a single canonical generator.
+
+Integrate the mark first. Through $L$ and each point of $X\setminus L$ there is one plane. At a point of $L$ all planes through the line occur and the canonical quotient contributes a projective line. Their combined Euler number per $L$ is
+$$
+e-2+3\cdot2\cdot2=e+10 .
+$$
+The same sign as in the hull factor gives $-(e+10)N$ in $B_2$. In addition the ordinary point factor multiplies the change in $B_1$ by $p_1=e$. This second-loss row continues to use the intersection-weight hypothesis of P. In particular computing the canonical fibre alone does not determine its critical weight at a singular contact.
+
+### Revision of sixteen X5 values
+
+Against `d34a7a9` the signed curve factors change by $-3N$ at loss one and $-(e+10)N$ at loss two. For $V=m_r-7r+6$, multiply $(-1)^{V-1}(V-i)N$ by $-3$ at $i=1$ and by $-4e-10=790$ at $i=2$. Both the integral and rational coefficients change by this amount. The second row of each rank is conditional.
+
+| Rank | $d$ | $j$ | Previous $\overline\Omega$ | Change | Revised $\overline\Omega$ |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 7 | 7 | 44,350,457,875 | 163,875 | 44,350,621,750 |
+| 3 | 7 | 8 | 27,529,006,181,875 | −40,882,500 | 27,528,965,299,375 |
+| 4 | 7 | 10 | 109,709,027,375 | 405,375 | 109,709,432,750 |
+| 4 | 7 | 11 | 70,739,582,517,500 | −104,477,500 | 70,739,478,040,000 |
+| 5 | 7 | 13 | 221,752,289,375 | 819,375 | 221,753,108,750 |
+| 5 | 7 | 14 | 144,554,799,057,500 | −213,497,500 | 144,554,585,560,000 |
+| 6 | 7 | 16 | −392,151,417,000 | −1,449,000 | −392,152,866,000 |
+| 6 | 7 | 17 | −256,815,440,878,750 | 379,298,750 | −256,815,061,580,000 |
+| 7 | 7 | 20 | 632,577,583,375 | 2,337,375 | 632,579,920,750 |
+| 7 | 7 | 21 | 415,210,593,037,500 | −613,237,500 | 415,209,979,800,000 |
+| 8 | 7 | 23 | 954,701,961,625 | 3,527,625 | 954,705,489,250 |
+| 8 | 7 | 24 | 627,429,340,590,000 | −926,670,000 | 627,428,413,920,000 |
+| 9 | 7 | 27 | 1,370,195,724,875 | 5,062,875 | 1,370,200,787,750 |
+| 9 | 7 | 28 | 901,160,768,592,500 | −1,330,952,500 | 901,159,437,640,000 |
+| 10 | 7 | 30 | −1,890,730,046,250 | −6,986,250 | −1,890,737,032,500 |
+| 10 | 7 | 31 | −1,244,093,962,101,250 | 1,837,441,250 | −1,244,092,124,660,000 |

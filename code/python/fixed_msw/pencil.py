@@ -49,10 +49,14 @@ def second_quintic(e, N, C, U):
     cyclic = 3 * 4
     independent = 2 * 2 * 2 - 3 * 2
     ribbon = -cyclic - independent + 2 * 3
+    # The kernel I_B I_L over a repeated line has a full projective
+    # line of canonical marks everywhere on L, including the contacts.
+    pencil_marks = 3 * 2 + (e - 2)
+    repeated = -(pencil_marks + 3 * 2)
     return (
         (marked_ground + conic_marks + quadratic) * C
         + (marked_pair + pair_pencils) * U
-        + ribbon * N
+        + (ribbon + repeated) * N
     )
 
 
@@ -65,7 +69,8 @@ def correct(k, d, i, regular, C, T):
         # The ordered hyperplanes lie in P^2 x P^2 blown up at one point.
         pair = -(3 * 3 - 1 + 4) + 3
         marked = 2 * (s - 3)
-        b[1] += (marked + simple(s, 4, 2, 1)) * C + pair * U
+        repeated = -comb(s - 2, 2)
+        b[1] += (marked + simple(s, 4, 2, 1)) * C + pair * U + repeated * N
         if i == 2:
             b[2] += second_quintic(e, N, C, U)
     elif (k, d, i) == (5, 8, 2):
@@ -122,3 +127,32 @@ def pencil_checks(k, r, d, C, T):
         return (2 + 3) * T - 6 * lines(k) * C
     N = lines(k)
     return -(2 + 2) * C + 2 * N * (N - 1) + N + N
+
+
+def quintic_seven(r, values, C, T):
+    """Count the first charge-seven correction by isolated residual type."""
+    N = lines(5)
+    V = support(5, r, 7)
+    e = MODELS[5][2]
+    if r < 3 or P(5, 7) != 6 or max(P(5, x) + P(5, 7 - x) for x in range(1, 7)) >= 5:
+        raise ArithmeticError("Quintic short pencil bound")
+    # Conic marks and rational relation. The closure has the one extra
+    # dimension needed in the one-reverse-arrow calculation.
+    n0 = 1 + 3 + V - 1
+    if n0 != (2 * 5 - 4 - 1) + (V - 2):
+        raise ArithmeticError("Conic mark smoothing dimension")
+    conic = -3 * (-e - 2) + 2 * 2 + 2
+    different = -((3**2 - 1) + 4)
+    repeated = -3
+    result = conic * C + different * comb(N, 2) + repeated * N - 3 * T
+    if values[1] != result:
+        raise ArithmeticError("Degree seven residual comparison")
+    if len(values) > 2:
+        # Plane choices through L times the mark on L, twice, then
+        # one plane through L and each point off L.
+        if (e - 2) + 3 * 2 * 2 != e + 10 or V + 2 != 5 + V - 3:
+            raise ArithmeticError("Repeated line mark dimension")
+        if second_quintic(e, N, C, comb(N, 2)) != (
+            (4 * e + 15) * C + (-4 * e - 36) * comb(N, 2) - (e + 18) * N
+        ):
+            raise ArithmeticError("Second degree-seven residual comparison")

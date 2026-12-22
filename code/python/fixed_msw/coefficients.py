@@ -44,7 +44,7 @@ from low_rank import extra
 from marked_square import marked_square
 from middle_octic import adjacent, cubic
 from middle_octic import correction as octic_middle_second
-from pencil import correct, pencil_checks
+from pencil import correct, pencil_checks, quintic_seven
 from primitive import expand
 from projection import projection_test
 from quadric import conic as residual_conic
@@ -335,12 +335,14 @@ def extension(k, r, d, i):
             value = assemble(k, r, d, i, line_join(k, i))
             return (value, "degree-six graph boundary after dual evaluation", "B"), ""
         low = correct(k, d, i, planar(k, d, i), conics(), twisted_cubics())
+        quintic_seven(r, low, conics(), twisted_cubics())
         value = assemble(k, r, d, i, low)
         if i == 2:
             regular = planar(k, D, i)
             high = correct(k, D, i, regular, conics(), twisted_cubics())
             value += assemble(k, r, D, i, high) - assemble(k, r, D, i, regular)
-        return (value, "pencil quotients in both orientations", "P"), ""
+            return (value, "pencil quotients in both orientations", "P"), ""
+        return (value, "quintic pencil with distinct or repeated targets", "J"), ""
     if (k, r, d, i) == (2, 3, 3, 2):
         B = line_join(k, i)
         U = planar(k, d, i)
@@ -448,6 +450,10 @@ def extension(k, r, d, i):
             return None, "pencil residual evaluation"
         B = correct(k, d, i, planar(k, d, i), small_conics(k), twisted_cubics() if k == 5 else 0)
         method, cell = "pencil subcurve with a generated quotient", "P"
+        if (k, d) == (5, 7):
+            quintic_seven(r, B, conics(), twisted_cubics())
+            if i == 1:
+                method, cell = "quintic pencil with distinct or repeated targets", "J"
         if (k, d) in ((5, 8), (3, 5)):
             check = pencil_checks(k, r, d, small_conics(k), twisted_cubics() if k == 5 else 0)
             if B[2] - planar(k, d, 2)[2] != check:
