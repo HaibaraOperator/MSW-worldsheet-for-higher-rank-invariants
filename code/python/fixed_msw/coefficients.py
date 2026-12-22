@@ -39,6 +39,8 @@ from geometry import (
 )
 from low_rank import extra
 from marked_square import marked_square
+from middle_octic import adjacent
+from middle_octic import correction as octic_middle_second
 from pencil import correct
 from primitive import expand
 from projection import projection_test
@@ -286,6 +288,18 @@ def extension(k, r, d, i):
         return None, "outside the tested window"
     by_plane = use_plane(k, r, d)
     a, ell = divmod(k * r - d, k)
+    if (k, r, d, i) == (2, 4, 3, 2):
+        low = assemble(k, r, d, i, first_boundary(k, d, i))
+        D = k * r - d
+        high = fixed_low_row(k, D, i)
+        regular = planar(k, D, i)
+        extra = assemble(k, r, D, i, high) - assemble(k, r, D, i, regular)
+        value = adjacent(low, extra, lines(k))
+        return (value, "graph matrix and vertical evaluation", "V"), ""
+    if (k, r, d, i) == (2, 4, 4, 2):
+        low = assemble(k, r, d, i, first_boundary(k, d, i))
+        value = low + octic_middle_second()
+        return (value, "fixed middle square and proper extensions", "S4"), ""
     if k == 2 and (
         (r, d, i) == (3, 3, 1) or (i == 2 and (r, d) in ((3, 2), (4, 2), (5, 4), (6, 6)))
     ):

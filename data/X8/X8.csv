@@ -52,11 +52,13 @@ X8,4,3,5,3,2,41/16,-485/48,485/48,13,28,0,0,0,below first allowed level,Z,full c
 X8,4,3,5,3,3,57/16,-437/48,437/48,13,27,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,3,5,3,4,73/16,-389/48,389/48,13,26,4602624,0,4602624,maximum-genus flags,D,full coefficient in stated window
 X8,4,3,5,3,5,89/16,-341/48,341/48,13,25,-1724066240,0,-1724066240,complementary graph matrix,M,"conditional on complementary presentations, low-row and intersection weights"
+X8,4,3,5,3,6,105/16,-293/48,293/48,13,24,-216419364608,0,-216419364608,graph matrix and vertical evaluation,V,conditional on vertical and proper-section strata and their common weight
 X8,4,4,4,4,0,0,-38/3,38/3,12,29,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,4,4,4,1,1,-35/3,35/3,12,28,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,4,4,4,2,2,-32/3,32/3,12,27,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,4,4,4,3,3,-29/3,29/3,12,26,-624,0,-624,maximum-genus flags,D,full coefficient in stated window
 X8,4,4,4,4,4,4,-26/3,26/3,12,25,288600,0,288600,one point on a flag hull,D,full coefficient in stated window
+X8,4,4,4,4,5,5,-23/3,23/3,12,24,-64620720,-17/4,-258482897/4,fixed middle square and proper extensions,S4,"conditional on the equal-slope incidence, extensions and intersection weights"
 X8,5,0,0,0,0,0,-235/12,235/12,25,60,-60,0,-60,surface with points,D,full coefficient in stated window
 X8,5,0,0,0,1,1,-223/12,223/12,25,59,17464,0,17464,surface with points,D,full coefficient in stated window
 X8,5,0,0,0,2,2,-211/12,211/12,25,58,-2497944,0,-2497944,surface with points,D,full coefficient in stated window

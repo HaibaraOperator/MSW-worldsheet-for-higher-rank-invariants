@@ -708,3 +708,85 @@ The two proper vertical loci are each of dimension twelve in this presentation. 
 $$
 (-1)^{W-1}N\left(P-D_{\rm del}+H_{\rm exc}+2z+80\nu\right).
 $$
+
+## The equal-slope octic coefficient, flag S4
+
+[middle_octic.py](middle_octic.py) treats $r=d=4$, $i=2$, $j=5$. Here $\chi=24$ and the constant term per unit of surface degree is six. This **conditional** calculation uses the fixed-polynomial connected stack, the skew and ribbon classification at degree four, and common incidence signs on the modified and split charts. In particular it assumes that the linear-square and non-CM branches have the indicated weights where the dimensions of the spaces of equations jump.
+
+### The no-section case
+
+There is exactly one remaining profile when neither orientation has a section. It has zero slack and successive plane factors $(4,-4),(4,-20)$. The plane bundle splits as $\mathcal O(-1)^4\oplus\mathcal O(-5)^4$. Multiplication by the remaining ordinary coordinate preserves the first block. Multiplication by the double-cover coordinate from the first block to the second is constant in the shifted grading. It has full rank. Otherwise the first block together with its image would be an invariant subobject of strictly larger slope, using commutativity and the quadratic equation. Thus the sheaf is a pullback from the ordinary projection, presented by a linear square of size four
+$$
+\mathcal O(-2)^4\longrightarrow\mathcal O(-1)^4.
+$$
+At equal slope an invariant subobject has matching dimensions in the top and bottom blocks. The top ordinary-coordinate action gives the indicated subrepresentation. The square must have nonzero determinant.
+
+The unrestricted fixed-slope calculation gives $-6545/4$. The singular size-four deletion is computed as follows.
+
+* Generic matrix rank at most two is incompatible with a stable square. Differentiate the maximal minors of size one larger than the generic rank. The full arrow space sends the kernel at a general matrix into its image. This either violates semistability or gives equality for a proper subspace.
+* For generic rank three the adjugate factors over the polynomial ring into primitive left and right kernels times a scalar. Their total degree is at most three. Neither is constant. Thus at least one kernel is linear. A linear kernel spanning two source directions gives two columns with common one-dimensional image. If it spans three, the syzygies of the three independent forms put their images in at most three directions. Neither is stable.
+* For a spanning linear kernel choose coordinates making it $x$. The four rows are alternating forms on a four-space $V$. They are independent by stability. Their annihilator is a pencil in $\Lambda^2 V$. The stability test on one-dimensional source spaces excludes precisely pencils contained in $v\wedge V$. These are the lines on the Klein quadric. Tests on dimensions two and three follow from $\dim\Lambda^2(V/U)^*\le1$ for such $U$. Conversely a pencil outside the quadric has only finitely many decomposable points and gives generic rank three. The two choices of side are disjoint. If both kernels were spanning linear, the tensor would be alternating in all three indices after basis changes and have rank at most two on evaluation.
+* The Grassmannian has Euler number $\binom62=15$. A line on the quadric specifies a one-space in a three-space in $V$, with Euler number $4\cdot3=12$. Thus six stable singular squares are deleted with correction $+6$.
+* A singular size-three simple is the skew matrix in three independent variables. Its choices have Euler number four, as do the size-one simples. At each such pair the two extension spaces have dimension $3(4-2)=6$ by the arrow Euler form. With the quadratic normalization used in `fixed_quiver.py` the residue comes from $(2t^6-1)-t^6$ divided by $t-1$ at one. The subtraction is the product term in the connected logarithm. Deleting this type gives $+4\cdot4\cdot6=+96$. There are no smaller singular simples.
+
+### Sections at equality
+
+The other strictly semistable type has factors $A=\mathcal O_S(-1)$ and $J=I_{Z/P'}$, where $P'$ is cubic and $Z$ has length two. The primitive and square bounds in ranks one to three give the preceding list of factors. In particular removing fewer than two points on the cubic leaves too large a reduced constant. The other rank-three type with this polynomial is already a linear square. A nonsplit extension with $A$ as subobject and with the ordinary section is already in the low-incidence calculation.
+
+For these distinct fixed factors there are no Hom terms between them. The extension spaces in the two directions have the same dimension by duality and the vanishing Euler pairing. Mapping from the ideal sequence of $J$ gives six ordinary parameters $H^0(\mathcal O_S(2))$ and one additional parameter precisely for a full vertical pair in $S$. A projective direction with nonzero extra component gives one more in Euler number. The connected logarithm at fixed polynomial counts a single projective extension space under the indicated sign assumption. At dimension $h$ its mass after the split and product subtractions has numerator $(2t^h-1)-t^h$. Dividing by $t-1$ at one gives $h$. This avoids counting the two extension orders independently.
+
+Put $s=4$, $b=m_2-s=6$, $W=V_4-2=24$. Compared with `assemble` applied to the degree-four factors of flag B the further section terms, before their negative sign, are as follows.
+
+* The high generators of the $(1,2)$ intersection have complementary degrees three and two. Both are pulled back. A vertical pair misses one direction, with another if on the curve. The excess is $4(sb+(s-1)(b-1))=156$.
+* The extra extension has a vertical pair, a hyperplane over it and a cubic through it. This contributes $4(s-1)(m_3-1)=228$.
+* The inverse images of a skew pair have one extra section of the ideal in degree four. On the two components only the common coefficient of the weight-four variable is supplied. The ordinary sections separate them. Add three for the jump in the first orientation, then $3(W+1)=75$ for the full complementary orientation. The ribbon locus has zero Euler number under the earlier degree-four assumption.
+
+The identities $156+228-96=12W$ and $3+75-6=3W$ check the two deletions separately. The numerical result is
+$$
+\overline\Omega=-64{,}618{,}728-156-228-3-75-6545/4+96+6
+=-258{,}482{,}897/4 .
+$$
+The rank-two and rank-one subtractions add up to $-16/4-4/16=-17/4$ on the shifted lattice, giving $\Omega=-64{,}620{,}720$ at $q^{-23/3}$.
+
+## The adjacent octic sector in rank four, flag V
+
+For $d=3$, $D=5$ and $i=2$ there is one further profile. The calculation is **conditional** on the matrix presentation, common sign on its intersections, and the hypotheses of the two lower degree V calculations. It uses no reference coefficients. The output at $j=6$ is $-216{,}419{,}364{,}608$.
+
+### The graph matrix
+
+The no-section plane profile has zero slack and terms $(3,-3),(1,-2),(4,-20)$. Let $A=\mathcal O(-1)^3\oplus\mathcal O(-2)$ be the first two blocks together. The ordinary coordinate acts on $A$. The weight-four map from $A(-4)$ to $\mathcal O(-5)^4$ has full generic rank. Otherwise saturate its image together with $A$. For lower rank $h\le3$ the resulting plane slope is at least $-(5+5h+1)/(4+h)>-25/8$, contradicting semistability. The single extra unit allows the linear column of this map. The first three columns are constant and the cokernel is a line with twist $-5$. Both coordinate actions on it give a graph $L$.
+
+Equivalently the hull is an extension of $\mathcal O_L(-5)$ by the double-cover pullback of the ordinary module with plane bundle $A$. The ordinary module has its coordinate presentation with source $A(-1)$. Apply surface duality with twist one. The resulting quotient to $\mathcal O_L$ must use the constant generator, since otherwise the twisted dual has a section. After elementary row operations this replaces one target by $I_L$. Cancellation of the common degree leaves
+$$
+\mathcal O(-2)^3\longrightarrow\mathcal O(-1)^2\oplus I_L .
+$$
+Without this cancellation the extra linear entry gives $I_{L/S}$ of slope $-2$ in a module of slope $-11/4$. It is excluded. Write $M$ for the two linear rows and $Q$ for the three quadrics through the graph.
+
+No column combination can vanish in $M$, and no two-dimensional column subspace can map to a single row direction. The corresponding subobjects in the displayed presentation have slopes $-5/2,-8/3$, respectively. These are precisely the two strict tests for the linear rows. To see the converse in the plane model, let the ranks of a subobject in the upper and lower blocks be $g,h$. The weight-four map forces $h\ge g$. Its slope is at most $-(g+5h)/(g+h)$. If $h>g$ this is strictly less than $-25/8$. Equality of the ranks requires both plane pieces to have their maximal degrees to threaten stability, by integrality and $g\le3$. This would leave a constant subspace in $\mathcal O(-1)^3$ invariant under the ordinary coordinate. Such a subspace requires as many linear relations as its dimension. The two linear columns in the presentation of the ordinary module are the transpose of $M$. One relation supported on one direction or two on two directions violates a strict test, and there are no three independent linear columns.
+
+### Two counts of the linear rows
+
+A three-space in the tensor product of a two-space and a four-space is excluded if it meets the four-space over some output line in dimension two or three. The line is then unique. With Gaussian binomials the good locus has mass
+$$
+{8\brack3}_t-(1+t)\sum_{j=2,3}{4\brack j}_t{4\brack3-j}_t t^{(4-j)(3-j)} .
+$$
+Divide by $t(t^2-1)$ for the projective row group and take the first Taylor coefficient at one. This gives 58.
+
+For an independent calculation fix the projected graph at $x_2=x_3=0$ and use coordinate scalings on the row calculation. This is localization on linear and quadratic forms in the ordinary coordinates. It requires no torus symmetry of the double-cover equation. When the row weights agree, the three columns have distinct coordinate weights and distinct row directions, giving four triples. Otherwise the row weight difference allows one mixed column $(x_i,x_j)$. The pure columns must be $(x_a,0),(0,x_b)$ with $a\ne i$, $b\ne j$. After interchanging rows this gives $6\cdot3^2=54$ more. Repeated pure columns or a repeated mixed weight space of dimension two would fail one of the strict tests.
+
+For fixed linear rows the quadratic vector rank is $3\cdot7-4=17$ after row shifts. The Euler number after deleting zero determinants is the rank of the map from the quadratic row to the determinant. Multiply the three maximal minors by all seven quadratic monomials through the projected line and count distinct monomials. The ranks $13,14,15,16,17$ occur $1,6,20,2,29$ times. Their sum with multiplicity is 922 per graph. The ordinary row quotient has dimension $24-9-4+1=12$ and the projective quadratic fibre dimension is 16. We use the resulting positive sign on this locus.
+
+### The two section orientations
+
+Use the regular degree-three answer with the degree-five excess as in the earlier section on complementary contributions. The extra checks in this row concern ordinary forms of degree three, which do not separate a vertical pair on the octic.
+
+* In the low plane presentation $I_C=(H)+F I_L$ with $H$ containing $L$, impose a vertical pair over $p$. Before the one relation $(F,-H)$ the high generators miss a direction from each summand. The vertical multiple of the relation removes one deficiency unless both forms vanish over $p$. Thus the total missing rank is one plus the indicator of the projected pencil line. The complementary calculation already includes one over the hyperplane. The additional multiplicity is $2\cdot3(1+2)=18$, from the complement of the hyperplane and the pencil line.
+* In the proper extension the cubic support has one additional choice on vertical pairs over the hyperplane. This adds $2\cdot3=6$.
+* For simultaneous simple failures on the graph and its conjugate use the extension with middle term $I_L\oplus\mathcal O_S(-1)$ as before, now twisted by three. A low functional is zero on the sections of $I_L(3)$. If the two projected points differ, the coefficient on $\mathcal O_S(2)$ can vanish at a single affine lift. This leaves one extra choice. If the projected points agree and the lifts are distinct, that coefficient is fixed and nonzero. Coincident marks are excluded by the linear relation. This gives $2(2^2-2)=4$.
+* The disjoint graph and pencil on the low side miss a point evaluation along the conjugate graph, adding two. On the complementary side each degree-five graph flag at loss one has the same missed generator, giving $2(4\cdot5-4)=32$. On the skew residual the common weight-four coefficient adds two more. Here the support dimension is larger by one on each of the two skew choices.
+
+The section corrections thus total $18+6+4+2+32+2=64$ per graph. The arithmetic is
+$$
+-210{,}610{,}735{,}104-5{,}837{,}720{,}448+(922+64)\cdot29{,}504
+=-216{,}419{,}364{,}608 .
+$$

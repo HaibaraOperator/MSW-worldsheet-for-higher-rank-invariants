@@ -20,6 +20,7 @@ from primitive import expand
 # A lower-rank conditional input would also qualify the integer index.
 QUALIFIED = {
     "S2": "conditional on the marked square chart",
+    "S4": "conditional on the equal-slope incidence, extensions and intersection weights",
     "B": "conditional on the boundary stratification and its weights",
     "L2": "conditional on the low-rank local charts and their weights",
     "P": "conditional on pencil residual classification and intersection weights",
@@ -204,11 +205,12 @@ def main():
         )
         ok = sum(row["three_terms"] == "yes" for row in coverage)
         clean = sum(row["three_without_extra_assumptions"] == "yes" for row in coverage)
+        term = "term" if short == 1 else "terms"
         print(
-            f"{name}: {len(records)} polar rows ({zeros} zero, {len(records) - zeros} nonzero), "
+            f"{name} has {len(records)} polar rows ({zeros} zero, {len(records) - zeros} nonzero), "
             f"{missing} open, {ok}/{len(coverage)} series at three terms or more, "
             f"{clean} without extra assumptions. "
-            f"{short} further terms needed. Primitive file: {len(extra)} rows."
+            f"{short} further {term} needed. Primitive file has {len(extra)} rows."
         )
 
 
