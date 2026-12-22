@@ -160,6 +160,17 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
     p = inverse_points(e, len(rows))
     reduced = []
     for i, row in enumerate(rows):
+        if (k, r, d, i) == (2, 2, 1, 1):
+            N = abs(h[1][1]) // 2
+            require(Q(row["bar_Omega"]) == N * (6 * e + 22), "octic graph plane", row)
+            tally["octic graph plane"] += 1
+            break
+        if r == 2 and d == 0 and i == 3 and k in (2, 3):
+            excess = 20 if k == 3 else 30 * e
+            target = (-1) ** (V - 1) * ((V - i) * inverse_points(-e, i + 1)[i] + excess)
+            require(Q(row["bar_Omega"]) == target, "neutral net", row)
+            tally["neutral net"] += 1
+            break
         if (k, r, d, i) in ((5, 3, 7, 2), (3, 4, 4, 2)):
             break  # additional term in the opposite orientation
         if row["cell"] not in ("D", "F", "H", "Q", "J", "I", "B", "P", "R"):

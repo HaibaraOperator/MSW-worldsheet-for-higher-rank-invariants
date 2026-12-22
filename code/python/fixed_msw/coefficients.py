@@ -47,7 +47,7 @@ from graph_incidence import (
     neutral_three,
 )
 from line_ideals import curve_factor, separates
-from low_rank import extra
+from low_rank import extra, neutral_check, octic_graph_check
 from marked_square import marked_square
 from middle_octic import adjacent, cubic
 from middle_octic import correction as octic_middle_second
@@ -218,6 +218,14 @@ def low_two(k, d, i):
         k, d, i, small_conics(k) if k != 2 else 0, twisted_cubics() if k == 5 else 0, prim(k)[1][3]
     )
     if value is not None:
+        if d == 0 and i == 3 and k in (2, 3):
+            if value != neutral_check(k):
+                raise ArithmeticError("Neutral net comparison")
+            return value, "vertical three-point incidence and alternating nets", "J"
+        if (k, d, i) == (2, 1, 1):
+            if value != octic_graph_check():
+                raise ArithmeticError("First charged octic comparison")
+            return value, "octic graph quotient and its marked limit", "J"
         return value, "fixed quadric and matrix incidences", "L2"
     return None
 

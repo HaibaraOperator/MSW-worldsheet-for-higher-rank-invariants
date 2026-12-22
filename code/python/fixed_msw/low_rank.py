@@ -1,14 +1,16 @@
-"""Rank-two local incidence models, qualified L2 in the data.
+"""Rank-two local incidence models, flags L2 and J in the data.
 
 Euler counts at the prescribed polynomial. Restrict all matrix families to
 nonzero determinant. No enumeration in a second stability condition.
 See CALCULATION.md for the local hypotheses behind these rows.
 """
 
+from itertools import combinations
 from math import comb
 
 from fixed_quiver import quiver
 from geometry import MODELS, lines, m, points, sign
+from projection import profiles
 
 
 def two_targets(a):
@@ -153,3 +155,67 @@ def extra(k, d, i, conics, twisted, h13):
     if (k, d) == (2, 1):
         return 5 * B * N + point_families(k, d) * N
     return None
+
+
+def neutral_check(k):
+    """No-section lists and signed coordinate nets at the first neutral jump."""
+    if k not in (2, 3):
+        raise ValueError(k)
+    w = MODELS[k][3]
+    profile = tuple((2, -1 - 2 * w * j) for j in range(k))
+    for i in range(1, 4):
+        if profiles(k, 2, 0, i) != ([] if i < k else [(i - k, profile)]):
+            raise ArithmeticError("Neutral plane list")
+
+    # The Pluecker form pairs exactly complementary coordinate edges.
+    coords = tuple(combinations(range(4), 2))
+    valid = 0
+    lift = 0
+    for plane in combinations(coords, 3):
+        if len(set().union(*plane)) == 3:
+            continue
+        radical = sum(not any(set(row).isdisjoint(other) for other in plane) for row in plane)
+        if radical not in (1, 3):
+            raise ArithmeticError("Wedge rank")
+        valid += sign(9 + radical)
+        lift += int(coords[0] in plane)
+    if valid != 16 or lift != 8:
+        raise ArithmeticError("Coordinate net test")
+
+    e = MODELS[k][2]
+    support = m(k, 2) - 3
+    if k == 3:
+        excess = 4
+        marked = valid
+        dim = 9
+        base = 3 + 5
+    else:
+        excess = 4 * e + 2 * e
+        marked = 3 * e * lift
+        dim = 3 + 2 + 2 * (5 - 2)
+        base = 6 + support - 3
+    if dim != base + 1:
+        raise ArithmeticError("Neutral smoothing dimension")
+    return sign(m(k, 2) - 1) * (support * points(e, 3) + excess + marked)
+
+
+def octic_graph_check():
+    """First charged octic correction, from the positive hull orientation."""
+    from geometry import start
+
+    k = 2
+    if profiles(k, 2, 1, start(k, 2, 1)) or profiles(k, 2, 1, start(k, 2, 1) + 1) != [
+        (0, ((2, -1), (2, -8)))
+    ]:
+        raise ArithmeticError("Octic charged plane list")
+    # Quadrics through a projected line. Off the ramification divisor
+    # there are two independent normal derivatives, on it one.
+    width = m(k, 2) - 3
+    marked = (width - 1) * MODELS[k][2] + (2 - 4) * (width - 2) + 4 * (width - 1)
+    # Relative dimension of planes in the linear relation space.
+    space = 2 * m(k, 1) - 3
+    dim = 2 * (space - 2)
+    base = 1 + (width - 2 - 1)
+    if dim != base + 1:
+        raise ArithmeticError("First charged mark dimension")
+    return lines(k) * (marked + comb(space, 2) - 2)
