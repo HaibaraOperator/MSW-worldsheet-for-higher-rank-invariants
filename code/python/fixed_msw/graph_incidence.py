@@ -193,3 +193,42 @@ def double_fibre(r, d):
     # Missing one evaluation for the low row above each vertical pair
     # contained in H. Three choices of H in Euler number.
     return m(2, 1) * (m(2, 1) - 1) * sign(m(2, 1) + B - 2)
+
+
+def neutral_three(k, r, d, nets):
+    """Third loss for X5 degree 10, and X6 degrees 6,9."""
+    if (k, d) not in ((5, 10), (3, 6), (3, 9)) or d > k * r // 2:
+        raise ValueError((k, r, d))
+    target = P(k, d) - 3
+    if max((j - 1) * d - m(k, j - 1) + tail(k, d, j, d) for j in range(3, 7)) >= target:
+        raise ArithmeticError("No-quadric test")
+    if max(P(k, x) + x + P(k, d - x) for x in range(1, ceil(Q(d - k, 2)))) >= target:
+        raise ArithmeticError("Quadric split")
+    a = d // k
+    width = m(k, a) - m(k, a - 1)
+    if k == 5:
+        if profiles(k, 2, 0, 3) or width != 10 or r < 5:
+            raise ArithmeticError("Neutral quadric CM competitor")
+        return 0
+    if a == 3:
+        if profiles(k, 2, k, start(k, 2, k)) or d + Q(d * d, 4 * k) - start(k, 2, k) != target:
+            raise ArithmeticError("Minimum quadric square")
+        other = nets
+    else:
+        # Only equal degrees can reach the target in the three layers.
+        for p in range(3, 7):
+            for q in range((6 - p + 1) // 2, min(p, 6 - p) + 1):
+                t = 6 - p - q
+                g = sum(h * (h - 3) // 2 for h in (p, q, t)) + 2 * q + 4 * t - (p - 2)
+                if g >= target:
+                    raise ArithmeticError("Nonplanar residual profile")
+        other = 3
+    U = support(k, r, d)
+    hull = 3 + (width - 1) + U - 1
+    rank = 12 if a == 2 else 14
+    base = 3 + 2 + (3 if a == 2 else 7) - 1 + (U - 4)
+    if r < a + 4 or base != hull + 7 - rank or base + 1 != 4 * a + U - 4:
+        raise ArithmeticError("Sextic vertical triple dimension")
+    # A missed condition retains the sign of the marked ground
+    # family, including its three-dimensional hyperplane parameter.
+    return sign(m(k, 1) + width - 2) * 4 * 3 + sign(4 * a - 3) * other

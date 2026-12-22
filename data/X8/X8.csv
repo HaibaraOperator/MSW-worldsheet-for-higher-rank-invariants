@@ -120,6 +120,9 @@ X8,6,2,10,2,3,19/6,-155/6,155/6,34,85,0,0,0,below first allowed level,Z,full coe
 X8,6,2,10,2,4,25/6,-149/6,149/6,34,84,-504,0,-504,maximum-genus flags,D,full coefficient in stated window
 X8,6,2,10,2,5,31/6,-143/6,143/6,34,83,221112,0,221112,one point on a flag hull,D,full coefficient in stated window
 X8,6,2,10,2,6,37/6,-137/6,137/6,34,82,-46275224,0,-46275224,marked complete intersection,Q,full coefficient in stated window
+X8,6,2,10,2,7,43/6,-131/6,131/6,34,81,16560992376,0,16560992376,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,6,2,10,2,8,49/6,-125/6,125/6,34,80,-3643265753120,0,-3643265753120,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,6,2,10,2,9,55/6,-119/6,119/6,34,79,484081070410432,0,484081070410432,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,6,3,9,3,0,3/8,-229/8,229/8,33,85,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,3,9,3,1,11/8,-221/8,221/8,33,84,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,3,9,3,2,19/8,-213/8,213/8,33,83,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -187,6 +190,9 @@ X8,7,2,12,2,4,29/7,-3131/84,3131/84,47,129,0,0,0,below first allowed level,Z,ful
 X8,7,2,12,2,5,36/7,-3047/84,3047/84,47,128,-768,0,-768,maximum-genus flags,F,full coefficient in stated window
 X8,7,2,12,2,6,43/7,-2963/84,2963/84,47,127,338328,0,338328,marked complete intersection,Q,full coefficient in stated window
 X8,7,2,12,2,7,50/7,-2879/84,2879/84,47,126,-71105832,0,-71105832,marked complete intersection,Q,full coefficient in stated window
+X8,7,2,12,2,8,57/7,-2795/84,2795/84,47,125,25557087000,0,25557087000,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,7,2,12,2,9,64/7,-2711/84,2711/84,47,124,-5647061917336,0,-5647061917336,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,7,2,12,2,10,71/7,-2627/84,2627/84,47,123,753695843803584,0,753695843803584,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,7,3,11,3,0,23/28,-1705/42,1705/42,46,129,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,3,11,3,1,51/28,-1663/42,1663/42,46,128,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,3,11,3,2,79/28,-1621/42,1621/42,46,127,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -281,6 +287,9 @@ X8,8,2,14,2,5,41/8,-1253/24,1253/24,62,187,0,0,0,below first allowed level,Z,ful
 X8,8,2,14,2,6,49/8,-1229/24,1229/24,62,186,-1116,0,-1116,maximum-genus flags,F,full coefficient in stated window
 X8,8,2,14,2,7,57/8,-1205/24,1205/24,62,185,492840,0,492840,marked complete intersection,Q,full coefficient in stated window
 X8,8,2,14,2,8,65/8,-1181/24,1181/24,62,184,-103837088,0,-103837088,marked complete intersection,Q,full coefficient in stated window
+X8,8,2,14,2,9,73/8,-1157/24,1157/24,62,183,37415575368,0,37415575368,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,8,2,14,2,10,81/8,-1133/24,1133/24,62,182,-8288429588348,0,-8288429588348,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,8,2,14,2,11,89/8,-1109/24,1109/24,62,181,1109097136003648,0,1109097136003648,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,8,3,13,3,0,9/32,-5477/96,5477/96,61,188,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,3,13,3,1,41/32,-5381/96,5381/96,61,187,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,3,13,3,2,73/32,-5285/96,5285/96,61,186,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -408,6 +417,9 @@ X8,9,2,16,2,6,55/9,-2561/36,2561/36,79,261,0,0,0,below first allowed level,Z,ful
 X8,9,2,16,2,7,64/9,-2525/36,2525/36,79,260,-1560,0,-1560,maximum-genus flags,F,full coefficient in stated window
 X8,9,2,16,2,8,73/9,-2489/36,2489/36,79,259,689976,0,689976,marked complete intersection,Q,full coefficient in stated window
 X8,9,2,16,2,9,82/9,-2453/36,2453/36,79,258,-145597656,0,-145597656,marked complete intersection,Q,full coefficient in stated window
+X8,9,2,16,2,10,91/9,-2417/36,2417/36,79,257,52545370872,0,52545370872,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,9,2,16,2,11,100/9,-2381/36,2381/36,79,256,-11658450409984,0,-11658450409984,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,9,2,16,2,12,109/9,-2345/36,2345/36,79,255,1562540163983040,0,1562540163983040,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,9,3,15,3,0,3/4,-153/2,153/2,78,262,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,3,15,3,1,7/4,-151/2,151/2,78,261,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,3,15,3,2,11/4,-149/2,149/2,78,260,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -576,6 +588,9 @@ X8,10,2,18,2,7,71/10,-2837/30,2837/30,98,353,0,0,0,below first allowed level,Z,f
 X8,10,2,18,2,8,81/10,-2807/30,2807/30,98,352,-2112,0,-2112,maximum-genus flags,F,full coefficient in stated window
 X8,10,2,18,2,9,91/10,-2777/30,2777/30,98,351,935064,0,935064,marked complete intersection,Q,full coefficient in stated window
 X8,10,2,18,2,10,101/10,-2747/30,2747/30,98,350,-197516200,0,-197516200,marked complete intersection,Q,full coefficient in stated window
+X8,10,2,18,2,11,111/10,-2717/30,2717/30,98,349,71355386904,0,71355386904,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,10,2,18,2,12,121/10,-2687/30,2687/30,98,348,-15848206026072,0,-15848206026072,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,10,2,18,2,13,131/10,-2657/30,2657/30,98,347,2126280144714176,0,2126280144714176,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,10,3,17,3,0,9/40,-12173/120,12173/120,97,355,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,3,17,3,1,49/40,-12053/120,12053/120,97,354,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,3,17,3,2,89/40,-11933/120,11933/120,97,353,0,0,0,below first allowed level,Z,full coefficient in stated window

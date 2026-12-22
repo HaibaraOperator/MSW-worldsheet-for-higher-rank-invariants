@@ -39,13 +39,20 @@ from geometry import (
     start,
     support,
 )
-from graph_incidence import double_fibre, elliptic_pair, first_graph, larger_graph
+from graph_incidence import (
+    double_fibre,
+    elliptic_pair,
+    first_graph,
+    larger_graph,
+    neutral_three,
+)
 from line_ideals import curve_factor, separates
 from low_rank import extra
 from marked_square import marked_square
 from middle_octic import adjacent, cubic
 from middle_octic import correction as octic_middle_second
 from pencil import correct, pencil_checks, quintic_seven
+from pencil_marks import octic_low, three_marks, three_marks_check
 from primitive import expand
 from projection import projection_test
 from quadric import conic as residual_conic
@@ -234,6 +241,10 @@ def cutoff(k, r, d):
             return r - 3 if r >= 7 else 2
     if (k, d) in ((5, 2), (5, 3), (3, 2)):
         return {(5, 2): max(2, r - 1), (5, 3): max(4, r - 2), (3, 2): max(3, r - 3)}[k, d]
+    if d == k and r >= {5: 4, 3: 5, 2: 6}[k]:
+        return 5 if k == 2 else 3
+    if (k, d) in ((5, 10), (3, 6)) and r >= {5: 5, 3: 6}[k]:
+        return 3
     if d >= 3 * k and d % k == 0:
         return 5 if r == 10 and d == 5 * k else 4
     if d == 4 * k + 1:
@@ -505,6 +516,35 @@ def extension(k, r, d, i):
         B = short_curves(k, d)
         method = "rigid graph with points" if d == 1 else "small curve families"
         cell = "F" if d == 1 else "Q"
+    elif d == k and i >= 3:
+        if point_degree(k, i) > r - 1 or not all_twists(k, k * r - d, i):
+            return None, "pencil high evaluation"
+        if section_gap(k, d) <= 3 or i > 3 and k != 2:
+            return None, "additional pencil competitor"
+        if i == 5 and not point_five():
+            raise ArithmeticError("Pencil point sign")
+        neutral = prim(k)[0][3]
+        b3 = three_marks(k, neutral)
+        if b3 != three_marks_check(k, neutral):
+            raise ArithmeticError("Three marks in the pencil")
+        B = intersection(k, k) + [b3]
+        if k == 2:
+            marks = octic_low(i)
+            if marks[:4] != B:
+                raise ArithmeticError("Pencil primitive comparison")
+            B = marks
+        method, cell = "marked pencil with isolated residual curves", "Q"
+    elif i == 3 and (k, d) in ((5, 10), (3, 6), (3, 9)):
+        if r < ({(5, 10): 5, (3, 6): 6, (3, 9): 7}[k, d]) or not all_twists(k, k * r - d, i):
+            return None, "opposite row for a marked quadric or cubic"
+        B = planar(k, d, i)
+        B[3] += neutral_three(k, r, d, twisted_cubic_fixed())
+        if B[:3] != intersection(k, d):
+            raise ArithmeticError("Three-mark prefix")
+        if k == 5:
+            method, cell = "neutral quadric with three marks", "H"
+        else:
+            method, cell = "vertical triple and its projected curve limits", "J"
     elif d % k == 0 and i > 2:
         if section_gap(k, d) <= i:
             return None, "nonplanar complete-intersection competitor"

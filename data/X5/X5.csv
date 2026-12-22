@@ -139,6 +139,7 @@ X5,4,5,15,5,4,37/8,-409/24,409/24,35,56,0,0,0,below first allowed level,Z,full c
 X5,4,5,15,5,5,45/8,-385/24,385/24,35,55,550,0,550,maximum-genus flags,D,full coefficient in stated window
 X5,4,5,15,5,6,53/8,-361/24,361/24,35,54,-172800,0,-172800,marked complete intersection,Q,full coefficient in stated window
 X5,4,5,15,5,7,61/8,-337/24,337/24,35,53,26155500,0,26155500,marked complete intersection,Q,full coefficient in stated window
+X5,4,5,15,5,8,69/8,-313/24,313/24,35,52,-1669395000,0,-1669395000,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X5,4,6,14,6,0,9/10,-623/30,623/30,34,58,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,6,14,6,1,19/10,-593/30,593/30,34,57,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,6,14,6,2,29/10,-563/30,563/30,34,56,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -255,6 +256,7 @@ X5,5,5,20,5,7,7,-707/24,707/24,115/2,106,0,0,0,below first allowed level,Z,full 
 X5,5,5,20,5,8,8,-683/24,683/24,115/2,105,1050,0,1050,maximum-genus flags,D,full coefficient in stated window
 X5,5,5,20,5,9,9,-659/24,659/24,115/2,104,-332800,0,-332800,marked complete intersection,Q,full coefficient in stated window
 X5,5,5,20,5,10,10,-635/24,635/24,115/2,103,50830500,0,50830500,marked complete intersection,Q,full coefficient in stated window
+X5,5,5,20,5,11,11,-611/24,611/24,115/2,102,-3274582500,0,-3274582500,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X5,5,6,19,6,0,18/25,-21443/600,21443/600,113/2,110,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,6,19,6,1,43/25,-20843/600,20843/600,113/2,109,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,6,19,6,2,68/25,-20243/600,20243/600,113/2,108,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -330,6 +332,7 @@ X5,5,10,15,10,11,11,-611/24,611/24,105/2,91,0,0,0,below first allowed level,Z,fu
 X5,5,10,15,10,12,12,-587/24,587/24,105/2,90,4500,0,4500,maximum-genus flags,D,full coefficient in stated window
 X5,5,10,15,10,13,13,-563/24,563/24,105/2,89,-1530800,0,-1530800,marked complete intersection,Q,full coefficient in stated window
 X5,5,10,15,10,14,14,-539/24,539/24,105/2,88,253704000,0,253704000,marked complete intersection,Q,full coefficient in stated window
+X5,5,10,15,10,15,15,-515/24,515/24,105/2,87,-22183270875,0,-22183270875,neutral quadric with three marks,H,full coefficient in stated window
 X5,5,11,14,11,0,23/25,-21323/600,21323/600,103/2,99,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,11,14,11,1,48/25,-20723/600,20723/600,103/2,98,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,11,14,11,2,73/25,-20123/600,20123/600,103/2,97,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -435,6 +438,7 @@ X5,6,5,25,5,9,113/12,-577/12,577/12,85,181,0,0,0,below first allowed level,Z,ful
 X5,6,5,25,5,10,125/12,-565/12,565/12,85,180,-1800,0,-1800,maximum-genus flags,D,full coefficient in stated window
 X5,6,5,25,5,11,137/12,-553/12,553/12,85,179,572800,0,572800,marked complete intersection,Q,full coefficient in stated window
 X5,6,5,25,5,12,149/12,-541/12,541/12,85,178,-87843000,0,-87843000,marked complete intersection,Q,full coefficient in stated window
+X5,6,5,25,5,13,161/12,-529/12,529/12,85,177,5682363750,0,5682363750,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X5,6,6,24,6,0,3/5,-569/10,569/10,84,187,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,6,24,6,1,8/5,-559/10,559/10,84,186,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,6,24,6,2,13/5,-549/10,549/10,84,185,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -528,6 +532,7 @@ X5,6,10,20,10,15,47/3,-251/6,251/6,80,161,0,0,0,below first allowed level,Z,full
 X5,6,10,20,10,16,50/3,-245/6,245/6,80,160,8000,0,8000,maximum-genus flags,D,full coefficient in stated window
 X5,6,10,20,10,17,53/3,-239/6,239/6,80,159,-2734800,0,-2734800,marked complete intersection,Q,full coefficient in stated window
 X5,6,10,20,10,18,56/3,-233/6,233/6,80,158,455514000,0,455514000,marked complete intersection,Q,full coefficient in stated window
+X5,6,10,20,10,19,59/3,-227/6,227/6,80,157,-40031879625,0,-40031879625,neutral quadric with three marks,H,full coefficient in stated window
 X5,6,11,19,11,0,1/60,-3449/60,3449/60,79,174,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,11,19,11,1,61/60,-3389/60,3389/60,79,173,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,11,19,11,2,121/60,-3329/60,3329/60,79,172,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -724,6 +729,7 @@ X5,7,5,30,5,11,83/7,-12463/168,12463/168,235/2,286,0,0,0,below first allowed lev
 X5,7,5,30,5,12,90/7,-12295/168,12295/168,235/2,285,2850,0,2850,maximum-genus flags,F,full coefficient in stated window
 X5,7,5,30,5,13,97/7,-12127/168,12127/168,235/2,284,-908800,0,-908800,marked complete intersection,Q,full coefficient in stated window
 X5,7,5,30,5,14,104/7,-11959/168,11959/168,235/2,283,139660500,0,139660500,marked complete intersection,Q,full coefficient in stated window
+X5,7,5,30,5,15,111/7,-11791/168,11791/168,235/2,282,-9053257500,0,-9053257500,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X5,7,6,29,6,0,18/35,-71843/840,71843/840,233/2,294,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,6,29,6,1,53/35,-71003/840,71003/840,233/2,293,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,6,29,6,2,88/35,-70163/840,70163/840,233/2,292,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -836,6 +842,7 @@ X5,7,10,25,10,20,143/7,-11023/168,11023/168,225/2,261,0,0,0,below first allowed 
 X5,7,10,25,10,21,150/7,-10855/168,10855/168,225/2,260,13000,0,13000,maximum-genus flags,F,full coefficient in stated window
 X5,7,10,25,10,22,157/7,-10687/168,10687/168,225/2,259,-4454800,0,-4454800,marked complete intersection,Q,full coefficient in stated window
 X5,7,10,25,10,23,164/7,-10519/168,10519/168,225/2,258,743814000,0,743814000,marked complete intersection,Q,full coefficient in stated window
+X5,7,10,25,10,24,171/7,-10351/168,10351/168,225/2,257,-65529892125,0,-65529892125,neutral quadric with three marks,H,full coefficient in stated window
 X5,7,11,24,11,0,8/35,-72083/840,72083/840,223/2,278,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,11,24,11,1,43/35,-71243/840,71243/840,223/2,277,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,11,24,11,2,78/35,-70403/840,70403/840,223/2,276,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1136,6 +1143,7 @@ X5,8,5,35,5,14,229/16,-5233/48,5233/48,155,426,0,0,0,below first allowed level,Z
 X5,8,5,35,5,15,245/16,-5185/48,5185/48,155,425,4250,0,4250,maximum-genus flags,F,full coefficient in stated window
 X5,8,5,35,5,16,261/16,-5137/48,5137/48,155,424,-1356800,0,-1356800,marked complete intersection,Q,full coefficient in stated window
 X5,8,5,35,5,17,277/16,-5089/48,5089/48,155,423,208750500,0,208750500,marked complete intersection,Q,full coefficient in stated window
+X5,8,5,35,5,18,293/16,-5041/48,5041/48,155,422,-13547782500,0,-13547782500,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X5,8,6,34,6,0,9/20,-7373/60,7373/60,154,436,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,6,34,6,1,29/20,-7313/60,7313/60,154,435,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,6,34,6,2,49/20,-7253/60,7253/60,154,434,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1268,6 +1276,7 @@ X5,8,10,30,10,25,101/4,-1177/12,1177/12,150,396,0,0,0,below first allowed level,
 X5,8,10,30,10,26,105/4,-1165/12,1165/12,150,395,-19750,0,-19750,maximum-genus flags,F,full coefficient in stated window
 X5,8,10,30,10,27,109/4,-1153/12,1153/12,150,394,6776800,0,6776800,marked complete intersection,Q,full coefficient in stated window
 X5,8,10,30,10,28,113/4,-1141/12,1141/12,150,393,-1133019000,0,-1133019000,marked complete intersection,Q,full coefficient in stated window
+X5,8,10,30,10,29,117/4,-1129/12,1129/12,150,392,99952209000,0,99952209000,neutral quadric with three marks,H,full coefficient in stated window
 X5,8,11,29,11,0,41/80,-29477/240,29477/240,149,417,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,11,29,11,1,121/80,-29237/240,29237/240,149,416,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,11,29,11,2,201/80,-28997/240,28997/240,149,415,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1746,6 +1755,7 @@ X5,9,5,40,5,16,151/9,-11077/72,11077/72,395/2,606,0,0,0,below first allowed leve
 X5,9,5,40,5,17,160/9,-11005/72,11005/72,395/2,605,6050,0,6050,maximum-genus flags,F,full coefficient in stated window
 X5,9,5,40,5,18,169/9,-10933/72,10933/72,395/2,604,-1932800,0,-1932800,marked complete intersection,Q,full coefficient in stated window
 X5,9,5,40,5,19,178/9,-10861/72,10861/72,395/2,603,297580500,0,297580500,marked complete intersection,Q,full coefficient in stated window
+X5,9,5,40,5,20,187/9,-10789/72,10789/72,395/2,602,-19326457500,0,-19326457500,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X5,9,6,39,6,0,2/5,-6809/40,6809/40,393/2,618,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,6,39,6,1,7/5,-6769/40,6769/40,393/2,617,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,6,39,6,2,12/5,-6729/40,6729/40,393/2,616,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1898,6 +1908,7 @@ X5,9,10,35,10,30,271/9,-10117/72,10117/72,385/2,571,0,0,0,below first allowed le
 X5,9,10,35,10,31,280/9,-10045/72,10045/72,385/2,570,28500,0,28500,maximum-genus flags,F,full coefficient in stated window
 X5,9,10,35,10,32,289/9,-9973/72,9973/72,385/2,569,-9786800,0,-9786800,marked complete intersection,Q,full coefficient in stated window
 X5,9,10,35,10,33,298/9,-9901/72,9901/72,385/2,568,1637544000,0,1637544000,marked complete intersection,Q,full coefficient in stated window
+X5,9,10,35,10,34,307/9,-9829/72,9829/72,385/2,567,-144573730875,0,-144573730875,neutral quadric with three marks,H,full coefficient in stated window
 X5,9,11,34,11,0,38/45,-61121/360,61121/360,383/2,596,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,11,34,11,1,83/45,-60761/360,60761/360,383/2,595,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,11,34,11,2,128/45,-60401/360,60401/360,383/2,594,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2564,6 +2575,7 @@ X5,10,5,45,5,19,77/4,-2519/12,2519/12,245,831,0,0,0,below first allowed level,Z,
 X5,10,5,45,5,20,81/4,-2507/12,2507/12,245,830,-8300,0,-8300,maximum-genus flags,F,full coefficient in stated window
 X5,10,5,45,5,21,85/4,-2495/12,2495/12,245,829,2652800,0,2652800,marked complete intersection,Q,full coefficient in stated window
 X5,10,5,45,5,22,89/4,-2483/12,2483/12,245,828,-408618000,0,-408618000,marked complete intersection,Q,full coefficient in stated window
+X5,10,5,45,5,23,93/4,-2471/12,2471/12,245,827,26549801250,0,26549801250,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X5,10,6,44,6,0,9/25,-34321/150,34321/150,244,845,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,6,44,6,1,34/25,-34171/150,34171/150,244,844,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,6,44,6,2,59/25,-34021/150,34021/150,244,843,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2735,6 +2747,7 @@ X5,10,10,40,10,35,35,-1165/6,1165/6,240,791,0,0,0,below first allowed level,Z,fu
 X5,10,10,40,10,36,36,-1159/6,1159/6,240,790,39500,0,39500,maximum-genus flags,F,full coefficient in stated window
 X5,10,10,40,10,37,37,-1153/6,1153/6,240,789,-13570800,0,-13570800,marked complete intersection,Q,full coefficient in stated window
 X5,10,10,40,10,38,38,-1147/6,1147/6,240,788,2271804000,0,2271804000,marked complete intersection,Q,full coefficient in stated window
+X5,10,10,40,10,39,39,-1141/6,1141/6,240,787,-200669358375,0,-200669358375,neutral quadric with three marks,H,full coefficient in stated window
 X5,10,11,39,11,0,21/100,-68687/300,68687/300,239,821,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,11,39,11,1,121/100,-68387/300,68387/300,239,820,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,11,39,11,2,221/100,-68087/300,68087/300,239,819,0,0,0,below first allowed level,Z,full coefficient in stated window

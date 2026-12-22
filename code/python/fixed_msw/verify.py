@@ -184,6 +184,23 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
         elif (k, d) in ((5, 2), (5, 3), (3, 2)):
             require(b == ideal_curve_factor(k, d, i, h, e), "ideal factor", row, b)
             tally["local product"] += 1
+        elif d == k and i == 3:
+            s = (2 * k + c) // 12
+            p3 = inverse_points(-e, 4)[3]
+            expected = (s - 3) * (-1) ** (s - 1) * h[0][3] - comb(s - 2, 2) * p3 + 4 * int(k == 3)
+            require(expected == b, "pencil third term", row, b, expected)
+            tally["pencil"] += 1
+        elif k == 3 and d in (6, 9) and i == 3:
+            from pencil_marks import primitive_unit
+
+            unit = primitive_unit(k)
+            graphs = h[0][3] + unit
+            width = {6: 7, 9: 13}[d]
+            marked = (width - 3) * unit + 12
+            projected = {6: 3, 9: 46}[d]
+            expected = -marked + (width - 3) * graphs - projected
+            require(b == expected, "vertical triple", row, b, expected)
+            tally["triple"] += 1
         elif row["cell"] == "H":
             genus = Q(r * d, 2) + Q(d * d, 2 * k * r) - first
             dim = (2 * k + c) // 12 + genus - d
@@ -339,6 +356,17 @@ def main():
 
     checked = sum(edge_check(edge) for edge in DEPTH)
     print(checked, "fixed curve ideal signs checked.")
+    from branch_lines import graph_conics, strata
+    from pencil_marks import pencil_euler, primitive_unit
+
+    w = (2, 31, 537, 7133, 117913)
+    require(graph_conics() == graph_conics(w[:4]), "conic excess")
+    require(strata() == strata(w[:4]), "branch root profile")
+    for k in (5, 3, 2):
+        require(primitive_unit(k) == primitive_unit(k, w), "primitive marks", k)
+        for n in range(6 if k == 2 else 4):
+            require(pencil_euler(k, n) == pencil_euler(k, n, w), "pencil torus weights", k, n)
+    print("Pencil, branch and conic integrals reproduced at independent weights.")
     for name, (k, c) in PARAMETERS.items():
         check_model(args.data, name, k, c, args.grade)
     with TemporaryDirectory() as folder:

@@ -12,9 +12,9 @@ The polar tables include explicitly marked conditional predictions. Each coverag
 
 | Hypersurface (CSV) | κ | Ranks | Series | Computed | Zeros | Nonzero | Open | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,564 | 2,972 | 592 | 12,247 | [CSV](data/X5/X5_coverage.csv) |
-| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,444 | 1,084 | 360 | 4,705 | [CSV](data/X6/X6_coverage.csv) |
-| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 758 | 510 | 248 | 2,424 | [CSV](data/X8/X8_coverage.csv) |
+| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,577 | 2,972 | 605 | 12,234 | [CSV](data/X5/X5_coverage.csv) |
+| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,459 | 1,084 | 375 | 4,690 | [CSV](data/X6/X6_coverage.csv) |
+| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 773 | 510 | 263 | 2,409 | [CSV](data/X8/X8_coverage.csv) |
 | [X10 · decantic](data/X10/X10.csv) | 1 | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](data/X10/X10_coverage.csv) |
 
 The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise grade intervals, assumptions and revisions for all 640 series in the extension.
@@ -28,7 +28,7 @@ The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise g
 <details>
 <summary>Calculation flags and conditional entries</summary>
 
-For X5, X6 and X8, `D`, `S` and `L` retain the original direct, matrix-stack and local chart conventions. `F` extends the fixed-stability calculation. `I` counts [small curve ideals](code/python/fixed_msw/CALCULATION.md#small-curve-ideals-flag-i). `Q` and `H` use the regular marked incidence calculation. `J` tracks the first missed evaluation on a graph for [one](code/python/fixed_msw/CALCULATION.md#a-single-missed-evaluation-on-a-graph-flag-j), [two or three](code/python/fixed_msw/CALCULATION.md#a-divisor-of-two-or-three-points-on-the-graph-flag-j) points and the [elliptic and double-fibre pairs](code/python/fixed_msw/CALCULATION.md#two-further-pair-calculations-flag-j), along with [generated pencil quotients](code/python/fixed_msw/CALCULATION.md#generated-pencil-quotients-at-loss-two-flag-j), [quintic degree seven](code/python/fixed_msw/CALCULATION.md#the-first-loss-flag-j) and [degree twelve](code/python/fixed_msw/CALCULATION.md#degree-twelve-on-the-quintic-flag-j). `S2`, `S4`, `L2`, `B`, `P`, `R`, `M` and `V` are conditional. Their assumptions concern local signs, the classification of boundary families, or both. The `scope` field marks each such row.
+For X5, X6 and X8, `D`, `S` and `L` retain the original direct, matrix-stack and local chart conventions. `F` extends the fixed-stability calculation. `I` counts [small curve ideals](code/python/fixed_msw/CALCULATION.md#small-curve-ideals-flag-i). `Q` and `H` use marked incidences, including the [pencil integrals](code/python/fixed_msw/CALCULATION.md#three-marks-on-a-linear-pencil-flag-q) and [X8 branch calculation](code/python/fixed_msw/CALCULATION.md#degree-two-on-x8-through-loss-five-flag-q). `J` tracks the first missed evaluation on a graph for [one](code/python/fixed_msw/CALCULATION.md#a-single-missed-evaluation-on-a-graph-flag-j), [two or three](code/python/fixed_msw/CALCULATION.md#a-divisor-of-two-or-three-points-on-the-graph-flag-j) points and the [elliptic and double-fibre pairs](code/python/fixed_msw/CALCULATION.md#two-further-pair-calculations-flag-j), along with [generated pencil quotients](code/python/fixed_msw/CALCULATION.md#generated-pencil-quotients-at-loss-two-flag-j), [quintic degree seven](code/python/fixed_msw/CALCULATION.md#the-first-loss-flag-j) and [degree twelve](code/python/fixed_msw/CALCULATION.md#degree-twelve-on-the-quintic-flag-j). It also covers [X6 triple fibres](code/python/fixed_msw/CALCULATION.md#sextic-degrees-six-and-nine-flag-j). `S2`, `S4`, `L2`, `B`, `P`, `R`, `M` and `V` are conditional. Their assumptions concern local signs, the classification of boundary families, or both. The `scope` field marks each such row.
 
 For the first ten X10 ranks, `D` denotes direct geometry, `S` a rational matrix-stack calculation, `L` a local chart or branch argument, `A` additional incidence assumptions and `T` conditional neutral entries.
 

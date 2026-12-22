@@ -1443,3 +1443,130 @@ The diagonal weights $(u,u,u)$ are exactly the weights trivial on the volume-pre
 To state the arithmetic check, let $A_\lambda(t)$ count the one-chart finite boxes and divide it by the ordinary one-point series $M(t)=\prod_{j\ge1}(1-t^j)^{-j}$. A rational component removes two units of Euler number from the ordinary point locus. Thus the normalized contribution has the square of $A_\lambda/M$. In the finite windows of the table the quotient agrees with the product of $(1-t^a)^{-1}$ over the weights $a$ in the last column. The generator uses the box enumeration, while `ideal_curve_factor` in [verify.py](verify.py) uses the displayed finite product check and the exported rank-one terms.
 
 The sign from the support bundle supplies $(-1)^i$ after removing the common $(-1)^{V-1}$. Together with the tangent parities this leaves $(-1)^{P(d)+\sum m}$ on a configuration, where the sum is over rational components. Each contributes the monomial $t^{q_\lambda}$ times its normalized square. Take coefficient $t^{i-P(d)}$, summing over configurations. For degree two the possibilities are a conic, two distinct lines, the two orientations of a double line, and the sextic elliptic residual when applicable. For quintic degree three they are the elliptic residual, twisted cubic, line with conic, three distinct lines, a line with a double line, or one of the three staircases of size three. This recovers all shorter formulas in their overlap ranges.
+
+## Three marks on a linear pencil, flag Q
+
+Here $d=k$. These terms start in rank four on X5, five on X6, and six on X8. Write $s=m_1$ and $h=h_{1,0}[3]$. The fixed-support bounds through loss three force the ground complete intersection, its marks or one of the isolated primitive residuals in the neutral primitive calculation. The latter has $\chi(K)=s-3$, no sections of $K$, and $s-3$ sections of $K^\vee(1)$. For the skew difference on X5 these are linear forms through one line times the other line's section. For the graph curves on X6 and X8 the section is unique. In fact any extra independent section would yield a moving family of the same isolated curves. The projective fibres consequently have dimensions one or zero. The degree-one restriction is onto for these residual curves. For the quintic this follows also from $H^1(K^\vee(1))=0$ by duality and the two sections. Thus their supporting hyperplane lifts. The primitive tangent test above supplies their signs.
+
+For the complete intersection the canonical marking is a scheme $Z$ on the pencil curve. Write $j(Z)$ for the rank of linear evaluation on a length-three scheme in $X$. The fibre of hyperplanes has Euler number $s-j(Z)$, and the fibre of pencils has Euler number $\binom{s-j(Z)}2$. The relevant signs are $(-1)^{s-1}$ for the primitive unit and $+1$ for the pencil. The rank is two or three except for the full triple fibre of X6, where it is one. Consequently
+$$
+\binom{s-j(Z)}2=(s-3)(s-j(Z))-\binom{s-2}2+[j(Z)=1].
+$$
+The exceptional fibre locus has Euler number four. The non-unit primitive contributions enter the pencil with the factor $(-1)^{s-1}(s-3)$ as well. Adding them gives
+$$
+B_3=(-1)^{s-1}(s-3)h-\binom{s-2}2 p_3+4[k=3].
+$$
+
+For the sign on the marked incidence, the two hyperplane equations must be varied together. Work first in the smooth ambient linear subspace cut out by the two ordinary equations. At each length-three configuration the ambient defining section of $X$ surjects onto its algebra. This includes the vertical triple. For a fixed algebra type in the moving subspace, generic smoothness therefore gives transversality of the remaining equation. Equivalently, first impose $X$ and then vary the two equations. The subspace conditions are independent normal translations on the configuration in the smooth ambient chart. The resulting motions on the threefold are realized by volume-preserving jets as in the neutral primitive argument. The point test therefore applies. The two high coefficients are of degree $r-1$ and evaluate by the numerical check in the code.
+
+### Independent pencil integrals
+
+[pencil_marks.py](pencil_marks.py) computes the two marked Euler numbers separately. For a point of the Grassmannian the ambient space for a pencil is a plane on X5, or the total space of the weight-$w$ line bundle over a line on X6 and X8. For a single hyperplane raise the base dimension by one. Compactify the line bundle by the section at infinity. The monic hypersurface equation misses infinity. In the relative Hilbert scheme of $n$ points, the family on $X$ is cut out by the evaluation bundle $E$ of rank $n$. Denote the tangent bundle of the relative Hilbert space including the base by $T$. For the smooth zero locus use
+$$
+\int c_n(E)\,[c(T)/c(E)]_{\dim T-n}.
+$$
+Here the plane Hilbert schemes are smooth and for the threefold calculation only length three is needed. Its monomial charts have the three curvilinear generators, or the four generators $u^2,uv,v^2,w$. In the latter case the quadratic images lie in the span of $u,v$ by the linear syzygies. The image of $w$ is free, giving dimension nine, the dimension of the smoothable family. These are also the local forms of every punctual scheme of length three.
+
+At a coordinate plane ideal use function weights $u,v$. The tangent weights per standard box with arm $a$ and leg $l$ are $-(a+1)u+lv,au-(l+1)v$. They follow by grouping the generator images along the two edges of the staircase using the adjacent monomial syzygies. Add the Grassmannian weights, and use the standard monomial weights shifted by the equation weight for $E$. On X6 and X8 choose the extra coordinate of weight zero in the localization torus. At infinity the restriction has a trivial quotient given by the leading term, hence top Chern class zero. This explains why no charts at infinity are needed. The verifier repeats all integrals at a second generic set of weights.
+
+| Model | Unit with three marks | Pencil with three marks | Non-unit primitive index | $B_3$ |
+|---|---:|---:|---:|---:|
+| X5 | −2,445,625 | −1,189,250 | 8,262,750 | 15,336,250 |
+| X6 | −1,535,628 | −224,040 | 144,929,232 | −145,153,272 |
+| X8 | −4,291,912 | −187,576 | 128,648,224 | −128,835,800 |
+
+The first two columns are ordinary Euler numbers. Subtract the signed unit contribution from $h$ for the third column. On X5 this recovers the ordered count $N(N-1)$ of skew lines. On X6 it gives the projected elliptic cubics with a quadratic lift. On X8 we can also compute this number directly.
+
+## Degree two on X8 through loss five, flag Q
+
+### Graph conics on the double cover
+
+Shift the coordinate of weight four so the equation reads $z^2=F_8$. Use plane conics $D$, including singular conics, and write $E_j=H^0(D,\mathcal O_D(j))$ for the tautological bundles. They are the degree-$j$ plane forms modulo the multiples of the conic. The general octic restriction never vanishes identically since $E_8$ has rank 17 over a base of dimension eight. On $\mathbb P(E_4)$ let $s$ denote a representative of the tautological line. The square condition gives a section of
+$$
+\mathcal O(2)\otimes(E_8/\langle F_8\rangle).
+$$
+The rank and dimension are both 16. When $s^2\ne0$, variations in $F_8$ give transversality. A general equation avoids all lower dimensional types of conics there. Each solution gives two graphs.
+
+When $s^2=0$, the conic is a double line $\ell^2=0$ and $s=\ell b$ for a binary cubic $b$ up to scale. The smooth locus of these solutions, including all nonzero $b$, is a projective three-space bundle over plane-line flags, of dimension eight. Its eight normal variables are a binary quadratic $q$ in the perturbation $\ell^2-q$ and a binary quartic $v$ in the perturbation $\ell b+v$. Their images in $E_8$ are $qb^2$ and $2\ell bv$. These span an eight-space even when $b$ has multiple roots. Requiring $F_8$ in this space costs nine conditions, so the general $F_8$ gives injective normal derivative everywhere. Subtract the excess integral on this locus, using the quotient of the section bundle by the normal bundle. Both integrals are evaluated by the ordinary fixed-coordinate formula in [branch_lines.py](branch_lines.py). For the quotient by $\langle F_8\rangle$ the Chern calculation subtracts a trivial line before twisting.
+
+The total integral is $63{,}418{,}368$ and the excess is $-905{,}744$. Thus the count of conic graphs is $2(63{,}418{,}368+905{,}744)=128{,}648{,}224$. This agrees with the primitive calculation without using it as an input.
+
+### Lines meeting the branch surface
+
+For a line in the base write $\lambda$ for the partition of eight given by its contact orders. A general branch polynomial contains no line. Only partitions with at least four entries occur. For multiplicity counts $m_j$ take the product of $\mathbb P(\operatorname{Sym}^{m_j}U^*)$ over the Grassmannian of lines with tautological bundle $U$. A collection of binary forms $g_j$ specifies $\prod g_j^j$. The octic modulo this line in $\operatorname{Sym}^8 U^*$ is a section of rank eight, transverse by variation of the equation. Use the preceding Chern formula to find the Euler number. To isolate the exact partition, subtract coarser partitions in order of increasing number of entries. The multiplicity is the number of distributions of the factors among the distinct roots with those orders. The functions `incidence`, `splits` and `strata` do these steps. The strata sum to six and the $(2,2,2,2)$ stratum gives $14{,}752=N/2$.
+
+At a root of order $j$ the curve has local equation $y^2=x^j$. Write a colength-$n$ punctual ideal in triangular form with generators $x^a,x^b(y+h)$, where $a+b=n$ and $a\ge b$. Invariance under multiplication by $y$ is equivalent to $h^2=x^j\bmod x^{a-b}$. Modulo that power the Euler number of the choices is one when $a-b\le j$, and otherwise two for even $j$ or zero for odd $j$. This includes $a=b$. Away from the roots use smooth point series with total exponent $4-2\ell(\lambda)$ in the power of $(1-t)^{-1}$. The resulting Euler numbers of marked pencil curves through length five are
+$$
+(6,-888,43076,-187576,-358618,-501056).
+$$
+The relative plane Hilbert integral independently reproduces every entry. For lengths four and five smoothness can be seen directly. A line can move the coefficients of all the local deformations modulo $(y,x^{j-1})$ independently. This follows from transversality of the contact strata, whose normal spaces are exactly these coefficients. At a marked subscheme the ambient motions in $y,x$ supply the remaining derivative ideal. They extend to volume-preserving motions on $X$ by compensating the divergence in the unused normal coordinate. That coordinate can be translated independently by any function of $y,x$. Thus both low equations pass the local sign test. For the high coefficients one has $r-1\ge5$ and the order-five point calculation applies.
+
+### Other degree-two supports
+
+A degree-two curve projecting to an ordinary conic is its graph. A double cover of a line is the pencil just counted. Each split fibre over a line is included there, including the pair of conjugate graphs meeting in four points. Distinct projected lines of isolated graphs are skew, by imposing the two square restrictions on intersecting lines. The remaining possibilities through loss five are a disjoint pair of graphs and the minimal ribbon on one graph. The conic graph enters at loss three. The disjoint pairs enter at four with multiplicity $U'=\binom{N}2-N/2$. At loss five the ribbon has a projective line of choices and sign $(-1)^{1-5}=1$.
+
+The high equation evaluates on a conic graph and two marks. Its linear and quadratic generators leave, on the conjugate conic, the twist $r-4$, which separates length two. On two skew graphs the quadrics through the projected pair and the lifted graph equations give the one-mark test. For a minimal ribbon the two projected linear normals give quadratics in the conormal quotient and the remaining generator gives a quintic. They have no common zero. A nonzero quadratic together with a suitable quintic combination is coprime and their products fill degree $r+1$ for $r\ge6$. The ribbon tangent and the smooth graph argument therefore apply.
+
+For $c=3,4,5$, subtract $(c-2)$ times the graph conic count from the marked pencil number, add $\binom{c-1}3U'$ from four onward and $2N$ at five. The last two signed factors are $177{,}558{,}438$ and $1{,}354{,}467{,}296$.
+## Three marks on a quadric or cubic flag
+
+[graph_incidence.py](graph_incidence.py) treats three more low degrees. Put $d=ka$, $b=m_a-m_{a-1}$ and $V=m_r-rd+P(d)$. The opposite evaluation test is imposed separately. For the third loss the primitive unit, with its point modifications, and the isolated cost-three primitive modules listed above suffice.
+
+### Quintic degree ten, flag H
+
+The no-quadric bound is at most nine, and the unstable split on a quadric is at most eleven, below the required 12. A semistable ideal on a quadric after a twist by one is a rank-two neutral CM sheaf at cost three. Its list of section-free projections is empty. A proper image of the unit on a single hyperplane has slope $-1/2$, strictly above the required $-1$. A full section between CM modules of the same flux would have zero-dimensional cokernel, excluded by depth unless it is an isomorphism. This contradicts the cost. Thus the hyperplane reduction suffices.
+
+The quadrics separate every length-three algebra. For the primitive cost-three chart of a skew difference the twist by two has vanishing first cohomology. Indeed start with quadrics through one line, and the extra term on the other line has degree $-1$. Thus for ranks five through ten the regular reduction gives $B_3=-7h_{1,0}[3]=-40{,}719{,}875$.
+
+### Sextic degrees six and nine, flag J
+
+The ranks start at six and seven respectively. Here $a=2,3$ and $b=7,13$. The non-unit primitive at cost three becomes the elliptic ideal in degrees $3,4$ on its hyperplane. Its first cohomology vanishes by restriction from the projected plane cubic.
+
+For degree six filter by $1,z,z^2$ in the triple projection, where $z$ has weight two. Write $p,q,h$ for the degrees of the three layers in descending order. They sum to six. The first piece is pure. It is nonplanar for a nonplanar curve. For $p\ge3$ the ordinary genus bound for it improves by $p-2$ from the plane bound $P_0(p)=p(p-3)/2$. In fact with constant functions the general plane slice spans and successive Hilbert values are at least $\min(p,j+2)$ for $j\ge1$. With nonconstant functions the split bound improves by at least $p-1$. For the other layers use the plane bound, since torsion only lowers the estimate. The finite test is
+$$
+P_0(p)+P_0(q)+P_0(h)+2q+4h-(p-2)<6.
+$$
+The remaining profile $(2,2,2)$ forces the full inverse image by purity, as in the double-cover case. The image is a skew pair or a doubled line with trivial nilpotent line bundle.
+
+At degree nine the bound without a quadric is 14 and the unstable bound on it is 13, below the required 15. A semistable ideal twisted by two has the minimal rank-two middle charge. For clarity, the empty projection list forces a section of this charge. If it is proper, the image has the same slope $-1/2$ and the remaining rank-one factor is another hyperplane unit by equality of the two primitive bounds. An extension gives a triangular linear square. A full section gives the dual of the ground pencil ideal on the quadratic support, also presented by a linear square by the pencil relation. This is a classification of the CM modules, with no stack index used.
+
+If the square presents $F=I_{C/Q}(2)$, the embedding into $\mathcal O_Q(2)$ is a row of linear forms on the transposed presentation, modulo the two old rows. Indeed $\mathcal Hom_Q(F,\mathcal O_Q(2))$ is the transposed cokernel twisted by one. The ideal of $C$ is then given by the three minors of a three-by-two linear matrix. The minors have no common factor, by codimension. They give the full inverse image of the degree-three curve of genus zero in the earlier cubic calculation. Its smooth family has dimension twelve and Euler number 46. There is no additional tangent to the inverse image. An extra map from the quadratic generators to the degree-minus-two layer would give constants annihilated by the two linear relations. Such a constant vector would make the maximal minors dependent. The last layer has no sections in the required degree.
+
+For both degrees the complete intersection in the hyperplane has ideal $(H,f)$ with $\deg f=a$. The high equation has coefficients of degrees $r-1,r-a$, both at least four. The inverse-image families have high evaluations in ordinary degrees $r,r-2,r-4$, all sufficient even for the doubled line.
+
+### The projected doubled line in degree six
+
+For a skew pair the two normal bundles have no extra sections in the lower layers. For a doubled line work in ordinary coordinates $x,y,u,v$ with $x,y$ along the line. In a neighborhood of its ribbon parameter put
+$$
+u=x\eta,\qquad v=y\eta,\qquad \eta^2=\tau .
+$$
+The locus $\tau=0$ is the seven-dimensional family of such ribbons. Moving the line, the normal isomorphism up to scale, and $\tau$ gives eight independent tangents, the dimension of the ordinary smooth chart. The three quadratic generators $u^2-\tau x^2,uv-\tau xy,v^2-\tau y^2$ and $xv-yu$ describe the transverse calculation. For a map to the layer with twist $-2$ denote the values by $a_1,a_2,a_3,D$ in the algebra of $\eta$. The relations give
+$$
+x a_2-y a_1=x\eta D,\qquad x a_3-y a_2=y\eta D.
+$$
+Comparing coefficients forces all the $a_i$ and $\eta D$ to vanish. The value $D=\eta$ gives a genuine map at zero. For instance locally the determinant generator and the transverse square form a regular sequence, and the two displayed relations give compatibility on the two line charts. It cannot lift to first order in $\tau$, as $\eta D=0$ would then imply $\tau=0$. This also describes the full transverse tangent by flat pullback and adjunction. The degree-minus-four layer contributes none.
+
+The ordinary smooth component of dimension eight therefore has exactly one additional tangent along its ribbon divisor. In a minimal critical chart with normal $t$ the potential is $t^2$ times a function vanishing on that divisor. The first-order obstruction just computed means the function has a simple derivative in $\tau$. Indeed extending the transverse vector along the base to first order amounts to killing the linear variation of the Hessian. Thus the model is $t^2\tau$ in suitable coordinates. Its Milnor Euler number is zero. The weight is constant on the ribbon parameter, with zero integral since the normal isomorphisms form $\mathrm{PGL}_2$. Consequently the open skew contribution gives the entire ordinary Euler factor three.
+
+### A missed triple and the smoothing
+
+Linear and quadratic monomials in the ordinary coordinates and the single entry $z$ already separate a length-three scheme unless it is a whole vertical fibre. If the ordinary image has length two and $z$ belongs to that same algebra, the entire scheme has length at most two. If the image has length one, the fibre equation gives exactly the triple. The low equation has one missed condition there. Its locus consists of a base point in $\mathbb P^3$ and a hyperplane through it, with Euler number $4\cdot3=12$.
+
+Use $z$ as cyclic coordinate. At the triple fibre each ordinary coordinate is represented by its constant, linear and quadratic coefficients in $z$. The monic relation deforms with them by the implicit function theorem. Impose $H$ to eliminate one ordinary coordinate. Write
+$$
+x=x_0+x_1z+x_2z^2,\qquad y=y_0+y_1z+y_2z^2,\qquad
+f=f_a(x,y)+z f_{a-2}(x,y).
+$$
+After eliminating the constant and linear equations the quadratic coefficient is the remaining relation. For $a=3$ its quadratic part pairs $(x_2,y_2)$ with the derivatives of the ordinary cubic and $(x_1,y_1)$ with the derivatives of the ordinary linear entry, up to invertible additions from reducing $z^3$. The singular locus has $f_{a-2}=0$ and an ordinary cubic singular at the projected point. The three ambient unit values pair with the three high evaluations as before. The resulting transverse rank is 14.
+
+For $a=2$ eliminate the constant of $f_2$ and the coefficient $f_0$. The two quadratic coefficients $x_2,y_2$ pair with the ordinary derivatives, and the remaining term on $(x_1,y_1)$ is the conic quadratic form. The three high pairs give transverse rank twelve at an ordinary node. At a double line one square is lost, with coefficient a simple local equation $\sigma$ of the discriminant of nonzero binary quadratics. In these coordinates the residual relation at zero reverse variable has form $Q_{11}+\sigma w^2$. To see the exact splitting, every term involving $x_2,y_2$ beyond the derivative pairing can be absorbed into the two derivative coordinates, and terms containing the unit values can be absorbed into the high evaluations.
+
+The singular dimensions at $a=2,3$ are respectively
+$$
+m=3+2+2+V-4,\qquad m=3+2+6+V-4.
+$$
+The extra CM families have dimensions $4a+V-4=m+1$. Use the same degenerations of skew lines and cubic minors as in the octic double-fibre argument. Flat pullback now inserts a length-three fibre. The high coefficient of $H$ vanishes there, the support lifts, and the relative dual gives the prescribed mark at a general singular member. The closure contains the entire singular family. The one-reverse-coordinate proof therefore gives the regular sign at the nodes.
+
+At a double line split off eleven squares to obtain the potential $t(Q_{11}+g(t,\sigma,w,\mathbf y))$ with $g(0,\cdot)=\sigma w^2$. For $t\ne0$ the extra CM component is a hypersurface in the remaining $m+2$ variables. Its reduced equation divides $g$ twice by the critical equations and zero critical value. On $t=0$ this forces a simple factor $w$ and a remaining factor transverse to it with restriction $\sigma$. Hence the local form is $t(Q_{11}+\sigma w^2)$. The circle with weights $-2,1$ on $\sigma,w$ followed by the quadratic-variable circle gives Milnor Euler number zero. This checks the sign at the last intersection, including a triple with ramification.
+
+The 12 extra choices have sign $(-1)^{s+b-2}=-1$ from the whole marked ground chart. The nonplanar signs are $(-1)^{4a-3}=-1$. Thus $B_3$ equals $4h_{1,0}[3]-12-3$ in degree six and $10h_{1,0}[3]-12-46$ in degree nine. The verifier separately integrates the unit sector, the primitive graph and the projected limits.

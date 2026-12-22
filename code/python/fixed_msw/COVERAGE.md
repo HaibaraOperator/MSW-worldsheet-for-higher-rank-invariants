@@ -17,7 +17,7 @@ The first count in each rank table includes conditional predictions. The second 
 
 [Polar data](../../../data/X5/X5.csv) · [Exact grades and first obstruction](../../../data/X5/X5_coverage.csv) · [Primitive series through grade 1,000](../../../data/X5/X5_primitive_j1000.csv)
 
-Of the 3,564 polar rows, 2,972 are below the support threshold, 556 use the direct calculation without extra local assumptions and 36 are conditional. The number of open polar grades is 12,247.
+Of the 3,577 polar rows, 2,972 are below the support threshold, 569 use the direct calculation without extra local assumptions and 36 are conditional. The number of open polar grades is 12,234.
 
 | Rank | ≥3 with predictions | ≥3 without predictions | One term at degrees | Two terms at degrees | Need predictions for three at degrees |
 |---:|---:|---:|---|---|---|
@@ -34,13 +34,13 @@ Of the 3,564 polar rows, 2,972 are below the support threshold, 556 use the dire
 
 | Calculation flag | `B` | `D` | `F` | `H` | `I` | `J` | `L` | `L2` | `M` | `P` | `Q` | `R` | `S` | `S2` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 8 | 76 | 186 | 110 | 38 | 40 | 1 | 4 | 9 | 8 | 103 | 6 | 2 | 1 | 2972 |
+| Polar rows | 8 | 76 | 186 | 116 | 38 | 40 | 1 | 4 | 9 | 8 | 110 | 6 | 2 | 1 | 2972 |
 
 ## X6
 
 [Polar data](../../../data/X6/X6.csv) · [Exact grades and first obstruction](../../../data/X6/X6_coverage.csv) · [Primitive series through grade 1,000](../../../data/X6/X6_primitive_j1000.csv)
 
-Of the 1,444 polar rows, 1,084 are below the support threshold, 334 use the direct calculation without extra local assumptions and 26 are conditional. The number of open polar grades is 4,705.
+Of the 1,459 polar rows, 1,084 are below the support threshold, 349 use the direct calculation without extra local assumptions and 26 are conditional. The number of open polar grades is 4,690.
 
 | Rank | ≥3 with predictions | ≥3 without predictions | One term at degrees | Two terms at degrees | Need predictions for three at degrees |
 |---:|---:|---:|---|---|---|
@@ -57,13 +57,13 @@ Of the 1,444 polar rows, 1,084 are below the support threshold, 334 use the dire
 
 | Calculation flag | `B` | `D` | `F` | `H` | `I` | `J` | `L` | `L2` | `M` | `Q` | `R` | `S` | `S2` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 7 | 54 | 136 | 36 | 10 | 29 | 1 | 3 | 10 | 66 | 5 | 2 | 1 | 1084 |
+| Polar rows | 7 | 54 | 136 | 36 | 10 | 38 | 1 | 3 | 10 | 72 | 5 | 2 | 1 | 1084 |
 
 ## X8
 
 [Polar data](../../../data/X8/X8.csv) · [Exact grades and first obstruction](../../../data/X8/X8_coverage.csv) · [Primitive series through grade 1,000](../../../data/X8/X8_primitive_j1000.csv)
 
-Of the 758 polar rows, 510 are below the support threshold, 218 use the direct calculation without extra local assumptions and 30 are conditional. The number of open polar grades is 2,424.
+Of the 773 polar rows, 510 are below the support threshold, 233 use the direct calculation without extra local assumptions and 30 are conditional. The number of open polar grades is 2,409.
 
 | Rank | ≥3 with predictions | ≥3 without predictions | One term at degrees | Two terms at degrees | Need predictions for three at degrees |
 |---:|---:|---:|---|---|---|
@@ -80,7 +80,7 @@ Of the 758 polar rows, 510 are below the support threshold, 218 use the direct c
 
 | Calculation flag | `B` | `D` | `F` | `H` | `J` | `L` | `L2` | `M` | `Q` | `R` | `S` | `S2` | `S4` | `V` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 5 | 48 | 101 | 14 | 24 | 2 | 3 | 8 | 27 | 4 | 2 | 1 | 1 | 8 | 510 |
+| Polar rows | 5 | 48 | 101 | 14 | 24 | 2 | 3 | 8 | 42 | 4 | 2 | 1 | 1 | 8 | 510 |
 
 ## How to audit a sector
 
