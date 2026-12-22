@@ -52,7 +52,9 @@ Every sector has a nonzero term. Of 300 sectors, **179 reach three nonzero coeff
 | X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 54/90 | 84/90 | 6 |
 | X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 29/65 | 60/65 | 5 |
 
-Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows include the rank-one polar entries already in the main tables. In coverage, `three_terms=short` identifies a series below the target even with predictions. `qualified_grades` lists the absolute grades with extra hypotheses. `three_without_extra_assumptions` excludes them. Computed zeros never count toward three.
+Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows include the rank-one polar entries already in the main tables. The [independent worldsheet trace check](code/python/fixed_msw/free_field.py) reproduces all 7,007 entries directly from the chosen lattice actions and oscillators.
+
+In coverage, `three_terms=short` identifies a series below the target even with predictions. `qualified_grades` lists the absolute grades with extra hypotheses. `three_without_extra_assumptions` excludes them. Computed zeros never count toward three.
 
 The [calculation notes](code/python/fixed_msw/CALCULATION.md) give the geometric inputs, rank-one modular basis and boundary assumptions. The [Python generator](code/python/fixed_msw/build.py) reads no reference tables. The [verifier](code/python/fixed_msw/verify.py) checks the lattice and multicover sums and rebuilds the files in a temporary directory. Run from the repository root with Python 3.10 or newer.
 

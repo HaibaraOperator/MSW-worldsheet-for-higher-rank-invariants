@@ -66,6 +66,22 @@ $$
 
 The line multiplicities $N$ are 2,875, 7,884 and 29,504. [geometry.py](geometry.py) integrates the top Chern class of $\mathrm{Sym}^5 U^\vee$ on the quintic Grassmannian. For a weighted graph, with Chern roots of $\mathrm{Sym}^{kw}U^\vee$ denoted by $x$ and of $\mathrm{Sym}^wU^\vee$ by $y$, take the degree-four part of $k^{kw+1}\prod(1+x/k)/\prod(1+y)$ on $\mathrm{Gr}(2,4)$. The quintic conic count 609,250 is the top Chern number of the quotient of quintics on the plane by conic multiples of cubics over $\mathbb P(\mathrm{Sym}^2 U^\vee)$. The implementation evaluates it by localization with distinct weights.
 
+### Independent rank-one trace check
+
+[free_field.py](free_field.py) expands the fixed actions and insertions of *MSW Worldsheet Construction* directly. It uses neither the theta-basis solver nor its polar normalization. The choices of actions themselves are inputs. Agreement checks their expansions and normalization, and does not establish the uniqueness of the worldsheet construction. The CSV files are read only after the characters have been computed.
+
+The optional check uses `python-flint` for exact integer polynomial multiplication. It was run with version 0.9.0. From the repository root in an environment with that package, run
+
+```sh
+python code/python/fixed_msw/free_field.py
+```
+
+`--model X6 --grade 36` selects a smaller test. The complete calculation matched **7,007 of 7,007 entries** at $0\le j\le1000$, including every zero.
+
+* X5 combines the nine signed Wilson traces before the oscillator product. For an active block put $u=2m+\sigma$ with a common spin $\sigma$. Average the two insertions $(\pm1)^{\sum m_i}$ to enforce the even lattice. The temporal trace uses $u^2/8$ and the fifth-root phase from $u\cdot w/10$. The spatial energy in units of $q^{1/5}$ is $(5u+2w)^2/40$. The four nontrivial phase multiplicities agree and the code checks this before reducing to integers.
+* X6 and X8 use the glued three-block lattice and keep phases in $\mathbb Z[z]/(z^8-z^4+1)$. The difference of the first $k-1$ selected coordinates from the reference fixes the weight. The norm per coordinate in units of $1/288$ is $(6u+ax)^2$, with doubled shift $x$ and phase $z^{bux}$. For each oscillator sector the code retains only integral grades after the shift, pairs the conjugate weights where necessary, verifies reality and divides exactly by the projector normalization. The final Euler product has exponent $k-48$. The charged numerator starts one grade later.
+* In both calculations the Euler product is expanded by the pentagonal number theorem. Negative powers use formal Newton inversion. No modular differentiation or coefficient interpolation enters this check.
+
 ## Finite support tests
 
 [bounds.py](bounds.py) checks the genus bound $p_a(C)-1\le P(n)$ up to degrees 36, 24 and 18 respectively, including auxiliary curves. The following are sufficient tests. A rejected sector may still be computable with stronger information.
