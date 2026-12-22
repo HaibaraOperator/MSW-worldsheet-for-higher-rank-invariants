@@ -7,4 +7,4 @@ warningAsError = true
 
 [[lean_lib]]
 name = "MSW"
-roots = ["MSW", "Charged", "Neutral", "Genus", "Decantic", "Projection", "Effects", "Worldsheet", "Incidence", "Reconstruction", "MainResults", "Local"]
+roots = ["MSW", "Charged", "Neutral", "Genus", "Decantic", "Projection", "Effects", "Worldsheet", "Incidence", "Reconstruction", "MainResults", "Local", "Separation", "Evaluation", "Cokernel", "Hull", "Descent", "DualSections", "QuotientFlag", "PointQuotient", "ChargeInput", "Stability", "NeutralGeometry", "ChargedGeometry", "NeutralBranch", "LocalFrames"]

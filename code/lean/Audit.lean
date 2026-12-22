@@ -325,3 +325,250 @@ import MSW
 #print axioms MSW.Local.invertChart
 #print axioms MSW.Local.swapChart
 #print axioms MSW.Local.freeCoefficient
+
+-- Separation
+#print axioms MSW.Separation.recover
+#print axioms MSW.Separation.pivotExists
+#print axioms MSW.Separation.dimension
+#print axioms MSW.Separation.multiplication
+#print axioms MSW.Separation.pencilBound
+#print axioms MSW.Separation.residualExact
+#print axioms MSW.Separation.throughPoint
+#print axioms MSW.Separation.ambientBound
+#print axioms MSW.Separation.cutDrops
+#print axioms MSW.Separation.colonDrops
+#print axioms MSW.Separation.glue
+#print axioms MSW.Separation.separation
+#print axioms MSW.Separation.evaluation
+
+-- Evaluation
+#print axioms MSW.Evaluation.head_vec
+#print axioms MSW.Evaluation.vec_succ
+#print axioms MSW.Evaluation.tail_vec
+#print axioms MSW.Evaluation.ext
+#print axioms MSW.Evaluation.rowZero
+#print axioms MSW.Evaluation.put
+#print axioms MSW.Evaluation.rowSplit
+#print axioms MSW.Evaluation.unitPivot
+#print axioms MSW.Evaluation.unitCoordinate
+#print axioms MSW.Evaluation.invPerm
+#print axioms MSW.Evaluation.permHead
+#print axioms MSW.Evaluation.freeKernel
+#print axioms MSW.Evaluation.transition
+#print axioms MSW.Evaluation.combine
+#print axioms MSW.Evaluation.lift
+#print axioms MSW.Evaluation.normalNonzero
+#print axioms MSW.Evaluation.normalize
+#print axioms MSW.Evaluation.normalUnique
+#print axioms MSW.Evaluation.representative
+#print axioms MSW.Evaluation.representativeUnique
+#print axioms MSW.Evaluation.normalCells
+#print axioms MSW.Evaluation.projectiveEuler
+#print axioms MSW.Evaluation.fibreEuler
+#print axioms MSW.Evaluation.patch
+#print axioms MSW.Evaluation.patchCover
+#print axioms MSW.Evaluation.evaluationEuler
+#print axioms MSW.Evaluation.liftUnit
+#print axioms MSW.Evaluation.projectiveLift
+#print axioms MSW.Evaluation.sameImage
+#print axioms MSW.Evaluation.sameCokernel
+
+-- Cokernel
+#print axioms MSW.Cokernel.generatorLift
+#print axioms MSW.Cokernel.noHom
+#print axioms MSW.Cokernel.cancel
+#print axioms MSW.Cokernel.lift
+#print axioms MSW.Cokernel.uniqueLift
+#print axioms MSW.Cokernel.inverseMiddle
+#print axioms MSW.Cokernel.inverseKernel
+#print axioms MSW.Cokernel.recoverKernel
+#print axioms MSW.Cokernel.liftIso
+#print axioms MSW.Cokernel.cohomology
+#print axioms MSW.Cokernel.higherCohomology
+#print axioms MSW.Cokernel.pairingVanishes
+#print axioms MSW.Cokernel.acyclic
+#print axioms MSW.Cokernel.opposite
+#print axioms MSW.Cokernel.supportLine
+#print axioms MSW.Cokernel.sameSupport
+
+-- Hull
+#print axioms MSW.Hull.homExt
+#print axioms MSW.Hull.actComm
+#print axioms MSW.Hull.monoTower
+#print axioms MSW.Hull.commuteLift
+#print axioms MSW.Hull.determined
+#print axioms MSW.Hull.stepExtension
+#print axioms MSW.Hull.extendMap
+#print axioms MSW.Hull.noPointExtension
+#print axioms MSW.Hull.dualRegular
+#print axioms MSW.Hull.dualDepth
+#print axioms MSW.Hull.cmComparison
+#print axioms MSW.Hull.restrictionIso
+#print axioms MSW.Hull.inverse
+#print axioms MSW.Hull.transposeIso
+#print axioms MSW.Hull.doubleTransposeIso
+#print axioms MSW.Hull.clearDenominator
+#print axioms MSW.Hull.evalMultiple
+#print axioms MSW.Hull.dualIdealReflexive
+#print axioms MSW.Hull.unitReflexive
+#print axioms MSW.Hull.compIso
+#print axioms MSW.Hull.hullRecovery
+#print axioms MSW.Hull.chargedRecovery
+#print axioms MSW.Hull.neutralRecovery
+#print axioms MSW.Hull.levelImage
+#print axioms MSW.Hull.levelAdd
+#print axioms MSW.Hull.levelAct
+#print axioms MSW.Hull.mapZero
+#print axioms MSW.Hull.levelCancel
+#print axioms MSW.Hull.fromPower
+#print axioms MSW.Hull.fromFiltration
+#print axioms MSW.Hull.kernelDepth
+#print axioms MSW.Hull.endpointDepth
+#print axioms MSW.Hull.recoverAndCompare
+#print axioms MSW.Hull.naturality
+#print axioms MSW.Hull.canonicalHull
+
+-- Descent
+#print axioms MSW.Descent.determinedOver
+#print axioms MSW.Descent.onOverlap
+#print axioms MSW.Descent.descend
+#print axioms MSW.Descent.charged
+#print axioms MSW.Descent.neutral
+#print axioms MSW.Descent.annihilator
+
+-- DualSections
+#print axioms MSW.DualSections.sameClass
+#print axioms MSW.DualSections.ann
+#print axioms MSW.DualSections.embedInjective
+#print axioms MSW.DualSections.evalOne
+#print axioms MSW.DualSections.evalKilled
+#print axioms MSW.DualSections.evalInjective
+#print axioms MSW.DualSections.congrAnn
+#print axioms MSW.DualSections.finiteDual
+#print axioms MSW.DualSections.cyclicImage
+#print axioms MSW.DualSections.preservesSum
+#print axioms MSW.DualSections.preservesIndependence
+#print axioms MSW.DualSections.singletonFree
+#print axioms MSW.DualSections.comparison
+#print axioms MSW.DualSections.dualBound
+#print axioms MSW.DualSections.positiveDegree
+#print axioms MSW.DualSections.degreeBound
+#print axioms MSW.DualSections.twistBound
+#print axioms MSW.DualSections.obstruction
+#print axioms MSW.DualSections.vanishing
+#print axioms MSW.DualSections.kernelLine
+#print axioms MSW.DualSections.spansGlobal
+#print axioms MSW.DualSections.twoSections
+#print axioms MSW.DualSections.lineUnique
+#print axioms MSW.DualSections.eventuallyLinear
+#print axioms MSW.DualSections.fromSplitting
+#print axioms MSW.DualSections.profilesOfSplittings
+#print axioms MSW.DualSections.coverExact
+
+-- QuotientFlag
+#print axioms MSW.QuotientFlag.addSub
+#print axioms MSW.QuotientFlag.subZero
+#print axioms MSW.QuotientFlag.sameFibre
+#print axioms MSW.QuotientFlag.epiCancel
+#print axioms MSW.QuotientFlag.descend
+#print axioms MSW.QuotientFlag.quotientIso
+#print axioms MSW.QuotientFlag.compatible
+#print axioms MSW.QuotientFlag.quotExt
+#print axioms MSW.QuotientFlag.kernelExt
+#print axioms MSW.QuotientFlag.recoverIdeal
+#print axioms MSW.QuotientFlag.scaleTrace
+#print axioms MSW.QuotientFlag.transportTrace
+#print axioms MSW.QuotientFlag.curveExt
+#print axioms MSW.QuotientFlag.curveReflexive
+#print axioms MSW.QuotientFlag.flagExt
+#print axioms MSW.QuotientFlag.transportHull
+#print axioms MSW.QuotientFlag.matchEmbedded
+#print axioms MSW.QuotientFlag.recoverFlag
+
+-- PointQuotient
+#print axioms MSW.PointQuotient.refl
+#print axioms MSW.PointQuotient.symm
+#print axioms MSW.PointQuotient.trans
+#print axioms MSW.PointQuotient.surjective
+#print axioms MSW.PointQuotient.kernelImage
+#print axioms MSW.PointQuotient.classUnique
+#print axioms MSW.PointQuotient.uniqueRestriction
+#print axioms MSW.PointQuotient.quotientStep
+
+-- ChargeInput
+#print axioms MSW.ChargeInput.firstAdd
+#print axioms MSW.ChargeInput.secondAdd
+#print axioms MSW.ChargeInput.square
+#print axioms MSW.ChargeInput.factorBound
+#print axioms MSW.ChargeInput.filtration
+#print axioms MSW.ChargeInput.torsionBound
+#print axioms MSW.ChargeInput.wallFloor
+#print axioms MSW.ChargeInput.rankPos
+#print axioms MSW.ChargeInput.distances
+#print axioms MSW.ChargeInput.twist
+#print axioms MSW.ChargeInput.bounds
+#print axioms MSW.ChargeInput.forced
+#print axioms MSW.ChargeInput.twiceCap
+#print axioms MSW.ChargeInput.nonnegative
+#print axioms MSW.ChargeInput.noDefect
+#print axioms MSW.ChargeInput.zeroColength
+#print axioms MSW.ChargeInput.exactEuler
+#print axioms MSW.ChargeInput.degreeDifference
+#print axioms MSW.ChargeInput.charge
+#print axioms MSW.ChargeInput.energyBudget
+#print axioms MSW.ChargeInput.allowance
+
+-- Stability
+#print axioms MSW.Stability.annihilator
+#print axioms MSW.Stability.principalKernel
+#print axioms MSW.Stability.translated
+#print axioms MSW.Stability.leading
+#print axioms MSW.Stability.coefficient
+#print axioms MSW.Stability.estimate
+#print axioms MSW.Stability.stable
+#print axioms MSW.Stability.endpoint
+
+-- NeutralGeometry
+#print axioms MSW.NeutralGeometry.fieldLocal
+#print axioms MSW.NeutralGeometry.onto
+#print axioms MSW.NeutralGeometry.chart
+#print axioms MSW.NeutralGeometry.fibreValue
+#print axioms MSW.NeutralGeometry.push
+#print axioms MSW.NeutralGeometry.primitive
+#print axioms MSW.NeutralGeometry.positiveFibre
+#print axioms MSW.NeutralGeometry.noCurves
+#print axioms MSW.NeutralGeometry.neutralIndex
+
+-- ChargedGeometry
+#print axioms MSW.ChargedGeometry.alternatives
+#print axioms MSW.ChargedGeometry.realize
+#print axioms MSW.ChargedGeometry.singleCurve
+#print axioms MSW.ChargedGeometry.reflexive
+#print axioms MSW.ChargedGeometry.recover
+#print axioms MSW.ChargedGeometry.support
+#print axioms MSW.ChargedGeometry.compare
+#print axioms MSW.ChargedGeometry.uniqueOnCover
+#print axioms MSW.ChargedGeometry.fixedFlux
+
+-- NeutralBranch
+#print axioms MSW.NeutralBranch.compareWalls
+#print axioms MSW.NeutralBranch.wall
+#print axioms MSW.NeutralBranch.four
+#print axioms MSW.NeutralBranch.emptyCurves
+#print axioms MSW.NeutralBranch.largeRank
+#print axioms MSW.NeutralBranch.index
+
+-- LocalFrames
+#print axioms MSW.LocalFrames.rankOne
+#print axioms MSW.LocalFrames.regularPower
+#print axioms MSW.LocalFrames.evaluationMono
+#print axioms MSW.LocalFrames.powerLift
+#print axioms MSW.LocalFrames.mixed
+#print axioms MSW.LocalFrames.finiteDefect
+#print axioms MSW.LocalFrames.modification
+#print axioms MSW.LocalFrames.extendIso
+#print axioms MSW.LocalFrames.idealFrame
+#print axioms MSW.LocalFrames.idealReflexive
+#print axioms MSW.LocalFrames.annihilates
+#print axioms MSW.LocalFrames.charged
+#print axioms MSW.LocalFrames.neutral
