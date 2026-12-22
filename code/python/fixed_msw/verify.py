@@ -428,6 +428,14 @@ def audit_matrices(k, c, h, rows, tally):
             require(total == Q(row["bar_Omega"]), "rank-three relation and rank ten", row, total)
             tally["pencil matrices"] += 1
             continue
+        if (k, r, d, i) == (2, 3, 3, 1):
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            total = ordinary - (2 * s - 3) * x * N
+            require(total == Q(row["bar_Omega"]), "middle pencil and rank ten", row, total)
+            tally["middle pencil"] += 1
+            continue
         if k == 2 and i == 2 and d % 2 == 0:
             # At the two even complementary degrees the other rank
             # supplies the entire low factor, including its lost values.

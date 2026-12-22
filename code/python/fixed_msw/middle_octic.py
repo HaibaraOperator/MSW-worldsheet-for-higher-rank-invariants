@@ -170,3 +170,35 @@ def cubic(low, excess, N):
     simultaneous = (s - 2) * (4 - 2)
     nonplanar = 2 + 2
     return low + excess - N * (high + proper + simultaneous + nonplanar + cubic_matrix())
+
+
+def first_middle_cubic():
+    """Complement of a graph pencil, X8 rank three at the first loss.
+    Count the fixed-target matrices before deleting zero determinants.
+    """
+    from bounds import middle
+    from geometry import P, lines, sign
+
+    k = 2
+    r = d = 3
+    if not middle(k, r, d, 1) or any(2 * P(k, t) >= r * t for t in range(1, d + 1)):
+        raise ArithmeticError("Middle pencil section")
+    x = support(k, r, d) - 1
+    s = m(k, 1)
+    z = s - 2
+    n = (z - 1) + (s - 2) + x
+    if not (r * (s - 1) < x and r * (m(k, 2) - 1) > 2 * x):
+        raise ArithmeticError("Middle slope")
+    # Normalize O^2 -> O_L(1). The two columns have degrees 1,2.
+    linear = 2 * s - 3
+    quadratic = 2 * m(k, 2) - 4 - s
+    if linear - 1 + quadratic - 1 != n or quadratic != x or n + 2 + 1 - 4 + 1 != n:
+        raise ArithmeticError("Middle cubic smoothing")
+    proper = 2 * z
+    # In a proportional linear column the quadratic partner can give
+    # a zero determinant in the quadratic graph ideal modulo H.
+    delete = proper * (m(k, 2) - 3 - s)
+    lost = 2 * z * (s - 1)
+    if delete != lost or quadratic - (m(k, 2) - 3 - s) != m(k, 2) - 1:
+        raise ArithmeticError("Middle cubic incidence")
+    return sign(n) * lines(k) * (linear * quadratic - delete + lost)

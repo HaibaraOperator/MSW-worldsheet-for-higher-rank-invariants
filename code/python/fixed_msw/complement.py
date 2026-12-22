@@ -58,7 +58,7 @@ def octic_fibre(r, d, nonplanar):
 
 
 def octic_middle_first():
-    """X8 rank three, degree three, first loss, per the common sign model."""
+    """X8 rank three, degree three, first loss. Sum the three incidence strata."""
     # The proper section has one mark over the missed generator of the
     # primitive graph. The nonplanar pencil and graph are disjoint.
     low = 3

@@ -489,7 +489,7 @@ Two further bounds in [filtration.py](filtration.py) use the same arguments. At 
 
 ## Vertical marks and proper sections on X8, flag V
 
-This section records the original three-stratum model. The [even-degree argument](#even-complements-on-the-double-octic-flag-g) below gives the deformation and sign calculation in the four even sectors. The odd cases have separate qualifications. In particular the dimension of the proper stratum alone does not determine its Behrend weight.
+This section records the original three-stratum model. The [even-degree argument](#even-complements-on-the-double-octic-flag-g) below gives the deformation and sign calculation in the four even sectors. For the odd first loss see the [degree-three argument](#the-first-middle-cubic-on-x8-flag-g). In particular the dimension of the proper stratum alone does not determine its Behrend weight.
 
 Let $D=2a$, $d=2b$, $r=a+b$ and $W=V_D-2$ with $V_D=m_r-rD+P(D)$. The pairs $(a,b)$ used are $(2,1),(3,1),(3,2),(3,3)$. The inequality on the middle slope is strict in these rows.
 
@@ -2782,3 +2782,51 @@ For the second smoothing take a general nodal cubic through $\ell$, with node $p
 All supporting cubics needed here lift. In ordinary space the limiting ideal gives $H$ times quadrics through $p$ together with the plane cubic, a space of dimension ten. The given nodal cubic belongs to it because its normal derivative vanishes at $p$. The nearby tree of three lines has the same cubic dimension by the two-line resolution and the condition on $\ell$. Thus this is a smoothing to the full complementary family of the required dimension. For the other critical component carry a second general point along the [first matrix limit](#a-limit-of-nonzero-determinants).
 
 Finally, for one reverse variable $\lambda$ the leading potential is $\lambda q$. At each higher order the general transverse pairing on each component and the dimension-one increase just proved force the remaining coefficient to vanish there, by the [full-fibre argument](#the-full-fibre-at-the-graph). Reducedness puts the coefficient in the gradient ideal everywhere. The resulting formal model has opposite circle weights on $p,b$ with zero fixed potential. This proves the regular sign also at the intersection. Combining the restored high evaluations, both marked counts and the new CM terms gives $+857\,740\,288$ on top of $-17\,546\,205\,824$, hence $-16\,688\,465\,536$.
+
+## The first middle cubic on X8, flag G
+
+Set $(r,d,j)=(3,3,4)$. Here $V=13$, $\chi=12$ and $n=(2-1)+(4-2)+12=15$. The slope is $-2$. A proper section of the positive hull would include the unit of a quadric, which would have characteristic at least nine even after the mark. This exceeds $2\chi/3=8$. In a full ordinary presentation the only equality of slopes on a proper support requires all three degrees of the curve to be in a plane. The largest possible hyperplane part has characteristic three by the primitive bound in degree $-1$, below $\chi/3=4$. Thus the positive presentations at the stated cost are stable. The projection test forces a section of the positive or complementary hull.
+
+### A fixed target with two linear values
+
+With no positive section the complementary degree is again three. A full complementary section requires the nonplanar graph and pencil of the [graph calculation](#cm-curves-and-their-deformations). At this loss their quotient on $L$ has two coprime linear entries. In the proper case there is no saturation gain at slope equality. The primitive quotient has CM hull $D_{L/S}(-1)$ on a plane $S$ containing $L$, and the only miss on twisting by two is the canonical point $p$ on $L$, also on the quadratic support $T$. The extension on the positive side is
+$$
+ 0\longrightarrow I_{L/S}\longrightarrow F\longrightarrow I_{p/T}\longrightarrow0 .
+$$
+Pulled back to $I_p$ its class is unique up to scale, by the one missing value of $D_{L/S}(1)$ and $H^1(I_{L/S})=0$. It must be nonzero by depth. As in the preceding extension tests this also prevents splitting on a finite-colength subsheaf, which would be necessary for a competing rank-two support. A rank-one piece in the quotient has slope at most $-3$. The full complementary case has no ordinary section, and the same slope inequalities follow by cutting the ideal in a hyperplane. In particular removing a plane from a nonplanar curve leaves at least one degree.
+
+Both complementary cases give
+$$
+ E=\mathcal O(-1)\oplus\mathcal O(-2)\longrightarrow
+ A=\ker[\mathcal O^2\xrightarrow{(a,b)}\mathcal O_L(1)],
+ \qquad F=\operatorname{coker}(E\longrightarrow A).
+$$
+Here $a,b$ are a basis. For a full section take the two pencil forms as the linear column, with the Koszul signs. A quadratic lift of any cubic support through the curve gives the second column. Indeed express the cubic by the pencil generators and restrict the resulting pair by the quotient on $L$. Its image vanishes identically since the cubic is in the kernel. For a proper section take the first column $(0,H)$ for $H$ defining $S$ after a basis change, and let $b$ cut out $p$. Modulo the column, projection to the first coordinate gives the extension over $I_p$ just described. Its kernel is $I_{L/S}$ and its depth at $p$ excludes the split class. A lift of the equation of $T$ supplies the quadratic column. These two alternatives exhaust all nonzero determinants.
+
+The isomorphism class of $A$ is rigid. Its double dual and quotient lift as in the coprime-target proof since $H^1(\mathcal O_L(1))=0$, and all ordered bases are equivalent. The only automorphisms are scalar. Restrictions of linear and quadratic forms give all values after multiplying by $a,b$. Thus $\operatorname{Ext}^{0,1,2}(A,E)=0$ by duality. Both columns lift with $F$ by the same evaluation vanishings. The extension is recovered up to the automorphisms of $E$. Hence this is a smooth space of dimension
+$$
+ (8-3)-1+(20-4-4)-1=15.
+$$
+The linear entry has projective Euler number five. After the column shifts the quadratic entry has rank twelve. Proportional linear entries have Euler number $2\cdot2=4$ and each loses a rank-three zero determinant locus, from the seven quadrics through $L$ modulo the four multiples of $H$. This leaves $60-12=48$ per graph. The same number follows from the open full locus with twelve choices and the four proper flags with nine choices each.
+
+### One mark in the ordinary orientation
+
+Let the ground ideal be $(H)+fI_L$ on $X$. The low factor can be taken from rank ten. The support at a point now has one loss when the quotient kills $H$ and uses the missing direction of $I_L(2)$ on the conjugate graph. This is the entire high excess by the generation of the two plane normals. Its Euler number is $2\cdot2\cdot3=12$ per graph. At fixed support the transpose chart gives the same Euler number of point quotients. The nonplanar low curve at cost one has all cubic restrictions by the pencil presentation.
+
+For the signs write $I_L=(u,y)$ near a contact with conjugate graph $(v,y)$ as in the preceding calculation. Use
+$$
+ H=uv D+yE',\quad Q=uvR+yT',\quad P=HU+fQ .
+$$
+The mark on the positive hull has three generator values $a_0,x,b_0$ with equations
+$$
+ f b_0+U a_0=0,\qquad
+ y x+v(Ra_0-Db_0)=0,\qquad
+ -u x+T'a_0-E'b_0=0 .
+$$
+When $a_0=1$, the first and third equations eliminate $U,T'$. The second gives exactly the four-variable pairing, since $R$ varies by the remaining normal coefficient. Away from the contacts on the conjugate graph use $u$ a unit and take $v,y$ as ordinary normals. Outside this graph a nonzero ambient image uses both free normal coefficients. When $a_0=0$ the usual canonical-point calculation applies. With $b_0$ a unit use $f$ and the strict plane equations, including motion of the plane ratio and of the point along $L$ at a singular plane. With $b_0=0$ normalize $x=1$ and use the two normal translations, leaving the pairing in $f,b_0,U,a_0$. Its smoothing to the nonplanar low family is the original [one-point graph deformation](#the-intersection-with-the-marked-family).
+
+For the new pairing take a general singular point on the conjugate graph $L'$. Write $Q=H\lambda+yf'$ with $f'$ linear and $y$ the second ordinary plane through the projected line. The singular conditions say $f'(p)=0$ and $(U+f\lambda)(p)=0$, since $\lambda(p)=b_0$. In the plane section of $P$ the residual curve has ideal $(H)+f'I_{L'}$ and its twisted ideal equals the original dual by linkage. Perturb the pencil to $H+\epsilon A,f'$ with $A$ nonzero at $p$ on $L'$. Intersect with the graph ideal for general $\epsilon$. The limit loses the single value of $H$ at $p$ by the coprime restriction calculation. The high supports lift since $U+f\lambda$ vanishes there. The twelve-dimensional space of cubics through the perturbed curve is exactly the dimension after that value is removed. Thus this smoothing is to the preceding dimension-fifteen space, one greater than the singular dimension $n+3-4$. Both pairings give the regular sign. The result is
+$$
+ 833\,783\,040-(12+48)\cdot29\,504=832\,012\,800 .
+$$
+The implementation in `first_middle_cubic` in [middle_octic.py](middle_octic.py) checks this count against the two orientations and the independent rank-ten transport in [verify.py](verify.py).

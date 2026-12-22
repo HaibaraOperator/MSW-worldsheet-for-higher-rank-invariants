@@ -53,7 +53,7 @@ from line_marks import joined, quadric_joined
 from low_rank import extra, neutral_check, octic_graph_check
 from marked_square import marked_square
 from marked_square import tests as square_tests
-from middle_octic import adjacent, cubic
+from middle_octic import adjacent, cubic, first_middle_cubic
 from middle_octic import correction as octic_middle_second
 from octic_five import excess as octic_five
 from octic_five import marked_cubic
@@ -427,6 +427,8 @@ def extension(k, r, d, i):
         if d == 3:
             B = line_join(k, i)
             additional = octic_middle_first()
+            if additional != first_middle_cubic():
+                raise ArithmeticError("Middle cubic pencil count")
         else:
             B = intersection(k, d) if d == 2 else first_boundary(k, d, i)
             nonplanar = 3 if a == 2 else twisted_cubic_fixed()
@@ -436,7 +438,7 @@ def extension(k, r, d, i):
             v = assemble(k, r, d, i, B) + additional
             return (v, "vertical pair and resolution on projective space", "G"), ""
         v = assemble(k, r, d, i, B) + additional
-        return (v, "complementary fibre and proper sections", "V"), ""
+        return (v, "middle graph pencil and degree-one quotient", "G"), ""
     if r == 3 and d == k - 1 and i == 2:
         blockers = projection_test(k, r, d, i, either=True)
         if blockers:
