@@ -23,7 +23,7 @@ The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise g
 
 - `(X, r, d, j)` identifies a row. The rank `r` counts D4-branes. Each conjugate pair has one representative $0\le d\le\lfloor\kappa r/2\rfloor$ with $\mu=-d\bmod(\kappa r)$.
 - The absolute grade `j` runs from 0 to `last_j`. **`cell=Z` means a computed zero. Missing polar grades are open.** In the coverage files, `first_E` is the support threshold and a blank `first_uncomputed_j` indicates complete polar coverage.
-- `Omega` is integral, `bar_Omega = Omega + multicover` is rational and `q_power = -qhat0`. Use arbitrary-precision integers and exact fractions throughout the repository. Some values have 113 digits.
+- `Omega` is integral, `bar_Omega = Omega + multicover` is rational and `q_power = -qhat0`. Use arbitrary-precision integers and exact fractions throughout the repository. The largest coefficients have hundreds of digits.
 
 <details>
 <summary>Calculation flags and conditional entries</summary>
@@ -47,6 +47,14 @@ For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Her
 - [Rank 1](https://arxiv.org/pdf/2301.08066#page=35) uses the two primitive coefficients $3,-575$.
 - Rank 2 uses the [Hurwitz class number formula](https://arxiv.org/pdf/2312.12629#page=17). Our fixed-stability incidence calculations supply the three polar terms absent from `X10.csv`, subject to local sign assumptions.
 - The [rank-3 reconstruction](https://arxiv.org/pdf/2612.02600#page=17) uses four direct entries and seven more polar terms obtained by [wall crossing](https://doi.org/10.5281/zenodo.24757092) from the [X10 PT file](data/GV%26PT/X10/PT_X10.json). The last neutral pole is 248,116,927,923 from `PT(21,-100)`. Subsequent coefficients require no additional curve data.
+
+[Download the 5,005 coefficients](data/X10/X10_coefficients_j1000.csv) through **Fourier grade 1,000**. Each series has 1,001 rows including grade zero. The grade `j` counts powers above that sector’s prefactor. The curve degree `d` stays fixed. To reproduce the table from the repository root, run the [Python generator](data/X10/modular_form_X10.py) with Python 3.10 or newer. It uses the standard library and the adjacent modular form CSV.
+
+```sh
+python data/X10/modular_form_X10.py --grade 1000 --output X10_coefficients_j1000.csv
+```
+
+Use `--max-rank 2` to omit the rank-3 reconstruction. The generator checks both preview arrays at the requested grades up to 16.
 
 <details>
 <summary>Formula conventions and remaining boundary conditions</summary>
@@ -114,7 +122,7 @@ The 27,153 pairs also appear in four files covering [four hypersurfaces and YS](
 
 ## Lean code
 
-Lean formalizations are planned. This section will link each file to the result it formalizes.
+The [Lean 4 project guide](code/lean/README.md) maps the main results to their source files, lists the geometric hypotheses and gives the build and audit commands.
 
 ## Sources
 
