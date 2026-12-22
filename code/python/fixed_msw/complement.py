@@ -174,3 +174,53 @@ def quintic_eight(conics):
     if unsigned != alt:
         raise ArithmeticError("Positive saturation check")
     return sign(W - 1) * unsigned
+
+
+def marked_graph(k):
+    """Rank three, d=k-1, loss two. Conditional marked pencil models.
+
+    Count the quotient of the matrix directly, then mark one of its two
+    complementary sections and check the sum over its full and proper images.
+    """
+    s, e = m(k, 1), MODELS[k][2]
+    z = s - 2
+    q = m(k, 2) - 3
+    b = m(k, 2) - s
+    W = 2 * q - z
+    A, B, Z = comb(s - 1, 2), comb(s, 2), comb(z, 2)
+    vertical = int(k == 2)
+    # Projective quotients [a,beta] of O(-1) + I_L at the marked point.
+    first = A * W * e
+    second = (B * (W - 1) - A) * (e + 2) + 2 * vertical * (A + B)
+    ec = {5: e + 2, 3: 0, 2: 2}[k]
+    deleted = 2 * Z * (e + 2) + 2 * ec - 4
+    marked = first + second - deleted
+
+    # The same marked count with a projective choice of section.
+    Y = {5: 2, 3: -2, 2: 0}[k]
+    J = {5: 2, 3: 4, 2: 4}[k]
+    planes = (z - 1) * e + Y
+    O = (s - 1) * e
+    h = q - z
+    ci = (b - 2) * O + (s - 1) * (0 if vertical else 2) - 2 * planes
+    extra = 2 * h + 2 * (s - 1) * (h - 2) - 2 * z - J + 4 * vertical * (s - 1)
+    full = (s - 1) * ((s * h - 2 * z) * e + ci + extra) - (h * O - 2 * planes)
+    one = s * (s - 1) * ((q - 1) * (e + 2) + 2 * vertical) + (s - 1) * (
+        (s - 2) * q * e + e + 2 - 2 * vertical
+    )
+    zero = 2 * z * planes + (s - 1) * (2 * z * (e + 1) + J) - 2 * deleted
+    if 2 * marked != full + one + zero:
+        raise ArithmeticError("Marked graph comparison")
+
+    # High loss on the residual pencil. New unmarked CM chart.
+    high = (2 * e + 6) * Z + 2 * ec - 4 + 2 * vertical
+    fresh = 2 * z
+    if high - deleted != 2 * Z + 2 * vertical:
+        raise ArithmeticError("Marked pencil restoration")
+    additional = 0
+    if vertical:
+        # X8 only. Full skew, proper with graph, proper with no graph.
+        additional = 2 * (support(k, 3, 5) - 2) + 2 * (s - 1) * q + z * (m(k, 2) - 1)
+    if sign(W - 1) != sign(support(k, 3, k - 1) - 1):
+        raise ArithmeticError("Pencil sign")
+    return sign(W - 1) * lines(k) * (marked + high + fresh + additional)

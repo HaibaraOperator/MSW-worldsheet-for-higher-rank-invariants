@@ -19,6 +19,7 @@ from complement import (
     degree_two_residual,
     first_pair,
     graph_term,
+    marked_graph,
     octic_fibre,
     octic_middle_first,
     quintic_eight,
@@ -302,6 +303,12 @@ def extension(k, r, d, i):
             additional = octic_fibre(r, d, nonplanar)
         v = assemble(k, r, d, i, B) + additional
         return (v, "complementary fibre and proper sections", "V"), ""
+    if r == 3 and d == k - 1 and i == 2:
+        blockers = projection_test(k, r, d, i, either=True)
+        if blockers:
+            return None, " / ".join(blockers)
+        value = assemble(k, r, d, i, short_curves(k, d)) + marked_graph(k)
+        return (value, "marked graph pencil and proper sections", "V" if k == 2 else "M"), ""
     if i == 2 and (k, r, d) in ((5, 3, 3), (3, 3, 1), (5, 4, 8)):
         blockers = (
             projection_test(k, r, d, i, either=True) if by_plane else both_orientations(k, r, d, i)

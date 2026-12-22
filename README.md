@@ -12,9 +12,9 @@ The polar tables include explicitly marked conditional predictions. Each coverag
 
 | Hypersurface (CSV) | κ | Ranks | Series | Computed | Zeros | Nonzero | Open | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,507 | 2,972 | 535 | 12,304 | [CSV](data/X5/X5_coverage.csv) |
-| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,425 | 1,084 | 341 | 4,724 | [CSV](data/X6/X6_coverage.csv) |
-| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 752 | 510 | 242 | 2,430 | [CSV](data/X8/X8_coverage.csv) |
+| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,508 | 2,972 | 536 | 12,303 | [CSV](data/X5/X5_coverage.csv) |
+| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,426 | 1,084 | 342 | 4,723 | [CSV](data/X6/X6_coverage.csv) |
+| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 753 | 510 | 243 | 2,429 | [CSV](data/X8/X8_coverage.csv) |
 | [X10 · decantic](data/X10/X10.csv) | 1 | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](data/X10/X10_coverage.csv) |
 
 The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise grade intervals, assumptions and revisions for all 640 series in the extension.
@@ -44,13 +44,13 @@ For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Her
 
 ### X5, X6 and X8 through rank 10
 
-Every sector has a nonzero term. Of 300 sectors, **179 reach three nonzero coefficients without extra local assumptions**. The count rises to **290** with the conditional predictions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) lists every short sector, including those that depend on predictions to reach three. The extension retains all 866 original polar rows.
+Every sector has a nonzero term. Of 300 sectors, **179 reach three nonzero coefficients without extra local assumptions**. The count rises to **293** with the conditional predictions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) lists every short sector, including those that depend on predictions to reach three. The extension retains all 866 original polar rows.
 
 | Model | Primitive coefficients through grade 1,000 | ≥3 without extra assumptions | ≥3 with predictions | Still short |
 |---|---|---:|---:|---:|
-| X5 | [3 series](data/X5/X5_primitive_j1000.csv) | 96/145 | 142/145 | 3 |
-| X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 54/90 | 87/90 | 3 |
-| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 29/65 | 61/65 | 4 |
+| X5 | [3 series](data/X5/X5_primitive_j1000.csv) | 96/145 | 143/145 | 2 |
+| X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 54/90 | 88/90 | 2 |
+| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 29/65 | 62/65 | 3 |
 
 Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows include the rank-one polar entries already in the main tables. The [independent worldsheet trace check](code/python/fixed_msw/free_field.py) reproduces all 7,007 entries directly from the chosen lattice actions and oscillators.
 

@@ -641,3 +641,70 @@ $$
 (-1)^{W-1}\left[(27N^2-40C)W-M(4N^2-N)\right].
 $$
 The positive-gain correction is essential. Keeping all $W$ supports for a nonplanar pair without accounting for the proper extension changes this row.
+
+## Rank-three marked graph pencils, flags M and V
+
+These **conditional** values extend the first graph calculation in degree $d=k-1$ by one mark. Besides the earlier graph assumptions they require that the stable CM presentations with no section in the original orientation are exhausted by the marked matrices and the new unmarked families below. The count uses the sign of the open incidence across singular strata. On X8 this also uses the flag V hypothesis for the proper vertical loci. The agreement of two counts of marked matrices tests multiplicities, not the exhaustion or the local weights.
+
+| Model | $d$ | $j$ | Low term | Correction | $\overline\Omega$ |
+|---|---:|---:|---:|---:|---:|
+| X5 | 4 | 6 | 92,105,578,625 | −182,850,000 | 91,922,728,625 |
+| X6 | 2 | 5 | −22,541,624,352 | 186,945,408 | −22,354,678,944 |
+| X8 | 1 | 4 | −17,546,205,824 | 857,740,288 | −16,688,465,536 |
+
+### A point on the existing matrix
+
+Work per graph $L$. Use $z=s-2$, $q=m_2-3$, $W=2q-z$, $A=\binom{s-1}2$, $B=\binom s2$, $Z=\binom z2$, and $\nu=[k=2]$. Here $q$ denotes a vector dimension. Two independent linear entries $H,F$ and quadrics $Q,P'$ through $L$ present the cokernel of
+$$
+\mathcal O(-2)^2\longrightarrow\mathcal O(-1)\oplus I_L .
+$$
+The quadratic row has dimension $W$ modulo the common change of row. The contribution has sign $(-1)^{W-1}$, equal to the original high sign. The mark is a projective quotient $[a,\beta]$ of the target at $p$ annihilating both columns.
+
+When $\beta=0$ the pencil must vanish at $p$. This gives $AWe$. Otherwise choose the projective direction of $\beta$ on $I_L$. Its space over $X$ has Euler number $e+2$. Both columns impose a condition. Off the pencil base one condition is absorbed by $a$. On X8 the quadratic row misses one generator direction over the conjugate graph of Euler number two. The sum before deleting determinants is
+$$
+P=AWe+\big(B(W-1)-A\big)(e+2)+2\nu(A+B).
+$$
+
+Write $C$ for the residual curve in a pencil containing $L$, and let $e_C$ denote the Euler number of the once-marked family per graph. It is $e+2,0,2$ respectively. The incidence of the pencil and a point of $C\cap L$ has Euler number four. On X5 one chooses the point on the line and a plane through it and the line inside the tangent hyperplane. On the two covers the intersection consists of the four coincidence points. At zero determinant the quadratic row is the linear row times a section $t$ on the graph. Away from $L$ there is one extra generator on the pencil base. On $L$ the normal rank drops at the incidence points and vanishes at the zero of $t$. Integrating gives
+$$
+D_{\rm del}=2Z(e+2)+2e_C-4.
+$$
+
+The original high-row excess is
+$$
+H_{\rm exc}=Z(2e+6)+2e_C-4+2\nu.
+$$
+Indeed the ideal of $C$ modulo the pencil equations is $\mathcal O_L(-4)$. At degree three the remaining generator is missed. For a length-two scheme $U$ integrate $\ell(U\cap L)$. Distinct pairs give $2(e-1)$. A double point on $L$ gives three tangent choices and one extra unit along $L$, giving eight. For separate single marks one gets $2e_C$ with four incidences removed by the nonzero linear relation at coincidence. On X8 the additional vertical pairs away from the projected line give $4-2=2$. Along the line the two pencil generators already have independent images on the vertical pair after accounting for the residual graph direction.
+
+### Check by choosing a complementary section
+
+A section of the complementary pencil multiplies the marked count by two. Classify its first column $(H,Q)$ by the quadratic entry modulo the linear one. In the full case its number of unmarked choices is $sh-2z$ with $h=q-z$. For a point on the ideal use the free-point count plus the complete-intersection marks and the extra canonical generators of the residual graph calculation, denoted $I$ and $J'$ here. Subtract the quotient on which the $Q$ generator survives but the $H I_L$ row is killed. It is supported precisely on $H$. With $O=(s-1)e$ and $A_L=(z-1)e+Y$ the resulting integral is
+$$
+(s-1)\big((sh-2z)e+I+J'\big)-(hO-2A_L).
+$$
+
+When $Q$ is zero after a row change the first equation is $aH=0$. At $a=0$ count quotients of the graph ideal annihilating $P'$. At $a\ne0$ impose $p\in H$, then the second linear entry must vanish at $p$ if $P'$ has zero image in the ideal fibre. The integral is
+$$
+s(s-1)((q-1)(e+2)+2\nu)+(s-1)((s-2)qe+e+2-2\nu).
+$$
+
+Finally take $Q=Ht$ with $t|_L\ne0$. The direction of $t$ on $L$ has Euler number two. At a point of $L$ the first equation on $\beta$ loses rank at the zero of $t$ or at a singular hyperplane through the graph. Counting their union with the generator incidence $J$ used earlier gives
+$$
+2z A_L+(s-1)(2z(e+1)+J)-2D_{\rm del}.
+$$
+The three expressions sum to $2(P-D_{\rm del})$. The calculation tests this equality separately for each model.
+
+### Additional CM configurations
+
+For the ordinary additional family the graph quotient has a linear generator $f$ and a quadratic generator $g$ without common zeros. Before taking this quotient the target has two free rows $\mathcal O(-1)\oplus\mathcal O$. The quotient to $\mathcal O_L(1)$ vanishes on the two columns. Thus the restriction of the linear pencil to $L$ has rank at most one. Rank one gives a line in the $z$-dimensional kernel of restriction and one in the two-dimensional image. The lift is affine. The nonzero value of $g$ at the zero of $f$ fixes the remaining scalar after row changes. No determinant is lost since $f,g$ are coprime. At rank zero the admissible lower rows are a vector space with a linear subspace removed and give Euler number zero. Hence the extra multiplicity is $2z$.
+
+For the octic there are three further contributions in the vertical model. The two sections of the preceding matrix are no longer assumed for these configurations.
+
+1. For the skew residual of the degree-five calculation the projected configuration is a tree of three lines. Cubics through it give $m_3-10=10$ choices. The two skew choices in Euler number yield 20.
+2. With one graph in the proper saturation a point quotient of its ideal can miss the quadratic generator over the conjugate graph. The corresponding scheme contains the whole vertical pair over that base point. The hyperplane must contain the point and a quadric through the graph contains the pair automatically. The new extension direction is the functional on that fibre annihilating the ordinary evaluations. Its nonzero projective lifts are affine. This gives $2(s-1)q=42$.
+3. For zero graph gain, a vertical pair off the projected line in the primitive hyperplane gives one more direction annihilating constants. In the plane the complement of the projected line has Euler number one. On the projected line itself the missed direction already factors through the graph. This contributes $z(m_2-1)=18$.
+
+The two proper vertical loci are each of dimension twelve in this presentation. Their common sign with the fifteen-dimensional full family is an additional hypothesis. The sum $20+42+18=80$ is included **once** per graph. With this convention the correction is
+$$
+(-1)^{W-1}N\left(P-D_{\rm del}+H_{\rm exc}+2z+80\nu\right).
+$$

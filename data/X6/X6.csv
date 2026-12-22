@@ -33,6 +33,7 @@ X6,3,2,7,2,1,11/9,-533/72,533/72,23/2,20,0,0,0,below first allowed level,Z,full 
 X6,3,2,7,2,2,20/9,-461/72,461/72,23/2,19,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,3,2,7,2,3,29/9,-389/72,389/72,23/2,18,-141912,0,-141912,maximum-genus flags,D,full coefficient in stated window
 X6,3,2,7,2,4,38/9,-317/72,317/72,23/2,17,129163140,0,129163140,complementary graph matrix,M,"conditional on complementary presentations, low-row and intersection weights"
+X6,3,2,7,2,5,47/9,-245/72,245/72,23/2,16,-22354678944,0,-22354678944,marked graph pencil and proper sections,M,"conditional on complementary presentations, low-row and intersection weights"
 X6,3,3,6,3,0,0,-69/8,69/8,21/2,20,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,3,3,6,3,1,1,-61/8,61/8,21/2,19,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,3,3,6,3,2,2,-53/8,53/8,21/2,18,-108,0,-108,maximum-genus flags,D,full coefficient in stated window
