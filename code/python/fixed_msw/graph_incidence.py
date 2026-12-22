@@ -128,3 +128,68 @@ def larger_graph(k, r, d):
     missed = sign(hull - U + 1) * (i + 1) * z
     new = sign(family - i) * (s * (B - 1) - z * a)
     return lines(k) * (missed + new)
+
+
+def elliptic_pair(r):
+    """First degree-eight defect on the sextic, with regular opposite row."""
+    k, d = 3, 8
+    if r not in (7, 8, 9, 10):
+        raise ValueError(r)
+    target = P(k, d) - 2
+    if (
+        2 * d - m(k, 2) + tail(k, d, 3, d) >= target
+        or d + Q(d * d, 4 * k) - start(k, 2, 2) != target
+        or profiles(k, 2, 2, start(k, 2, 2))
+    ):
+        raise ArithmeticError("Quadric classification")
+    if [(x, P(k, x) + x + P(k, d - x) - target) for x in range(1, 3)] != [(1, -1), (2, 0)]:
+        raise ArithmeticError("Residual split")
+    A = d - k
+    E = start(k, 1, A % k) + 2
+    if A % 2 == 0 or E + Q(k, 4) - Q(A * A, 4 * k) != start(k, 2, 2):
+        raise ArithmeticError("Equal primitive extension")
+    if [E - start(k, 1, x % k) - start(k, 1, (A - x) % k) - Q(x * (A - x), k) for x in (1, 2)] != [
+        -1,
+        0,
+    ]:
+        raise ArithmeticError("Primitive quotient")
+    s = m(k, 1)
+    z = s - 2
+    B = m(k, 2) - s
+    l = B + 2
+    U = support(k, r, d)
+    width = m(k, 2) - 4 - z
+    hull = z + l + U - 3
+    base = 1 + (z - 1) + (B - 3) + (U - 3)
+    family = s + width - 2
+    if base != hull + 5 - 10 or family + U - 3 != base + 1:
+        raise ArithmeticError("Elliptic contact dimension")
+    missed = sign(hull - U + 1) * 2 * z
+    extra = sign(family - 2) * (s * width - 2 * z)
+    return lines(k) * (missed + extra)
+
+
+def double_fibre(r, d):
+    """A plane conic or cubic under the octic cover, with regular high row."""
+    a = d // 2
+    if d not in (4, 6) or r < a + 4:
+        raise ValueError((r, d))
+    target = P(2, d) - 2
+
+    def plane(n):
+        return n * (n - 3) // 2
+
+    for q in range(a):
+        if plane(d - q) + plane(q) + 4 * q >= target:
+            raise ArithmeticError("Incomplete double cover")
+    if target != 2 * (a - 4) + 4 * a:
+        raise ArithmeticError("Projected genus")
+    B = m(2, a) - m(2, a - 1)
+    U = support(2, r, d)
+    hull = 3 + (B - 1) + (U - 1)
+    base = 3 + 2 + (B - 4) + (U - 3)
+    if base != hull + 5 - 8 or 4 * a + U - 3 != base + 1:
+        raise ArithmeticError("Fibre degeneration")
+    # Missing one evaluation for the low row above each vertical pair
+    # contained in H. Three choices of H in Euler number.
+    return m(2, 1) * (m(2, 1) - 1) * sign(m(2, 1) + B - 2)

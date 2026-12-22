@@ -39,7 +39,7 @@ from geometry import (
     start,
     support,
 )
-from graph_incidence import first_graph, larger_graph
+from graph_incidence import double_fibre, elliptic_pair, first_graph, larger_graph
 from low_rank import extra
 from marked_square import marked_square
 from middle_octic import adjacent, cubic
@@ -465,6 +465,14 @@ def extension(k, r, d, i):
             if B[1] - planar(k, d, 1)[1] != corr:
                 raise ArithmeticError("Graph incidence comparison")
             method, cell = "one marked graph and its smoothing", "J"
+        elif (k, d, i) == (3, 8, 2):
+            if B[2] - planar(k, d, 2)[2] != elliptic_pair(r):
+                raise ArithmeticError("Elliptic pair comparison")
+            method, cell = "marked elliptic pair and its smoothing", "J"
+        elif k == 2 and d in (4, 6) and i == 2:
+            if intersection(k, d)[2] - planar(k, d, 2)[2] != double_fibre(r, d):
+                raise ArithmeticError("Vertical pair comparison")
+            method, cell = "vertical pair and smoothing over the double cover", "J"
     elif d < k:
         if not regular_small(k, r, d, i):
             return None, "low-degree quotient evaluation"

@@ -405,7 +405,7 @@ X6,7,8,13,8,14,305/21,-6821/168,6821/168,131/2,155,0,0,0,below first allowed lev
 X6,7,8,13,8,15,326/21,-6653/168,6653/168,131/2,154,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,8,13,8,16,347/21,-6485/168,6485/168,131/2,153,-21712536,0,-21712536,maximum-genus flags,F,full coefficient in stated window
 X6,7,8,13,8,17,368/21,-6317/168,6317/168,131/2,152,13667567616,0,13667567616,primitive series on a hyperplane,H,full coefficient in stated window
-X6,7,8,13,8,18,389/21,-6149/168,6149/168,131/2,151,9038371864716,0,9038371864716,residual curves and exceptional marks,B,conditional on the boundary stratification and its weights
+X6,7,8,13,8,18,389/21,-6149/168,6149/168,131/2,151,9038371864716,0,9038371864716,marked elliptic pair and its smoothing,J,full coefficient in stated window
 X6,7,9,12,9,0,3/7,-3063/56,3063/56,129/2,166,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,9,12,9,1,10/7,-3007/56,3007/56,129/2,165,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,9,12,9,2,17/7,-2951/56,2951/56,129/2,164,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -587,7 +587,7 @@ X6,8,8,16,8,18,55/3,-179/3,179/3,88,235,0,0,0,below first allowed level,Z,full c
 X6,8,8,16,8,19,58/3,-176/3,176/3,88,234,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,8,16,8,20,61/3,-173/3,173/3,88,233,-33065496,0,-33065496,maximum-genus flags,F,full coefficient in stated window
 X6,8,8,16,8,21,64/3,-170/3,170/3,88,232,20861024256,0,20861024256,primitive series on a hyperplane,H,full coefficient in stated window
-X6,8,8,16,8,22,67/3,-167/3,167/3,88,231,13826913249996,0,13826913249996,residual curves and exceptional marks,B,conditional on the boundary stratification and its weights
+X6,8,8,16,8,22,67/3,-167/3,167/3,88,231,13826913249996,0,13826913249996,marked elliptic pair and its smoothing,J,full coefficient in stated window
 X6,8,9,15,9,0,11/16,-1237/16,1237/16,87,249,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,9,15,9,1,27/16,-1221/16,1221/16,87,248,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,9,15,9,2,43/16,-1205/16,1205/16,87,247,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -846,7 +846,7 @@ X6,9,8,19,8,22,599/27,-18293/216,18293/216,227/2,339,0,0,0,below first allowed l
 X6,9,8,19,8,23,626/27,-18077/216,18077/216,227/2,338,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,8,19,8,24,653/27,-17861/216,17861/216,227/2,337,-47824344,0,-47824344,maximum-genus flags,F,full coefficient in stated window
 X6,9,8,19,8,25,680/27,-17645/216,17645/216,227/2,336,30212517888,0,30212517888,primitive series on a hyperplane,H,full coefficient in stated window
-X6,9,8,19,8,26,707/27,-17429/216,17429/216,227/2,335,20052017050860,0,20052017050860,residual curves and exceptional marks,B,conditional on the boundary stratification and its weights
+X6,9,8,19,8,26,707/27,-17429/216,17429/216,227/2,335,20052017050860,0,20052017050860,marked elliptic pair and its smoothing,J,full coefficient in stated window
 X6,9,9,18,9,0,0,-855/8,855/8,225/2,357,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,9,18,9,1,1,-847/8,847/8,225/2,356,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,9,18,9,2,2,-839/8,839/8,225/2,355,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1178,7 +1178,7 @@ X6,10,8,22,8,26,391/15,-3493/30,3493/30,142,470,0,0,0,below first allowed level,
 X6,10,8,22,8,27,406/15,-3463/30,3463/30,142,469,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,8,22,8,28,421/15,-3433/30,3433/30,142,468,66414816,0,66414816,maximum-genus flags,F,full coefficient in stated window
 X6,10,8,22,8,29,436/15,-3403/30,3403/30,142,467,-41991803136,0,-41991803136,primitive series on a hyperplane,H,full coefficient in stated window
-X6,10,8,22,8,30,451/15,-3373/30,3373/30,142,466,-27893253569256,0,-27893253569256,residual curves and exceptional marks,B,conditional on the boundary stratification and its weights
+X6,10,8,22,8,30,451/15,-3373/30,3373/30,142,466,-27893253569256,0,-27893253569256,marked elliptic pair and its smoothing,J,full coefficient in stated window
 X6,10,9,21,9,0,7/20,-2843/20,2843/20,141,491,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,9,21,9,1,27/20,-2823/20,2823/20,141,490,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,9,21,9,2,47/20,-2803/20,2803/20,141,489,0,0,0,below first allowed level,Z,full coefficient in stated window

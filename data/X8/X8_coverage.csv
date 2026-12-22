@@ -23,33 +23,33 @@ X8,6,0,0,0,5,5,6,0,29,23,6,0,6,5,6,yes,0,6,yes,,,original window / Chern inequal
 X8,6,1,11,97/24,145/24,6,7,4,29,22,7,4,3,6,3,yes,0,3,yes,,,original window / Chern inequality,outside the tested window
 X8,6,2,10,25/6,37/6,6,7,4,29,22,7,4,3,6,3,yes,0,3,yes,,6,original window / Chern inequality,outside the tested window
 X8,6,3,9,59/8,75/8,9,10,7,29,19,10,7,3,9,3,yes,0,2,short,9,8,original window / plane projection,outside the tested window
-X8,6,4,8,20/3,26/3,8,9,6,29,20,9,6,3,8,3,yes,0,2,short,8,,original window / Chern inequality,outside the tested window
+X8,6,4,8,20/3,26/3,8,9,6,29,20,9,6,3,8,3,yes,0,3,yes,,8,original window / Chern inequality,outside the tested window
 X8,6,5,7,217/24,265/24,11,12,9,29,17,12,9,3,11,3,yes,0,2,short,11,10,original window / Chern inequality,outside the tested window
 X8,6,6,6,15/2,19/2,9,10,7,29,19,10,7,3,9,3,yes,0,2,short,9,,original window / Chern inequality,additional map signatures / competing two-curve hull / complementary curve / primitive kernel / proper image
 X8,7,0,0,0,8,8,9,0,42,33,9,0,9,8,9,yes,0,9,yes,,,Chern inequality,outside the tested window
 X8,7,1,13,127/28,239/28,8,9,4,41,32,9,4,5,8,5,yes,0,5,yes,,,Chern inequality,outside the tested window
 X8,7,2,12,36/7,50/7,7,8,5,42,34,8,5,3,7,3,yes,0,3,yes,,6 7,Chern inequality,outside the tested window
 X8,7,3,11,247/28,303/28,10,11,8,41,30,11,8,3,10,3,yes,0,2,short,10,9,Chern inequality,outside the tested window
-X8,7,4,10,60/7,74/7,10,11,8,41,30,11,8,3,10,3,yes,0,2,short,10,9,Chern inequality,outside the tested window
+X8,7,4,10,60/7,74/7,10,11,8,41,30,11,8,3,10,3,yes,0,3,yes,,9 10,Chern inequality,outside the tested window
 X8,7,5,9,319/28,375/28,13,14,11,42,28,14,11,3,13,3,yes,0,2,short,13,12,Chern inequality,outside the tested window
-X8,7,6,8,72/7,86/7,12,13,10,42,29,13,10,3,12,3,yes,0,2,short,12,11,Chern inequality,nonplanar complete-intersection competitor
+X8,7,6,8,72/7,86/7,12,13,10,42,29,13,10,3,12,3,yes,0,3,yes,,11 12,Chern inequality,nonplanar complete-intersection competitor
 X8,7,7,7,49/4,57/4,14,15,12,42,27,15,12,3,14,3,yes,0,2,short,14,13,Chern inequality,outside the tested window
 X8,8,0,0,0,9,9,10,0,58,48,10,0,10,9,10,yes,0,10,yes,,,Chern inequality,outside the tested window
 X8,8,1,15,161/32,321/32,10,11,5,58,47,11,5,6,10,6,yes,0,6,yes,,,Chern inequality,outside the tested window
 X8,8,2,14,49/8,65/8,8,9,6,58,49,9,6,3,8,3,yes,0,3,yes,,7 8,Chern inequality,outside the tested window
 X8,8,3,13,329/32,393/32,12,13,10,58,45,13,10,3,12,3,yes,0,2,short,12,11,Chern inequality,outside the tested window
-X8,8,4,12,21/2,25/2,12,13,10,57,44,13,10,3,12,3,yes,0,2,short,12,11,Chern inequality,outside the tested window
+X8,8,4,12,21/2,25/2,12,13,10,57,44,13,10,3,12,3,yes,0,3,yes,,11 12,Chern inequality,outside the tested window
 X8,8,5,11,441/32,505/32,15,16,13,57,41,16,13,3,15,3,yes,0,2,short,15,14,Chern inequality,outside the tested window
-X8,8,6,10,105/8,121/8,15,16,13,58,42,16,13,3,15,3,yes,0,2,short,15,14,Chern inequality,nonplanar complete-intersection competitor
+X8,8,6,10,105/8,121/8,15,16,13,58,42,16,13,3,15,3,yes,0,3,yes,,14 15,Chern inequality,nonplanar complete-intersection competitor
 X8,8,7,9,497/32,561/32,17,18,15,57,39,18,15,3,17,3,yes,0,3,yes,,16 17,Chern inequality,outside the tested window
 X8,8,8,8,14,17,17,18,14,58,40,18,14,4,17,4,yes,0,4,yes,,15 16 17,Chern inequality,competing two-curve hull / complementary curve / primitive kernel / proper image
 X8,9,0,0,0,10,10,11,0,78,67,11,0,11,10,11,yes,0,11,yes,,,Chern inequality,outside the tested window
 X8,9,1,17,199/36,415/36,11,12,5,77,65,12,5,7,11,7,yes,0,7,yes,,,Chern inequality,outside the tested window
 X8,9,2,16,64/9,82/9,9,10,7,78,68,10,7,3,9,3,yes,0,3,yes,,8 9,Chern inequality,outside the tested window
 X8,9,3,15,47/4,55/4,13,14,11,77,63,14,11,3,13,3,yes,0,2,short,13,12,Chern inequality,outside the tested window
-X8,9,4,14,112/9,130/9,14,15,12,77,62,15,12,3,14,3,yes,0,2,short,14,13,Chern inequality,outside the tested window
+X8,9,4,14,112/9,130/9,14,15,12,77,62,15,12,3,14,3,yes,0,3,yes,,13 14,Chern inequality,outside the tested window
 X8,9,5,13,583/36,655/36,18,19,16,78,59,19,16,3,18,3,yes,0,2,short,18,17,Chern inequality,outside the tested window
-X8,9,6,12,16,18,18,19,16,78,59,19,16,3,18,3,yes,0,2,short,18,17,Chern inequality,nonplanar complete-intersection competitor
+X8,9,6,12,16,18,18,19,16,78,59,19,16,3,18,3,yes,0,3,yes,,17 18,Chern inequality,nonplanar complete-intersection competitor
 X8,9,7,11,679/36,751/36,20,21,18,77,56,21,18,3,20,3,yes,0,3,yes,,19 20,Chern inequality,outside the tested window
 X8,9,8,10,160/9,187/9,20,21,17,77,56,21,17,4,20,4,yes,0,4,yes,,18 19 20,Chern inequality,nonplanar complete-intersection competitor
 X8,9,9,9,79/4,87/4,21,22,19,77,55,22,19,3,21,3,yes,0,3,yes,,20 21,Chern inequality,competing two-curve hull / complementary curve / primitive kernel / proper image
@@ -57,9 +57,9 @@ X8,10,0,0,0,11,11,12,0,102,90,12,0,12,11,12,yes,0,12,yes,,,Chern inequality,outs
 X8,10,1,19,241/40,521/40,13,14,6,102,88,14,6,8,13,8,yes,0,8,yes,,,Chern inequality,outside the tested window
 X8,10,2,18,81/10,101/10,10,11,8,102,91,11,8,3,10,3,yes,0,3,yes,,9 10,Chern inequality,outside the tested window
 X8,10,3,17,529/40,609/40,15,16,13,102,86,16,13,3,15,3,yes,0,2,short,15,14,Chern inequality,outside the tested window
-X8,10,4,16,72/5,82/5,16,17,14,102,85,17,14,3,16,3,yes,0,2,short,16,15,Chern inequality,outside the tested window
+X8,10,4,16,72/5,82/5,16,17,14,102,85,17,14,3,16,3,yes,0,3,yes,,15 16,Chern inequality,outside the tested window
 X8,10,5,15,149/8,165/8,20,21,18,102,81,21,18,3,20,3,yes,0,2,short,20,19,Chern inequality,outside the tested window
-X8,10,6,14,189/10,209/10,20,21,18,101,80,21,18,3,20,3,yes,0,2,short,20,19,Chern inequality,nonplanar complete-intersection competitor
+X8,10,6,14,189/10,209/10,20,21,18,101,80,21,18,3,20,3,yes,0,3,yes,,19 20,Chern inequality,nonplanar complete-intersection competitor
 X8,10,7,13,889/40,969/40,24,25,22,102,77,25,22,3,24,3,yes,0,3,yes,,23 24,Chern inequality,outside the tested window
 X8,10,8,12,108/5,123/5,24,25,21,102,77,25,21,4,24,4,yes,0,4,yes,,22 23 24,Chern inequality,nonplanar complete-intersection competitor
 X8,10,9,11,961/40,1081/40,27,28,24,102,74,28,24,4,27,4,yes,0,4,yes,,25 26 27,Chern inequality,outside the tested window

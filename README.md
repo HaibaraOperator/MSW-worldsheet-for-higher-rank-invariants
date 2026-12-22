@@ -28,7 +28,7 @@ The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise g
 <details>
 <summary>Calculation flags and conditional entries</summary>
 
-For X5, X6 and X8, `D`, `S` and `L` retain the original direct, matrix-stack and local chart conventions. `F` extends the fixed-stability calculation. `Q` and `H` use the regular marked incidence calculation. `J` uses the first missed evaluation on a graph, for [one point](code/python/fixed_msw/CALCULATION.md#a-single-missed-evaluation-on-a-graph-flag-j) or [two or three points](code/python/fixed_msw/CALCULATION.md#a-divisor-of-two-or-three-points-on-the-graph-flag-j). `S2`, `S4`, `L2`, `B`, `P`, `R`, `M` and `V` are conditional. Their assumptions concern local signs, the classification of boundary families, or both. The `scope` field marks each such row.
+For X5, X6 and X8, `D`, `S` and `L` retain the original direct, matrix-stack and local chart conventions. `F` extends the fixed-stability calculation. `Q` and `H` use the regular marked incidence calculation. `J` tracks the first missed evaluation on a graph for [one](code/python/fixed_msw/CALCULATION.md#a-single-missed-evaluation-on-a-graph-flag-j), [two or three](code/python/fixed_msw/CALCULATION.md#a-divisor-of-two-or-three-points-on-the-graph-flag-j) points and the [elliptic and double-fibre pairs](code/python/fixed_msw/CALCULATION.md#two-further-pair-calculations-flag-j). `S2`, `S4`, `L2`, `B`, `P`, `R`, `M` and `V` are conditional. Their assumptions concern local signs, the classification of boundary families, or both. The `scope` field marks each such row.
 
 For the first ten X10 ranks, `D` denotes direct geometry, `S` a rational matrix-stack calculation, `L` a local chart or branch argument, `A` additional incidence assumptions and `T` conditional neutral entries.
 
@@ -44,13 +44,13 @@ For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Her
 
 ### X5, X6 and X8 through rank 10
 
-**All 300 sectors have at least three nonzero coefficients when conditional predictions are included.** Of these, 190 reach three without extra local assumptions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) identifies the 110 sectors that rely on predictions to reach three. The extension retains all 866 original polar rows.
+**All 300 sectors have at least three nonzero coefficients when conditional predictions are included.** Of these, 203 reach three without extra local assumptions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) identifies the 97 sectors that rely on predictions to reach three. The extension retains all 866 original polar rows.
 
 | Model | Primitive coefficients through grade 1,000 | ≥3 without extra assumptions | ≥3 with predictions | Still short |
 |---|---|---:|---:|---:|
 | X5 | [3 series](data/X5/X5_primitive_j1000.csv) | 100/145 | 145/145 | 0 |
-| X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 58/90 | 90/90 | 0 |
-| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 32/65 | 65/65 | 0 |
+| X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 62/90 | 90/90 | 0 |
+| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 41/65 | 65/65 | 0 |
 
 Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows include the rank-one polar entries already in the main tables. The [independent worldsheet trace check](code/python/fixed_msw/free_field.py) reproduces all 7,007 entries directly from the chosen lattice actions and oscillators.
 
