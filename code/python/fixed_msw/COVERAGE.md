@@ -10,8 +10,8 @@ The first count in each rank table includes conditional predictions. The second 
 |---|---:|---:|---:|---:|---:|---:|
 | [X5](#x5) | 145 | 145 | 142 | 0 | 0 | 4 |
 | [X6](#x6) | 90 | 90 | 88 | 0 | 0 | 2 |
-| [X8](#x8) | 65 | 65 | 60 | 0 | 0 | 5 |
-| **All** | **300** | **300** | **290** | **0** | **0** | **11** |
+| [X8](#x8) | 65 | 65 | 61 | 0 | 0 | 4 |
+| **All** | **300** | **300** | **291** | **0** | **0** | **10** |
 
 ## X5
 
@@ -63,7 +63,7 @@ Of the 1,473 polar rows, 1,084 are below the support threshold, 387 use the dire
 
 [Polar data](../../../data/X8/X8.csv) · [Exact grades and first obstruction](../../../data/X8/X8_coverage.csv) · [Primitive series through grade 1,000](../../../data/X8/X8_primitive_j1000.csv)
 
-Of the 794 polar rows, 510 are below the support threshold, 279 use the direct calculation without extra local assumptions and 5 are conditional. The number of open polar grades is 2,388.
+Of the 794 polar rows, 510 are below the support threshold, 280 use the direct calculation without extra local assumptions and 4 are conditional. The number of open polar grades is 2,388.
 
 | Rank | ≥3 with predictions | ≥3 without predictions | One term at degrees | Two terms at degrees | Need predictions for three at degrees |
 |---:|---:|---:|---|---|---|
@@ -71,16 +71,16 @@ Of the 794 polar rows, 510 are below the support threshold, 279 use the direct c
 | 2 | 3/3 | 2/3 | — | — | 1 |
 | 3 | 4/4 | 3/4 | — | — | 3 |
 | 4 | 5/5 | 3/5 | — | — | 3, 4 |
-| 5 | 6/6 | 5/6 | — | — | 5 |
+| 5 | 6/6 | 6/6 | — | — | — |
 | 6 | 7/7 | 7/7 | — | — | — |
 | 7 | 8/8 | 8/8 | — | — | — |
 | 8 | 9/9 | 9/9 | — | — | — |
 | 9 | 10/10 | 10/10 | — | — | — |
 | 10 | 11/11 | 11/11 | — | — | — |
 
-| Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `L2` | `M` | `Q` | `S` | `S2` | `S4` | `V` | `Y` | `Z` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 48 | 101 | 13 | 14 | 14 | 35 | 2 | 1 | 1 | 42 | 2 | 1 | 1 | 2 | 7 | 510 |
+| Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `L2` | `Q` | `S` | `S2` | `S4` | `V` | `Y` | `Z` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Polar rows | 48 | 101 | 14 | 14 | 14 | 35 | 2 | 1 | 42 | 2 | 1 | 1 | 2 | 7 | 510 |
 
 ## How to audit a sector
 

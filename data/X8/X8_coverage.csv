@@ -18,7 +18,7 @@ X8,5,1,9,71/20,111/20,5,6,3,20,14,6,3,3,5,3,yes,0,3,yes,,,original window / plan
 X8,5,2,8,16/5,26/5,5,6,3,20,14,6,3,3,5,3,yes,0,3,yes,,5,original window / plane projection,outside the tested window
 X8,5,3,7,119/20,159/20,7,8,5,19,11,8,5,3,7,3,yes,0,3,yes,,6 7,original window / plane projection,outside the tested window
 X8,5,4,6,24/5,34/5,6,7,4,19,12,7,4,3,6,3,yes,0,3,yes,,6,original window / plane projection,outside the tested window
-X8,5,5,5,27/4,35/4,8,9,6,19,10,9,6,3,8,3,yes,0,2,short,8,7,original window / plane projection,outside the tested window
+X8,5,5,5,27/4,35/4,8,9,6,19,10,9,6,3,8,3,yes,0,3,yes,,7 8,original window / plane projection,outside the tested window
 X8,6,0,0,0,5,5,6,0,29,23,6,0,6,5,6,yes,0,6,yes,,,original window / Chern inequality,outside the tested window
 X8,6,1,11,97/24,145/24,6,7,4,29,22,7,4,3,6,3,yes,0,3,yes,,,original window / Chern inequality,outside the tested window
 X8,6,2,10,25/6,55/6,9,10,4,29,19,10,4,6,9,6,yes,0,6,yes,,6 7 8 9,original window / Chern inequality,competing two-curve hull / complementary curve / primitive kernel / proper image

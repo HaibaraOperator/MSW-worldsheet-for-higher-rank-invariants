@@ -428,6 +428,22 @@ def audit_matrices(k, c, h, rows, tally):
             require(total == Q(row["bar_Omega"]), "rank-three relation and rank ten", row, total)
             tally["pencil matrices"] += 1
             continue
+        if (k, r, d, i) == (2, 5, 5, 2):
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            # Euler weight per support dimension. Compute the graph
+            # fibre from the dimensions and Euler characteristics, independently of
+            # the explicit marked determinants in octic_five.
+            e = -296
+            z = s - 2
+            q = width(2) - 1
+            base = s * q
+            free = e * ((s - 1) * q + base - s + 1)
+            total = ordinary - N * x * (free + 2 * base + 2 * (s - 1) + 2 + z)
+            require(total == Q(row["bar_Omega"]), "middle octic and rank ten", row, total)
+            tally["middle degree five"] += 1
+            continue
         if (k, r, d, i) == (2, 3, 3, 1):
             other = rows[10, d, i]
             x, y = int(row["chi"]), int(other["chi"])

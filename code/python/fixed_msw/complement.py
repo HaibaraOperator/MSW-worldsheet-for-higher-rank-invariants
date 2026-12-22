@@ -87,7 +87,7 @@ def first_pair(C):
 
 
 def complementary_excess(k, r, d, ordinary, boundary):
-    """Complementary section correction with the tested support rank, flag M.
+    """Complementary section correction with the tested support rank, flag G.
 
     The inputs are signed coefficient vectors on the complementary curve
     side. Subtract the regular primitive contribution, mark by remaining

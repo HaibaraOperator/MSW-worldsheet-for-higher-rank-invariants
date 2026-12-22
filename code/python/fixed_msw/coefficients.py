@@ -56,7 +56,7 @@ from marked_square import tests as square_tests
 from middle_octic import adjacent, cubic, first_middle_cubic
 from middle_octic import correction as octic_middle_second
 from octic_five import excess as octic_five
-from octic_five import marked_cubic
+from octic_five import marked_cubic, marked_middle_five
 from pairs import correction as pair_correction
 from pairs import loss as pair_loss
 from pencil import (
@@ -495,7 +495,9 @@ def extension(k, r, d, i):
             if correction != marked_matrix(k, r):
                 raise ArithmeticError("Marked matrix and complementary section")
             return (value, "marked graph matrix and two-generator target", "G"), ""
-        return (value, "complementary section and primitive excess", "M"), ""
+        if correction != marked_middle_five() or high[2] - regular[2] != octic_five(10):
+            raise ArithmeticError("Middle degree-five comparison")
+        return (value, "two graph orientations and mixed point quotients", "G"), ""
     if ell == 1 and a in (2, 3) and i == a - 1:
         blockers = (
             projection_test(k, r, d, i, either=True) if by_plane else both_orientations(k, r, d, i)

@@ -252,3 +252,100 @@ def marked_cubic():
     restore = 2 * comb(z, 2) + (s - 2)
     coprime = 2 * (A - comb(z, 2))
     return sign(n) * lines(k) * (marked + restore + coprime + extra)
+
+
+@cache
+def low_vertical_pair():
+    """Rank five. The unit on the canonical side has value 1.
+    Write u^2=x+(j-rho)u. Compare the remaining two coefficients.
+    """
+    x, j, rho, p, q, A, B, R, S, d = symbols(10)
+    f1 = j * R + d * S
+    f0 = A * q + B * p + (j - rho) * (B * q - f1)
+    if (
+        A * p + x * B * q - x * f1 != p * A + x * (q * B - j * R - d * S)
+        or A * q + B * p + (j - rho) * B * q - f0 - (j - rho) * f1
+    ):
+        raise ArithmeticError("Vertical graph pair, canonical chart")
+    # At distinct mixed marks l cuts the first projected point.
+    # Lift A on its graph by l times a cubic. On the other graph the
+    # obstruction is read after division by the first graph equation.
+    l, u, c, Z, H, F, f, g, t, h, Y = symbols(11)
+    value = l * Z - u * c
+    displaced = (H + t * F) * value - t * f * Z + Y * f * g
+    ideal = (H + t * F) * (-u * c) + ((H + t * F) * l - t * f) * Z + Y * f * g
+    if displaced != ideal:
+        raise ArithmeticError("Moving support")
+    if F * value - l * F * Z != -u * F * c:
+        raise ArithmeticError("Mixed evaluation")
+    # In the split chart eliminate any cross term t*s*h with one
+    # nonzero gradient and one freely variable gradient.
+    s, t, h, L1, L2, L3, d1, d2, d3, z1, z2, z3, C1, C2, C3 = symbols(15)
+
+    def det(p):
+        return L1 * (d2 * z3 - d3 * z2) + p * (d3 * z1 - d1 * z3) + L3 * (d1 * z2 - d2 * z1)
+
+    source = det(L2) + t * L2 + s * (C1 * z1 + C2 * z2 + C3 * z3) + t * s * h
+    dest = (
+        det(L2 + s * h)
+        + t * (L2 + s * h)
+        + s * ((C1 - h * d3) * z1 + C2 * z2 + (C3 + h * d1) * z3)
+    )
+    if source != dest:
+        raise ArithmeticError("Mixed reverse directions")
+    return True
+
+
+def marked_middle_five():
+    """Rank and degree both five. Count actual marked determinant fibres
+    and the additional CM targets. No primitive-series input is needed.
+    """
+    from math import comb
+
+    from bounds import middle
+
+    k = 2
+    r = D = 5
+    if not middle(k, r, D, 2) or not low_vertical_pair() or check_degree(10) <= 0:
+        raise ArithmeticError("Middle degree-five evaluation")
+    if any(2 * P(k, t) >= r * t for t in range(1, D + 1)):
+        raise ArithmeticError("Embedding on the quintic support")
+    s, e = m(k, 1), MODELS[k][2]
+    z = s - 2
+    W = support(k, r, D) - 2
+    torsion = m(k, 3) - m(k, 2) - 4
+    h = m(k, 2) - 3 - z
+    n = (z - 1) + (m(k, 2) - s - 1) + W + 1
+    if r * (m(k, r - 1) - 2) <= (r - 1) * W or r * (m(k, 2) - m(k, 1)) >= W:
+        raise ArithmeticError("Boundary slopes")
+    # First target. Ordinary and conjugate mark, before deleting
+    # determinants. The second column is generated everywhere.
+    J = m(k, 4) - 5 + m(k, 3) - m(k, 2)
+    if J != W + 1 or (s - 1) + (h - 1) + (J - 1) != n:
+        raise ArithmeticError("First target")
+    zero = (s - 1) * h * e
+    nonzero = (s * h - s + 1) * e
+    conjugate = 2 * s * h
+    gross = (J - 1) * (zero + nonzero + conjugate)
+    # After the zero determinants only the punctual restoration and
+    # one new direction over the complement of the line remain.
+    ground = z * torsion
+    restore = ground * (2 + (s - 3))
+    # Coprime target and the two-line resolution.
+    new = m(k, 4) + m(k, 3) - 6 - m(k, 2)
+    coprime = 2 * ((s - 1) * new - z * torsion)
+    skew_rank = 4 * m(k, 3) - 4 * m(k, 2) + m(k, 1) - 4
+    skew = 2 * skew_rank + z * (s - 3) * (skew_rank - torsion)
+    if (
+        new != W
+        or 1 + (s - 2) + h + (new - 1) != n
+        or skew_rank != W
+        or skew_rank - torsion != m(k, 4) - 2
+        or (s - 1) * (comb(s, 2) - s) + skew_rank - 1 != n - 2
+    ):
+        raise ArithmeticError("Additional targets")
+    # One mark on the moved curve and two on the ground curve.
+    for marks, rank, dim in ((1, 4, n), (1, 6, n - 2), (2, 4, n + 2), (2, 8, n - 2)):
+        if n + 2 * marks + 1 - rank + 1 != dim:
+            raise ArithmeticError("Transverse pairing")
+    return sign(n) * lines(k) * (gross + restore + coprime + skew)
