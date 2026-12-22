@@ -56,6 +56,7 @@ from marked_square import tests as square_tests
 from middle_octic import adjacent, cubic
 from middle_octic import correction as octic_middle_second
 from octic_five import excess as octic_five
+from octic_five import marked_cubic
 from pairs import correction as pair_correction
 from pairs import loss as pair_loss
 from pencil import (
@@ -442,7 +443,9 @@ def extension(k, r, d, i):
             return None, " / ".join(blockers)
         value = assemble(k, r, d, i, short_curves(k, d)) + marked_graph(k)
         if k == 2:
-            return (value, "marked graph pencil and proper sections", "V"), ""
+            if marked_graph(k) != marked_cubic():
+                raise ArithmeticError("Marked double-cover pencil")
+            return (value, "marked graph pencil and alternating resolution", "G"), ""
         if marked_graph(k) != marked_matrix(k, r):
             raise ArithmeticError("Marked pencil matrix check")
         return (value, "marked graph pencil and two-generator target", "G"), ""

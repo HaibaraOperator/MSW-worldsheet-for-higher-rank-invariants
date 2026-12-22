@@ -161,3 +161,94 @@ def excess(r):
         * lines(2)
         * (ground + intersection + graph + disjoint + skew)
     )
+
+
+@cache
+def vertical_cubic():
+    """Rank three. Check the two relations of a marked dual ideal
+    before and after elimination over a length-two fibre algebra.
+    """
+    x, y, j, l, rho, g, a, b = symbols(8)
+    one = Polynomial({(): 1})
+    zero = Polynomial()
+    u = (zero, one)
+    v = (rho, one)
+
+    def mul(f, h):
+        return (f[0] * h[0] + x * f[1] * h[1], f[0] * h[1] + f[1] * h[0] + (j - rho) * f[1] * h[1])
+
+    beta = (a - (j - rho) * g, g)
+    A = (x * g, a)
+    B = (-y * g - l * a - j * b, b)
+    if mul(u, v) != (x, j) or mul(u, beta) != A:
+        raise ArithmeticError("Local coordinates on the double cover")
+    first, second = mul((y, l), beta), mul(v, B)
+    q = (y - rho * l) * (a - j * g) + (x - rho * j) * (b + l * g)
+    if first[0] + second[0] != q or first[1] + second[1] != zero:
+        raise ArithmeticError("Vertical cubic relation")
+    return True
+
+
+def marked_cubic():
+    """Rank three, degree one, loss two. Check the independent resolution
+    and Schubert incidence count in the complementary degree-five series.
+    """
+    from fractions import Fraction
+    from math import comb
+
+    from bounds import primitive_bound
+
+    k, r, D = 2, 3, 5
+    s, e = m(k, 1), MODELS[k][2]
+    n = support(k, r, 1) - 1
+    lim = (r - 1) * (Fraction(D, r) - Fraction(k, 2))
+    if not 1 < lim < 2 or [
+        support(k, r, D) - 2 - m(k, r - 1) + (r - 1) * j - P(k, j) - primitive_bound(k, 1 - j)
+        for j in range(2)
+    ] != [-2, -1]:
+        raise ArithmeticError("Proper octic section")
+    if check_degree(10) <= 0 or not vertical_cubic():
+        raise ArithmeticError("Graph and pair checks")
+    # The rows of the resolution span a four-plane of alternating forms.
+    # Require it to contain the form with radical the projected line.
+    wedge = comb(s, 2)
+    dim = (s - 1) * (wedge - s)
+    ext_defect = 1 - (4 - 4 * 2 + 3)
+    if dim + ext_defect != s * (wedge - s) or ext_defect != 2:
+        raise ArithmeticError("Alternating resolution incidence")
+    # At twist 2 the four generators contribute 16, lose four linear
+    # syzygies and two graph restrictions. In the two proper cases the
+    # maps into the plane torsion have dimensions 3 and 1.
+    W = 4 * s - 4 - 2
+    s1 = W - (s - 1)
+    s0 = W - (s - 1 - 2)
+    q = m(k, 2) - 3
+    if (
+        dim + W - 1 != n
+        or W != support(k, r, D) - 2
+        or s1 != q
+        or s0 != m(k, 2) - 1
+        or (1 + 2 + s1 - 1, 1 + 2 + s0 - 1) != (9, 11)
+    ):
+        raise ArithmeticError("Proper lift dimensions")
+    extra = 2 * W + 2 * (s - 1) * s1 + (s - 2) * (s - 3) * s0
+    z = s - 2
+    rank = 2 * q - z
+    if (
+        2 * (s - 2) + rank - 1 != n
+        or 1 + 2 * (s - 3) + rank != n
+        or n + 5 - 6 + 1 != dim + W - 1
+        or n + 3 - 4 + 1 != n
+    ):
+        raise ArithmeticError("Marked germ dimensions")
+    # beta=0, beta nonzero away from the conjugate locus, beta nonzero
+    # on that locus. At the latter each of the two equations is aH=0.
+    A, B = comb(s - 1, 2), comb(s, 2)
+    marked = A * rank * e + (B * (rank - 1) - A) * e + 2 * (A * rank + (B - A) * rank)
+    # Off the conjugate graph: when both linear entries vanish the
+    # quadrics lose two degrees of freedom, otherwise one.
+    if marked != A * rank * e + (A * (rank - 2) + (B - A) * (rank - 1)) * e + 2 * B * rank:
+        raise ArithmeticError("Blowup fibres")
+    restore = 2 * comb(z, 2) + (s - 2)
+    coprime = 2 * (A - comb(z, 2))
+    return sign(n) * lines(k) * (marked + restore + coprime + extra)

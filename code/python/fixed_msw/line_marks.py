@@ -82,6 +82,17 @@ def tangent_cones(bound=5):
         if codim(9, eq, d) != expect:
             raise ArithmeticError("Split ideal", d)
         tests += 1
+        # The double-cover equation is p^T M x with M a 2 by 3 matrix.
+        # Its singular scheme is the union of a complete intersection
+        # and a two-by-four rank-one locus over a two-by-three one.
+        eq = [tuple((1, 3 * i + j, 6 + j) for j in range(3)) for i in range(2)]
+        eq += [((1, j, 9), (1, 3 + j, 10)) for j in range(3)]
+        eq += [((1, i, j),) for i in (9, 10) for j in range(6, 9)]
+        ci = comb(d + 8, 8) - 2 * comb(d + 6, 8) + comb(d + 4, 8)
+        expect = ci + (d + 1) * (comb(d + 3, 3) - comb(d + 2, 2))
+        if codim(11, eq, d) != expect:
+            raise ArithmeticError("Vertical incidence ideal", d)
+        tests += 1
     return tests
 
 

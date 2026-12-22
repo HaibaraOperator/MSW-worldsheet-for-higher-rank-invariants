@@ -363,16 +363,28 @@ def audit_matrices(k, c, h, rows, tally):
     for (r, d, i), row in rows.items():
         if row["cell"] != "G":
             continue
-        if k in (3, 5) and r in (3, 4) and i == 2 and k * r - d == 2 * k + 1:
+        if (
+            k in (3, 5)
+            and r in (3, 4)
+            and i == 2
+            and k * r - d == 2 * k + 1
+            or (k, r, d, i) == (2, 3, 1, 2)
+        ):
             other = rows[10, d, i]
             x, y = int(row["chi"]), int(other["chi"])
             ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
-            e = {3: -204, 5: -200}[k]
+            e = {2: -296, 3: -204, 5: -200}[k]
             z = s - 2
             if r == 3:
                 rank = 2 * (s + width(2) - 3) - z
                 ec = comb(s, 2) * (rank - 1)
                 marks = (ec + (rank - 1) * comb(s - 1, 2)) * e + 2 * ec
+                if k == 2:
+                    # Two lost generator incidences and vertical fibres.
+                    marks += 2 * (comb(s, 2) + comb(s - 1, 2)) + (s - 2)
+                    # Proper loci with a prescribed line or point.
+                    lift = x + 2 - (s - 1) * (comb(s, 2) - s)
+                    marks += 2 * lift + 2 * (s - 1) * (lift - 3) + (s - 2) * (lift - 1)
                 parity = rank - 1
             else:
                 q = width(2) - 1

@@ -180,7 +180,7 @@ def quintic_eight(conics):
 
 
 def marked_graph(k):
-    """Rank three, d=k-1, loss two. Conditional marked pencil models.
+    """Rank three, d=k-1, loss two. Marked pencil models.
 
     Count the quotient of the matrix directly, then mark one of its two
     complementary sections and check the sum over its full and proper images.
