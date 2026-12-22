@@ -61,7 +61,7 @@ from low_rank import (
 )
 from marked_square import marked_square
 from marked_square import tests as square_tests
-from middle_octic import adjacent, cubic, first_middle_cubic
+from middle_octic import adjacent, checked_square, cubic, first_middle_cubic
 from middle_octic import correction as octic_middle_second
 from octic_five import excess as octic_five
 from octic_five import marked_cubic, marked_middle_five
@@ -443,6 +443,8 @@ def extension(k, r, d, i):
     if (k, r, d, i) == (2, 4, 4, 2):
         low = assemble(k, r, d, i, first_boundary(k, d, i))
         value = low + octic_middle_second()
+        if value != low + checked_square():
+            raise ArithmeticError("Equal-slope octic square")
         return (value, "fixed middle square and proper extensions", "S4"), ""
     if k == 2 and (
         (r, d, i) == (3, 3, 1) or (i == 2 and (r, d) in ((3, 2), (4, 2), (5, 4), (6, 6)))

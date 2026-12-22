@@ -745,7 +745,7 @@ $$
 
 ## The equal-slope octic coefficient, flag S4
 
-[middle_octic.py](middle_octic.py) treats $r=d=4$, $i=2$, $j=5$. Here $\chi=24$ and the constant term per unit of surface degree is six. This **conditional** calculation uses the fixed-polynomial connected stack, the skew and ribbon classification at degree four, and common incidence signs on the modified and split charts. In particular it assumes that the linear-square and non-CM branches have the indicated weights where the dimensions of the spaces of equations jump.
+[middle_octic.py](middle_octic.py) treats $r=d=4$, $i=2$, $j=5$. Here $\chi=24$ and the constant term per unit of surface degree is six. This calculation uses the fixed-polynomial connected stack, the [degree-four classification](#full-double-fibres-on-x8) and the [weight calculation at the jumps](#weights-of-the-middle-quartic-on-x8-flag-s4). The distinct label S4 records the size-four connected calculation.
 
 ### The no-section case
 
@@ -767,13 +767,13 @@ The unrestricted fixed-slope calculation gives $-6545/4$. The singular size-four
 
 The other strictly semistable type has factors $A=\mathcal O_S(-1)$ and $J=I_{Z/P'}$, where $P'$ is cubic and $Z$ has length two. The primitive and square bounds in ranks one to three give the preceding list of factors. In particular removing fewer than two points on the cubic leaves too large a reduced constant. The other rank-three type with this polynomial is already a linear square. A nonsplit extension with $A$ as subobject and with the ordinary section is already in the low-incidence calculation.
 
-For these distinct fixed factors there are no Hom terms between them. The extension spaces in the two directions have the same dimension by duality and the vanishing Euler pairing. Mapping from the ideal sequence of $J$ gives six ordinary parameters $H^0(\mathcal O_S(2))$ and one additional parameter precisely for a full vertical pair in $S$. A projective direction with nonzero extra component gives one more in Euler number. The connected logarithm at fixed polynomial counts a single projective extension space under the indicated sign assumption. At dimension $h$ its mass after the split and product subtractions has numerator $(2t^h-1)-t^h$. Dividing by $t-1$ at one gives $h$. This avoids counting the two extension orders independently.
+For these distinct fixed factors there are no Hom terms between them. The extension spaces in the two directions have the same dimension by duality and the vanishing Euler pairing. Mapping from the ideal sequence of $J$ gives six ordinary parameters $H^0(\mathcal O_S(2))$ and one additional parameter precisely for a full vertical pair in $S$. A projective direction with nonzero extra component gives one more in Euler number. The connected logarithm at fixed polynomial counts a single projective extension space by the equal-integral argument below. At dimension $h$ its mass after the split and product subtractions has numerator $(2t^h-1)-t^h$. Dividing by $t-1$ at one gives $h$. This avoids counting the two extension orders independently.
 
 Put $s=4$, $b=m_2-s=6$, $W=V_4-2=24$. Compared with `assemble` applied to the degree-four factors of flag B the further section terms, before their negative sign, are as follows.
 
 * The high generators of the $(1,2)$ intersection have complementary degrees three and two. Both are pulled back. A vertical pair misses one direction, with another if on the curve. The excess is $4(sb+(s-1)(b-1))=156$.
 * The extra extension has a vertical pair, a hyperplane over it and a cubic through it. This contributes $4(s-1)(m_3-1)=228$.
-* The inverse images of a skew pair have one extra section of the ideal in degree four. On the two components only the common coefficient of the weight-four variable is supplied. The ordinary sections separate them. Add three for the jump in the first orientation, then $3(W+1)=75$ for the full complementary orientation. The ribbon locus has zero Euler number under the earlier degree-four assumption.
+* The inverse images of a skew pair have one extra section of the ideal in degree four. On the two components only the common coefficient of the weight-four variable is supplied. The ordinary sections separate them. Add three for the jump in the first orientation, then $3(W+1)=75$ for the full complementary orientation. The ribbon locus has Euler number zero by the projective-isomorphism fibre.
 
 The identities $156+228-96=12W$ and $3+75-6=3W$ check the two deletions separately. The numerical result is
 $$
@@ -3240,3 +3240,57 @@ $$
  (20e+30)C-(20e+60)\binom N2-(5e+30)N .
 $$
 Here $20e+60=20(e-4)+4\cdot34+4$ and $5e+30=5(e-2)+2\cdot18+4$. This separates the actual point incidences from the four new choices on each type of line target.
+
+## Weights of the middle quartic on X8, flag S4
+
+Here are the additional arguments for the [equal-slope coefficient](#the-equal-slope-octic-coefficient-flag-s4). The arithmetic in `checked_square` in [middle_octic.py](middle_octic.py) compares the original incidence sum with an independent sum using the dimensions of the full extension spaces. In this calculation
+$$
+ V=26,\qquad W=V-2=24,\qquad n=3+5+V-1=33 .
+$$
+We use a single reduced Hilbert polynomial throughout.
+
+### Section strata and their possible equality
+
+Use the positive hull $F_0$ and its twisted dual $G$. On a full positive section the [double-fibre classification](#full-double-fibres-on-x8) leaves the plane conic with two marks and the skew or ribbon family with none. On a subsupport of degree $t$ the slope is at most $t-8+4/t$. To attain the slope $-3$ one needs a hyperplane through the entire curve. The nonplanar cases are strict. For the conic this requires the defining plane $S$ to divide the support. Dualizing the residual ideal identifies the largest hyperplane subobject as $A=\mathcal O_S(-1)$ of characteristic six. It remains at equality just when the marks kill this subobject. The quotient is then $J=I_{Z/T}$ with $T$ cubic. If instead a positive section has only proper support, the unit of $T$ could lose at most the two marks. Both are required to reduce its characteristic from twenty to eighteen for stability, and the quotient at equality is $A$ by the rank-one bound. Here stability of the factors and semistability of the whole object are meant at this same polynomial.
+
+With no positive section a full complementary section requires the nonplanar family. A proper complementary section has no gain and the primitive quotient hull is the neutral twist on $S$. The evaluation is by quadrics on $S$. The only defect is a full fibre in $S$, giving the extension with $A$ as subobject and nonzero additional direction over $I_Z$ by the [even calculation](#the-rank-one-sheaf-of-the-complementary-section). When neither section exists the [linear square](#the-no-section-case) is forced. Its presentation supplies the full stack germ. In fact for source $E=\mathcal O(-2)^4$ and target $B=\mathcal O(-1)^4$ one has $\operatorname{Ext}^{0,1,2}(B,E)=0$ and both are rigid. Thus the columns and basis description lift uniquely modulo their automorphisms. At a simple square the dimension is $(4-2)4^2+1=33$. On the stack this gives the quadratic normalization used in the fixed logarithm. This also applies to lower square sizes at this polynomial.
+
+### The two resolution limits of linear squares
+
+For a nonplanar family or an additional vertical extension write the sheaf as $K/\mathcal O(-3)$ with the [ordinary four-row resolution](#resolutions-at-the-proper-boundary) for $K$. This includes the case where the plane is the torsion of $K$. We have
+$$
+ h^0(K(3))=4\cdot10-4\cdot4+1=25,\qquad
+ h^1(K(3))=1,\qquad H^{\ge2}(K(3))=0 .
+$$
+The extra first cohomology is from the initial $\mathcal O$ in the twisted resolution on the threefold. Thus the cyclic deformation chart for $K$ and $\mathcal O(-3)[1]$ has dimension at most $8+25-1+1=33$ after removing scale, including one reverse. There are no negative or cross degree-zero maps. This bound applies also to the simple nonsplit extension of the distinct factors. To see the opposite dimension explicitly, use the presentation
+$$
+ 0\longrightarrow\mathcal O(-3)\xrightarrow{(X,0)}
+ \mathcal O(-2)^4\oplus\mathcal O(-3)
+ \xrightarrow{(M,Q)}\mathcal O(-1)^4 .
+$$
+The initial $X$ is a basis of ordinary coordinates. Express the quadratic column $Q$ as $D X$ with $D$ linear, possible since all its entries are ordinary. Replace the first arrow by $(X,\epsilon)$ and the second by $(M-\epsilon D,Q)$. Exactness before the last term is open and the quotient is flat by the fibre criterion. For $\epsilon\ne0$ cancel the two degree-three terms. This is a linear square. The open square family has dimension 33, so its closure and the tangent bound prove smoothness of that dimension here. Semistability is open and simplicity holds near a simple specialization. Duality gives the same conclusion for the other orientation of the full skew and ribbon family. This explains the odd sign although the visible family of columns in $K$ has even dimension 32.
+
+For a marked plane conic let $H,f$ be its linear and quadratic equations and let $P=H U+f V'$ with cubic $U$ and quadratic $V'$. Write $a,b$ for the two generator images of its positive dual. The relations are
+$$
+ H b-V'a=0,\qquad f b+Ua=0 .
+$$
+For a nonvertical pair either image generating the local algebra gives the two evaluations of the corresponding forms. At separate marks the four forms separate the two projected points and at a split pair independent images give four independent equations. If the fibre is vertical but the two generator images are independent over constants, the same statement follows already from constant terms.
+
+At a vertical pair with proportional images normalize one to be one. For example take $a=1$, $b=c+d\xi$ and use the three projected differences $x_i$ in the basis $1,\xi$. Absorb $c$ in $V',U$ and eliminate the two constants of the equations. The remaining two equations are $M_0 X'=0$, where $X'=(x_1,x_2,x_3,d)^t$. The first three entries of each row come from the three ordinary derivatives and the last from the values of $H,f$, up to terms in the projected differences. They can all be varied independently by using redundant polynomial lifts. In the $b=1$ chart the roles of the forms are exchanged. In particular a nonzero gradient of a plane can simply be used as a pivot. This calculation holds at a branch double point since the three differences and positions are coordinates by the monic cover equation. At rank one eliminate a row and obtain a pairing of rank six. The rank-zero reduction is the [two reverse matrix calculation](#a-marked-matrix-at-the-conjugate-graph) with four columns instead of three. Specifically the minors of the two-by-five matrix including the rotated reverse vector are prime and every minor of the original matrix times either reverse component belongs to the reverse-row ideal. The same induction applies once the rank-one smoothing is checked.
+
+A general singular flag is over $p$ outside the conic, with $P$ singular at $p$ in ordinary space. In the normalized chart $U(p)=V'(p)=0$ and the two derivative rows with last entries $f(p),-H(p)$ are proportional. Resolve the kernel of the quotient at the fibre by replacing $\mathcal O$ in the target $\mathcal O\oplus\mathcal O(-1)$ by $\pi^*I_p$. Use the three coordinate forms $X$ cutting $p$ and their Koszul matrix $M_3$. The resulting presentation is of the preceding shape, now with initial column $(X,0,0)$ and with last arrow given by the three Koszul columns, a fourth linear column $D$ and a quadratic column $Q$. In the top three entries $D,Q$ lift $V',U$ through $X$ with the signs of the presentation. Their last entries are $-H,f$ up to the same signs. Thus $D(p),Q(p)$ are proportional exactly by the singular condition. Choose a linear $l$ with $Q+lD$ vanishing at $p$. Express this column through $X$, and change the initial column to $(X,\epsilon l,\epsilon)$, adjusting the first three columns as above. The cancellation again gives a linear square. This time the singular family has dimension $n+5-6=32$. The full smoothing to dimension 33 supplies the reverse direction, since an ordinary marked sheaf is not CM. The general flags just used are dense by the free two-row presentation at every rank-one or rank-zero point. The resulting potential has opposite circle weights on the reverse vector and $X'$ and vanishes on the fixed part. Hence all the marked weights have the regular odd sign.
+
+### Two orders of the same distinct factors
+
+Both $A$ and $J$ are stable. For $J$ a smaller-degree subsupport in a cubic unit has strictly smaller slope. The factors have no Hom between them. The usual resolution of $I_{Z/T}$ by $I_Z$ and $\mathcal O(-3)$ gives
+$$
+ h=\dim\operatorname{Ext}^1(J,A)
+    =6+\mathbf 1_{\{Z\text{ is a full fibre in }S\}} .
+$$
+Indeed the ordinary part is $H^0(\mathcal O_S(2))$ and the additional part is the dual failure of restriction of quadrics, as in the proper-section test. The opposite first Ext has the same dimension by the zero Euler pairing and CY duality. In the order with subobject $A$ the six-dimensional space gives precisely the marked conic sheaves already counted. A nonzero extra component contributes the affine complement in projective space, of Euler number one. Both signs have just been proved.
+
+Here is a local verification that the two projective extension integrals agree. It uses only these objects and their deformations at the fixed polynomial. Use the analytic cyclic potential at $A\oplus J$ with diagonal variables $b$ and off-diagonal vectors $x,y$ of length $h$. The potential is invariant under $(x,y)\mapsto(zx,z^{-1}y)$, so it depends on the latter entries by products $x_i y_j$. At a nonzero extension in one order, take a small representative on that axis and remove relative scaling. Near the projective family the potential is therefore on the total space of $\mathcal O(-1)\otimes\mathbb C^h$ over $\mathbb P^{h-1}$, times the diagonal variables. For the other order use the reversed products. This quotient chart computes the full deformation germ by the triangular twisting argument for the cyclic model.
+
+Blow up the zero vector bundle section in each of the two spaces. The result on both sides is the line bundle $\mathcal O(-1,-1)$ over the product of projective spaces, with the same pulled-back potential. The diagonal coordinates are unchanged. The two ambient dimensions agree. For a blowup with centre of codimension $h$ the integral of the vanishing-cycle Euler function on the exceptional fibres equals the original value plus $h-1$ times the value for the restricted potential on the centre. This follows by proper direct image of vanishing cycles and the projective fibre formula for the constant sheaf. See [Sabbah, lecture 3, p. 19](https://ananddeopurkar.org/seminars/mhm/sabbah_notredame1305.pdf#page=25) for proper direct image. It suffices to integrate over the projective directions at $b=0$, so all comparisons are local near the zero sections. The two restricted terms agree because they are constant in the projective direction, with the same diagonal potential. Hence the projective integrals of the critical weights are equal.
+
+For these distinct factors the length-two fixed-polynomial logarithm subtracts half the two flag orders. The split term therefore cancels, leaving half of each nonsplit projective integral. By the equality just proved, use the single order with $A$ as subobject. No information at another stability parameter enters the calculation. The three exceptional counts are now $156$ from the vertical marked conics, $228$ from the nonordinary extension direction and $3+75$ from the two nonplanar contributions. For the first count, over a projected point outside the conic the ratio is fixed, and on it the constant ratios form a projective line. Thus the two contributions add to $4(4\cdot6+3\cdot5)$. For the second use the projected point, the plane through it and the nineteen cubic choices. With the singular square deletions the correction is $-6545/4-15\cdot24=-7985/4$. The rational and integer entries are as in the [original computation](#sections-at-equality).

@@ -364,6 +364,15 @@ def audit_matrices(k, c, h, rows, tally):
         return val(t) - val(t - 1)
 
     for (r, d, i), row in rows.items():
+        if row["cell"] == "S4":
+            require((k, r, d, i) == (2, 4, 4, 2), "square charge", row)
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            total = ordinary - Q(6545, 4) - 15 * x
+            require(total == Q(row["bar_Omega"]), "rank-four square", row, total)
+            tally["rank-four square"] += 1
+            continue
         if row["cell"] != "G":
             continue
         if (

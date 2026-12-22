@@ -12,7 +12,7 @@ X8,4,0,0,0,2,2,3,0,13,10,3,0,3,2,3,yes,0,3,yes,,,original window,outside the tes
 X8,4,1,7,49/16,81/16,5,6,3,13,7,6,3,3,5,3,yes,0,3,yes,,5,original window / plane projection,outside the tested window
 X8,4,2,6,9/4,17/4,4,5,2,13,8,5,2,3,4,3,yes,0,3,yes,,4,original window / plane projection,outside the tested window
 X8,4,3,5,73/16,105/16,6,7,4,13,6,7,4,3,6,3,yes,0,2,short,6,5,original window / plane projection,outside the tested window
-X8,4,4,4,3,5,5,6,3,13,7,6,3,3,5,3,yes,0,2,short,5,,original window / plane projection,outside the tested window
+X8,4,4,4,3,5,5,6,3,13,7,6,3,3,5,3,yes,0,3,yes,,,original window / plane projection,outside the tested window
 X8,5,0,0,0,3,3,4,0,20,16,4,0,4,3,4,yes,0,4,yes,,,original window,outside the tested window
 X8,5,1,9,71/20,111/20,5,6,3,20,14,6,3,3,5,3,yes,0,3,yes,,,original window / plane projection,outside the tested window
 X8,5,2,8,16/5,26/5,5,6,3,20,14,6,3,3,5,3,yes,0,3,yes,,5,original window / plane projection,outside the tested window

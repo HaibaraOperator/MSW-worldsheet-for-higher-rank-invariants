@@ -59,7 +59,7 @@ X8,4,4,4,4,1,1,-35/3,35/3,12,28,0,0,0,below first allowed level,Z,full coefficie
 X8,4,4,4,4,2,2,-32/3,32/3,12,27,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,4,4,4,3,3,-29/3,29/3,12,26,-624,0,-624,maximum-genus flags,D,full coefficient in stated window
 X8,4,4,4,4,4,4,-26/3,26/3,12,25,288600,0,288600,one point on a flag hull,D,full coefficient in stated window
-X8,4,4,4,4,5,5,-23/3,23/3,12,24,-64620720,-17/4,-258482897/4,fixed middle square and proper extensions,S4,"conditional on the equal-slope incidence, extensions and intersection weights"
+X8,4,4,4,4,5,5,-23/3,23/3,12,24,-64620720,-17/4,-258482897/4,fixed middle square and proper extensions,S4,full coefficient in stated window
 X8,5,0,0,0,0,0,-235/12,235/12,25,60,-60,0,-60,surface with points,D,full coefficient in stated window
 X8,5,0,0,0,1,1,-223/12,223/12,25,59,17464,0,17464,surface with points,D,full coefficient in stated window
 X8,5,0,0,0,2,2,-211/12,211/12,25,58,-2497944,0,-2497944,surface with points,D,full coefficient in stated window

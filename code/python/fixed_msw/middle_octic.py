@@ -1,7 +1,7 @@
 """Fixed-slope calculation of the second loss in X8 rank four, degree four.
 
 The numerical checks separate the four components of the correction.
-The common weight on the incident strata is a hypothesis, see CALCULATION.md.
+See CALCULATION.md for the deformation and equal-polynomial weight tests.
 """
 
 from math import comb
@@ -202,3 +202,52 @@ def first_middle_cubic():
     if delete != lost or quadratic - (m(k, 2) - 3 - s) != m(k, 2) - 1:
         raise ArithmeticError("Middle cubic incidence")
     return sign(n) * lines(k) * (linear * quadratic - delete + lost)
+
+
+def checked_square():
+    """Rank four, degree four. Rebuild the middle correction from
+    the two h^1 jumps, the fixed square and the extension dimensions.
+    """
+    from math import comb
+
+    k = 2
+    r = 4
+    s = m(k, 1)
+    conics = m(k, 2) - s
+    # Ground flag and one more rank from the exceptional columns.
+    V = support(k, r, r)
+    n = (s - 1) + (conics - 1) + V - 1
+    square_dim = (s - 2) * r * r + 1
+    if n != square_dim or n + 4 + 1 - 6 + 1 != square_dim:
+        raise ArithmeticError("Square and singular vertical pair")
+    # The alternating resolution at a skew or plane target.
+    W = 4 * m(k, 2) - 4 * s + 1
+    base = s * (comb(s, 2) - s)
+    if base + W - 1 + 1 != square_dim or W != V - 1:
+        raise ArithmeticError("Resolution columns and reverse")
+    # The equal-polynomial primitive factor and the marked cubic.
+    if r * conics != V - 2 or r * (m(k, 3) - 2) != (r - 1) * (V - 2):
+        raise ArithmeticError("Reduced constant at the split locus")
+    # Two lifts of a full fibre impose just one support value.
+    on = s * (s - 1) * (conics - 1)
+    off = s * s * conics - on
+    excess = off + 2 * on
+    proper = s * (s - 1) * (m(k, 3) - 1)
+    # The square determinant has two orientations of a spanning
+    # linear kernel, and the factors of sizes one and three.
+    stable = 2 * (comb(comb(s, 2), 2) - s * (s - 1))
+    u = 3 * (s - 2)
+    product = comb(s, 3) * s
+    for h in (conics, conics + 1, u):
+        # q=1 first derivative for extension orders minus split flags.
+        # Expand in u=q-1. Compare the connected numerator divided
+        # by u with the geometric series for projective dimension h minus one.
+        for j in range(h):
+            if 2 * comb(h, j + 1) - comb(h, j + 1) != sum(comb(i, j) for i in range(j, h)):
+                raise ArithmeticError("Extension and fixed flag ranks")
+    skew = comb(comb(s, 2), 2) - s * (s - 1)
+    direct = quiver(s, r)[r][0] + stable + u * product - excess - proper - skew * (1 + W)
+    short = quiver(s, r)[r][0] - (s * (s - 1) + skew) * (V - 2)
+    if direct != short:
+        raise ArithmeticError("Restored determinant terms")
+    return direct

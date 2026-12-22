@@ -41,7 +41,8 @@ For X5, X6 and X8 the `cell` column records the calculation used. The [rank and 
 | `G` | [Two generated sections in rank two](code/python/fixed_msw/CALCULATION.md#rank-two-with-two-generated-sections-flag-g), [marked residual lines](code/python/fixed_msw/CALCULATION.md#rank-two-residual-lines-with-two-marks-flag-g), [the marked X5 cubic](code/python/fixed_msw/CALCULATION.md#the-marked-rank-two-cubic-on-x5-flag-g), [first complementary graph matrices](code/python/fixed_msw/CALCULATION.md#first-complementary-graph-matrices-flag-g), [elliptic matrices on X6](code/python/fixed_msw/CALCULATION.md#elliptic-matrices-on-x6-flag-g), [rank-three pencils](code/python/fixed_msw/CALCULATION.md#complementary-pencils-in-rank-three-flag-g), [degree-twelve complements](code/python/fixed_msw/CALCULATION.md#degree-twelve-as-the-complement-on-x5-flag-g), [marked graph matrices](code/python/fixed_msw/CALCULATION.md#marked-matrices-on-x5-and-x6-flag-g), [even complements on X8](code/python/fixed_msw/CALCULATION.md#even-complements-on-the-double-octic-flag-g) as well as the octic cubics in [degree one](code/python/fixed_msw/CALCULATION.md#marked-cubic-on-the-double-octic-flag-g) and [degree three](code/python/fixed_msw/CALCULATION.md#the-first-middle-cubic-on-x8-flag-g) and the [rank-five middle sector](code/python/fixed_msw/CALCULATION.md#the-middle-quintic-on-x8-flag-g) |
 | `Y` | [First pair of nonzero curve degrees](code/python/fixed_msw/CALCULATION.md#first-pair-of-nonzero-curve-degrees-flag-y), including the jump in point evaluation |
 | `S2` | [Two marks on the rank-two middle square](code/python/fixed_msw/CALCULATION.md#marked-square-flag-s2) and the extension count at one polynomial |
-| `S4`, `V` | Conditional on local signs, classification of boundary families, or both. See `scope` for each row. |
+| `S4` | [Equal-slope quartic and two extension orders](code/python/fixed_msw/CALCULATION.md#weights-of-the-middle-quartic-on-x8-flag-s4) |
+| `V` | Conditional on local signs, classification of boundary families, or both. See `scope` for each row. |
 
 For the first ten X10 ranks, `D` denotes direct geometry, `S` a rational matrix-stack calculation, `L` a local chart or branch argument, `A` additional incidence assumptions and `T` conditional neutral entries.
 
@@ -57,13 +58,13 @@ For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Her
 
 ### X5, X6 and X8 through rank 10
 
-**All 300 sectors have at least three nonzero coefficients when conditional predictions are included.** Of these, 297 reach three without extra local assumptions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) identifies the 3 sectors that rely on predictions to reach three. The extension retains all 866 original polar rows.
+**All 300 sectors have at least three nonzero coefficients when conditional predictions are included.** Of these, 298 reach three without extra local assumptions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) identifies the 2 sectors that rely on predictions to reach three. The extension retains all 866 original polar rows.
 
 | Model | Primitive coefficients through grade 1,000 | ≥3 without extra assumptions | ≥3 with predictions | Still short |
 |---|---|---:|---:|---:|
 | X5 | [3 series](data/X5/X5_primitive_j1000.csv) | 145/145 | 145/145 | 0 |
 | X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 90/90 | 90/90 | 0 |
-| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 62/65 | 65/65 | 0 |
+| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 63/65 | 65/65 | 0 |
 
 The revision tables list previous and updated values for [sixteen X5 coefficients](code/python/fixed_msw/CALCULATION.md#revision-of-sixteen-x5-values) and [eight X6 coefficients](code/python/fixed_msw/CALCULATION.md#revision-of-eight-x6-values) at ranks 3–10. They include the repeated-line contributions. A [further X5 correction](code/python/fixed_msw/CALCULATION.md#revision-of-x5-rank-four-degree-eight) at rank 4, degree 8, grade 11 removes unstable extensions.
 
