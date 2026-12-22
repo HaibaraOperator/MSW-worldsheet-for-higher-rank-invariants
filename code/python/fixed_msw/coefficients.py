@@ -47,7 +47,7 @@ from graph_incidence import (
     neutral_three,
 )
 from line_ideals import curve_factor, separates
-from line_marks import joined
+from line_marks import joined, quadric_joined
 from low_rank import extra, neutral_check, octic_graph_check
 from marked_square import marked_square
 from marked_square import tests as square_tests
@@ -486,6 +486,10 @@ def extension(k, r, d, i):
         regular[2] += lines(k) * residual_graph(k) if d == 2 * k + 1 else residual_conic(conics())
         B = regular
         method, cell = "residual quadric and marked incidence", "R"
+        if k in (3, 5) and d == 2 * k + 1:
+            if B[2] - planar(k, d, 2)[2] != quadric_joined(k, r):
+                raise ArithmeticError("Two-mark quadric comparison")
+            method, cell = "quadric through the graph and its two marked limits", "J"
         if (k, d) == (5, 12):
             if B[2] - planar(k, d, 2)[2] != quintic_twelve(r, conics()):
                 raise ArithmeticError("Degree twelve comparison")

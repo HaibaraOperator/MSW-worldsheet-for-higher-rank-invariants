@@ -127,3 +127,51 @@ def joined(k, r):
     # A disjoint pencil through the extra point or a point on the graph.
     off = (e - fixed) + 2
     return -lines(k) * (one + zero + vertical + off)
+
+
+def quadric_joined(k, r):
+    """Charge 2k+1 on X5 and X6. Here the low equation is quadratic."""
+    from fractions import Fraction
+    from math import ceil
+
+    from bounds import section_gap, tail
+    from geometry import sign, start
+    from projection import profiles
+
+    if k not in (5, 3) or r < {5: 5, 3: 6}[k] or r > 10:
+        raise ValueError((k, r))
+    d = 2 * k + 1
+    s, e = m(k, 1), MODELS[k][2]
+    b, z = m(k, 2) - s, s - 2
+    V = support(k, r, d)
+    target = P(k, d) - 2
+    splits = [x for x in range(1, d) if P(k, x) + P(k, d - x) >= target]
+    if (
+        splits != [1, d - 1]
+        or P(k, 2 * k) + P(k, 1) != target
+        or 2 * d - m(k, 2) + tail(k, d, 3, d) >= target
+        or section_gap(k, 2 * k) <= 1
+    ):
+        raise ArithmeticError("Quadric and pencil test")
+    if profiles(k, 2, 1, start(k, 2, 1) + 1) or gap(k, 1) <= 1:
+        raise ArithmeticError("Rank-two CM residual")
+    if [
+        (x, P(k, x) + x + P(k, d - x) - target)
+        for x in range(1, ceil(Fraction(d - k, 2)))
+        if P(k, x) + x + P(k, d - x) >= target
+    ] != [(1, 1)]:
+        raise ArithmeticError("Quadric residual split")
+    if r - 1 < MODELS[k][3] or any(2 * P(k, x) >= r * x for x in range(1, d + 1)):
+        raise ArithmeticError("Support or evaluation")
+    base = z - 1 + (b - 1) + V - 1
+    if base != s + b - 3 + V - 2 or base != s + b - 2 + V - 3:
+        raise ArithmeticError("Dimension of moving quadrics")
+    if any(n + (z - 1) + (b - 1 - n) + (V - 1 - n) + n != base for n in (1, 2)):
+        raise ArithmeticError("Quadratic graph contacts")
+    # Integrate the incidence on a quadric through a graph, before removing
+    # multiples of the linear generator. The removed base-point choices
+    # cancel the corresponding ground point evaluations.
+    total = (b - 2) * (s - 1) * e + 2 * (s - 1)
+    total += 2 * (b - 1) + 2 * (s - 1) * (b - 3)
+    total += 2 * z + 2  # surviving canonical values and the disjoint locus
+    return sign(base - (V - 1)) * lines(k) * total

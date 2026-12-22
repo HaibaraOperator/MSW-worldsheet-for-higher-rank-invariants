@@ -394,7 +394,7 @@ These formulas are restricted to ranks where the complementary section and the h
 
 ### Residual quadrics at cost two, flag R
 
-[quadric.py](quadric.py) treats $d=2k+1$ and quintic degree 12. Here $b=m_2-s$, $s=m_1$. The degree-twelve argument is given in detail below under J. For R assume the residual types below exhaust the exceptional CM loci, including the nonreduced supports, and that their indicated signed dimensions apply across intersections. The closed simplifications in the code check the arithmetic of this model. They are not independent checks of its hypotheses.
+[quadric.py](quadric.py) treats $d=2k+1$ and quintic degree 12. Here $b=m_2-s$, $s=m_1$. The degree-twelve argument and the [two-mark graph quadric on X5 and X6](#two-marks-on-a-graph-quadric-flag-j) are given in detail below under J. The R qualification remains on X8. For R assume the residual types below exhaust the exceptional CM loci, including the nonreduced supports, and that their indicated signed dimensions apply across intersections. The closed simplifications in the code check the arithmetic of this model. They are not independent checks of its hypotheses.
 
 A nonplanar curve at these losses must lie on a quadric by the no-quadric estimate. The rank-two bound costs at least $q$ for $d=2k+q$. At equality the ideal on the quadric is a twist of the minimal residual ideal. An unstable split leaves a line at $q=1$ or a line or conic at $q=2$. The other component at the allowed loss contains a complete intersection $D$ of degrees one and two. This uses the absence of a cost-one neutral primitive CM defect and the description of a maximal curve of degree $2k+1$ on a hyperplane. We count the pure quotient $I_D/I_C$. The applicable primitive CM vanishing and the absence of extra support types are part of this extension's hypotheses.
 
@@ -2000,3 +2000,32 @@ $$
 (p+1)\left[\binom{p+2}2\binom{l+2}2-\binom{p+1}2\binom{l+1}2\right] .
 $$
 The check sums over $p+l=j$ and compares with direct elimination. These bounded tests complement the order-independent arguments above.
+
+## Two marks on a graph quadric, flag J
+
+This extends the preceding argument to $d=2k+1$ on X5 at ranks 5–10 and X6 at ranks 6–10. Put $b=m_2-s$ and $z=s-2$. On X8 the projection allows another rank-two residual, and the low forms fail to separate a vertical pair. The present argument does not address that combination.
+
+### Classification at the second loss
+
+We require $g-1=3k-1$. With nonconstant functions the only split is a line and a maximal degree-$2k$ piece, at equality. Otherwise the no-quadric bound $2d-m_2+\mathrm{tail}(k,d,3,d)$ is strictly too small. On the quadric $Q$, if $I_{C/Q}(1)$ is slope semistable its dual has degree one at cost one on a rank-two support. The sectionless plane list is empty. The dual orientation of negative degree cannot have a section by slope, and a section of the positive orientation cannot be proper either. A full section would require a CM degree-one curve below the genus of a line. Thus the split test applies. Only the small degree one occurs, leaving a degree-$2k$ piece with at most one unit of loss. That piece is maximal. The hyperplane gap exceeds one and there is no neutral primitive CM module at cost one. In all cases the curve contains a complete intersection $D=(H,Q)$ of degrees one and two. The numerical tests are in `quadric_joined`.
+
+Off the hyperplane locus the pure quotient $I_D/I_C$ is $\mathcal O_R$ on a graph. The generators $H,Q$ map to a coprime linear and quadratic pair $a,b'$ on the graph. The Koszul equation $Qa=Hb'$ forces the two restrictions to be a common scalar times $(a,b')$. This describes a smooth chart. Indeed the restriction maps onto the two linear and three quadratic values are surjective before quotienting by the two scales and the changes of $Q$ by multiples of $H$. This remains true at scalar zero. The chart has dimension $s+b-2$. Its locus with nonzero scalar is a disjoint graph and intersection. A hyperplane missing the graph as a component has Euler number two in these choices, and the condition that the quadratic misses their intersection leaves an affine space. At scalar zero, fix the projective linear entry of the pair. The quadratic must be nonzero at its root, giving Euler number zero after fixing the relative scale. Thus the total Euler number is two per graph.
+
+The chart gives the full infinitesimal deformation as well. Products of $a$ with linear forms, together with $b'$, span all three quadratic values. Hence restriction onto the curve is surjective in degrees two and above. The unique generator of $H^0(\omega_C(-3))$ lifts, as do all the sections in twists $-2,-1$ by multiplication. They are the corresponding sections from $D$, since the residual graph contributes no such dual sections. The lifted annihilators recover $H,Q$ modulo the indicated changes. This proves persistence of the quotient description, including the disjoint case.
+
+### Weights and independent count
+
+The low ground module is now $D_R(2)$ and its residual quotient is $\mathcal O_R(-1)$. Again all low sections come from the unit. The analyses of primitive modules at costs one and two in the preceding section apply after an additional twist. For vanishing of the first cohomology pass from $J(1)$ to $J(2)$ by an integral pencil cut, on which the latter has degree $2k+1$. The low form $f$ is a quadric and separates all length-two schemes on these two models. At a canonical double divisor its evaluation on the line still has rank two. In the split chart the gradient of $f$ at a singular hyperplane can now vanish. All three of its components then vary independently since the quadrics supply all first jets and $H$ has zero first jet there. Thus exactly the same two reduction ideals and the same weights apply.
+
+For the simultaneous smoothing let $p$ cut the two distinct points on $R$ at a general singular flag $(H)+f I_R$. Here $H$ contains $R$ and $f|_R$ is a nonzero multiple of $p$. Take $H_\epsilon=H+\epsilon A$ with $A|_R$ linear and coprime to $p$, and use $Q=f$ and the residual pair $(H_\epsilon|_R,f|_R)$. The limiting image has ideal $(\epsilon,p)$ at the two points. The resulting limit of kernels removes both canonical values on the generator $H$. The same high-section lifting and relative dual argument as above puts the simultaneous singular family in the closure of the new component.
+
+At loss one the nonplanar ideal is $(Q)+H I_R$ with $Q$ through $R$ taken modulo $H I_R(1)$ and $H\nmid Q$. This has the same local presentation as the earlier ground chart, with $Q$ now the form through the graph and $H$ the multiplier. Variations of $Q$ through the graph supply both normal values, even on X6. High multiples of $Q$ give the other paired evaluation. At a canonical miss $H$ vanishes at the point, and the high coefficient of $Q$ vanishes there. For a general such configuration the linear section $a=H|_R$ cuts precisely that point. Perturb $Q$ by $\epsilon$ times a quadric lifting an entry coprime to $a$ and use the new residual pair. The limiting image is $(a,\epsilon)$, so exactly the value on $Q$ is removed. This gives the required one-variable smoothing. The support dimensions of all three CM families agree,
+$$
+ n_0=(z-1)+(b-1)+(V-1)=s+b-3+V-2=s+b-2+V-3 .
+$$
+
+Finally let $A_0=(z-1)e+Y$ and $J_0$ have the same meanings as above. The ground deficiency gives $2A_0+J_0+4z$, with no vertical term. The integral of points on $D$ gives $(b-2)(s-1)e+2(s-1)-2A_0$. Indeed the base locus of the quadrics is the graph and at $H$ through the graph the deleted multiples have Euler number two. Along the graph the extra generator contributes $2(b-1)+2(s-1)(b-3)-2z-J_0$. Off $H$ there are $b-1$ choices and on $H$ the two normal conditions leave $b-3$. A deleted multiple has zero normal derivative when its second factor vanishes or $H$ is singular there, giving the last two subtractions. Adding the disjoint family gives
+$$
+ \Delta B_2=(-1)^{s+b}N\big((s-1)(b-2)e+2s(b-1)\big).
+$$
+The generator sums the incidence contributions and the verifier independently compares the reduced expression with the exported coefficients. These eleven rows have unchanged numerical values.
