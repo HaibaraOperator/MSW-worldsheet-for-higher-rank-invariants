@@ -567,7 +567,7 @@ One can also check the primitive tangent space here. For an isolated smooth grap
 
 ## Complementary contributions at the next loss, flag M
 
-These are **conditional predictions**. They use the completeness and sign assumptions of flags B, P and R in the indicated degrees. They also require the common signed incidence dimensions on the proper-section and high-row strata. The finite-rank identities below check the multiplicities under those assumptions. They do not establish Behrend signs at singular intersections.
+The original predictions used the boundary assumptions in both orientations. For the first row see [complementary pencils](#complementary-pencils-in-rank-three-flag-g), for the next two see [marked matrices](#marked-matrices-on-x5-and-x6-flag-g). The X8 case still requires the additional common sign at simultaneous misses. The finite-rank identities below check the multiplicities under those assumptions. They do not establish Behrend signs at singular intersections.
 
 | Model | $r$ | $d$ | $D=kr-d$ | Low term at $i=2$ | Extra contribution | $\overline\Omega$ |
 |---|---:|---:|---:|---:|---:|---:|
@@ -628,13 +628,13 @@ The original degree-five sextic calculation assumed there was no further unmarke
 
 ## A complementary curve with a degree-two residual, flag M
 
-The two X5 rows remain **conditional** on the exhaustiveness of the stable presentations and the common incidence sign across rank changes. For X6 see the [elliptic matrix argument](#elliptic-matrices-on-x6-flag-g). In particular, the dimension of a locus of proper sections alone is insufficient to deduce its weight. The code in [complement.py](complement.py) checks both the matrix multiplicities and the sum over marked directions. No rank-one modular value of a higher-rank series is presumed.
+For the X5 rows see the [degree-twelve matrix argument](#degree-twelve-as-the-complement-on-x5-flag-g), including the correction in rank four. For X6 see the [elliptic matrix argument](#elliptic-matrices-on-x6-flag-g). In particular, the dimension of a locus of proper sections alone is insufficient to deduce its weight. The code in [complement.py](complement.py) checks both the matrix multiplicities and the sum over marked directions. No rank-one modular value of a higher-rank series is presumed.
 
 | Model | $r$ | $d$ | $j$ | Regular low calculation | Complementary correction | $\overline\Omega$ |
 |---|---:|---:|---:|---:|---:|---:|
-| X5 | 3 | 3 | 6 | −1,834,531,944,000 | 411,064,375 | −1,834,120,874,625 |
+| X5 | 3 | 3 | 6 | −1,834,531,944,000 | 411,069,375 | −1,834,120,874,625 |
 | X6 | 3 | 1 | 4 | −2,823,055,416 | −567,648 | −2,823,623,064 |
-| X5 | 4 | 8 | 11 | −104,712,733,537,500 | −6,529,622,875 | −104,719,263,160,375 |
+| X5 | 4 | 8 | 11 | −104,712,733,537,500 | −6,017,065,000 | −104,718,750,602,500 |
 
 ### A pencil of sections in rank three
 
@@ -668,17 +668,17 @@ The proper-section gain can now be one. The remaining primitive and point cost i
 
 With the same signs as the degree-twelve computation, the distinct and coincident multiplicities before the overall sign are
 $$
-25(W-M)+21M+2W,\qquad 24(W-M)+21M+3W.
+25(W-M)+21M+2(W-M),\qquad 24(W-M)+21M+3(W-M).
 $$
-The last terms are the restored incidence defects, including the ordinary proper sections of gain zero. The high and proper ranks add to $W$ since the low ideals of the ground conic and the line pair are generated in degree two at the required marks. At the ribbon the degree-two conormal restrictions span the cubics on the line by the basepoint-free pair of quadrics. The program checks the result against the combined expression
+The last terms are the restored incidence defects, including the ordinary proper sections of gain zero. For a pair the high and stable proper ranks add to $W-M$. The [revision below](#revision-of-x5-rank-four-degree-eight) explains why the subtraction occurs here too. At the ribbon the degree-two conormal restrictions span the cubics on the line by the basepoint-free pair of quadrics. The program checks the result against the combined expression
 $$
-(-1)^{W-1}\left[(27N^2-40C)W-M(4N^2-N)\right].
+(-1)^{W-1}\left[(27N^2-40C)W-6MN^2\right].
 $$
 The positive-gain correction is essential. Keeping all $W$ supports for a nonplanar pair without accounting for the proper extension changes this row.
 
 ## Rank-three marked graph pencils, flags M and V
 
-These **conditional** values extend the first graph calculation in degree $d=k-1$ by one mark. Besides the earlier graph assumptions they require that the stable CM presentations with no section in the original orientation are exhausted by the marked matrices and the new unmarked families below. The count uses the sign of the open incidence across singular strata. On X8 this also uses the flag V hypothesis for the proper vertical loci. The agreement of two counts of marked matrices tests multiplicities, not the exhaustion or the local weights.
+These values extend the first graph calculation in degree $d=k-1$ by one mark. For X5 and X6 the [marked matrix argument](#marked-matrices-on-x5-and-x6-flag-g) treats the exhaustion and weights of the additional families. The X8 value still has a separate vertical qualification. The count uses the sign of the open incidence across singular strata. On X8 this also uses the flag V hypothesis for the proper vertical loci. The agreement of two counts of marked matrices tests multiplicities, not the exhaustion or the local weights.
 
 | Model | $d$ | $j$ | Low term | Correction | $\overline\Omega$ |
 |---|---:|---:|---:|---:|---:|
@@ -2540,3 +2540,152 @@ As in the low crossing, the two distinct generated components force this express
 ### Counts for the two pencils
 
 For a rational residual let $n=2s-a-2$. The full linear relations have Euler number $n-2$. The proper and missed contributions are $2(m_2-1)$ and $2(L-1)$, restoring $2W$ with the common sign. The elliptic pair contributes zero in the high test since $\operatorname{Sym}^2 E$ has Euler number zero. On X5 the relation and proper counts are constant over the elliptic Picard variety, so their integrals vanish as well. On X6 the ordinary proper contribution $-4(m_2-2)$ is canceled by $4(m_2-2)$ at the special bundle. The nonzero skew relation adds $W$ per elliptic curve. The split and repeated terms are those of the generated classification. Thus the additional signed terms are $17(5T-6NC)$ on X5 and $-12(-4C+2N^2)$ on X6. The two line counts in the sextic expression include separate contributions from the repeated graph and the elliptic pencil.
+
+## Degree twelve as the complement on X5, flag G
+
+Use $d=5r-12$, $r=3,4$ and loss two. The [degree-twelve calculation](#degree-twelve-on-the-quintic-flag-j) supplies the curve classification and the rank-one tests, including the special ribbons. The section tests are the opposite-orientation projection at rank three and the Chern inequalities at rank four. Write $b=r-2$. In degree units the target slopes are $-13/2,-8$. The saturation limits on the complementary side are $3,3/2$. Starting with gain zero the differences of required and maximal characteristics are $(-2,0,0,2)$ and $(-2,0)$. These checks and the count by remaining entries are in `degree_twelve` in [graph_matrices.py](graph_matrices.py).
+
+### The two possible targets
+
+As before take the ordinary CM hull $F$ to have no section. A full complementary section uses both units of loss, with twisted ideal $I_{C'/P}(1)$. For the conic the matrix target is $I_R\oplus\mathcal O(-1)$. For an ordered pair it is
+$$
+ 0\longrightarrow I_L\longrightarrow A_v
+   \longrightarrow I_{L'}(-1)\longrightarrow0 .
+$$
+For distinct lines this splits. For coincident lines take $v\in H^0(N_{L/X}(1))$. In coordinates $(u,w)$ require $w\in I_L(-1)$ and $u|_L=\partial_v w$. In the two cases let $A$ denote the target. The two columns have form
+$$
+ E=\mathcal O(-2)\oplus\mathcal O(1-r)
+ \longrightarrow A,\qquad
+ \begin{pmatrix} Q&U\\ H&F_b\end{pmatrix}.
+$$
+For the full section the first quotient maps to the twisted ideal by the row $(H,-Q)$. Indeed the degree-twelve ideal recovers those images, and the relation between the two ambient entries is generated by the first column. The second column gives the support.
+
+At positive gain the bound is equality. For gain two the kernel on the original side is $\mathcal O_S(-1)$ and the quotient $I_{R/T}$ for a conic on a quadric. For gain one the kernel is $I_{L'/S}(-1)$ and the quotient $I_{L/T}$. Here $S$ denotes the hyperplane remainder and $T$ the degree-$(r-1)$ support. In these cases use $Q=0$ and, for the pair, $v=0$. Pullback to the ambient ideal splits by the [extension calculation](#a-proper-section-with-positive-saturation-in-rank-four), which uses only the primitive kernel and not the degree of $T$. For the conic use the same positive-twist vanishing as on the sextic.
+
+At zero gain the primitive tests in degree twelve leave exactly three possibilities. The pullback from the quotient on $T$ has a one-dimensional nonsplit class, by the evaluation defect or the exceptional primitive first cohomology. The following descriptions exhaust them.
+
+* For a conic take the missed pair and $H$ through $R$. Write $Q=Hp$ with $p|_R$ cutting the pair. Projection $(u,w)\mapsto u-pw$ has image the ideal of that pair, and kernel after the first column $I_{R/S}(-1)$.
+* For two distinct lines take their spanning hyperplane, with a missed point on $L$. Use $Q=Hp$ with $p|_L$ cutting the point. Now $I_L+p I_{L'}$ is its ideal. The kernel is $I_{L\cup L'/S}(-1)$.
+* For the minimal ribbon $Y$ take one of its three direction and hyperplane pairs. Use $A_v$ in that nonzero direction, $Q=0$ and $\partial_v H=0$. The projection onto the first entry surjects onto the unit with kernel $I_{Y/S}(-1)$ after imposing the column.
+
+In the first two cases CM depth excludes splitting, and in the last case the middle term has no section. This constructs the required class also for a proper complementary section without a point quotient. The second column then lifts the equation of $T$. All contributions in the no-section case are CM.
+
+### Smooth matrix germs and stability
+
+The target deformation for the conic is trivial. On a pair the displayed filtration lifts uniquely since Hom and first Ext from $I_L$ to $I_{L'}(-1)$ vanish, by line restriction and the negative normal bundle. Both factors are rigid. In the other direction the extension space is zero or the two-dimensional normal space just used, by applying the ideal sequence of $L$. The space of shears from $I_{L'}(-1)$ to $I_L$ has dimensions three and five, respectively. Using two independent scalars and all these shears together with $v$ gives the quotient also at $v=0$.
+
+For either target $\operatorname{Ext}^{0,1,2}(A,E)=0$ and $\operatorname{Ext}^1(E,A)=0$ by duality and ordinary restriction to the small curves. Thus $\operatorname{Ext}^1(F,E)=\operatorname{End}(E)$ via the given sequence and $\operatorname{Ext}^2(F,E)=0$. An extension by $E$ lifts and is unique up to basis, and the columns lift with the target. The target type is intrinsic by taking double duals and the line or conic quotients. In the ordered case its first line ideal is the unique such subobject of that slope, since there is no map to the second factor. Hence these are the actual smooth sheaf germs with the indicated dimension signs, after removing the common scalar.
+
+If $H=0$ the ideal on a quadric has too large a slope. In rank three the two linear entries must be independent. A missing lower entry after column reduction gives the ideal on a quadric with loss one or two, both insufficient. In rank four for the conic require $Q$ nonzero modulo $H I_R(1)$ as the primitive unit twisted by $-1$ would destabilize. For a line pair impose instead
+$$
+ F_2\ne0 \pmod{H}.
+$$
+If this fails, removing a multiple of the first column puts $I_{L/T}$ inside $F$. Its slope is $-15/2-1/3>-8$. This also applies at **zero** saturation and for the nonzero normal extension. The first ideal $I_L$ is intrinsic there.
+
+Conversely, in the full case removal of a hyperplane other than $H$ leaves five degrees or more on the complete intersection. Removal of $H$ itself, when allowed for a conic at rank four, leaves two degrees. For proper presentations the primitive kernel is below slope whenever allowed. For example $I_{L'/S}(-1)$ has slope $-17/2$. A subsheaf disjoint from the kernel with image of degree $r-1$ must lose at least five degrees when $F_b$ is nonzero modulo $H$, by the intersection calculation in the [graph stability test](#stability-and-the-matrix-germ). For the possible vanishing conic pivot in rank four use the [second exact sequence](#the-three-pivot-conditions) with the conic in place of the elliptic double cover. The same proof gives a minimum loss of two, since the width in the hyperplane is five. This proves sufficiency of the pivot conditions.
+
+### Restoring the evaluations
+
+The ordinary term again uses the low factor at rank ten. In rank three the low degree-three curve at the ground is the residual plane cubic of a conic, with ideal generated by two linear forms and the cubic. The single mark on a twisted cubic is separated by the quadrics, and the disjoint line and conic have surjective cubic restriction. In rank four use the [degree-eight pencil calculation](#generated-pencil-quotients-at-loss-two-flag-j), which also checks restriction in the nonplanar cases. On the hyperplane the degree-twelve tests leave the conic pair, the mark on one of two skew lines and the exceptional ribbon. In rank three the latter two cannot occur on the ordinary side, since no second linear form vanishes on the two lines or the exceptional ribbon modulo the supporting hyperplane.
+
+At the conic pair the canonical coefficient is constant. The same normal equations and the two free evaluations in each remaining column give the rank-eight pairing. The high singular family has dimension $l+V_d-4$, for ground dimension $l=0,5$. In the [graph matrix degeneration](#a-limit-of-nonzero-determinants) use the linear form cutting the pair on the conic. The quotients needed there lift since restriction to the conic is onto. This gives smoothing dimensions $23,48$ respectively, one larger than the singular dimensions. The projective matrix base and remaining vector rank, in Euler number and dimension respectively, are $(10,18)$ and $(40,38)$. The deleted zero determinants require the lower row to vanish on $R$ with upper row its product by a linear form modulo $I_R$. They have Euler numbers three and thirty per conic, restored by the corresponding pairs.
+
+For distinct lines the first loss on the low side has $I_{L\cup L'/S}(2)$ with four sections. The singular incidence with a canonical point on $L$ has dimension $3+1+46-4=46$, with the ordinary four-variable pairing. Use the same degeneration, lifting the quotients on $L$ by forms through $L'$, possible by skewness. The limiting second ideal is $I_{L\cup L'}(-1)$ and the first $I_p$, since $I_L+p_1 I_{L'}$ is the point ideal when $p_1$ cuts that point on $L$. This gives the required matrix smoothing of dimension 47. The eight extra values, four for each point choice in Euler number, restore the eight deleted determinants. Indeed for a zero determinant the lower entries must also vanish on $L$, giving one spanning hyperplane, four quadrics modulo it and two values of the linear multiplier.
+
+The ribbon case in rank four needs a separate tangent test because the support dimension jumps on the whole primitive stratum. At a root from the [ribbon calculation](#the-ribbon-and-the-hyperplane-boundary) the low module $I_{Y/S}(2)$ has three sections and the high module $D_Y(2)$ has one extra section. All high sections there are ordinary quadrics on $S$. Thus the ordinary sheaf has the displayed two columns with target
+$$
+ A_0=\mathcal O\oplus I_Y(-1),
+$$
+where $H,F_2$ vanish on $Y$. This follows by the same linkage sequence as in the marked limit, here without any finite loss. Its germ has dimension 47. The following verifies that claim without inferring the weight from the jump stratum.
+
+The target has two tangent directions, the ribbon direction and the extension of the unit by $I_Y(-1)$ from $H^0(\mathcal O_Y(-1))$. The other cross Ext vanishes because $H^1(\mathcal O_Y(-1))=0$. Both directions occur in the smooth two-parameter family of extensions over the ribbon family. The off-diagonal class can be written $\partial_v w=\epsilon u$ in the target notation, giving the line-pair target off zero. Now $\operatorname{Ext}^1(E,A_0)$ has dimension one from $H^1(I_Y(1))$. The derivative from $\operatorname{Ext}^1(A_0,A_0)$ onto this group is surjective, by simplicity of the determinant root for lifting $H$. Thus the column obstruction is cut out transversely. In concrete terms the extension family requires $\partial_v H=\epsilon Q|_L$ and $\partial_v F_2=\epsilon U|_L$. The first equation is solved by the two hyperplane parameters and the direction, the second by the four independent restrictions to the twisted conormal on $L$.
+
+The dimensions of the column space and the two endomorphism spaces on the special fibre are $15+1+35+8=59$, seven and seven. The family has dimension $59+2-1-7-7+1=47$. To check the full tangent, $\operatorname{Hom}(A_0,E)$ and $\operatorname{Ext}^1(A_0,E)$ vanish. Duality of the surjective derivative gives injectivity of $\operatorname{Ext}^2(A_0,E)\to\operatorname{Ext}^2(A_0,A_0)$. Hence $\operatorname{Ext}^1(A_0,F)=\operatorname{Ext}^1(A_0,A_0)$, mapping onto $\operatorname{Ext}^1(E,F)=\operatorname{Ext}^1(E,A_0)$. Applying Hom into $F$ to the presentation gives exactly the tangent dimension just counted. The family maps with the calculated tangent image by uniqueness of the extension by $E$. This proves smoothness. The sign is the same as the ordinary dimension 45 before the jump. The three exceptional directions and three low choices give nine extra values, restoring the three choices per root of a quadratic through the ribbon modulo $H$.
+
+### Revision of X5 rank four degree eight
+
+For the ordered pair in rank three the lower row gives $\operatorname{Gr}(2,3)$. The upper rank after shears is $2\cdot12-3=21$ for distinct lines and $2\cdot12+2-5=21$ for repeated ones. No determinant is deleted, by the linear independence and normal calculation above. The sign is positive, while the conic sign is negative. The combined additional term is $63N^2-180C=411\,069\,375$. This also corrects the former printed intermediate sum by 5,000. The CSV for $(3,3,6)$ already had the indicated final value.
+
+For the ordered pair at rank four choose $H$ through $L'$ in a projective plane, then $F_2$ through $L'$ modulo multiples of $H$ in a projective six-space. The remaining vector rank is
+$$
+ 12+31-3=12+31+2-5=40 .
+$$
+Thus the complete matrix contribution after the restorations is $-3\cdot7\cdot40=-840$ per ordered pair. This agrees with a separate count by sections. Write $M=31$, $W=38$. The full contributions before signs are $25(W-M)$ and $24(W-M)$, and the gain-one contribution is $21M$ in both cases. In a zero-gain direction the rank of the cubic on the degree-three part must **also** be reduced by $M$. Indeed for fixed cubic through the selected point, or unrestricted at a ribbon, the possible lifts of $F_2$ form an affine space. When the cubic vanishes on $L$, the lifts include exactly one zero class modulo $H$ after their prescribed restriction or derivative is fixed. Removing that class leaves Euler number zero. When the cubic does not vanish there, zero is impossible. The ranks are therefore $35-1-M$ and $35-M$. Adding the four or three low choices gives $W-M$ in either case. This proves the independent count $25\cdot7+21\cdot31+2\cdot7=24\cdot7+21\cdot31+3\cdot7=840$.
+
+The previous model removed the unstable pivot only in the full contribution. The resulting excess magnitude was $M(2N^2+N)=512\,557\,875$. With the corrected sign and the conic contribution the additional term is $40\cdot38C-840N^2=-6\,017\,065\,000$.
+
+| $(r,d,j)$ | Previous prediction | Revised $\Omega=\overline\Omega$ | Difference |
+|---|---:|---:|---:|
+| $(4,8,11)$ | −104,719,263,160,375 | −104,718,750,602,500 | +512,557,875 |
+
+The charge has $q_1=32$, $\chi=44$, $q$ exponent $-151/15$ and zero multicover term. The only possible multiple through rank ten has rank eight, degree 16 and grade 103, beyond the exported interval.
+
+## Marked matrices on X5 and X6, flag G
+
+These are the four rows $(r,d,i)=(3,k-1,2),(4,2k-1,2)$ on X5 and X6. The section tests are the two-orientation tests of the original calculation. Put $b=r-2$, $D=2k+1$, $s=m_1$, $z=s-2$, $q=m_2-3$, $B=m_2-s$ and $h=q-z=B-1$. The numerical checks are in `marked_matrix` in [graph_matrices.py](graph_matrices.py). In particular $n$ denotes the ground dimension including support, namely $26,52$ for X5 and $17,34$ for X6.
+
+### The two CM families
+
+An ordinary section gives the usual low curve and its marks. If it is absent on the CM hull, a complementary section is forced. At cost one we have exactly the first [graph matrix](#first-complementary-graph-matrices-flag-g) with target $I_L\oplus\mathcal O(-1)$ and there is one further mark. Consider now a CM hull at cost two. For a full complementary section use the [coprime linear and quadratic quotient on a graph](#classification-at-the-second-loss). It replaces the graph target by
+$$
+ A'=\ker\left[\mathcal O\oplus\mathcal O(-1)
+     \xrightarrow{(a,c)}\mathcal O_L(1)\right].
+$$
+Here $a,c$ are coprime of degrees one and two. The two columns $(Q,H),(U,F_b)$ still have source $\mathcal O(-2)\oplus\mathcal O(1-r)$. Indeed the first quotient maps to the twisted ideal by the row $(H,-Q)$ as before, and the second entry in each column is the multiplier of the corresponding generator in the complete-intersection ideal.
+
+On a proper section the required minus maximum characteristics at gains starting with zero are $(-2,-1,2)$ on X5 in rank three, $(-2,-1)$ on X6 in rank three and $(-2)$ in rank four. At gain one and cost two one could only have the saturated line dual on the quadratic surface, and a point off the primitive unit. The line itself cannot have a genus loss. The primitive CM neutral part cannot have cost one either. A point quotient would have to miss evaluation on the quadratic line ideal. More explicitly, for an extension of $I_{p/S}$ by $D_{L/T}$ the boundary must be nonzero in $\operatorname{Ext}^2(k_p,D_{L/T})$, otherwise CM depth fails. In the dual test the maps from $D_{L/T}$ to $\mathcal O_T(2)$ are the quadratic sections of $I_{L/T}$. They supply all the required values by generation on both models. This can be seen by resolving the unit of $S$ and restricting to $T$, or by using the normal Ext summand from the equation of $T$. To give the twists explicitly, $\operatorname{Ext}^1(D_{L/T},\mathcal O_S)$ contains the images of $\operatorname{Ext}^1(D_{L/T},\mathcal O_X)=H^0(I_{L/T}(2))$. Their evaluation surjects onto $\operatorname{Ext}^1(D_{L/T},k_p)$ by the local two-term presentation. Thus the positive gain case does not give a new CM hull at this cost.
+
+At zero gain the primitive degree-$D$ calculation has no CM failure and the cost-one part evaluates at a point. A CM extension over a length-two quotient requires a functional generating its finite dual by the depth sequence. The quotient is therefore cyclic and the functional pairs its algebra perfectly. All multiples of the primitive unit on that quotient are evaluated since quadrics separate the pair. They must consequently have zero image. Thus the quotient is the whole canonical pair $Z$ on $L$, and $S$ contains $L$. In the pullback from $I_{Z/T}$ to $I_Z$ the primitive kernel is $I_{L/S}(-1)$. Write $c$ for the quadratic cutting $Z$. With $a$ varying over the linear values on $L$, the classes are induced by restricting $I_Z$ to $L$, dividing by $c$ there and multiplying by $a$ to map into $\mathcal O_L(-1)$. Pull back the ideal sequence on $S$. No lift to $\mathcal O_S(-1)$ exists for a nonzero such map, by depth. This gives both dimensions of the obstruction space. CM depth requires $a$ nonzero on the divisor, precisely coprimality. With $H$ defining $S$ the quotient of $A'$ by $(0,H)$ gives this extension, up to sign. This proves exhaustion.
+
+### Stability and deformations of the new target
+
+Require two independent linear entries for $b=1$ and $H\ne0$ for $b=2$, and a nonzero determinant. A vanished linear entry gives an ideal on a quadric with loss one, destabilizing also for $A'$. For a full section, a different hyperplane removes at most $k$ degrees of the complete intersection, leaving at least $k$. Removing $H$ itself requires $H\mid F_b$, which can occur only for $b=2$. In that case the residual loss is at least one, sufficient since the allowed gain is $3/4$. For a proper section the kernel $I_{L/S}(-1)$ is below slope. The intersection calculation for the first graph matrices applies with the same lower entries. The extension cannot split on any finite-colength subsheaf by depth. All comparisons are strict.
+
+The two ambient generators are recovered by taking the double dual. Their map lifts with $A'$ since $\operatorname{Ext}^1(A',\mathcal O\oplus\mathcal O(-1))=0$ by CY duality and $H^1(\mathcal O_L(1))=H^1(\mathcal O_L(2))=0$. The quotient stays a line bundle on the rigid line. The two entries generate every homogeneous polynomial on the line in degrees at least two by their coprimality. Thus for the source $E$ of the columns, $\operatorname{Ext}^{0,1,2}(A',E)=0$ and $\operatorname{Ext}^1(E,A')=0$. The extension by $E$ is unique up to basis and lifts as in the two-line calculation. These are smooth germs. The linear generator $a$ specifies one point $p$ on $L$, and the nonzero value of $c$ there fixes the relative row scale. The remaining shears have dimension $z$. The lower entries must vanish at $p$.
+
+For $b=1$ the dimension is $1+2(s-3)+2q-z=n$. The upper entries vary in affine space. When both lower entries vanish on $L$, subtract the affine zero determinants, leaving Euler number zero for those pencils. For all other pencils the ratio $c/a$ prevents a zero determinant. This gives $2(\binom{s-1}2-\binom z2)=2z$.
+
+For $b=2$ put $M=m_3-4$ and $J=M+B$. The first linear entry through $p$ has $s-1$ choices in Euler number. Its quadratic partner has $h$ affine parameters. The second column after the column shifts has vector rank $J-1$, giving total dimension $1+s-2+h+J-2=n$. A zero determinant requires the first linear entry to vanish on $L$ and the quadratic entry to be its multiple. The second lower entry then also vanishes on $L$. The choices of multiplier modulo the shears are affine. Delete $z(B-3)$ per $p$, leaving $2((s-1)(J-1)-z(B-3))$.
+
+### One mark on the first matrix
+
+At a mark on the original smooth matrix family a nonzero image of $I_L$ supplies the two column equations by variations of the quadratic and degree-$(r-1)$ entries. The ideal relation at a point of $L$ uses a normal translation. When the image on $I_L$ vanishes normalize the other image to one. The two equations use the two lower entries, and at a point on $L$ the relation remaining is $x\beta_2-y\beta_1$ with $x,y$ normal coordinates and $\beta_1,\beta_2$ the two normal generator images. Thus the singularity has rank four. In the conjugate chart the same calculation is transposed. A nonzero value on one of the two column generators uses the two varying normal coefficients and a lower entry. Otherwise the relation uses the two normal displacements and the remaining equation pairs the two column values with $H,F_b$. The singular condition in either case is $p\in L$, $H(p)=F_b(p)=0$.
+
+For a general such mark let $a$ cut $p$ and use the new target with entries $(a,\epsilon c)$, $c(p)\ne0$. At zero its flat limit is $I_L\oplus I_p(-1)$ by the image ideal $(a,\epsilon)$. Both columns lift because $H,F_b$ vanish at $p$ and $cH/a,cF_b/a$ have the required lifts. The resulting limit removes the single value from the second summand. As in the preceding matrix limits the relative dual gives the transposed mark. The singular incidence is a bundle over the graph and the choices of the two lower entries, with the nonzero determinant and pivot conditions open. Its dimension is $n-1$, while the smoothing has dimension $n$. Thus the one-reverse calculation gives the regular sign. The Euler integral can be performed with either orientation because a square presentation and its transpose have equal numbers of fibre generators.
+
+Before deleting zero determinants the marked count for $b=1$ is $P$ of the [rank-three pencil count](#a-point-on-the-existing-matrix). For $b=2$ it is
+$$
+ (J-1)\big[(s-1)h e+(s h-s+1)(e+2)\big].
+$$
+Indeed when the ideal has zero image both lower entries vanish at the point, imposing one condition on each. Otherwise choose a direction on the blowup of the line of Euler number $e+2$. The first column fixes the value on the free generator if $H$ is nonzero there, and otherwise imposes one condition on its quadratic partner. The second column always imposes one condition. These computations use the generation of both ideals at the mark and the free variation of both high entries.
+
+### Two marks in the ordinary family
+
+At the ground curve use the negative ideal chart with equations $H,F_b$ through $L$ and the residual generator $g$. Here $H,F_b$ have degrees one and $b$, and $g$ has degree $r+1$. The two relations for generator images $\alpha,\beta,\gamma$ have the form
+$$
+ x\gamma=A\alpha+B'\beta,\qquad
+ y\gamma=C\alpha+D'\beta ,
+$$
+using the coefficients of $H,F_b$ in the two linearized normal coordinates to $L$. The support equation is $\alpha U+\beta T=0$. Both high coefficients vary freely on all pairs because their degrees are $r-1,2$. Hence precisely the quotient by the submodule generated by $\alpha,\beta$ measures the loss.
+
+Other low CM curves have no high loss. On X5 in degree four there is no CM loss one. In degree nine the high test at intrinsic loss one has no additional primitive module. On X6 in degree two the cost-one conic has a generated ideal, and in degree five the primitive conic on the opposite side has its generated ideal in twist three. At cost two the graph-quadric primitive vanishing applies. On the off-plane sextic curves use the separate degree-five and skew-line restrictions. Where the high equations evaluate, transport the actual low Hilbert germ from rank ten by the projective bundle argument, including any low singular strata.
+
+Here are the local tests at the high losses. At a canonical point $\alpha=\beta=0$ the two relations eliminate the two normal displacements. At a second, noncanonical point at least one of $\alpha,\beta$ is nonzero. Off the graph one needs the corresponding normal combination of the two forms to vary. Away from the common base this follows by variation of the forms. On the residual base of the sextic the two ordinary linear forms are transverse at an unramified lift and the quadrics through the graph are generated. On the graph the two normal coefficients of a varying quadric are independent. For a varying linear combination only a singular hyperplane at the mark can require the contact check. There the plane ratio and motion along the graph give both values by simple contact on X6, and the linear forms supply both directly on X5. The remaining support evaluations are independent at distinct points. This verifies the single four-variable pairing, with dense open stratum carrying a free second mark. In fact off $L$ the exceptional point fibres over the low curve have dimension at most one. On $L$ the three-generator fibre has projective dimension two only at isolated common normal zeros, since $H$ is nonsingular generically on $L$. Thus every regular second mark is in the closure of the free ones.
+
+At a cyclic double point where the high values fail put $\gamma=1$. The two eliminated normal coordinates leave exactly the [cyclic pair calculation](#the-point-equations-and-the-single-reverse-direction) with both coefficients independently variable even to first order. This gives either the rank-four pairing for a single miss or the two-reverse chart for a divisor on the line. In the split case the two high images must span one line and $\gamma$ gives the other basis vector. The normal-coefficient check just made and the two normal translations suffice to eliminate the first two relations. The remaining [split calculation](#the-split-length-two-module) has all three first derivatives available by varying the high coefficient of the normalized image.
+
+For one loss carry the free mark along the [first matrix limit](#a-limit-of-nonzero-determinants). For two canonical values on the divisor cut by $c$ use $(\epsilon a,c)$ on the new target with $a$ coprime to $c$. The limit is $I_Z\oplus I_L(-1)$. Adjust the lower entries by lifts of $aT/c$ and $aU/c$ on the line, possible since $T,U$ vanish on the divisor. This is the simultaneous marked limit with the two missing values restored on the smooth new family. Its dimension $n$ supplies both reverse directions exactly as in the two-mark calculation. Thus the regular sign holds in all the needed charts.
+
+### The deleted and restored marked counts
+
+Fix the ground curve and write $\mu(p)$ for its ideal generator number, $j(p)$ for the normal rank of $H,F_b$ on $L$. Then $\mu(p)=3-j(p)$ on $L$. The deleted family is the first matrix at zero determinant. The second row vanishes on $L$ and the first row is its product with a linear multiplier on $L$ up to scale. Away from $L$ the integrated mark is $2\mu(p)$, and on $L$ it is $6-j(p)$ by separating the unique multiplier with zero at $p$.
+
+For a missed pair in the ordinary incidence a distinct canonical point on $L$ and an arbitrary second mark contribute
+$$
+ 2\int_X\mu\,de-\int_L\mu\,de .
+$$
+At a repeated point on $L$ the cyclic possibilities have projective coordinates given by one tangent along the line and the two first-order high images. Exclude the directions with zero actual tangent, of Euler number $2-j(p)$. Add the extra loss for a pure tangent on the line. The cyclic contribution is therefore $3-(2-j(p))+1$. The split contribution is $\mu(p)-1$ from the planes containing the canonical functional. Their sum is four. Thus after subtraction of the deleted marked count, the remaining integral on $L$ is
+$$
+ \int_L \big[\mu(p)+4-(6-j(p))\big]\,de=2 .
+$$
+The ground choices per graph are $\binom z2$ or $z(B-3)$. This proves the claimed restoration also in rank four. The sum of the gross marked incidence, this restoration and the new CM term is multiplied by $(-1)^n N$. It reproduces both original rank-three results on X5 and X6 and both rank-four results in the [two-orientation table](#complementary-contributions-at-the-next-loss-flag-m).

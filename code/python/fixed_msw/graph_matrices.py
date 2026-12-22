@@ -188,3 +188,165 @@ def elliptic_matrix(r):
     ):
         raise ArithmeticError("Elliptic section count")
     return value
+
+
+def degree_twelve(r, C):
+    """Quintic, complementary curve degree twelve, at ranks three and four."""
+    from quadric import conic, quintic_twelve
+
+    k, D = 5, 12
+    d = 5 * r - D
+    V = support(k, r, d)
+    W = support(k, r, D) - 2
+    b = r - 2
+    if r not in (3, 4) or quintic_twelve(10, C) != conic(C):
+        raise ArithmeticError("Quadric and ribbon classification")
+    if any(2 * P(k, t) >= r * t for t in range(1, d + 1)):
+        raise ArithmeticError("Additional low section")
+    delta = Q(D, r) - Q(k, 2)
+    lim = (r - 1) * delta
+    costs = [
+        W - m(k, r - 1) + (r - 1) * x - P(k, x) - primitive_bound(k, D - k * (r - 1) - x)
+        for x in range(floor(lim) + 1)
+    ]
+    if costs != {3: [-2, 0, 0, 2], 4: [-2, 0]}[r] or not lim < k:
+        raise ArithmeticError("Possible proper section")
+    mu = -Q(k * r, 2) + Q(d, r)
+    if not (
+        lim > 1
+        and (lim > 2) == (r == 3)
+        and -Q(3 * k, 2) - 1 < mu
+        and (-Q(3 * k, 2) < mu) == (r == 3)
+        and -k - 1 > mu
+    ):
+        raise ArithmeticError("Degree-twelve pivots")
+    s = m(k, 1)
+    z = s - 2
+    q = m(k, 2) - 3
+    M = m(k, r - 1) - r
+    N = lines(k)
+    # Conic: the deleted determinants meet the missed divisors.
+    ground, l = curve_family(k, d)
+    dim_R = l + V - 3
+    if b == 1:
+        conic_base = comb(s, 2)
+        conic_rank = 2 * (m(k, 2) - 5) - (s - 3)
+        base_R = 2 * (s - 2)
+        missing = comb(s - 3, 2) * 3
+    else:
+        conic_base = s * (m(k, 2) - 5 - (s - 3))
+        conic_rank = m(k, 3) - 7 + m(k, 2) - s
+        base_R = s - 1 + (m(k, 2) - 5 - (s - 3) - 1)
+        missing = (s - 3) * (m(k, 2) - 5 - s) * 3
+    if dim_R != base_R + conic_rank - 1 or missing * C != 3 * ground:
+        raise ArithmeticError("Deleted conic determinants")
+    conic_sum = sign(dim_R) * C * conic_base * conic_rank
+    # Ordered pair. Each projection of the two lower entries has the
+    # indicated rank after column changes. At equal targets include
+    # the two extension variables and two further shears.
+    rank = q + M - z
+    if rank != q + M + 2 - s:
+        raise ArithmeticError("Normal extension")
+    if b == 1:
+        base = comb(z, 2)
+        base_dim = 2 * (z - 2)
+    else:
+        B = q - s
+        base = z * B
+        base_dim = z - 1 + B - 1
+        if B != W - M:
+            raise ArithmeticError("Rank-four saturation")
+        # A determinant vanishes for two distinct lines in their span,
+        # or on one of the three repeated directions.
+        L = s + P(k, d) - d
+        if 2 * (m(k, 2) - 6 - s) != 2 * (L - 1) or 3 * (m(k, 2) - 7 - s) != 3 * (L - 2):
+            raise ArithmeticError("High value restoration")
+        # Euler counts of the surviving zero-gain extensions.
+        if m(k, 3) - 1 - M + L - 1 != B or m(k, 3) - M + L - 2 != B:
+            raise ArithmeticError("Zero-gain subtraction")
+        # At the special ribbon target O + I_Y(-1), the moving
+        # direction of Y removes one obstruction to lifting the column.
+        hom = m(k, 2) + 1 + m(k, 3) + m(k, 2) - 7
+        aut = (2 + s) * 2
+        if (
+            hom + 2 - 1 - aut + 1 != base_dim + rank - 1
+            or L - 2 - 1 + V - 2 != base_dim + rank - 2
+        ):
+            raise ArithmeticError("Repeated target dimension")
+    return conic_sum + sign(base_dim + rank - 1) * N * N * base * rank
+
+
+def marked_matrix(k, r):
+    """Two high canonical marks. Compute the gross marked incidence,
+    the difference of the two removed loci, and the next CM matrices.
+    """
+    from line_marks import quadric_joined
+
+    if k not in (5, 3) or r not in (3, 4):
+        raise ValueError((k, r))
+    b = r - 2
+    d = k * b - 1
+    D = 2 * k + 1
+    s, e, w = m(k, 1), MODELS[k][2], MODELS[k][3]
+    z = s - 2
+    q = m(k, 2) - 3
+    B = m(k, 2) - s
+    h = q - z
+    M = m(k, r - 1) - r
+    dim = curve_family(k, d)[1] + support(k, r, d) - 1
+    if (
+        w > 2
+        or section_gap(k, D) != 1
+        or not quadric_joined(k, 10)
+        or any(2 * P(k, t) >= r * t for t in range(1, d + 1))
+    ):
+        raise ArithmeticError("Marked matrix evaluations")
+    lim = (r - 1) * (Q(D, r) - Q(k, 2))
+    costs = [
+        support(k, r, D)
+        - 2
+        - m(k, r - 1)
+        + (r - 1) * x
+        - P(k, x)
+        - primitive_bound(k, D - k * (r - 1) - x)
+        for x in range(floor(lim) + 1)
+    ]
+    if (
+        not lim < k
+        or costs != {(5, 3): [-2, -1, 2], (3, 3): [-2, -1], (5, 4): [-2], (3, 4): [-2]}[k, r]
+    ):
+        raise ArithmeticError("One marked saturation")
+    if k == 3 and not primitive_eval(k, D, 1, 1):
+        raise ArithmeticError("Marked conic")
+    # H,F through a point on the line for the new target. The two
+    # maps into O_L(1) tie the row scales when they have no common zero.
+    if b == 1:
+        rank = 2 * q - z
+        pencils = comb(s, 2)
+        through = comb(s - 1, 2)
+        ground = comb(z, 2)
+        old_dim = 2 * (s - 2) + rank - 1
+        new_dim = 1 + 2 * (s - 3) + rank
+        marked = through * rank * e + (pencils * (rank - 1) - through) * (e + 2)
+        new = 2 * (through - ground)
+    else:
+        rank = M + B
+        ground = z * (B - 3)
+        old_dim = s - 1 + (h - 1) + rank - 1
+        new_dim = 1 + (s - 2) + h + (rank - 1) - 1
+        marked = (rank - 1) * ((s - 1) * h * e + (s * h - (s - 1)) * (e + 2))
+        new = 2 * ((s - 1) * (rank - 1) - ground)
+    if old_dim != dim or new_dim != dim or lines(k) * ground != curve_family(k, d)[0]:
+        raise ArithmeticError("Marked graph smoothing dimensions")
+    # Local rank of the two conormal entries on the graph. The cyclic
+    # and split punctual flags add four, for all ranks including zero.
+    for normal in range(3):
+        generators = 3 - normal
+        cyclic = 3 - (2 - normal) + 1
+        split = generators - 1
+        if 2 * generators - generators + cyclic + split - (6 - normal) != 1:
+            raise ArithmeticError("Punctual rank")
+    # Off L the same mark factors occur twice on either side. On L
+    # include the contribution of the unrestricted second point.
+    restored = 2 * ground
+    return sign(dim) * lines(k) * (marked + new + restored)

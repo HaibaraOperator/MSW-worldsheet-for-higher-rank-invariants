@@ -59,14 +59,14 @@ X5,3,3,12,3,2,14/5,-363/40,363/40,39/2,28,0,0,0,below first allowed level,Z,full
 X5,3,3,12,3,3,19/5,-323/40,323/40,39/2,27,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,3,3,12,3,4,24/5,-283/40,283/40,39/2,26,-15840500,0,-15840500,maximum-genus flags,D,full coefficient in stated window
 X5,3,3,12,3,5,29/5,-243/40,243/40,39/2,25,10976409375,0,10976409375,small curve families,Q,full coefficient in stated window
-X5,3,3,12,3,6,34/5,-203/40,203/40,39/2,24,-1834120874625,0,-1834120874625,degree-two complementary residual and proper sections,M,"conditional on complementary presentations, low-row and intersection weights"
+X5,3,3,12,3,6,34/5,-203/40,203/40,39/2,24,-1834120874625,0,-1834120874625,"complementary conic, ordered line pair and ribbon matrix",G,full coefficient in stated window
 X5,3,4,11,4,0,8/15,-1361/120,1361/120,37/2,29,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,3,4,11,4,1,23/15,-1241/120,1241/120,37/2,28,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,3,4,11,4,2,38/15,-1121/120,1121/120,37/2,27,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,3,4,11,4,3,53/15,-1001/120,1001/120,37/2,26,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,3,4,11,4,4,68/15,-881/120,881/120,37/2,25,215625,0,215625,maximum-genus flags,D,full coefficient in stated window
 X5,3,4,11,4,5,83/15,-761/120,761/120,37/2,24,-54458250,0,-54458250,complementary graph matrix,G,full coefficient in stated window
-X5,3,4,11,4,6,98/15,-641/120,641/120,37/2,23,91922728625,0,91922728625,marked graph pencil and proper sections,M,"conditional on complementary presentations, low-row and intersection weights"
+X5,3,4,11,4,6,98/15,-641/120,641/120,37/2,23,91922728625,0,91922728625,marked graph pencil and two-generator target,G,full coefficient in stated window
 X5,3,5,10,5,0,1/3,-277/24,277/24,35/2,28,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,3,5,10,5,1,4/3,-253/24,253/24,35/2,27,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,3,5,10,5,2,7/3,-229/24,229/24,35/2,26,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -176,7 +176,7 @@ X5,4,8,12,8,7,38/5,-211/15,211/15,32,48,0,0,0,below first allowed level,Z,full c
 X5,4,8,12,8,8,43/5,-196/15,196/15,32,47,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,8,12,8,9,48/5,-181/15,181/15,32,46,280255000,0,280255000,maximum-genus flags,D,full coefficient in stated window
 X5,4,8,12,8,10,53/5,-166/15,166/15,32,45,-134386965000,0,-134386965000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,4,8,12,8,11,58/5,-151/15,151/15,32,44,-104719263160375,0,-104719263160375,degree-two complementary residual and proper sections,M,"conditional on complementary presentations, low-row and intersection weights"
+X5,4,8,12,8,11,58/5,-151/15,151/15,32,44,-104718750602500,0,-104718750602500,"complementary conic, ordered line pair and ribbon matrix",G,full coefficient in stated window
 X5,4,9,11,9,0,1/40,-2597/120,2597/120,31,54,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,9,11,9,1,41/40,-2477/120,2477/120,31,53,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,9,11,9,2,81/40,-2357/120,2357/120,31,52,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -188,7 +188,7 @@ X5,4,9,11,9,7,281/40,-1757/120,1757/120,31,47,0,0,0,below first allowed level,Z,
 X5,4,9,11,9,8,321/40,-1637/120,1637/120,31,46,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,9,11,9,9,361/40,-1517/120,1517/120,31,45,2716875,0,2716875,maximum-genus flags,D,full coefficient in stated window
 X5,4,9,11,9,10,401/40,-1397/120,1397/120,31,44,-826559625,0,-826559625,complementary graph matrix,G,full coefficient in stated window
-X5,4,9,11,9,11,441/40,-1277/120,1277/120,31,43,919767297500,0,919767297500,complementary section and primitive excess,M,"conditional on complementary presentations, low-row and intersection weights"
+X5,4,9,11,9,11,441/40,-1277/120,1277/120,31,43,919767297500,0,919767297500,marked graph matrix and two-generator target,G,full coefficient in stated window
 X5,4,10,10,10,0,1/2,-127/6,127/6,30,52,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,10,10,10,1,3/2,-121/6,121/6,30,51,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,10,10,10,2,5/2,-115/6,115/6,30,50,0,0,0,below first allowed level,Z,full coefficient in stated window

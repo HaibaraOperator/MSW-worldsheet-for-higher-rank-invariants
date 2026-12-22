@@ -363,6 +363,44 @@ def audit_matrices(k, c, h, rows, tally):
     for (r, d, i), row in rows.items():
         if row["cell"] != "G":
             continue
+        if k in (3, 5) and r in (3, 4) and i == 2 and k * r - d == 2 * k + 1:
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            e = {3: -204, 5: -200}[k]
+            z = s - 2
+            if r == 3:
+                rank = 2 * (s + width(2) - 3) - z
+                ec = comb(s, 2) * (rank - 1)
+                marks = (ec + (rank - 1) * comb(s - 1, 2)) * e + 2 * ec
+                parity = rank - 1
+            else:
+                q = width(2) - 1
+                rank = q + width(3) + width(2) + s - 4
+                marks = rank * ((2 * s - 1) * q * e - (s - 1) * e + 2 * s * q)
+                parity = s + q + rank
+            total = ordinary + (-1) ** parity * N * marks
+            require(total == Q(row["bar_Omega"]), "marked graph and rank ten", row, total)
+            tally["marked graph matrices"] += 1
+            continue
+        if (k, r, d, i) in ((5, 3, 3, 2), (5, 4, 8, 2)):
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            C = -h[2][2] // 2
+            # Reconstruct the quotient rank from dimensions at the
+            # ordinary, special conic and ribbon loci.
+            if r == 3:
+                conic_rank = (x - 1) - 2 * (s - 2) + 1
+                pair_rank = 2 * (15 - 3) - (s - 2)
+                total = ordinary - comb(s, 2) * conic_rank * C + comb(s - 2, 2) * pair_rank * N * N
+            else:
+                conic_rank = 5 + x - 1 - (s - 1 + 7) + 1
+                pair_rank = conic_rank + 2
+                total = ordinary + s * 8 * conic_rank * C - (s - 2) * 7 * pair_rank * N * N
+            require(total == Q(row["bar_Omega"]), "degree twelve and rank ten", row, total)
+            tally["conic and pair matrices"] += 1
+            continue
         if (k, r, d, i) in ((5, 3, 7, 2), (3, 3, 4, 2)):
             other = rows[10, d, i]
             x, y = int(row["chi"]), int(other["chi"])

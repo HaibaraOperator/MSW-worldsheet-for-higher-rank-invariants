@@ -110,8 +110,8 @@ def degree_two_residual(k, conics=0):
     """Rank three. Check two independent counts of the exceptional pencil.
 
     X5 has simple conics, distinct graph lines and coincident graph lines.
-    X6 has the elliptic residual to a graph. The X5 calculation still uses the
-    exhaustion and intersection assumptions of flag M.
+    X6 has the elliptic residual to a graph. Independent pivot and
+    smoothing tests for both models are in graph_matrices.py.
     """
     if k not in (3, 5) or (k == 5 and conics <= 0):
         raise ValueError(k)
@@ -167,10 +167,13 @@ def quintic_eight(conics):
     extensions = z * (b - 3)
     if W - M != b - 3:
         raise ArithmeticError("Independent pivot rank")
-    separate = ordinary * (W - M) + extensions * M + 2 * W
-    coincident = repeated * (W - M) + extensions * M + 3 * W
+    # The same unstable pivot also occurs in the restored zero-gain
+    # directions. A cubic through the first line removes M choices in
+    # each direction. This is the correction relative to the old model.
+    separate = ordinary * (W - M) + extensions * M + 2 * (W - M)
+    coincident = repeated * (W - M) + extensions * M + 3 * (W - M)
     unsigned = separate * N * (N - 1) + coincident * N - s * (b - 2) * conics * W
-    alt = (27 * N * N - 40 * conics) * W - M * (4 * N * N - N)
+    alt = (27 * N * N - 40 * conics) * W - 6 * M * N * N
     if unsigned != alt:
         raise ArithmeticError("Positive saturation check")
     return sign(W - 1) * unsigned

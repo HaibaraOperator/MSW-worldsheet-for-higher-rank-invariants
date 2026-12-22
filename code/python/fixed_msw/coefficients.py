@@ -47,7 +47,7 @@ from graph_incidence import (
     larger_graph,
     neutral_three,
 )
-from graph_matrices import check_matrix, elliptic_matrix
+from graph_matrices import check_matrix, degree_twelve, elliptic_matrix, marked_matrix
 from line_ideals import curve_factor, separates
 from line_marks import joined, quadric_joined
 from low_rank import extra, neutral_check, octic_graph_check
@@ -441,7 +441,11 @@ def extension(k, r, d, i):
         if blockers:
             return None, " / ".join(blockers)
         value = assemble(k, r, d, i, short_curves(k, d)) + marked_graph(k)
-        return (value, "marked graph pencil and proper sections", "V" if k == 2 else "M"), ""
+        if k == 2:
+            return (value, "marked graph pencil and proper sections", "V"), ""
+        if marked_graph(k) != marked_matrix(k, r):
+            raise ArithmeticError("Marked pencil matrix check")
+        return (value, "marked graph pencil and two-generator target", "G"), ""
     if i == 2 and (k, r, d) in ((5, 3, 3), (3, 3, 1), (5, 4, 8)):
         blockers = (
             projection_test(k, r, d, i, either=True) if by_plane else both_orientations(k, r, d, i)
@@ -459,7 +463,9 @@ def extension(k, r, d, i):
             if correction != elliptic_matrix(r):
                 raise ArithmeticError("Sextic complementary pencil mismatch")
             return (value, "graph and complementary elliptic matrix", "G"), ""
-        return (value, "degree-two complementary residual and proper sections", "M"), ""
+        if correction != degree_twelve(r, conics()):
+            raise ArithmeticError("Degree-twelve complementary matrix")
+        return (value, "complementary conic, ordered line pair and ribbon matrix", "G"), ""
     if i == 2 and (k, r, d) in ((3, 3, 4), (3, 4, 5), (5, 4, 9), (2, 5, 5)):
         blockers = (
             projection_test(k, r, d, i, either=True) if by_plane else both_orientations(k, r, d, i)
@@ -480,6 +486,10 @@ def extension(k, r, d, i):
             if low[2] - planar(k, d, i)[2] != joined(k, r):
                 raise ArithmeticError("Degree-four low factors")
             return (value, "pencil quotient and complementary generated relations", "G"), ""
+        if k != 2:
+            if correction != marked_matrix(k, r):
+                raise ArithmeticError("Marked matrix and complementary section")
+            return (value, "marked graph matrix and two-generator target", "G"), ""
         return (value, "complementary section and primitive excess", "M"), ""
     if ell == 1 and a in (2, 3) and i == a - 1:
         blockers = (
