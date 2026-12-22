@@ -14,7 +14,7 @@ X6,4,0,0,0,3,3,4,0,15,11,4,0,4,3,4,yes,0,4,yes,,,original window / Chern inequal
 X6,4,1,11,73/24,121/24,5,6,3,15,9,6,3,3,5,3,yes,0,3,yes,,,original window / plane projection,outside the tested window
 X6,4,2,10,25/6,37/6,6,7,4,15,8,7,4,3,6,3,yes,0,2,short,6,5,original window / plane projection,surviving filtered projections
 X6,4,3,9,27/8,43/8,5,6,3,15,9,6,3,3,5,3,yes,0,3,yes,,4 5,original window / plane projection,outside the tested window
-X6,4,4,8,17/3,20/3,6,7,5,15,8,7,5,2,6,2,short,1,1,short,6,,original window / plane projection,surviving filtered projections
+X6,4,4,8,17/3,23/3,7,8,5,15,7,8,5,3,7,3,yes,0,1,short,6 7,,original window / plane projection / dual evaluation kernels,outside the tested window
 X6,4,5,7,145/24,193/24,8,9,6,15,6,9,6,3,8,3,yes,0,1,short,7 8,,original window / plane projection,outside the tested window
 X6,4,6,6,9/2,13/2,6,7,4,15,8,7,4,3,6,3,yes,0,3,yes,,5 6,original window / plane projection,outside the tested window
 X6,5,0,0,0,6,6,7,0,25,18,7,0,7,6,7,yes,0,7,yes,,,original window / Chern inequality,outside the tested window

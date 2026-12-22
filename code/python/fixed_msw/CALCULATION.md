@@ -841,3 +841,39 @@ $$
 -(88+18+6+4+2+2)\cdot29{,}504
 =97{,}289{,}707{,}264 .
 $$
+
+## Evaluation in the two orientations on X5 and X6
+
+The following entries use [two_end.py](two_end.py). The section test is independent of the local counting hypotheses. The resulting rows are still **conditional** on flags B and P. In this section $F$ denotes the CM hull and $G$ its untwisted surface dual. It suffices to find a section of $F$ or $G(1)$.
+
+| Model | $r$ | $d$ | $j$ | Low term | Additional term | $\overline\Omega$ |
+|---|---:|---:|---:|---:|---:|---:|
+| X5 | 3 | 6 | 7 | 178,078,995,000 | 0 | 178,078,995,000 |
+| X5 | 3 | 7 | 7 | 44,350,457,875 | 0 | 44,350,457,875 |
+| X5 | 3 | 7 | 8 | 27,680,706,202,500 | −151,700,020,625 | 27,529,006,181,875 |
+| X6 | 4 | 4 | 7 | 207,206,846,172 | −3,942,000 | 207,202,904,172 |
+
+### Forcing a section
+
+Use $n$ independent sections of $F(1)$ or $G(2)$ and form the evaluation kernel described above. For the latter orientation replace $d$ by $D=kr-d$. For image degree $s$ the required bound is
+$$
+H\mathrm{ch}_2(K)\ \ge\ s\left[k(r/2-1)-d/r\right].
+$$
+`pieces` tests every decomposition into ordinary slope factors of strictly negative, decreasing slopes, rounding the strengthened bound separately on each factor. A first factor of degree $-1$ and rank at least two gives the linear Plücker test. A constant span would put at least two independent sections on one hyperplane in degree at most three on X5 or zero on X6, excluded by restriction to a general pencil curve. A moving span gives an ideal map with at most a degree-one intersection on X5 or a finite base on X6. The latter extends by depth.
+
+For the other possible decompositions a rank-one last factor of degree $2-r$ gives a map to $\mathcal O(2-r)$. It yields the opposite section away from the curve part of the evaluation cokernel. This follows by applying Hom to the evaluation sequence. The first Ext of its image contains the required surface dual, with quotient in the second Ext of the cokernel. The annihilating ideal of the image of this one section has degree bounded by the curve length there. This length is at most the difference between the kernel bound and its required value. The program checks this ideal bound separately in each orientation.
+
+On X5, Serre duality at rank three gives
+$$
+h^0(F(1))+h^0(G(2))\ \ge\ \chi(F(1))
+\ \ge\ V_d-i+d-15.
+$$
+The lower bounds in the first three rows are 11, 11 and 10. Use five sections on the first side if available. Otherwise use seven, seven or six on the dual side. Apart from the linear Plücker case, only a full image with factors of degrees $-2,-1$ survives. On the first side the kernel upper bound is $3/2$. On the second it is $-1/2$. The resulting opposite ideal has degree at most one. For degree one and $d'=6,7,8,9$ the full-image costs are respectively $3,2,1,0$ and the nonplanar gaps of the positive curves are $1,2,3,3$. Their sums exceed two. A proper image of degree two can reach the threshold only with zero positive curve. The primitive lift is tested at each allowed remaining cost, including cost two in the neutral class. Images of degree one violate the slope bound.
+
+On X6 at rank four, five projected profiles survive the first test. For each, the Euler estimates for $F(1)$ and $G(2)$ involve disjoint plane factors, of original slopes at least $-1$ or at most $-5$. Subtract the unused allowance only once. Each profile gives a sum of at least seven. Test three sections of $F(1)$ or five of $G(2)$. Away from the linear Plücker case the only possibilities are a full image with factors $(2,-2),(1,-2)$ or $(4,-2),(1,-2)$ in the respective orientations. The kernel bounds are nine and six, and the requirements eight and four. The opposite ideal test therefore uses intersection degree at most one in degree eight and two in degree four. The full-image and hyperplane-gap sums are strictly greater than two. In the proper case only surface degree three and zero positive curve can reach the target. The primitive twists pass the evaluation test. This excludes a failure in both orientations.
+
+### Application to the curve factors
+
+In quintic degree six the complementary degree nine passes the regular tests. In degree seven use the pencil quotient calculation and at loss two the excess $5T-6NC$ from degree eight. The deficient pairs on the residual elliptic curve have Euler number zero. At a missed mark of the twisted cubic the opposite quadratic ideal is generated. In the ribbon case the quadratic layer on the line is generated as for degree eight above. There is no simultaneous missed mark. The proper image in the opposite orientation cannot gain a positive curve degree at these losses. For degree six such a gain would already cost three.
+
+In sextic degree four use the graph-joining calculation. Its complement in degree eight first fails at loss two on the elliptic double cover. The section excess and the residual configuration give $-4(7-2)N$ times $V_8-2=25$. A proper saturation gain of one would cost three, and threefold sections in degree three already separate a pair. These uses of the signed boundary factors have the same qualifications as the corresponding higher-rank entries.

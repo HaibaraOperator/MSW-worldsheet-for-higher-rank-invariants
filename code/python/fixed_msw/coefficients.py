@@ -46,6 +46,8 @@ from primitive import expand
 from projection import projection_test
 from quadric import conic as residual_conic
 from quadric import graph as residual_graph
+from two_end import quintic as quintic_sections
+from two_end import sextic_four
 
 
 @cache
@@ -270,6 +272,8 @@ def section_test(k, r, d, i):
         return "original window"
     if r == 2:
         return "fixed presentation"
+    if (k, r, d, i) in ((5, 3, 6, 2), (5, 3, 7, 1), (5, 3, 7, 2), (3, 4, 4, 2)):
+        return "dual evaluation kernels"
     return "plane projection" if use_plane(k, r, d) else "Chern inequality"
 
 
@@ -288,6 +292,31 @@ def extension(k, r, d, i):
         return None, "outside the tested window"
     by_plane = use_plane(k, r, d)
     a, ell = divmod(k * r - d, k)
+    if (k, r, d, i) == (3, 4, 4, 2):
+        if not sextic_four():
+            return None, "unresolved evaluation kernels"
+        D = k * r - d
+        low = assemble(k, r, d, i, line_join(k, i))
+        correction = assemble(k, r, D, i, first_boundary(k, D, i)) - assemble(
+            k, r, D, i, planar(k, D, i)
+        )
+        return (low + correction, "residual graph and elliptic complement", "B"), ""
+    if (k, r, d, i) in ((5, 3, 6, 2), (5, 3, 7, 1), (5, 3, 7, 2)):
+        if not quintic_sections(k, r, d, i):
+            return None, "unresolved evaluation kernels"
+        D = k * r - d
+        if d == 6:
+            if section_gap(k, D) <= i or not all_twists(k, D, i):
+                return None, "complementary section evaluation"
+            value = assemble(k, r, d, i, line_join(k, i))
+            return (value, "degree-six graph boundary after dual evaluation", "B"), ""
+        low = correct(k, d, i, planar(k, d, i), conics(), twisted_cubics())
+        value = assemble(k, r, d, i, low)
+        if i == 2:
+            regular = planar(k, D, i)
+            high = correct(k, D, i, regular, conics(), twisted_cubics())
+            value += assemble(k, r, D, i, high) - assemble(k, r, D, i, regular)
+        return (value, "pencil quotients in both orientations", "P"), ""
     if (k, r, d, i) == (2, 3, 3, 2):
         B = line_join(k, i)
         U = planar(k, d, i)
