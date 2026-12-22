@@ -55,7 +55,7 @@ from middle_octic import adjacent, cubic
 from middle_octic import correction as octic_middle_second
 from pairs import correction as pair_correction
 from pairs import loss as pair_loss
-from pencil import correct, pencil_checks, quintic_seven
+from pencil import correct, pencil_checks, quintic_seven, seven_boundary
 from pencil_marks import octic_low, three_marks, three_marks_check
 from primitive import expand
 from projection import projection_test
@@ -503,6 +503,10 @@ def extension(k, r, d, i):
             quintic_seven(r, B, conics(), twisted_cubics())
             if i == 1:
                 method, cell = "quintic pencil with distinct or repeated targets", "J"
+            elif i == 2:
+                if B[2] - planar(k, d, 2)[2] != seven_boundary(r, conics()):
+                    raise ArithmeticError("Marked conic, pair and ribbon")
+                method, cell = "marked conic pencil, two-line targets and ribbon", "J"
         if (k, d) in ((5, 8), (3, 5)):
             check = pencil_checks(k, r, d, small_conics(k), twisted_cubics() if k == 5 else 0)
             if B[2] - planar(k, d, 2)[2] != check:

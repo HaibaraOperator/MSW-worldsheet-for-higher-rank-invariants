@@ -69,6 +69,11 @@ def tangent_cones(bound=5):
             if codim(8, eq, d) != 2 * (d + 1) ** 2:
                 raise ArithmeticError("Repeated-point ideal", a, d)
             tests += 1
+        # The repeated line in quintic degree seven has the full 2 by 3
+        # minor ideal after restricting to the smoothed component.
+        if codim(6, minors(3), d) != (d + 1) * comb(d + 2, 2):
+            raise ArithmeticError("Repeated line ideal", d)
+        tests += 1
         eq = minors(3) + [tuple((1, j + i, 6 + i) for i in range(3)) for j in (0, 3)]
         expect = sum(
             (p + 1) * (comb(p + 2, 2) * comb(d - p + 2, 2) - comb(p + 1, 2) * comb(d - p + 1, 2))

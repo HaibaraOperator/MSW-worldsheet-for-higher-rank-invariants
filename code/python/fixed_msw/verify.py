@@ -267,6 +267,12 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             expected = ordinary + (-1) ** (s + width) * N * extra
             require(b == expected, "two marks on graph quadric", row, b, expected)
             tally["graph quadric"] += 1
+        elif k == 5 and d == 7 and i == 2:
+            N = abs(h[1][1]) // 3
+            C = -h[2][2] // 2
+            extra = (4 * e + 15) * C - (4 * e + 36) * comb(N, 2) - (e + 18) * N
+            require(b == -2 * h[2][4] + extra, "degree seven", row, b)
+            tally["quintic seven"] += 1
         elif d == k and i == 3:
             s = (2 * k + c) // 12
             p3 = inverse_points(-e, 4)[3]

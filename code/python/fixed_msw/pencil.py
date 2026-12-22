@@ -156,3 +156,44 @@ def quintic_seven(r, values, C, T):
             (4 * e + 15) * C + (-4 * e - 36) * comb(N, 2) - (e + 18) * N
         ):
             raise ArithmeticError("Second degree-seven residual comparison")
+
+
+def seven_boundary(r, C):
+    """Check the three residual types at the second loss in degree seven."""
+    if r < 4 or r > 10:
+        raise ValueError(r)
+    e = MODELS[5][2]
+    N = lines(5)
+    V = support(5, r, 7)
+    if [x for x in range(1, 7) if P(5, x) + P(5, 7 - x) >= 4] != [1, 2, 5, 6]:
+        raise ArithmeticError("Degree-seven split")
+    if [x for x in range(1, 8) if P(5, x) >= x] != [5]:
+        raise ArithmeticError("Dualizing section")
+    if 2 * 7 - 4 != m(5, 1) + 5 or any(2 * P(5, x) >= r * x for x in range(1, 8)):
+        raise ArithmeticError("Degree-seven quadratic cut or high section")
+    # Ground conic chart, linear pencil, quadratic pencil.
+    base = 1 + 3 + V - 1
+    if base != 5 + V - 2 or base != 6 + V - 3 or base != 1 + 2 + (3 - 2) + (V - 3) + 2:
+        raise ArithmeticError("Conic smoothing dimension")
+    # Blowup and disjoint mixed family, repeated line with one mark and ribbon.
+    if 4 + V - 2 != 5 + V - 3 or 2 + V - 2 + 2 != 5 + V - 3:
+        raise ArithmeticError("Line smoothing dimension")
+    # Count the ground deficiency and both moving conic families.
+    root = 6
+    incidence = e + (2 - root) + root
+    one = 2 * (incidence - 4) + 4 - root
+    two = 2 * 3 * 2
+    pencil = 2 * (e - 2 + root) + 2
+    along = 2 + (2 - root)
+    simple = one + two + pencil + along + (3 - 2)
+    # Integrate the two-point plane choices by position relative to the span.
+    S = pair_surface(5)
+    pencil = 4 * (e - S) + 6 * (S - 4) + 8 * 4
+    pair = -(pencil + 2 * 2 * (4 + 2) + 2 * 2) + 2 * S
+    # Plane choices on and off the repeated graph, then the smooth ribbon family.
+    repeat = -(e - 2 + 2 * 3 * 2)
+    ribbon = -(2 * 2 * 2 - 3 * 2 + 3 * 4) + 3 * 2
+    total = simple * C + pair * comb(N, 2) + (repeat + ribbon) * N
+    if total != second_quintic(e, N, C, comb(N, 2)):
+        raise ArithmeticError("Independent degree-seven integral")
+    return total

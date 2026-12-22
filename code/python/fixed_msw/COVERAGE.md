@@ -8,33 +8,33 @@ The first count in each rank table includes conditional predictions. The second 
 
 | Model | Total sectors | At least three | Without extra assumptions | Still short | Further terms for three | Conditional polar rows |
 |---|---:|---:|---:|---:|---:|---:|
-| [X5](#x5) | 145 | 145 | 127 | 0 | 0 | 21 |
+| [X5](#x5) | 145 | 145 | 134 | 0 | 0 | 14 |
 | [X6](#x6) | 90 | 90 | 79 | 0 | 0 | 13 |
 | [X8](#x8) | 65 | 65 | 47 | 0 | 0 | 22 |
-| **All** | **300** | **300** | **253** | **0** | **0** | **56** |
+| **All** | **300** | **300** | **260** | **0** | **0** | **49** |
 
 ## X5
 
 [Polar data](../../../data/X5/X5.csv) · [Exact grades and first obstruction](../../../data/X5/X5_coverage.csv) · [Primitive series through grade 1,000](../../../data/X5/X5_primitive_j1000.csv)
 
-Of the 3,604 polar rows, 2,972 are below the support threshold, 611 use the direct calculation without extra local assumptions and 21 are conditional. The number of open polar grades is 12,207.
+Of the 3,604 polar rows, 2,972 are below the support threshold, 618 use the direct calculation without extra local assumptions and 14 are conditional. The number of open polar grades is 12,207.
 
 | Rank | ≥3 with predictions | ≥3 without predictions | One term at degrees | Two terms at degrees | Need predictions for three at degrees |
 |---:|---:|---:|---|---|---|
 | 1 | 3/3 | 3/3 | — | — | — |
 | 2 | 6/6 | 3/6 | — | — | 2, 3, 4 |
 | 3 | 8/8 | 5/8 | — | — | 3, 4, 7 |
-| 4 | 11/11 | 7/11 | — | — | 4, 7, 8, 9 |
-| 5 | 13/13 | 11/13 | — | — | 7, 9 |
-| 6 | 16/16 | 14/16 | — | — | 7, 14 |
-| 7 | 18/18 | 17/18 | — | — | 7 |
-| 8 | 21/21 | 20/21 | — | — | 7 |
-| 9 | 23/23 | 22/23 | — | — | 7 |
-| 10 | 26/26 | 25/26 | — | — | 7 |
+| 4 | 11/11 | 8/11 | — | — | 4, 8, 9 |
+| 5 | 13/13 | 12/13 | — | — | 9 |
+| 6 | 16/16 | 15/16 | — | — | 14 |
+| 7 | 18/18 | 18/18 | — | — | — |
+| 8 | 21/21 | 21/21 | — | — | — |
+| 9 | 23/23 | 23/23 | — | — | — |
+| 10 | 26/26 | 26/26 | — | — | — |
 
 | Calculation flag | `D` | `F` | `H` | `I` | `J` | `L` | `L2` | `M` | `P` | `Q` | `S` | `S2` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 76 | 186 | 116 | 38 | 54 | 1 | 4 | 9 | 8 | 110 | 2 | 1 | 27 | 2972 |
+| Polar rows | 76 | 186 | 116 | 38 | 61 | 1 | 4 | 9 | 1 | 110 | 2 | 1 | 27 | 2972 |
 
 ## X6
 
