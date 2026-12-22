@@ -315,7 +315,7 @@ Multiply by $\binom e2,e$ and the vertical Euler number, respectively. The latte
 
 ## Additional local hypotheses
 
-The following sections record the original local models. The flags in `qualified_grades` track the hypotheses that remain after the later arguments. In particular B has no remaining entries. The numbers in these rows are conditional full coefficients, never a partial contribution with unknown terms set to zero. The tests outside the local models are the same as in the rest of the table.
+The following sections record the original local models. The flags in `qualified_grades` track the hypotheses that remain after the later arguments. In particular B and R have no remaining entries. The numbers in these rows are conditional full coefficients, never a partial contribution with unknown terms set to zero. The tests outside the local models are the same as in the rest of the table.
 
 ### Isolated quadric calculations, flag L2
 
@@ -394,7 +394,7 @@ These formulas are restricted to ranks where the complementary section and the h
 
 ### Residual quadrics at cost two, flag R
 
-[quadric.py](quadric.py) treats $d=2k+1$ and quintic degree 12. Here $b=m_2-s$, $s=m_1$. The degree-twelve argument and the [two-mark graph quadric on X5 and X6](#two-marks-on-a-graph-quadric-flag-j) are given in detail below under J. The R qualification remains on X8. For R assume the residual types below exhaust the exceptional CM loci, including the nonreduced supports, and that their indicated signed dimensions apply across intersections. The closed simplifications in the code check the arithmetic of this model. They are not independent checks of its hypotheses.
+[quadric.py](quadric.py) treats $d=2k+1$ and quintic degree 12. Here $b=m_2-s$, $s=m_1$. The degree-twelve argument and the [two-mark graph quadric on X5 and X6](#two-marks-on-a-graph-quadric-flag-j) are given in detail below under J. The [degree-five argument on X8](#degree-five-on-the-double-octic-flags-j-and-g) treats the remaining residual types and their intersections. For lower ranks the opposite orientation may still require an additional hypothesis. The closed simplifications in the code check the arithmetic of this model. They are not independent checks of its hypotheses.
 
 A nonplanar curve at these losses must lie on a quadric by the no-quadric estimate. The rank-two bound costs at least $q$ for $d=2k+q$. At equality the ideal on the quadric is a twist of the minimal residual ideal. An unstable split leaves a line at $q=1$ or a line or conic at $q=2$. The other component at the allowed loss contains a complete intersection $D$ of degrees one and two. This uses the absence of a cost-one neutral primitive CM defect and the description of a maximal curve of degree $2k+1$ on a hyperplane. We count the pure quotient $I_D/I_C$. The applicable primitive CM vanishing and the absence of extra support types are part of this extension's hypotheses.
 
@@ -2003,7 +2003,7 @@ The check sums over $p+l=j$ and compares with direct elimination. These bounded 
 
 ## Two marks on a graph quadric, flag J
 
-This extends the preceding argument to $d=2k+1$ on X5 at ranks 5–10 and X6 at ranks 6–10. Put $b=m_2-s$ and $z=s-2$. On X8 the projection allows another rank-two residual, and the low forms fail to separate a vertical pair. The present argument does not address that combination.
+This extends the preceding argument to $d=2k+1$ on X5 at ranks 5–10 and X6 at ranks 6–10. Put $b=m_2-s$ and $z=s-2$. On X8 the projection allows another rank-two residual, and the low forms fail to separate a vertical pair. The [double-octic argument](#degree-five-on-the-double-octic-flags-j-and-g) below treats that combination.
 
 ### Classification at the second loss
 
@@ -2116,7 +2116,7 @@ This reproduces the revised values for all seven ranks with an independently reg
 
 ## First complementary graph matrices, flag G
 
-[graph_matrices.py](graph_matrices.py) tests the additional hypotheses of this argument, and [complement.py](complement.py) performs the two-column count given earlier. The ranks are $r=a+b$ and the two curve degrees are $d=kb-1$ and $D=ka+1$, at loss $i=a-1$. The numerical section test in at least one orientation is a separate requirement. The following are the rows which pass, including the one with a remaining low-side qualification.
+[graph_matrices.py](graph_matrices.py) tests the additional hypotheses of this argument, and [complement.py](complement.py) performs the two-column count given earlier. The ranks are $r=a+b$ and the two curve degrees are $d=kb-1$ and $D=ka+1$, at loss $i=a-1$. The numerical section test in at least one orientation is a separate requirement. The following are the rows which pass.
 
 | Models | $(a,b)$ | $(r,i)$ |
 |---|---|---|
@@ -2125,7 +2125,7 @@ This reproduces the revised values for all seven ranks with an independently reg
 | X5, X6, X8 | $(3,3)$ | $(6,2)$ |
 | X8 | $(2,3),(3,4)$ | $(5,1),(7,2)$ |
 
-On X8 at $(r,d,i)=(6,5,2)$ the rank-ten calculation used for comparison is itself subject to the degree-five assumption R. Its matrix term is tested here but the combined row retains M.
+On X8 at $(r,d,i)=(6,5,2)$ use the [degree-five low calculation](#degree-five-on-the-double-octic-flags-j-and-g) established below.
 
 ### Sheaves without an ordinary section
 
@@ -2342,3 +2342,127 @@ $$
 Over a general member the fibre $Z$ is disjoint from the low curve. Use the ordinary deformations of a singular plane conic or cubic given above, now applied to $(H\mathfrak m_p,T_a)$. After pullback the embedded quotient is supported on $Z$. The support belongs to the limiting ideal since $U|_Z=0$. All such supports lift. When $b>1$ the two values are independent. When $b=1$ the whole support is ordinary and the ordinary embedded point imposes just one additional condition. In the latter case one can lift entirely in ordinary space.
 
 Taking the quotient of the twisted ideal by the lifted support specializes to the marked ordinary sheaf. Indeed replacing the embedded ideal by $(H,T_a)$ gives the ordinary $D_C$ by the two-generator presentation, and the smaller ideal loses its generator $H$ over $Z$. At $b=1$ take the relative dual as in the [matrix limit](#a-limit-of-nonzero-determinants). This puts the high singular family in the closure of a CM component of dimension $m+1$. The one-reverse calculation therefore gives the regular sign throughout. Both off-plane families have the same sign as the corresponding marked calculation. The high excess $12B$ together with the proper $12(W-B)$ restores $12W$. Adding the remaining $3W$ or $46W$ and applying the sign gives the corrections in the table. [verify.py](verify.py) recovers them by transport from rank ten and by the dimension of this singular family.
+
+## Degree five on the double octic, flags J and G
+
+This gives the low factor at ranks 6–10. Rank six also uses the [complementary graph matrix](#first-complementary-graph-matrices-flag-g). For this calculation it is helpful to use the conjugate ideal $I_{W/P}$, including for the collisions of the two marks. Let $R$ be a graph over the ordinary line $\ell$ and $R'$ its conjugate. Write $V=V_5$ and $n=6+V-1$. [octic_five.py](octic_five.py) checks the dimensional equalities and two local polynomial calculations below. The geometric arguments are separate from these finite checks.
+
+### Classification by the ordinary projection
+
+In the double-cover filtration let the degrees be $5-q,q$. The ordinary plane bounds give $5,5,7$ for $g-1$ when $q=0,1,2$ respectively. The required values are $7,6,5$. For $q<2$ equality at loss two forces the first piece to be planar and so gives an ordinary hyperplane on the whole curve. For $q=2$ let $Z$ be the pure part of the second ordinary scheme, of degree two. Then $Y=\pi^{-1} Z$ is contained in the curve. Indeed for any relation $u+zv$ in a local double-cover frame the coefficient $v$ vanishes on $Z$. Multiplying by the covering coordinate shows that $u$ vanishes there too. The residual quotient of $I_Y$ is pure of degree one, hence a line bundle on $R$. For $p_0=p_a(Z)-1$ its twist is $2p_0+8-(g-1)-1$.
+
+If $Z$ is a plane conic the twists are $-2,-1,0$. This recovers the ground ideal $(H)+fI_R$ with $H$ a plane through $\ell$, the first-loss nonplanar ideal $(Q)+H I_R$ with $Q$ a quadric through $\ell$, and the coprime linear and quadratic pair of the [graph quadric calculation](#classification-at-the-second-loss). These have curve dimensions six, seven and eight. The restriction and lifting proofs there work with ordinary forms on the graph. In particular at the second loss the products of the linear value with the ambient linear forms, together with the quadratic value, span all quadratic values. Planar CM terms and their primitive cohomology use the [graph pencil argument](#cm-curves-and-their-deformations) with one additional twist, as for the other two graph quadrics.
+
+The remaining $Z$ is a skew pair or a ribbon. A ribbon on a line with conormal quotient $\mathcal O(t)$ has $t\ge0$ in the nonplanar case, $p_0=-t-2$, and generators of degrees at most $t+2$. Indeed take the square of the line ideal and the relation between the two generating forms of degree $t+1$. The required residual twist is at most $-2t-2$. Thus only $t=0$ at loss two works, or a skew pair at the same loss. The quotient is $\mathcal O_R(-2)$.
+
+### The two-line residual and its deformations
+
+Here is a chart including the ribbon and the case where its underlying line is exactly $\ell$. Write $A,B,x,y$ for an ordinary linear frame. The two-line ideal has generators
+$$
+ P=x^2-\delta A^2,\quad Q=xy-\delta AB,\quad U=y^2-\delta B^2,\quad L=xB-yA .
+$$
+It is the family $x=tA,\ y=tB,\ t^2=\delta$ over the line with coordinates $A,B$. This notation uses the image in ordinary space, with $t$ a scalar in a length-two algebra. Varying the frame and $\delta$ covers the smooth eight-dimensional family of such embedded curves. At the ribbon the line and projective isomorphism give seven orbit directions, and variation of $\delta$ is independent since the variation of $x^2$ is nonzero on the reduced line. At a skew pair ordinary changes of frame are already transitive.
+
+A quotient to $\mathcal O_R(-2)$ is given by four constants, up to scale, on these generators. Arrange for the last one to be nonzero. For example $B\mapsto B+x,\ y\mapsto y+\delta A$ changes $L$ to $L+P$. The same operations after changing the basis $A,B$ give the squares in every direction. If all such changes preserved zero value the quotient would be zero. Normalize the constants to $(a,b,c,1)$. The relations on $\ell$ give
+$$
+ x=Ba-Ab,\qquad y=Bb-Ac,\qquad \delta=b^2-ac .
+$$
+Indeed the first two identities force $A,B$ to be a basis on $\ell$, and the further relations $ya-xb=\delta A$, $yb-xc=\delta B$ give the last identity. These four linear syzygies generate the relations by the two-line resolution above. Conversely the substitutions give $(P,Q,U)=L(a,b,c)$ there. Thus the quotient chart has dimension $8+3-5=6$ and is smooth, even when $a=b=c=0$.
+
+For clarity, the description also captures infinitesimal deformations of the whole CM curve $C$. Its sequence has kernel $\mathcal O_R(-2)$ and quotient $\mathcal O_Y$ on structure sheaves. Restriction in degrees one and two is onto, using the four independent linear values on $Z$ and the nonzero map on quadrics. By duality the two generators of $H^0(\omega_C(-2))$ and their four independent linear multiples in $H^0(\omega_C(-1))$ lift. On the fibre these spaces come from $\omega_Y(-2)=\mathcal O_Y$, since the residual dual adds no such sections. Choose $A,B$ independent on every line in question. Projection by this pencil is finite flat on the curves. The two generators and their two multiples by the covering coordinate give a rank-four subbundle after projection, since on the fibre the quotient is the line bundle from $R$. The lifted four linear relations express $x,y$ on the first two generators by matrices of linear forms in $A,B$. These matrices commute by independence after projection.
+
+Subtract half the traces. For the two traceless matrices $A P_1+B Q_1$, $A R_1+B S_1$ the reductions of $P_1,S_1$ are the same nonscalar matrix of multiplication by $t$, and $Q_1,R_1$ reduce to zero. A commuting traceless matrix is a scalar multiple of a given cyclic traceless matrix, also over a local Artin ring, by using a cyclic vector. Comparing square coefficients gives $R_1=rP_1$ and $Q_1=qS_1$. The mixed coefficient gives $(1-qr)[P_1,S_1]=0$. Thus after linear coordinate changes these are multiplication by the same $t$ times two independent forms, with $t^2=\delta$ by the characteristic polynomial. The rank-four subbundle is preserved by the covering coordinate as well, since its square is an ordinary polynomial. This recovers $Y$ over the deformation base. The annihilator of the submodule contains the ideal of the deformed $C$, so $Y\subset C$. The residual is flat with fibre $\mathcal O_R(-2)$, hence remains such a line bundle by graph rigidity and $H^1(\mathcal O_R)=0$. This proves the claimed smooth germ. Higher ordinary restrictions are onto using the same generators, and for the covering-coordinate summand the required degree is $r-4\ge2$.
+
+For skew lines the quotient relations say precisely that $\ell$ meets both lines. The two contact points on $\ell$ must be distinct and so must the two planes spanned with $\ell$. Conversely these choices and the two affine choices of line in each plane give the ordered configurations, with a unique projective quotient. The Euler number after forgetting order is $2\cdot2/2=2$. For a doubled line the same equations at $\delta=0$ require either the line itself or intersection in one point with matching conormal direction. In the first case all projective isomorphisms occur. In the second one point of the projective isomorphism is prescribed. Both fibres have Euler number zero. The chart therefore adds two per graph with even dimension.
+
+### The conjugate ideal chart
+
+At ranks 7–10 the support equations evaluate independently on the low marked ideals. At rank 6 we separate the missed pair. At the ground curve the generators are $H$ and $f$ times the two ordinary line equations and the weight-four graph equation. Off a vertical pair even the degree-three ordinary generators have separating multiples, and the graph generator has weight six. If the weight-six generator alone could cause a miss at $r=6$, the other three would have to vanish in the cyclic quotient. The graph generator would be a unit there, forcing both linear equations and the conjugate graph equation to vanish on the pair. The last three equations cut out $R'$, which does have such pairs of distinct projections or tangents. **At rank six this is exactly the complementary canonical pair**, treated by the graph matrix calculation. For the ordinary factor use the independent values as in rank ten. At $r\ge7$ a nonvertical pair is separated. A vertical missed quotient would have all the generator images proportional over constants to one unit, since the low-degree multiples include constants. Multiplication by the nonconstant graph equation in the relations forces both ordinary line generators to map to zero. The conjugate graph equation would then vanish on the whole fibre, an impossibility. A split quotient evaluates by the generators themselves. At the first loss $H I_R+(Q)$ is generated through degree five and there is only one mark.
+
+We use the square presentation of the conjugate surface ideal. After allowing the high equation to move, its remaining relations are those of a quotient of the ambient curve ideal $I_C$. The local Euler count agrees with the finite-modification formula through length two for an elementary reason. If a minimal presentation of $I_C$ has $h+1$ generators and $h$ relations then the canonical module has the transpose presentation. At length one the difference of the fibre Euler numbers is one. At length two the split difference is $\binom{h+1}2-\binom h2=h$. At a fixed tangent the cyclic difference is one by the difference of the two kernel dimensions of the transposed linear matrices, since higher entries of a lift give affine fibres. Integrating over the tangent plane adds three. This is precisely convolution by the point series with local coefficients $1,1,3$. Distinct points multiply. The sign still needs the following check on the actual sheaf germs.
+
+### One mark on the moved curve
+
+Use a frame $y,z$ for the graph ideal, $Q=P y+B z$. The ideal $(Q)+H I_R$ with images $\alpha,\beta,\gamma$ on the three generators imposes
+$$
+ y\gamma=z\beta,\qquad H\alpha=P\beta+B\gamma .
+$$
+With $\alpha=1$ the second equation uses the variation of $H$. A singularity occurs at $y=z=\beta=\gamma=0$, leaving the ordinary four-variable pairing. Its smoothing is the coprime linear and quadratic pair of the other graph quadric calculation. For the other charts the extra base locus matters. Away from the projected line the quadrics vary their value. At unramified points of $R$ they vary both normal coefficients. Near a simple contact choose ordinary normal coordinates $x,y$ to $\ell$, with
+$$
+ z z'=a x+b y,\qquad z=\eta-\rho,\quad z'=\eta+\rho ,
+$$
+where $\eta$ is the covering coordinate, $\rho$ its value along the graph and $a$ is a unit. The quadric is $Q=xP_1+yP_2$. With $\gamma=1$, eliminate $y=z\beta$. The remaining equation is
+$$
+ H\alpha=\beta(P_2-bP_1/a)+z'P_1/a .
+$$
+In the other chart the coefficient of $P_2$ is a unit. Thus a further miss requires the conjugate graph, $\alpha=\beta=H=P_1=P_2=0$. The same form holds off the contacts on the conjugate graph, using two ordinary normal coordinates there. The entries $P_1,P_2$ vary independently at such a point, including modulo $HI_R(1)$, and $z'$ gives a coordinate after the elimination by simple contact. Hence the rank is six.
+
+At a general member of this singular family the plane $H$ cuts $\ell$ transversely at the projected mark and $Q|_H$ consists of two distinct lines through it. Move the two lines to skew lines meeting $\ell$ at nearby distinct points, keeping their limiting directions. Their limiting product ideal is $(H\mathfrak m_p,Q)$, since the four products give the quadratic plane curve and $H$ times the point ideal. For example in coordinates for which the two ideals are $(x,H)$ and $(y,H)$, take $(x,H)$ and $(y,H-\epsilon t)$ with $t(p)\ne0$, choosing $x,y$ vanishing on $\ell$. Intersect the pullback with $I_R$. This leaves just the one embedded value at the conjugate lift. Indeed $Q$ already vanishes on $R$ and $H$ restricts to a nonzero equation on it. The resulting ideal gives the flat limit by the Hilbert polynomial. This is the smoothing by the six-dimensional family above.
+
+With high supports the first-loss dimension is $7+V-2=n$. With one mark a missed equation has singular dimension $n+3-h$ at transverse rank $h$. The two smoothings have dimensions $n,n-2$ respectively at $h=4,6$, exactly one greater. The [single reverse direction](#the-intersection-with-the-marked-family) gives the regular sign in both cases.
+
+### Two marks on the ground curve away from a full fibre
+
+Now use the same three-generator equations with the roles of the forms exchanged. Thus $H=P y+B z$ goes through the graph and $f$ is the moving quadric. The equations are
+$$
+ y\gamma=z\beta,\qquad f\alpha=P\beta+B\gamma .
+$$
+When $\alpha$ generates the marked algebra and the scheme is nonvertical, varying $f$ supplies both values of the last equation. One may use the redundant lift of $f$ modulo $H$, changing the quotient coordinates accordingly. The remaining pairing $y\gamma-z\beta$ has exactly the cyclic charts of the [two marks on a graph pencil](#the-point-equations-and-the-single-reverse-direction). A single missed value has the four-variable pairing, also at a collision with one nonzero first-order entry by the same centered algebra calculation. When all four entries vanish on the pair, it lies on $R$. At a double point its free coordinate along $R$ gives the cyclic frame and the eight coefficients of the four entries are independent. Thus the [two-reverse reduction](#a-cyclic-double-point-with-two-missed-values) applies. For separated canonical marks the two crossed terms are removed by the corresponding two-point argument there.
+
+For the required smoothings of the negative ideal chart use $H_\epsilon=H+\epsilon A$ in the complete intersection $(H_\epsilon,f)$, with $A|_R$ coprime to $f|_R$. The kernel of restriction to $R$ specializes to the ground ideal with the two values on $H$ missing over $(f|_R=0)$. For one missed value the first-loss ideals give the same one-mark degeneration as in the graph calculation. More explicitly, on the general flag with $f|_R=l_1l_2$ choose $L_i$ lifting these linear factors. For a varying plane $H_\epsilon$ with $H_\epsilon|_R=\epsilon l_1$ use the quadric $H_\epsilon L_2-\epsilon f$ through $R$ and the ideal $H_\epsilon I_R$ with this quadric. Its limit is $(H I_R,H L_2,f I_R)$, losing the value on $H$ at $l_2=0$. A second general regular mark can be carried along. In all these limits the high equations lift by the preceding evaluation test.
+
+When $\beta,\gamma$ generate, their ratio lifts the scheme to the blowup of $X$ along $R$ with isomorphic projection onto the marked scheme. The second equation there is the strict plane equation with right side $f\alpha$ in a local frame. If $\alpha$ vanishes we need the incidence of the strict planes through the projected line. The two defining sections cut the smooth proper transform of $R'$ transversely, by the simple contacts. Over a contact there is at most one singular plane on the original threefold, and its general local quadratic equation on the surface is an ordinary node. In fact for the singular choice take $x=H$ and $b(0)=0$ in the displayed covering equation. The terms of $b$ linear along and transverse to the projected line vary freely, and the zero of $\rho$ is simple. Thus the quadratic part is nondegenerate for a general marked octic. Blowing up the graph resolves this surface node, as is also seen by substituting $y=z\beta$ or $z=y\gamma$. Away from the fixed locus there is at most one singular point of a member, again a node, and the plane parameter gives its smoothing. To see the genericity statements, keep the branch polynomial fixed on $\ell$. Off the line its remaining coefficients give arbitrary second jets at one point and arbitrary first jets at two points. A singular plane branch curve at a specified point imposes three conditions, while the point and plane together have dimension three. A further Hessian condition or a second singularity is excluded. On the line the four simple contacts admit independent normal jets of the orders just used.
+
+At an ordinary surface node the plane parameter supplies the value and the Hessian applied to any nonzero tangent supplies the missing derivative. This proves transversality for one or two points on this strict-plane chart. A nonzero nilpotent $\alpha$ supplies the first-order value by varying $f$ when needed. For distinct points with just one canonical mark the other chart uses its own plane motion or point displacement and the independent quadratic evaluations. These arguments use actual motions of the lifted marks and generator ratios, with the cyclic projection condition open.
+
+At a split pair, if $\beta,\gamma$ are independent, the two normal translations suffice for the first relation. The second uses either $f\ne0$ or the two coefficients of a singular plane. In the latter case the plane parameter and motion along $R$ vary them independently. Otherwise $\alpha$ and one normal generator are independent. Normalize the latter to the first vector and $\alpha$ to the second. The first component of the first relation, and both components of the second, use one normal motion, the value of $f$, and the normal ratio or a variation of the plane coefficient. At a singular plane the ratio of the two normals on $R$ and the simple contact supply the last direction. The remaining relation has the [split form](#the-split-length-two-module) with a **nonzero** gradient vector, the differential of a normal coordinate minus a multiple of the other. The unused normal motion gives its paired value $D$. Thus the constant-vector split argument applies. The conjugate presentation avoids any first-jet condition on a quadratic in the covering direction.
+
+### The full fibre at the graph
+
+This is where separation by quadrics alone is insufficient. Off the projected line the ideal is simply $(H,f)$. With the image of $H$ a unit use the vertical calculation for a plane conic. The missed equation pairs the two plane differences with two plane derivatives and the two entries of the ratio with the two values of $H$. Its rank is eight. In the other chart the linear form supplies the differences. Over the line at two distinct lifts, if the image of $H$ at one lift fails to be a unit, the point equations just checked give all required derivatives except an ordinary single canonical miss. Indeed on the conjugate lift a nonzero normal generator uses the motion transverse to the plane. On $R$ the plane has nonzero normal derivative at an unramified point. At most one value of the moving quadric is then required.
+
+At a branch double point, continue to use ordinary normals $x=H,y$, and $z,z'$ as above. Write $1,\beta,\gamma$ for the values of $H,fy,fz$ when the first is a unit. If instead its value $\alpha$ is a nonunit then $\gamma$ must be a unit, by the relation $y\gamma=z\beta$ on the vertical algebra. Normalize $\gamma=1$. If $a$ is a unit eliminate $y=z\beta$ and use $a f\alpha+b\beta=z'$. Either $a f$ or $b$ must have nonzero value, since otherwise the first-order coefficient of $z'$ cannot be matched. This gives both entries. If $b$ is a unit use $x=zf\alpha$ and solve for $\beta$ by the same relation. The normal derivative in the first equation is a unit. This treats that chart.
+
+For the unit case use the algebra with basis $1,z$ and $z^2=u+vz$, also near the two distinct lifts. Use coordinates $X=x+jz$, $Y=y+lz$ for the two ordinary normals in the algebra, and write the ordinary coordinate along $\ell$ as $t+t_1z$. Here $x,y$ denote constant entries. These six ordinary entries are local coordinates on the Hilbert scheme of pairs, by solving the covering equation for $u,v$ near the fibre. Write $Z'=z'$ and $A,B$ for the two coefficients in $zZ'=AX+BY$. Scale $Z',A,B$ by a common scalar unit to normalize the linear coefficient of $Z'$ minus $jA_1+lB_1$ to one. This scalar is a unit at the fibre. Set
+$$
+ A=a+h z,\quad B=b+k z,\quad
+ u=ax+by,\quad Z'=aj+bl+hx+ky-v+(1+hj+kl)z .
+$$
+Let $G=\gamma_1$, $c=\beta_1-l G$, $D=f_1-jG$. The four necessary relations are
+$$
+ Y\gamma=z\beta,\qquad X\gamma=zf,\qquad X\beta=Yf,\qquad Af+B\beta=Z'\gamma .
+$$
+They suffice because locally the graph ideal is generated by two of the three entries with the displayed relation. This also covers the unramified pair, using the ideal generated by $X,Y,z$ with its ordinary Koszul relations and the covering equation. In the latter case the pair splits analytically into its two lifts, and the same four relations present the quotient on each. Their linear coefficients first give
+$$
+ r_0=aD+bc,\qquad
+ \gamma=r_0+Gz,\quad\beta=YG+l r_0+(z-v)c,\quad
+ f=XG+j r_0+(z-v)D .
+$$
+Use the scalar equation for $f$ to eliminate its constant term. After substitution the four differences of left and right sides are respectively
+$$
+ -a q,\quad b q,\quad (z-v+aj+bl)q,\quad (ak-hb)q,\qquad q=xc-yD .
+$$
+These are polynomial identities in twelve variables, verified coefficient by coefficient by `vertical_chart`. In particular no division by a ramification parameter, a normal derivative of the plane, or the discriminant of the pair is used.
+
+Take $f$ in the plane variables $t,y$. Its linear entry has form $t_1 A'+lB'$ where $A',B'$ vary independently by the ordinary linear terms of the quadric. Hence the remaining equation is
+$$
+ q=xc-yR_0,\qquad R_0=t_1 A'+lB'-jG .
+$$
+Use redundant coefficients before passing to projective coordinates. At a singular point with all six entries of $R_0$ zero the indicated derivatives are still independent on a projective chart since the nonzero form has zero first jet there. At a regular point of $R_0=0$ it suffices to use $R_0$ as one coordinate. The same computation is valid if the varying normal frame depends on the plane parameter.
+
+The singular ideal of $q$ is the intersection of two reduced ideals,
+$$
+ (x,c,y,R_0)\ \cap\ (x,c,\partial R_0)
+       =(x,c,R_0,y\,\partial R_0).
+$$
+The first component generically has one canonical and one free mark. It has the one-mark smoothing above. The second generically has a singular plane conic with its singularity off $\ell$, marked over the entire fibre. Its smoothing is by the two-line residual. Move the two lines of that conic to skew lines while keeping their distinct intersections with $\ell$. The limit adds precisely the value of the plane equation at the two lifts of the node. Intersection with $I_R$ near the two other, distinct, intersections preserves the ordinary union there. Thus the general member has a CM smoothing of dimension $n-2$. This works also for the rank-eight pairing off the projected line described at the start of this section.
+
+At the intersection use the same formal reduction as for the cyclic double point. There is one reverse variable $\lambda$. At a general point of each component the pairing has rank four or eight, respectively. The dimensions after smoothing are $n+2$ and $n-2$, one more than the respective singular dimensions $n+5-4$ and $n+5-8$. Thus at order $j\ge2$ in $\lambda$ the remaining coefficient in the potential vanishes generically on both components by transverse elimination. On the first component the smoothed sheaf still has its other mark, with the original canonical one removed. The local separation of the two marks identifies this direction with the single reverse variable. On the second component both marks disappear. The displayed ideal equality now gives membership in the gradient ideal everywhere. Changing the forward coordinates at order $j-1$ removes this term. The limiting formal potential is $\lambda q$. Opposite circle weights in each bilinear pair of $R_0$ and in $x,c$ leave zero potential on the fixed locus, giving the regular sign as above.
+
+### Degree-five total
+
+The ground signed excess in the low factor is $2e+14$ per graph. The three terms before summation are $12$, $2(e+4-4)-4+4$ and $4-2$, from the primitive unit image of lengths zero, one and two. The last is the full fibre off the projected line. The first loss contributes $10e+32$ as in the [residual graph integral](#a-residual-graph), including the four drops of normal rank. The two CM families at loss two add two each. Thus the excess in $B_2$ is
+$$
+ (12e+50)N=-103\,323\,008.
+$$
+The five numerical values are unchanged. The grades at ranks $6,7,8,9,10$ are respectively $11,13,15,18,20$. The matrix correction at rank six is separate. This argument alone does not give the degree-five middle coefficient at rank five.

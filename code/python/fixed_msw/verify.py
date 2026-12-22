@@ -258,12 +258,12 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             expected = (-1) ** (s - 2) * (s - 3) * h[1][3] - N * extra
             require(b == expected, "two marks on graph pencil", row, b, expected)
             tally["graph pencil"] += 1
-        elif d == 2 * k + 1 and i == 2 and k in (5, 3):
+        elif d == 2 * k + 1 and i == 2:
             s = (2 * k + c) // 12
             N = abs(h[1][1]) // (s - 2)
             width = k + s
             ordinary = (-1) ** (width - 1) * (width - i) * h[1][3]
-            extra = (s - 1) * (width - 2) * e + 2 * s * (width - 1)
+            extra = (s - 1) * (width - 2) * e + 2 * s * (width - 1) + 10 * int(k == 2)
             expected = ordinary + (-1) ** (s + width) * N * extra
             require(b == expected, "two marks on graph quadric", row, b, expected)
             tally["graph quadric"] += 1
@@ -361,7 +361,7 @@ def audit_matrices(k, c, h, rows, tally):
         return val(t) - val(t - 1)
 
     for (r, d, i), row in rows.items():
-        if row["cell"] != "G" and (k, r, d, i) != (2, 6, 5, 2):
+        if row["cell"] != "G":
             continue
         if k == 2 and i == 2 and d % 2 == 0:
             # At the two even complementary degrees the other rank
@@ -521,6 +521,10 @@ def main():
     from line_marks import tangent_cones
 
     print(tangent_cones(), "graded dimension checks for repeated and split marks.")
+    from octic_five import ribbon_chart, vertical_chart
+
+    require(vertical_chart() + ribbon_chart() == 15, "octic local charts")
+    print("All 15 polynomial identities for the octic double fibre and ribbon hold.")
     from branch_lines import graph_conics, strata
     from pencil_marks import pencil_euler, primitive_unit
 

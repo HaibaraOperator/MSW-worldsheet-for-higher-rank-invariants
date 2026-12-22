@@ -153,7 +153,7 @@ X8,6,5,7,5,7,169/24,-527/24,527/24,31,73,0,0,0,below first allowed level,Z,full 
 X8,6,5,7,5,8,193/24,-503/24,503/24,31,72,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,5,7,5,9,217/24,-479/24,479/24,31,71,25137408,0,25137408,maximum-genus flags,D,full coefficient in stated window
 X8,6,5,7,5,10,241/24,-455/24,455/24,31,70,-10309877760,0,-10309877760,one marked graph and its smoothing,J,full coefficient in stated window
-X8,6,5,7,5,11,265/24,-431/24,431/24,31,69,-4001974160256,0,-4001974160256,complementary graph matrix,M,"conditional on complementary presentations, low-row and intersection weights"
+X8,6,5,7,5,11,265/24,-431/24,431/24,31,69,-4001974160256,0,-4001974160256,complementary graph matrix,G,full coefficient in stated window
 X8,6,6,6,6,0,1/2,-57/2,57/2,30,77,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,6,6,6,1,3/2,-55/2,55/2,30,76,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,6,6,6,2,5/2,-53/2,53/2,30,75,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -231,7 +231,7 @@ X8,7,5,9,5,9,263/28,-1345/42,1345/42,44,114,0,0,0,below first allowed level,Z,fu
 X8,7,5,9,5,10,291/28,-1303/42,1303/42,44,113,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,5,9,5,11,319/28,-1261/42,1261/42,44,112,-39653376,0,-39653376,maximum-genus flags,F,full coefficient in stated window
 X8,7,5,9,5,12,347/28,-1219/42,1219/42,44,111,16348520448,0,16348520448,one marked graph and its smoothing,J,full coefficient in stated window
-X8,7,5,9,5,13,375/28,-1177/42,1177/42,44,110,6380067175680,0,6380067175680,residual quadric and marked incidence,R,conditional on quadric residual classification and intersection weights
+X8,7,5,9,5,13,375/28,-1177/42,1177/42,44,110,6380067175680,0,6380067175680,"graph quadric, vertical pair and projected line pair",J,full coefficient in stated window
 X8,7,6,8,6,0,2/7,-3455/84,3455/84,43,120,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,6,8,6,1,9/7,-3371/84,3371/84,43,119,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,6,8,6,2,16/7,-3287/84,3287/84,43,118,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -339,7 +339,7 @@ X8,8,5,11,5,11,377/32,-4373/96,4373/96,59,169,0,0,0,below first allowed level,Z,
 X8,8,5,11,5,12,409/32,-4277/96,4277/96,59,168,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,5,11,5,13,441/32,-4181/96,4181/96,59,167,59126016,0,59126016,maximum-genus flags,F,full coefficient in stated window
 X8,8,5,11,5,14,473/32,-4085/96,4085/96,59,166,-24449138688,0,-24449138688,one marked graph and its smoothing,J,full coefficient in stated window
-X8,8,5,11,5,15,505/32,-3989/96,3989/96,59,165,-9570100763520,0,-9570100763520,residual quadric and marked incidence,R,conditional on quadric residual classification and intersection weights
+X8,8,5,11,5,15,505/32,-3989/96,3989/96,59,165,-9570100763520,0,-9570100763520,"graph quadric, vertical pair and projected line pair",J,full coefficient in stated window
 X8,8,6,10,6,0,1/8,-1373/24,1373/24,58,177,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,6,10,6,1,9/8,-1349/24,1349/24,58,176,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,6,10,6,2,17/8,-1325/24,1325/24,58,175,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -481,7 +481,7 @@ X8,9,5,13,5,14,511/36,-1135/18,1135/18,76,240,0,0,0,below first allowed level,Z,
 X8,9,5,13,5,15,547/36,-1117/18,1117/18,76,239,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,5,13,5,16,583/36,-1099/18,1099/18,76,238,-84263424,0,-84263424,maximum-genus flags,F,full coefficient in stated window
 X8,9,5,13,5,17,619/36,-1081/18,1081/18,76,237,34906300416,0,34906300416,one marked graph and its smoothing,J,full coefficient in stated window
-X8,9,5,13,5,18,655/36,-1063/18,1063/18,76,236,13688144122368,0,13688144122368,residual quadric and marked incidence,R,conditional on quadric residual classification and intersection weights
+X8,9,5,13,5,18,655/36,-1063/18,1063/18,76,236,13688144122368,0,13688144122368,"graph quadric, vertical pair and projected line pair",J,full coefficient in stated window
 X8,9,6,12,6,0,0,-309/4,309/4,75,250,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,6,12,6,1,1,-305/4,305/4,75,249,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,6,12,6,2,2,-301/4,301/4,75,248,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -665,7 +665,7 @@ X8,10,5,15,5,16,133/8,-2041/24,2041/24,95,329,0,0,0,below first allowed level,Z,
 X8,10,5,15,5,17,141/8,-2017/24,2017/24,95,328,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,5,15,5,18,149/8,-1993/24,1993/24,95,327,115773696,0,115773696,maximum-genus flags,F,full coefficient in stated window
 X8,10,5,15,5,19,157/8,-1969/24,1969/24,95,326,-48014573568,0,-48014573568,one marked graph and its smoothing,J,full coefficient in stated window
-X8,10,5,15,5,20,165/8,-1945/24,1945/24,95,325,-18850198473600,0,-18850198473600,residual quadric and marked incidence,R,conditional on quadric residual classification and intersection weights
+X8,10,5,15,5,20,165/8,-1945/24,1945/24,95,325,-18850198473600,0,-18850198473600,"graph quadric, vertical pair and projected line pair",J,full coefficient in stated window
 X8,10,6,14,6,0,9/10,-3023/30,3023/30,94,340,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,6,14,6,1,19/10,-2993/30,2993/30,94,339,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,6,14,6,2,29/10,-2963/30,2963/30,94,338,0,0,0,below first allowed level,Z,full coefficient in stated window

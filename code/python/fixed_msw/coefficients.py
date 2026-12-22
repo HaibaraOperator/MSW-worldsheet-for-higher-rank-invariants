@@ -55,6 +55,7 @@ from marked_square import marked_square
 from marked_square import tests as square_tests
 from middle_octic import adjacent, cubic
 from middle_octic import correction as octic_middle_second
+from octic_five import excess as octic_five
 from pairs import correction as pair_correction
 from pairs import loss as pair_loss
 from pencil import correct, pencil_checks, quintic_seven, seven_boundary
@@ -473,8 +474,9 @@ def extension(k, r, d, i):
         B = fixed_low_row(k, d, i)
         check_matrix(k, r, d, i, point_degree)
         value = assemble(k, r, d, i, B) + graph_term(k, r, d, i)
-        flag = "M" if (k, r, d, i) == (2, 6, 5, 2) else "G"
-        return (value, "complementary graph matrix", flag), ""
+        if (k, r, d, i) == (2, 6, 5, 2) and B[2] - planar(k, d, 2)[2] != octic_five(r):
+            raise ArithmeticError("Octic graph matrix, low factors")
+        return (value, "complementary graph matrix", "G"), ""
     blockers = projection_test(k, r, d, i) if by_plane else check_maps(k, r, d, i)
     if blockers:
         return None, " / ".join(blockers)
@@ -495,7 +497,10 @@ def extension(k, r, d, i):
             regular[1] = B[1]
         regular[2] += lines(k) * residual_graph(k) if d == 2 * k + 1 else residual_conic(conics())
         B = regular
-        method, cell = "residual quadric and marked incidence", "R"
+        if k == 2 and d == 5:
+            if B[2] - planar(k, d, 2)[2] != octic_five(r):
+                raise ArithmeticError("Vertical graph and skew residual")
+            method, cell = "graph quadric, vertical pair and projected line pair", "J"
         if k in (3, 5) and d == 2 * k + 1:
             if B[2] - planar(k, d, 2)[2] != quadric_joined(k, r):
                 raise ArithmeticError("Two-mark quadric comparison")
