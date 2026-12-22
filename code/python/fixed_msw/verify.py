@@ -102,6 +102,98 @@ def cover_sum(row, k, c, indices):
     return answer
 
 
+def inverse_points(e, length):
+    """Coefficients of the inverse point series via a logarithmic derivative."""
+    out = [1]
+    for j in range(1, length):
+        total = 0
+        for a in range(1, j + 1):
+            sigma = sum(b * b for b in range(1, a + 1) if a % b == 0)
+            total += sigma * out[j - a]
+        require((-e * total) % j == 0, "nonintegral point factor", e, j)
+        out.append(-e * total // j)
+    return out
+
+
+def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
+    """Invert the point contribution after reading the exported coefficients.
+
+    At fixed d, different ranks with the ordinary support factor should give
+    the same curve factors. Exceptional presentations need not have this form.
+    """
+    if r == 1:
+        return
+    e = {"X5": -200, "X6": -204, "X8": -296}[name]
+    rows = part[floor(first) :]
+    V = int(rows[0]["chi"])
+    p = inverse_points(e, len(rows))
+    reduced = []
+    for i, row in enumerate(rows):
+        if (k, r, d, i) in ((5, 3, 7, 2), (3, 4, 4, 2)):
+            break  # additional term in the opposite orientation
+        if row["cell"] not in ("D", "F", "H", "Q", "B", "P", "R"):
+            break
+        require(V > i, "support dimension", row)
+        reduced.append(Q(row["bar_Omega"]) * (-1) ** (V - 1) / (V - i))
+        b = sum(p[i - j] * a for j, a in enumerate(reduced))
+        require(b.denominator == 1, "curve factor", row, b)
+        if (d, i) in seen:
+            other_rank, other = seen[d, i]
+            require(b == other, "different factors at fixed degree", other_rank, other, row, b)
+            tally["cross-rank"] += 1
+        else:
+            seen[d, i] = (r, b)
+        tally["inverse"] += 1
+        if d == 0:
+            require(b == int(not i), "neutral factor", row, b)
+        elif d == 1:
+            s = (2 * k + c) // 12
+            N = Q(abs(h[1][1]), s - 2)
+            require(b == (i + 1) * N, "graph factor", row, b)
+        elif row["cell"] == "H":
+            genus = Q(r * d, 2) + Q(d * d, 2 * k * r) - first
+            dim = (2 * k + c) // 12 + genus - d
+            require(dim.denominator == 1 and dim > i, "primitive dimension", row)
+            h1 = h[min(d % k, -d % k)]
+            j0 = next(j for j, value in enumerate(h1) if value)
+            target = (-1) ** (int(dim) - 1) * (dim - i) * h1[j0 + i]
+            require(b == target, "primitive reduction", row, b, target)
+            tally["primitive"] += 1
+
+
+def audit_two_sides(k, c, h, genus, seen, paired, tally):
+    """Reconstruct the simple two-orientation formula from other ranks.
+
+    Positive saturation gains, simultaneous missing evaluations and the
+    equal-slope square need different formulas, as detailed in the notes.
+    """
+    e = {5: -200, 3: -204, 2: -296}[k]
+    for r, d, i, observed in paired:
+        if (
+            (r - 1) * (Q(k, 2) - Q(d, r)) >= 1
+            and (k, r, d) != (3, 4, 4)
+            and (k, r, d) != (2, 4, 2)
+        ):
+            continue
+        if k == 2 and i == 2 and (r, d) in ((3, 3), (4, 3), (4, 4)):
+            continue
+        p = inverse_points(-e, i + 1)
+        value = 0
+        for excess, x in enumerate((d, k * r - d)):
+            P = genus[x]
+            V = (2 * k * r**3 + c * r) // 12 - r * x + P
+            L = (2 * k + c) // 12 + P - x
+            h1 = h[min(x % k, -x % k)]
+            j0 = next(j for j, v in enumerate(h1) if v)
+            for j in range(i + 1):
+                B = seen[x, j][1]
+                if excess:
+                    B -= (-1) ** (L - 1) * (L - j) * h1[j0 + j]
+                value += (-1) ** (V - 1) * (V - i) * p[i - j] * B
+        require(value == observed, "complementary term", k, r, d, i, value, observed)
+        tally["two orientations"] += 1
+
+
 def check_model(root, name, k, c, grade):
     path = root / name
     h = check_primitive(read(path / f"{name}_primitive_j{grade}.csv"), name, k, c, grade)
@@ -110,9 +202,13 @@ def check_model(root, name, k, c, grade):
     series = [(r, d) for r in range(1, 11) for d in range(k * r // 2 + 1)]
     require(len(sectors) == len(series), "sector count", name)
     offset, indices = 0, {}
+    seen, tally = {}, Counter()
+    genus, paired = {}, []
     for (r, d), cov in zip(series, sectors):
         n = int(cov["computed"])
         first = Q(cov["first_E"])
+        P = Q(r * d, 2) + Q(d * d, 2 * k * r) - first
+        require(P.denominator == 1 and genus.setdefault(d, int(P)) == P, "genus threshold", cov)
         polar = ceil(-exponent(k, c, r, d, 0))
         require(0 < n <= polar, "prefix length", cov)
         part = rows[offset : offset + n]
@@ -149,6 +245,9 @@ def check_model(root, name, k, c, grade):
                 require(z == h[d][j], "rank-one overlap", row)
             require((row["cell"] == "Z") == (E < first), "bound", row)
             require(E >= first or (z == 0 and correction == 0), "zero", row)
+            i = j - floor(first)
+            if row["cell"] in ("M", "V") or (k, r, d, i) in ((5, 3, 7, 2), (3, 4, 4, 2)):
+                paired.append((r, d, i, z + correction))
             if row["cell"] in ("Q", "H"):
                 marked.append(str(j))
             cond = row["scope"].startswith("conditional")
@@ -185,7 +284,10 @@ def check_model(root, name, k, c, grade):
             marked_incidence_grades=" ".join(marked),
         )
         require(cov["reason"] and cov["section_test"], "missing reason", cov)
+        audit_factors(name, k, c, r, d, h, first, part, seen, tally)
     require(offset == len(rows), "extra rows", name)
+    audit_two_sides(k, c, h, genus, seen, paired, tally)
+    print(name, dict(tally))
     print(
         name,
         len(series),

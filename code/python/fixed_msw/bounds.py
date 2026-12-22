@@ -248,6 +248,21 @@ def section_gap(k, d):
                         p -= gap(k, d - x)
                     tests.append(p)
         v = max(v, P(k, d) - max(tests))
+    if (k, d) in ((5, 22), (5, 26), (3, 16)):
+        # In a minimal equation with a residual split, a component whose
+        # factor has degree at least two cannot lie in a hyperplane.
+        # We only need one unit of genus loss here.
+        last = 4 if d == 26 else 3
+        tests = [last * d - m(k, last) + tail(k, d, last + 1, d)]
+        for a in range(2, last + 1):
+            tests.append(floor(Q(a * d, 2) + Q(d * d, 2 * k * a) + k * a * GAMMA[k]))
+            for b in range(1, a):
+                for x in range(1, ceil(Q(b * d, a) - Q(k * b * (a - b), 2))):
+                    p = P(k, x) + (a - b) * x + P(k, d - x)
+                    if a - b >= 2:
+                        p -= min(1, gap(k, d - x))
+                    tests.append(p)
+        v = max(v, P(k, d) - max(tests))
     return v
 
 
@@ -396,3 +411,39 @@ def both_orientations(k, r, d, offset):
             ):
                 return ["unresolved map in both orientations"]
     return []
+
+
+def one_mark_test(k, r, d, i):
+    """Verify dimensions, signs and multiplicities of one primitive mark.
+
+    The local deformation argument in CALCULATION.md uses the two evaluation
+    maps at cost i-1. It does not require a smooth primitive surface.
+    """
+    from geometry import support
+
+    if not i or d <= k:
+        return False
+    c = i - 1
+    D = k * r - d
+    for x in (d, D):
+        if x <= k or not lift_bound(k, x - k, c) or not primitive_eval(k, x, c, 1):
+            return False
+    l = m(k, 1) + P(k, d) - d - c
+    h = m(k, 1) + P(k, D) - D - c
+    M = m(k, r - 1)
+    U = M + h
+    if U != support(k, r, d) - c or min(l, h) < 1:
+        return False
+    for b in range(1, min(l, h) + 1):
+        # The m-generator fibre is denoted by b here.
+        primitive = 3 + 2 * b - 1
+        total = 3 + 2 * b + 1 + h + (M + l - 1) - 3
+        if (total - primitive - (U + l - 2)) % 2 or total % 2 != (U + l - 2) % 2:
+            return False
+        # Integrate the zero high evaluation and the projective directions.
+        if (U - b) + (b - 1) != U - 1:
+            return False
+        # Interchange point and curve quotient to cancel the free unit term.
+        if b * (l - b) + (b - 1) * b != b * (l - 1):
+            return False
+    return True

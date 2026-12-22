@@ -11,6 +11,7 @@ from bounds import (
     both_orientations,
     check_maps,
     lift_bound,
+    one_mark_test,
     primitive_eval,
     section_gap,
 )
@@ -231,6 +232,8 @@ def cutoff(k, r, d):
         return 4 if k == 5 else 3
     if d >= 3 * k and d % k == 0:
         return 4
+    if k in (5, 3) and r >= 8 and d >= 2 * k + 1 and d % k:
+        return 3
     return 2
 
 
@@ -476,6 +479,8 @@ def extension(k, r, d, i):
             return None, "primitive section evaluation"
         if not all_twists(k, k * r - d, i):
             return None, "dual section evaluation"
+        if i == 3 and (not one_mark_test(k, r, d, i) or point_degree(k, i) > r - 1):
+            return None, "three-mark primitive incidence"
         B = planar(k, d, i)
         method, cell = "primitive series on a hyperplane", "H"
     if assemble(k, r, d, 0, B) != ground(k, r, d):

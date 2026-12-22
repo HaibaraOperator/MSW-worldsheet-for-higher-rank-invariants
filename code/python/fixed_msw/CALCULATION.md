@@ -934,3 +934,71 @@ by the rounded ordinary-slope bound. This contradicts the small-ideal test and f
 The low family has $K_7=D_L(2)$ and uses the residual quadric graph calculation of flag R. Its first three signed factors are $-110376,45536904,53720146188$. The complementary family has $K_8=I_{L/S}(3)$ on the primitive surface $S$. It first misses a pair on the elliptic double curve, as in flag B. It is generated at a single mark. The pair already uses both units of loss, so there is no extra low mark in this comparison. The degree-four support sections separate a pair, and the primitive cost-one calculation evaluates a single point. The proper orientation can only have degree four with zero positive gain, since $4(3/2-7/5)=2/5$. Under the signed incidence hypothesis the high and proper terms therefore have total multiplier $V_8-2=51$.
 
 The low contribution is $2\,236\,080\,903\,372$. The correction is $-4(7-2)\cdot 7884\cdot 51=-8\,041\,680$. The predicted rational index is **2,236,072,861,692**. Its charge is primitive and its exponent is $167/15-195/8=-1589/120$. The arithmetic check does not establish the local weights.
+
+## Charged hyperplane terms with three modifications
+
+Here the flag is H, with the same geometric status as the regular marked incidences. All the following checks are needed in addition to the primitive-series calculation. The new fourth terms occur at these absolute grades.
+
+| Model | Rank | Degree and grade $(d,j)$ |
+|---|---:|---|
+| X5 | 8 | $(14,36),(18,40)$ |
+| X5 | 9 | $(14,43),(18,48),(19,48),(22,50)$ |
+| X5 | 10 | $(14,49),(18,57),(19,57),(22,60),(23,61),(24,60)$ |
+| X6 | 9 | $(11,30)$ |
+| X6 | 10 | $(11,36),(14,38)$ |
+
+### Support and evaluation
+
+For X5 in degrees 22 and 26 and X6 in degree 16 one needs a hyperplane gap of at least four. Use the earlier minimal-equation test up to degree three, or four for degree 26. The remaining case has the full initial Hilbert function through that degree. In a split at degree $a$ with pieces on degrees $b$ and $a-b$, if $a-b\ge2$ subtract at least one from $P(n-x)$. Otherwise the second piece would have a linear equation, whose product with the equation of the first piece annihilates the curve and contradicts minimality. This works for a residual exact sequence even on a multiple component. In `section_gap` the resulting minima for first equation of degree two, three and no equation through three are respectively $4,4,8$ for $(5,22)$ and $(3,16)$. For $(5,26)$ the bounds for two, three, four and no equation through four are $4,4,4,23$.
+
+The section test, the low and high primitive evaluations and the high multiples of the hyperplane equation are all checked. At primitive CM cost three the primitive index suffices without further marks. At cost one at most two marks remain, already treated above. At cost zero one needs the following length-three check. At cost two there is a single mark and we check the primitive CM charts separately.
+
+### Three marks on the ground primitive chart
+
+The ground residual curve is a rigid smooth graph or conic. Work on the smooth ambient hyperplane through it and use the two normal equations $a,b$ of the residual curve. Write the hypersurface equation as $ap+bq$. For the ideal or its dual the two-by-two presentation uses these four entries up to transposition and signs. For a quotient $B$ of length at most three the scheme given by its annihilator has length at most three. Indeed a local module of this length is cyclic, dual cyclic or a direct sum of lower lengths. In the only indecomposable noncyclic case of length three the two-dimensional top maps to a one-dimensional socle.
+
+At marks over the curve the values of $a,b$ on this scheme can be varied by normal motions. They lift to volume-preserving jets by integration in the tangent coordinate. The variations of the ambient equation through the curve then supply $p,q$ independently. To see the simultaneous surjectivity, take homogeneous generators of the ambient ideal. Their coefficients give a generating pair in the normal ideal at each point over the curve, and a unit off it. The remaining degrees are at least three in the quintic and four in the sextic. These evaluate onto the entire annihilator scheme, including a triple vertical fibre on X6. Away from the curve only the determinant equation is required. Thus the relation entries acting on the two chosen generators of $B$ vary onto $B^2$ at a nonfree point, and the corresponding one equation varies freely at a free point.
+
+For descent to a general hypersurface, stratify by the local module type and multiplicities and allow the generating vectors to move. The types just listed are smooth orbits with moving support. The ambient relation equations imply that the hypersurface vanishes on the annihilator scheme. In the common ambient space first imposing the hyperplane and then these relations gives independent equations as above. One may first impose the hypersurface on the annihilator scheme instead. This removes one set of normal coordinates. Locally at a nonfree point the hyperplane restriction of the hypersurface has zero differential, so the removed coordinate is transverse to the hyperplane. The determinant condition there can replace the hyperplane equation. At a free point one simply uses the two equations of the surface. Generic smoothness on the strata now gives the required differential rank on the fixed general threefold. The embedded annihilator schemes have embedding dimension at most two. Their local motions can be realized by volume-preserving coordinate jets by correcting the volume in the unused coordinate. This proves the regular marked-incidence test with the length-three trace weight above.
+
+### One remaining mark on a primitive CM sheaf
+
+Here is a local argument that avoids assuming a smooth supporting surface at primitive cost two. This distinction matters, for instance, for a minimal doubled line in a special hyperplane on X5. The calculation compares deformation germs of individual sheaves at the prescribed polynomial. There is no count across stability conditions.
+
+Take a primitive CM sheaf $T$ with $T(r-1)=K_d$ and $T^\vee(1)=K_D$ on $S$, at cost $c=i-1$. Set $l=L_d-c$, $h=L_D-c$, $M=m_{r-1}$ and $U=M+h=V_d-c$. The high and low evaluations at one point are onto, and $H^1(T)=H^1(T(r-1))=0$. The degree inequalities also give $H^0(T)=H^2(T(r-1))=0$. Use the two rows of the hyperplane presentation in the following order.
+
+1. Form $0\to\mathcal O_X\to E_0\to T\to0$, with class $A\in H^0(K_D)$. Lift the low section to a map $\mathcal O_X(1-r)\to E_0$. The other entry of this map has $M$ parameters. Its cokernel is the unmarked sheaf. This follows by presenting $T$ on $X$ and adding the high row and the low column. Modulo the unit the resulting quotient is $T$ modulo the low section.
+2. For a mark at $p$ take $E=\ker(E_0\to k_p)$, requiring the lifted section to land in $E$. Then $H^{>0}(E(r-1))=0$. Indeed the section evaluation at the mark is onto by the unit or by $K_d$. The vector space of lifts with both entries allowed has dimension $M+l-1$.
+3. Passing between a cokernel $F$ and this last presentation is smooth up to the scalar choices. Put $L=\mathcal O_X(1-r)$. Serre duality gives $\operatorname{Ext}^{0,1,2}(E,L)=0$, so $\operatorname{Ext}^1(F,L)$ is generated by this extension and $\operatorname{Ext}^2(F,L)=0$. The extension therefore lifts uniquely up to scaling and the map $L\to E$ varies freely over the deformation of $E$. Openness preserves injectivity. This also gives the unmarked comparison with the dimension $M+l$ in place of $M+l-1$.
+
+#### Local weight comparison
+
+We give details because the product of ordinary Euler numbers would not, by itself, justify the result at a singular mark. Work with the simple collection $T,\mathcal O_X,P=k_p[-1]$. The only degree-zero maps are scalars and there are no negative maps, by depth and the vanishings just given. Use the analytic cyclic minimal model of the sum with a block-diagonal contraction, as in [van Garderen, Theorems 5.1 and 5.2](https://arxiv.org/abs/2306.00771). Only the analytic deformation potential and the [critical-locus formula](https://arxiv.org/abs/math/0507523) are needed.
+
+For precision, the critical chart is also valid at the strictly triangular extension defining $E$. Twist the minimal model by its upper triangular degree-one matrix. For a deformation over an Artin ring only finitely many compositions contribute, since consecutive constant arrows have bounded path length. The twisted quasi-isomorphism is a quasi-isomorphism by the finite triangular filtration. Its degree-one deformation equations are the derivatives of the cyclic potential about that matrix. The gauge action in degree zero is the vertex rescaling by strict units. Thus this gives the completed germ, with the smooth lifts in step 3 and the free rescalings removed. The matrix can be rescaled into the convergence ball. Equivalently, analytic germs with these isomorphic completions agree by analytic approximation. One can use a local slice after adjoining the lifted section, since only the common scalar fixes the stable presentation.
+
+Let $b$ be the number of generators of $T$ at $p\in S$. Its local square presentation gives $\dim\operatorname{Ext}^1(T,k_p)=b$. In addition to the loops of $T$ and the three position coordinates of $P$, the degree-one arrows are
+$$
+T\xrightarrow{A}\mathcal O_X,\quad
+T\xrightarrow{a}P,\quad
+\mathcal O_X\xrightarrow{u}P,\quad
+P\xrightarrow{t}T,
+\qquad \dim(A,a,u,t)=(h,b,1,b).
+$$
+Here $a$ and $u$ are the components of the point quotient, with $u$ its value on the unit. At the sheaves being counted $t=0$. Every cycle through the unit contains both $u$ and an entry of $t$. With $W_0$ the potential on $T,P$ the full potential consequently has the form
+$$
+W=W_0+u\sum_{j=1}^b t_j v_j.
+$$
+The linear map from $A$ to the $v_j$ at the marked object is the Yoneda product with the unit evaluation, namely evaluation of $K_D$ at $p$ on the minimal generators. The square presentation identifies this with the projection of the high row to the cokernel of the transposed relation matrix at $p$. It is onto. Higher cycles containing only one return $t$ need a loop or give precisely this cubic term. Thus the $v_j$ can be used as independent analytic coordinates in place of $b$ high parameters. The restrictions are $W_0|_{t=0}=W_T$, since the point moves freely, and $W|_{u=0}=W_0$. With $a$ fixed up to scale at a nonzero value, $W_0$ gives the germ of the primitive modification $T_a=\ker(T\to k_p)$.
+
+Write $\nu_T,\nu_a$ for the intrinsic Behrend functions at $T,T_a$. Suppress for now the common sign $(-1)^{U+l-2}$. The marked chart adds $3+2b+1+h+(M+l-1)-3$ variables to the primitive CM chart. The final subtraction removes the three relative scalars of the four objects, including $L$. The primitive point chart adds $3+2b-1$. These counts give the indicated relative parity in either comparison.
+
+* At $u\ne0$ eliminate the $b$ paired coordinates $t,v$ by the nondegenerate quadratic summand. The remaining weight is $\nu_T$. Off $S$ the same conclusion follows with no $t,a$ coordinates.
+* At $u=0,v=0$ use a circle with opposite weights on $u,v$. Euler localization of a small invariant Milnor fibre gives the fixed fibre of $W_0$. The weight is $\nu_a$, with $U-b$ projective choices in Euler number for the high row.
+* For $u=0,v\ne0$ integrate over the directions $[v]\in\mathbb P^{b-1}$. The other high choices are affine. The coordinate transverse to the zero section is $u$, with $w=uv$ a vector in the tautological line. Changes of scale in $v$ are absorbed by $u$. The map $([v],w)\mapsto w$ is the blowup at zero. The potential is the pullback of $W_0+\sum t_jw_j$. The proper pushforward of the constant function is $1+(b-1)\mathbf1_{w=0}$. By proper base change for nearby cycles, the same linear combination applies to $1-\chi$ of the Milnor fibre, with the functions restricted to the respective pieces. The first piece reduces to $W_T$ by the quadratic pairs and the second is $W_0$. The codimension and the smooth parameters for the second piece are already included in the common ambient sign. Thus this stratum gives $\nu_T+(b-1)\nu_a$.
+
+The sum over the high choices for each $a$ is therefore $(U-1)\nu_a+\nu_T$. There are $l-1$ choices in Euler number for the low section annihilated by $a$. The final $\nu_T$ cancels the corresponding Hom subtraction on the unit side. Explicitly, after integrating the low sections the subtraction at $p$ is $b(l-b)+(b-1)b=b(l-1)$. This leaves the primitive weight of the modification with multiplier $(U-1)(l-1)$ and the ordinary free point term. Twisting $T_a$ by $r-1$ preserves its intrinsic weight. The parity agrees with the low and high signs in the primitive formula. This proves the one-mark reduction without assigning a smooth weight at a singular point. `one_mark_test` checks the evaluations, dimensions, parity and multiplicities. The analytic local argument is a mathematical input to the code.
+
+### Reverse arithmetic checks
+
+The verifier also starts from the exported rational indices. It divides by the signed support multiplicity, inverts the point series by its logarithmic derivative and compares the resulting factors at fixed degree across ranks. In a regular hyperplane row it checks the answer against the separately exported primitive series. For the simple two-orientation cases it reconstructs the complementary excess from the curve factors at other ranks. A positive saturation gain, simultaneous evaluation failures and the equal-slope square require different formulas and are excluded from this last test. These comparisons test the arithmetic and the implementation. They do not remove the assumptions on flags B, P, R, M or V.

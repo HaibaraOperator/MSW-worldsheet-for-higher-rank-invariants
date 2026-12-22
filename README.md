@@ -12,8 +12,8 @@ The polar tables include explicitly marked conditional predictions. Each coverag
 
 | Hypersurface (CSV) | κ | Ranks | Series | Computed | Zeros | Nonzero | Open | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,511 | 2,972 | 539 | 12,300 | [CSV](data/X5/X5_coverage.csv) |
-| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,428 | 1,084 | 344 | 4,721 | [CSV](data/X6/X6_coverage.csv) |
+| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,523 | 2,972 | 551 | 12,288 | [CSV](data/X5/X5_coverage.csv) |
+| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,431 | 1,084 | 347 | 4,718 | [CSV](data/X6/X6_coverage.csv) |
 | [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 756 | 510 | 246 | 2,426 | [CSV](data/X8/X8_coverage.csv) |
 | [X10 · decantic](data/X10/X10.csv) | 1 | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](data/X10/X10_coverage.csv) |
 
@@ -56,7 +56,7 @@ Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows
 
 In coverage, `three_terms=short` identifies a series below the target even with predictions. `qualified_grades` lists the absolute grades with extra hypotheses. `three_without_extra_assumptions` excludes them. Computed zeros never count toward three.
 
-The [calculation notes](code/python/fixed_msw/CALCULATION.md) give the geometric inputs, rank-one modular basis and boundary assumptions. The [Python generator](code/python/fixed_msw/build.py) reads no reference tables. The [verifier](code/python/fixed_msw/verify.py) checks the lattice and multicover sums and rebuilds the files in a temporary directory. Run from the repository root with Python 3.10 or newer.
+The [calculation notes](code/python/fixed_msw/CALCULATION.md) give the geometric inputs, rank-one modular basis and boundary assumptions. The [Python generator](code/python/fixed_msw/build.py) reads no reference tables. The [verifier](code/python/fixed_msw/verify.py) checks lattice and multicover sums, recovers curve factors from the coefficients, compares them across ranks and rebuilds the files in a temporary directory. Run from the repository root with Python 3.10 or newer.
 
 ```sh
 python code/python/fixed_msw/build.py --output new-data
