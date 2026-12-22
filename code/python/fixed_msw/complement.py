@@ -110,7 +110,7 @@ def degree_two_residual(k, conics=0):
     """Rank three. Check two independent counts of the exceptional pencil.
 
     X5 has simple conics, distinct graph lines and coincident graph lines.
-    X6 has the elliptic residual to a graph. All are conditional on the
+    X6 has the elliptic residual to a graph. The X5 calculation still uses the
     exhaustion and intersection assumptions of flag M.
     """
     if k not in (3, 5) or (k == 5 and conics <= 0):

@@ -143,7 +143,7 @@ def quadric_joined(k, r):
     from geometry import sign, start
     from projection import profiles
 
-    if k not in (5, 3) or r < {5: 5, 3: 6}[k] or r > 10:
+    if k not in (5, 3) or r < 5 or r > 10:
         raise ValueError((k, r))
     d = 2 * k + 1
     s, e = m(k, 1), MODELS[k][2]

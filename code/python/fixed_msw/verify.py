@@ -363,23 +363,27 @@ def audit_matrices(k, c, h, rows, tally):
     for (r, d, i), row in rows.items():
         if row["cell"] != "G" and (k, r, d, i) != (2, 6, 5, 2):
             continue
-        a = i + 1
+        elliptic = k == 3 and 3 * r - d == 8 and i == 2
+        a = 2 if elliptic else i + 1
         b = r - a
-        require(d == k * b - 1, "graph charge", row)
+        h0 = 2 if elliptic else 1
+        require(d == k * b - h0, "matrix charge", row)
         other = rows[10, d, i]
         x = int(row["chi"])
         y = int(other["chi"])
         ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
         ground = 2 * (s - 4) if b == 1 else s + width(b) - b - 5
-        dim = ground + x - i + 1
+        if elliptic and b > 1:
+            ground = width(b) - 2 * b
+        dim = ground + x - i + 1 - 2 * int(elliptic)
         if b == 1:
             base, degree = comb(s, 2), 2 * (s - 2)
         else:
-            t = width(b) if b < a else width(a) - 1
+            t = width(b) if b < a else width(a) - h0
             base, degree = s * t, s + t - 2
         total = ordinary + (-1) ** dim * N * base * (dim - degree + 1)
         require(Q(row["bar_Omega"]) == total, "matrix dimension and rank ten", row, total)
-        tally["graph matrices"] += 1
+        tally["elliptic matrices" if elliptic else "graph matrices"] += 1
 
 
 def check_model(root, name, k, c, grade):
@@ -437,7 +441,7 @@ def check_model(root, name, k, c, grade):
             i = j - floor(first)
             if i >= 0:
                 supported[r, d, i] = row
-            if row["cell"] in ("M", "V", "G") or (k, r, d, i) in ((5, 3, 7, 2), (3, 4, 4, 2)):
+            if row["cell"] in ("M", "V", "G") or (k, r, d, i) == (5, 3, 7, 2):
                 paired.append((r, d, i, z + correction))
             if row["cell"] in ("Q", "H", "J", "Y", "G"):
                 marked.append(str(j))

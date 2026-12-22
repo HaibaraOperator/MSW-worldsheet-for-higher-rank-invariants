@@ -8,7 +8,7 @@ from fractions import Fraction as Q
 from math import comb, floor
 
 from bounds import lift_bound, middle, primitive_bound, primitive_eval, section_gap
-from geometry import P, curve_family, lines, m, sign, support
+from geometry import MODELS, P, curve_family, lines, m, sign, support
 from graph_incidence import first_graph, graph_lift, larger_graph
 
 
@@ -91,3 +91,100 @@ def check_matrix(k, r, d, i, degree):
     if lines(k) * pen != ground or sign(dim) != sign(base_dim + V - 1):
         raise ArithmeticError("Deleted matrix and divisor count")
     return dim
+
+
+def elliptic_matrix(r):
+    """Sextic, complementary degree eight at loss two.
+
+    Use E residual to a graph. Compute the matrix quotient and add the
+    missed pencil of divisors, before comparing to the high-degree count.
+    """
+    from graph_incidence import elliptic_pair
+    from line_marks import joined, quadric_joined
+
+    if r not in (3, 4, 5):
+        raise ValueError(r)
+    k, D, i = 3, 8, 2
+    d, b = 3 * r - D, r - 2
+    V = support(k, r, d)
+    if not middle(k, r, d, i) or section_gap(k, D) != i:
+        raise ArithmeticError("Complementary degree or section threshold")
+    if any(2 * P(k, t) >= r * t for t in range(1, d + 1)):
+        raise ArithmeticError("Additional low section")
+    if (
+        r - 1 < MODELS[k][3]
+        or any(not primitive_eval(k, D, c, n) for c, n in ((0, 1), (1, 1)))
+        or any(not lift_bound(k, D - k, c) for c in (0, 1))
+    ):
+        raise ArithmeticError("Complementary quotient")
+    # At (cost,length)=(2,0),(1,1),(0,2) use the equality case
+    # of the primitive argument on E. This test is independent of r.
+    N = lines(k)
+    boundary = elliptic_pair(10)
+    if boundary != -20 * N:
+        raise ArithmeticError("Degree-eight classification")
+    if b == 2:
+        joined(k, r)
+    if b == 3:
+        quadric_joined(k, r)
+
+    delta = Q(D, r) - Q(k, 2)
+    limit = (r - 1) * delta
+    losses = [
+        support(k, r, D)
+        - i
+        - m(k, r - 1)
+        + (r - 1) * x
+        - P(k, x)
+        - primitive_bound(k, D - k * (r - 1) - x)
+        for x in range(floor(limit) + 1)
+    ]
+    if (
+        not 0 < delta < Q(k, 2)
+        or not limit < k
+        or losses != {1: [-2, 1, 0], 2: [-2, 1], 3: [-2]}[b]
+    ):
+        raise ArithmeticError("Proper saturation for the elliptic matrix")
+    mu = -Q(k * r, 2) + Q(d, r)
+    if not (
+        -k - 1 > mu
+        and -Q(3 * k, 2) - 2 < mu
+        and ((limit > 2) == (b == 1))
+        and ((-Q(3 * k, 2) < mu) == (b == 1))
+    ):
+        raise ArithmeticError("Stability of the elliptic pivots")
+    s = m(k, 1)
+    z = s - 2
+    q = m(k, 2) - 4
+    M = m(k, r - 1) - 2 * (r - 1)
+    B = m(k, b) - m(k, b - 1)
+    hom = q + s + M + m(k, b)
+    aut = 2 + z + (4 if b == 1 else 2 + m(k, b - 1))
+    dim = hom - aut + 1
+    ground, base_dim = curve_family(k, d)
+    if b == 1:
+        pen = comb(z, 2)
+        total = comb(s, 2) * (2 * q - z)
+        base = 2 * (s - 2)
+    else:
+        pen = z * (B - 2 * b)
+        total = s * (q - z) * (M + B)
+        base = s + q - z - 2
+    singular = base_dim + 1 + (V - 2 - 2 * i - 1)
+    if (
+        ground != pen * N
+        or dim != singular + 1
+        or dim != base_dim + V - 5
+        or sign(dim) != sign(base_dim + V - 1)
+    ):
+        raise ArithmeticError("Elliptic pencil and incidence dimension")
+    pivot = comb(s, 2) if b == 1 else s * (q - z)
+    if total != pivot * (dim - base + 1):
+        raise ArithmeticError("Dimension of the remaining entries")
+    deleted = 2 * pen
+    value = sign(dim) * N * (total - deleted) + sign(base_dim + V - 1) * 2 * ground
+    if b > 1 and (
+        M + B != support(k, r, D) - i or value != sign(support(k, r, D) - 1) * (M + B) * boundary
+    ):
+        raise ArithmeticError("Elliptic section count")
+    return value

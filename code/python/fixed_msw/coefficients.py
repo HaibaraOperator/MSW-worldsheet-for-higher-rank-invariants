@@ -46,7 +46,7 @@ from graph_incidence import (
     larger_graph,
     neutral_three,
 )
-from graph_matrices import check_matrix
+from graph_matrices import check_matrix, elliptic_matrix
 from line_ideals import curve_factor, separates
 from line_marks import joined, quadric_joined
 from low_rank import extra, neutral_check, octic_graph_check
@@ -349,13 +349,9 @@ def extension(k, r, d, i):
         correction = assemble(k, r, D, i, first_boundary(k, D, i)) - assemble(
             k, r, D, i, planar(k, D, i)
         )
-        if correction != -20 * lines(k) * (support(k, r, D) - i):
+        if correction != elliptic_matrix(r):
             raise ArithmeticError("Sextic complementary pair mismatch")
-        return (
-            low + correction,
-            "residual quadric graph and complementary elliptic pair",
-            "M",
-        ), ""
+        return (low + correction, "residual quadric graph and elliptic matrix", "G"), ""
     if (k, r, d, i) == (3, 4, 4, 2):
         if not sextic_four():
             return None, "unresolved evaluation kernels"
@@ -364,7 +360,9 @@ def extension(k, r, d, i):
         correction = assemble(k, r, D, i, first_boundary(k, D, i)) - assemble(
             k, r, D, i, planar(k, D, i)
         )
-        return (low + correction, "residual graph and elliptic complement", "B"), ""
+        if correction != elliptic_matrix(r):
+            raise ArithmeticError("Sextic complementary residual mismatch")
+        return (low + correction, "residual graph and elliptic matrix", "G"), ""
     if (k, r, d, i) in ((5, 3, 6, 2), (5, 3, 7, 1), (5, 3, 7, 2)):
         if not quintic_sections(k, r, d, i):
             return None, "unresolved evaluation kernels"
@@ -441,6 +439,10 @@ def extension(k, r, d, i):
             low = correct(k, d, i, planar(k, d, i), conics(), twisted_cubics())
             correction = quintic_eight(conics())
         value = assemble(k, r, d, i, low) + correction
+        if k == 3:
+            if correction != elliptic_matrix(r):
+                raise ArithmeticError("Sextic complementary pencil mismatch")
+            return (value, "graph and complementary elliptic matrix", "G"), ""
         return (value, "degree-two complementary residual and proper sections", "M"), ""
     if i == 2 and (k, r, d) in ((3, 3, 4), (3, 4, 5), (5, 4, 9), (2, 5, 5)):
         blockers = (

@@ -315,7 +315,7 @@ Multiply by $\binom e2,e$ and the vertical Euler number, respectively. The latte
 
 ## Additional local hypotheses
 
-The following flags have their own entries in `qualified_grades`. The numbers in these rows are conditional full coefficients, never a partial contribution with unknown terms set to zero. The tests outside the local models are the same as in the rest of the table.
+The following sections record the original local models. The flags in `qualified_grades` track the hypotheses that remain after the later arguments. In particular B has no remaining entries. The numbers in these rows are conditional full coefficients, never a partial contribution with unknown terms set to zero. The tests outside the local models are the same as in the rest of the table.
 
 ### Isolated quadric calculations, flag L2
 
@@ -360,7 +360,7 @@ Add the marked families per conic in the first row and per line in the other thr
 
 ### First losses of section independence, flag B
 
-For rows marked B we assume both completeness of the listed strata at the stated loss and the indicated signed weights at nontransverse intersections. In particular a smooth piece alone would not justify exporting a coefficient. `first_boundary` handles only the stated exceptions to the ordinary hyperplane test. The special cases separately marked J have a direct argument below.
+The original flag B assumed both completeness of the listed strata at the stated loss and the indicated signed weights at nontransverse intersections. In particular a smooth piece alone would not justify exporting a coefficient. `first_boundary` handles only the stated exceptions to the ordinary hyperplane test. The special cases separately marked J have a direct argument below.
 
 * **X8 in degrees four and six at loss two.** The hyperplane calculation for two marks retains the actual rank of both low rows on each of the four vertical pairs in Euler number. Off the hyperplane the models are full inverse images of skew lines or a degree-three curve with a Hilbert–Burch presentation. For skew lines use the Euler number 3 of unordered skew pairs. Double lines with the same Hilbert polynomial have an isomorphism of two-dimensional spaces up to scale, of Euler number zero. For cubics enumerate the monomial three-spaces of quadrics with no common factor and two linear syzygies. The test is that the twelve products by the variables give ten distinct monomials. There are 46 such spaces. The calculation assumes the signed incidence extends over the degenerations and the dependent vertical marks.
 * **A residual curve at the first missing evaluation.** For $d=2k+1$ at $i=1$, $d=3k+1$ at $i=2$, and $(k,d,i)=(3,8,2)$ put $d=ak+\ell$. The model for the extra curves is $I_C=H I_R+(T_a)$ with $T_a\in I_R$ and $H\nmid T_a$. Here $R$ is the graph for $\ell=1$, and the residual elliptic curve for $(k,d)=(3,8)$. The degree-$ak$ part lies on $H$. The dimension for $T_a$ modulo $H I_R(a-1)$ is $b-\ell$ with $b=m_a-m_{a-1}$. The deleted choices for $H$ through $R$ have Euler number $(s-2)h$, $h=a$ for a line and $h=2$ for the elliptic case. The missed direction in evaluation of $D_R(a)$ is the canonical quotient on the line or the special degree-two pencil on the elliptic curve. These marks restore $(s-2)h$. Add $(-1)^{s+b-\ell-2+i}Ns(b-\ell)$ to the last $B_i$.
@@ -628,7 +628,7 @@ For clarity the degree-five sextic calculation retains the hypothesis from the p
 
 ## A complementary curve with a degree-two residual, flag M
 
-These are three further **conditional** rows. They assume the degree-two boundary families in flags B, P and R as applicable, the exhaustiveness of the following stable presentations and the common incidence sign across the rank changes. In particular, the dimension of a locus of proper sections alone is insufficient to deduce its weight. The code in [complement.py](complement.py) checks both the matrix multiplicities and the sum over marked directions. No rank-one modular value of a higher-rank series is presumed.
+The two X5 rows remain **conditional** on the exhaustiveness of the stable presentations and the common incidence sign across rank changes. For X6 see the [elliptic matrix argument](#elliptic-matrices-on-x6-flag-g). In particular, the dimension of a locus of proper sections alone is insufficient to deduce its weight. The code in [complement.py](complement.py) checks both the matrix multiplicities and the sum over marked directions. No rank-one modular value of a higher-rank series is presumed.
 
 | Model | $r$ | $d$ | $j$ | Regular low calculation | Complementary correction | $\overline\Omega$ |
 |---|---:|---:|---:|---:|---:|---:|
@@ -878,7 +878,7 @@ $$
 
 ## Evaluation in the two orientations on X5 and X6
 
-The following entries use [two_end.py](two_end.py). The section test is independent of the local counting hypotheses. The resulting rows are still **conditional** on flags B and P. In this section $F$ denotes the CM hull and $G$ its untwisted surface dual. It suffices to find a section of $F$ or $G(1)$.
+The following entries use [two_end.py](two_end.py). The section test is independent of the local counting hypotheses. The remaining conditional case here is X5 at rank three, degree seven and loss two. The sextic case is treated by [elliptic matrices](#elliptic-matrices-on-x6-flag-g). In this section $F$ denotes the CM hull and $G$ its untwisted surface dual. It suffices to find a section of $F$ or $G(1)$.
 
 | Model | $r$ | $d$ | $j$ | Low term | Additional term | $\overline\Omega$ |
 |---|---:|---:|---:|---:|---:|---:|
@@ -914,7 +914,7 @@ In sextic degree four use the graph-joining calculation. Its complement in degre
 
 ## Two successive twists on X6 at rank five
 
-For $(r,d,j)=(5,7,11)$ the support threshold is $137/15$ and $i=2$. The term is a **conditional** prediction (flag M, using B and R). The section test in `sextic_five` is separate from the weights.
+For $(r,d,j)=(5,7,11)$ the support threshold is $137/15$ and $i=2$. The original prediction used flags B and R. The [elliptic matrix argument](#elliptic-matrices-on-x6-flag-g) treats its weight together with two lower ranks. The section test in `sextic_five` is separate from the weights.
 
 ### Small ideals and the first twist
 
@@ -967,7 +967,7 @@ by the rounded ordinary-slope bound. This contradicts the small-ideal test and f
 
 The low family has $K_7=D_L(2)$ and uses the residual quadric graph calculation of flag R. Its first three signed factors are $-110376,45536904,53720146188$. The complementary family has $K_8=I_{L/S}(3)$ on the primitive surface $S$. It first misses a pair on the elliptic double curve, as in flag B. It is generated at a single mark. The pair already uses both units of loss, so there is no extra low mark in this comparison. The degree-four support sections separate a pair, and the primitive cost-one calculation evaluates a single point. The proper orientation can only have degree four with zero positive gain, since $4(3/2-7/5)=2/5$. Under the signed incidence hypothesis the high and proper terms therefore have total multiplier $V_8-2=51$.
 
-The low contribution is $2\,236\,080\,903\,372$. The correction is $-4(7-2)\cdot 7884\cdot 51=-8\,041\,680$. The predicted rational index is **2,236,072,861,692**. Its charge is primitive and its exponent is $167/15-195/8=-1589/120$. The arithmetic check does not establish the local weights.
+The low contribution is $2\,236\,080\,903\,372$. The correction is $-4(7-2)\cdot 7884\cdot 51=-8\,041\,680$. The rational index is **2,236,072,861,692**. Its charge is primitive and its exponent is $167/15-195/8=-1589/120$. The arithmetic check does not establish the local weights.
 
 ## Charged hyperplane terms with three modifications
 
@@ -2212,3 +2212,38 @@ Off zero the change of row variables $(u,v)\mapsto((u-pv)/\epsilon,v)$ identifie
 For the conjugate ideal chart take the relative surface dual. It is flat over the parameter and injects on the special fibre into $I_{C/P}$ by the Hom sequence. It is an isomorphism away from $Z$ by CM duality and base change there. Its image has colength $i$ by the Hilbert polynomial. At each of the $i$ distinct points a loss is necessary. Otherwise a local unit dual map would lift, giving a nearby injection into the surface unit with flat point quotient. This contradicts depth of the CM general member. Hence this limit is exactly $I_{W/P}$ at the general missed divisor.
 
 The closure and dimension test now give the one-reverse potential with the regular sign throughout the singular family. The extra support contribution is the signed count of the ground curves times $i+1$. As $i+1=a$, it restores precisely the removed zero determinants in the parameter count. [audit_matrices in verify.py](verify.py) reconstructs the sum from the rank-ten rows and the smoothing dimension minus the dimension of the matrix base, without using the generator's separate counts of the matrix entries.
+
+## Elliptic matrices on X6, flag G
+
+Use the [degree-eight classification](#the-elliptic-residual-on-x6) and replace the graph in the [matrix argument](#first-complementary-graph-matrices-flag-g) by its residual elliptic double cover $E$. The degree is $D=8$, $a=2$, $r=b+2$, $d=3b-2$, $i=2$. There are $N=7884$ such covers. The separate section tests are the two-orientation projection at rank three and the [rank-four](#evaluation-in-the-two-orientations-on-x5-and-x6) and [rank-five](#two-successive-twists-on-x6-at-rank-five) evaluation arguments. Here are the three results, checked by `elliptic_matrix` in [graph_matrices.py](graph_matrices.py).
+
+| $r$ | $d$ | $j$ | Ordinary contribution | Additional contribution | $\overline\Omega$ |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 1 | 4 | −2,823,055,416 | −567,648 | −2,823,623,064 |
+| 4 | 4 | 7 | 207,206,846,172 | −3,942,000 | 207,202,904,172 |
+| 5 | 7 | 11 | 2,236,080,903,372 | −8,041,680 | 2,236,072,861,692 |
+
+### The three pivot conditions
+
+The image of a full complementary section, in the absence of an ordinary one, requires the nonplanar ideal $H I_E+(Q)$ at exactly cost two. For a proper section set $\delta=8/r-3/2$. The positive saturation allowance $(r-1)\delta$ is $7/3,3/2,2/5$ respectively. The differences of required and maximum characteristics, starting at gain zero, are $(-2,1,0),(-2,1),(-2)$. At gain two and rank three equality forces the elliptic double cover and the primitive unit. At gain zero use the primitive extension test in degree eight. As in the case of the graph, equality at cost two gives a non-CM modification. More explicitly the quotient of the extension by the unit has kernel $\mathcal O_S(1)$ and quotient $\omega_E(-1)$ before twisting back. Its inclusion into $D_E(1)$ is induced by a nonzero section of $\mathcal O_E(1)$. Its cokernel has length two. This rules out a CM failure and forces the canonical pair in the finite obstruction. Thus the same pullback as for the graph gives the two columns
+$$
+ \begin{pmatrix}Q&g\\ H&F_b\end{pmatrix}:
+ \mathcal O(-2)\oplus\mathcal O(1-r)\to I_E\oplus\mathcal O(-1).
+$$
+Indeed $H^1(I_{E/S}(-1))=0$, the defect is exactly one and the extension over the ideal of the pair is represented by $(Hp,H)$, where $p|_E$ cuts the pair. All the ambient lifts in the two proper cases exist since for $t>0$ the two summands of the double cover are $\mathcal O(t),\mathcal O(t-2)$ on the projected line, with no first cohomology and surjective restriction. The same vanishings and the rigidity of $E$ give the smooth matrix germ by the Ext calculation above. The minimal linear pencil of the projection of $E$ lifts by restriction, and taking its residual graph proves rigidity over small extensions.
+
+The linear entry must be nonzero since the quadratic elliptic ideal has slope $-4$, above each required slope. For $b=1$ the linear row must have rank two since a loss of two on the quadratic part would be insufficient. For $b>1$ require $Q\ne0\bmod H I_E(1)$ since the primitive unit twisted by $-1$ would destabilize. The primitive ideal $I_{E/S}(-1)$ has slope $-13/2$ and is allowed in all three cases.
+
+Conversely, only a part of degree $r-1$ can destabilize. In the full case removal of a hyperplane other than $H$ leaves at least three degrees on the complete intersection. Removing $H$ itself, when allowed, leaves two. In the proper case a subsheaf disjoint from the primitive kernel must again lose at least three degrees when $F_b$ is nonzero modulo $H$, by the restriction of $F_b$ to the intersection as in the graph argument. There is one extra check at $b>1$. If $F_b$ is a multiple of $H$, eliminate it by the first column. Now $T=(g)$ contains $E$ and there is a second exact sequence with kernel $I_{E/T}$ and quotient $\mathcal O_S(-1)$. An ideal in $\mathcal O_T$ losing less than two curve degrees has no map to that quotient. If $S$ is a component of $T$, restriction modulo torsion is an ideal on $S$ of loss at most one, whereas a nonzero map to the twist would require loss at least three. Otherwise the supports already exclude a map. Thus the subsheaf would lie in $I_{E/T}$, an impossibility. This checks stability also at the vanishing lower pivot.
+
+### The two evaluations and the sign
+
+The ordinary contribution uses exactly the low Hilbert factor at rank ten. The curve at rank three is the graph. The off-hyperplane low curves at ranks four and five were classified in the sections on the [graph pencil](#two-marks-on-a-graph-pencil-flag-j) and the [graph quadric](#two-marks-on-a-graph-quadric-flag-j). For these it suffices to check unmarked restriction at loss two and one value at loss one. The pencil times a graph ideal and the extra syzygy, or the quadric together with the linear multiple of the graph ideal, generate in the required twist. All ambient multiples of a hyperplane separate pairs since $r-1\ge2$.
+
+The only missed value is therefore on the ground residual curve of $E$ in $(H,F_b)$, at a divisor of $\mathcal O_E(1)$. For $b=1$ the same conclusion follows from the graph ideal generated by the two linear forms and the graph equation of weight two. Modulo the linear forms that equation generates a module on $E$. A deficient functional on two points must kill the linear generators, whose multiples already separate the pair. It must thus be the one relation on the canonical pair. This includes the ramified double point.
+
+Use the local residual presentation with two normal coordinates of $E$ and the generator given by the determinant of their coefficients in $H,F_b$. The remaining canonical evaluations are the two sections of $\omega_E(1)$. One eliminates a value and the other pairs with the normal to the pencil in $\operatorname{Sym}^2 E$, by the Abel calculation above. The two values of each of the other generators pair with two high coefficients, since degrees $r-1$ and two separate the pair. Thus the transverse rank is ten. Write $l=0,3,7$ for the ground curve dimensions. The singular family has dimension $l+1+V_d-2-4-1$. Indeed the high coefficient on $E$ vanishes identically, and four ordinary values vanish. It is an irreducible bundle of projective spaces for each $E$. The matrix dimensions from the two fixed objects are $15,31,57$, exactly one greater in each case.
+
+For a general pencil divisor disjoint from the residual curve take the perturbation and change of target of [the determinant limit](#a-limit-of-nonzero-determinants). The quotients $T|_E/p$ and $U|_E/p$ now have twists one and $b$, so they still lift. The ideal $(\epsilon,p)$ on the smooth elliptic curve gives the very same specialization, including the two lost values in the conjugate ideal chart. Hence the closure and transverse rank test applies on the entire singular family with the sign $(-1)^{l+V_d-1}$. This calculation concerns the common weight, which is not determined by the Euler identities alone.
+
+For each cover the matrix base and the remaining vector rank are $(6,12),(20,25),(20,51)$ in Euler number and rank. The deleted zero determinants require both lower entries to vanish on $E$, and the upper entries to be their products with $p$. Their Euler numbers $2,12,28$ equal twice the respective numbers $1,6,14$ of ground choices. Each is restored by the extra value along the pencil. This gives the three additional contributions above with negative sign. The verifier obtains the ordinary summand from rank ten and the projective rank from the smoothing dimension independently of these vector counts.
