@@ -7,7 +7,7 @@ test and the separate complementary evaluation have both passed.
 from fractions import Fraction as Q
 from math import ceil
 
-from bounds import lift_bound, tail
+from bounds import check_maps, gap, lift_bound, one_mark_test, tail
 from geometry import P, lines, m, sign, start, support
 from projection import profiles
 
@@ -53,3 +53,78 @@ def first_graph(k, r, d):
     marked = sign(hull - (U - 1)) * 2 * z
     extra = sign(dim + U - 2 - (U - 1)) * open_euler
     return lines(k) * (marked + extra)
+
+
+def graph_lift(k, a):
+    """Only a length a-1 quotient on the residual line can fail."""
+    A = (a - 1) * k + 1
+    i = a - 1
+    E = start(k, 1, 1) + i
+    h = min((A + k) % (2 * k), (-A - k) % (2 * k))
+    ceiling = E + Q(k, 4) - Q(A * A, 4 * k)
+    if ceiling >= start(k, 2, h) or (A % 2 == 0 and ceiling >= Q(k, 4)):
+        return False
+    splits = [
+        (x, E - start(k, 1, x % k) - start(k, 1, (A - x) % k) - Q(x * (A - x), k))
+        for x in range(1, ceil(Q(A, 2)))
+    ]
+    return [(x, v) for x, v in splits if v >= 0] == [(1, 0)]
+
+
+def larger_graph(k, r, d):
+    """First nonplanar loss at degree 3k+1 or 4k+1."""
+    a, rem = divmod(d, k)
+    if a not in (3, 4) or rem != 1 or 2 * d > k * r:
+        raise ValueError((k, r, d))
+    i = a - 1
+    if not graph_lift(k, a) or (i == 3 and not one_mark_test(k, r, d, i, low_evaluation=True)):
+        raise ArithmeticError("Primitive lift")
+    target = P(k, d) - i
+    if target != P(k, d - 1) or a * d - m(k, a) + tail(k, d, a + 1, d) >= target:
+        raise ArithmeticError("Higher competitor")
+    for j in range(2, a + 1):
+        u = min(d % (j * k), -d % (j * k))
+        available = Q(j * d, 2) + Q(d * d, 2 * k * j) - target
+        if j < a:
+            if available >= start(k, j, u):
+                raise ArithmeticError("Semistable competitor")
+            # An equal slope proper factor of degree b needs b*d/j
+            # shifted by half the intersection with its complement.
+            for b in range(1, j):
+                x = Q(b * d, j) - Q(k * b * (j - b), 2)
+                if x.denominator == 1 and available >= Q(k * j * b * (j - b), 8):
+                    raise ArithmeticError("Equal-slope competitor")
+        elif available != start(k, j, 1) or (
+            check_maps(k, j, 1, 0) if (k, j) == (5, 4) else profiles(k, j, 1, available)
+        ):
+            raise ArithmeticError("Ground rank-one residual")
+        splits = []
+        for b in range(1, j):
+            for x in range(1, ceil(Q(b * d, j) - Q(k * b * (j - b), 2))):
+                top = P(k, x) + (j - b) * x + P(k, d - x)
+                if top < target:
+                    continue
+                if b > 1 and x == 1:
+                    # A line could replace this factor by a hyperplane.
+                    continue
+                if j - b > 1:
+                    top -= gap(k, d - x)
+                if top >= target:
+                    splits.append((b, x, top - target))
+        if splits != ([(1, 1, 0)] if j == 2 else []):
+            raise ArithmeticError(("Residual split", k, d, j, splits))
+    s = m(k, 1)
+    z = s - 2
+    B = m(k, a) - m(k, a - 1)
+    low = s + P(k, d) - d
+    U = support(k, r, d)
+    if low != B + i - 1:
+        raise ArithmeticError("Low row")
+    hull = z + low + U - 3
+    base = i + (z - 1) + (B - i - 1) + (U - i - 1)
+    family = s + B - 3
+    if base != hull + 1 - 2 * i or family + U - i - 1 != base + 1:
+        raise ArithmeticError("Length and dimension")
+    missed = sign(hull - U + 1) * (i + 1) * z
+    new = sign(family - i) * (s * (B - 1) - z * a)
+    return lines(k) * (missed + new)

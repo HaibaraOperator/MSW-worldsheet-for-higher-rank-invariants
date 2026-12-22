@@ -72,7 +72,7 @@ X5,7,12,23,912/35,982/35,28,29,26,86,57,29,26,3,28,3,yes,0,2,short,28,27,Chern i
 X5,7,13,22,942/35,1012/35,28,29,26,86,57,29,26,3,28,3,yes,0,3,yes,,27 28,Chern inequality,outside the tested window
 X5,7,14,21,134/5,144/5,28,29,26,86,57,29,26,3,28,3,yes,0,3,yes,,27 28,Chern inequality,outside the tested window
 X5,7,15,20,180/7,208/7,29,30,25,86,56,30,25,5,29,5,yes,0,5,yes,,26 27 28 29,Chern inequality,outside the tested window
-X5,7,16,19,968/35,1038/35,29,30,27,86,56,30,27,3,29,3,yes,0,2,short,29,28,Chern inequality,outside the tested window
+X5,7,16,19,968/35,1038/35,29,30,27,86,56,30,27,3,29,3,yes,0,3,yes,,28 29,Chern inequality,outside the tested window
 X5,7,17,18,1002/35,1072/35,30,31,28,86,55,31,28,3,30,3,yes,0,3,yes,,29 30,Chern inequality,outside the tested window
 X5,8,0,0,0,9,9,10,0,124,114,10,0,10,9,10,yes,0,10,yes,,,Chern inequality,outside the tested window
 X5,8,1,39,401/80,1041/80,13,14,5,124,110,14,5,9,13,9,yes,0,9,yes,,,Chern inequality,outside the tested window
@@ -90,7 +90,7 @@ X5,8,12,28,159/5,169/5,33,34,31,123,89,34,31,3,33,3,yes,0,2,short,33,32,Chern in
 X5,8,13,27,2649/80,2809/80,35,36,33,124,88,36,33,3,35,3,yes,0,3,yes,,34 35,Chern inequality,additional curves outside a hyperplane
 X5,8,14,26,669/20,729/20,36,37,33,123,86,37,33,4,36,4,yes,0,4,yes,,34 35 36,Chern inequality,outside the tested window
 X5,8,15,25,525/16,589/16,36,37,32,123,86,37,32,5,36,5,yes,0,5,yes,,33 34 35 36,Chern inequality,outside the tested window
-X5,8,16,24,176/5,186/5,37,38,35,124,86,38,35,3,37,3,yes,0,2,short,37,36,Chern inequality,additional curves outside a hyperplane
+X5,8,16,24,176/5,186/5,37,38,35,124,86,38,35,3,37,3,yes,0,3,yes,,36 37,Chern inequality,additional curves outside a hyperplane
 X5,8,17,23,2929/80,3089/80,38,39,36,123,84,39,36,3,38,3,yes,0,3,yes,,37 38,Chern inequality,additional curves outside a hyperplane
 X5,8,18,22,741/20,801/20,40,41,37,124,83,41,37,4,40,4,yes,0,4,yes,,38 39 40,Chern inequality,outside the tested window
 X5,8,19,21,2921/80,3081/80,38,39,36,123,84,39,36,3,38,3,yes,0,3,yes,,37 38,Chern inequality,competing two-curve hull / complementary curve / primitive kernel / proper image
@@ -111,12 +111,12 @@ X5,9,12,33,188/5,198/5,39,40,37,171,131,40,37,3,39,3,yes,0,2,short,39,38,Chern i
 X5,9,13,32,1772/45,1862/45,41,42,39,171,129,42,39,3,41,3,yes,0,3,yes,,40 41,Chern inequality,additional curves outside a hyperplane
 X5,9,14,31,1808/45,1943/45,43,44,40,171,127,44,40,4,43,4,yes,0,4,yes,,41 42 43,Chern inequality,outside the tested window
 X5,9,15,30,40,44,44,45,40,171,126,45,40,5,44,5,yes,0,5,yes,,41 42 43 44,Chern inequality,outside the tested window
-X5,9,16,29,1928/45,2018/45,44,45,42,170,125,45,42,3,44,3,yes,0,2,short,44,43,Chern inequality,additional curves outside a hyperplane
+X5,9,16,29,1928/45,2018/45,44,45,42,170,125,45,42,3,44,3,yes,0,3,yes,,43 44,Chern inequality,additional curves outside a hyperplane
 X5,9,17,28,2012/45,2102/45,46,47,44,170,123,47,44,3,46,3,yes,0,3,yes,,45 46,Chern inequality,additional curves outside a hyperplane
 X5,9,18,27,228/5,243/5,48,49,45,171,122,49,45,4,48,4,yes,0,4,yes,,46 47 48,Chern inequality,outside the tested window
 X5,9,19,26,2048/45,2183/45,48,49,45,171,122,49,45,4,48,4,yes,0,4,yes,,46 47 48,Chern inequality,outside the tested window
 X5,9,20,25,400/9,436/9,48,49,44,171,122,49,44,5,48,5,yes,0,5,yes,,45 46 47 48,Chern inequality,outside the tested window
-X5,9,21,24,232/5,242/5,48,49,46,171,122,49,46,3,48,3,yes,0,3,yes,,47 48,Chern inequality,additional curves outside a hyperplane
+X5,9,21,24,232/5,247/5,49,50,46,171,121,50,46,4,49,4,yes,0,4,yes,,47 48 49,Chern inequality,outside the tested window
 X5,9,22,23,2132/45,2267/45,50,51,47,171,120,51,47,4,50,4,yes,0,4,yes,,48 49 50,Chern inequality,outside the tested window
 X5,10,0,0,0,11,11,12,0,230,218,12,0,12,11,12,yes,0,12,yes,,,Chern inequality,outside the tested window
 X5,10,1,49,601/100,1601/100,16,17,6,230,213,17,6,11,16,11,yes,0,11,yes,,,Chern inequality,outside the tested window
@@ -134,12 +134,12 @@ X5,10,12,38,1086/25,1136/25,45,46,43,229,183,46,43,3,45,3,yes,0,2,short,45,44,Ch
 X5,10,13,37,4569/100,4769/100,47,48,45,229,181,48,45,3,47,3,yes,0,3,yes,,46 47,Chern inequality,additional curves outside a hyperplane
 X5,10,14,36,1174/25,1249/25,49,50,46,229,179,50,46,4,49,4,yes,0,4,yes,,47 48 49,Chern inequality,outside the tested window
 X5,10,15,35,189/4,205/4,51,52,47,229,177,52,47,5,51,5,yes,0,5,yes,,48 49 50 51,Chern inequality,outside the tested window
-X5,10,16,34,1264/25,1314/25,52,53,50,229,176,53,50,3,52,3,yes,0,2,short,52,51,Chern inequality,additional curves outside a hyperplane
+X5,10,16,34,1264/25,1314/25,52,53,50,229,176,53,50,3,52,3,yes,0,3,yes,,51 52,Chern inequality,additional curves outside a hyperplane
 X5,10,17,33,5289/100,5489/100,54,55,52,229,174,55,52,3,54,3,yes,0,3,yes,,53 54,Chern inequality,additional curves outside a hyperplane
 X5,10,18,32,1356/25,1431/25,57,58,54,229,171,58,54,4,57,4,yes,0,4,yes,,55 56 57,Chern inequality,outside the tested window
 X5,10,19,31,5461/100,5761/100,57,58,54,229,171,58,54,4,57,4,yes,0,4,yes,,55 56 57,Chern inequality,outside the tested window
 X5,10,20,30,54,58,58,59,54,230,171,59,54,5,58,5,yes,0,5,yes,,55 56 57 58,Chern inequality,outside the tested window
-X5,10,21,29,5641/100,5841/100,58,59,56,229,170,59,56,3,58,3,yes,0,3,yes,,57 58,Chern inequality,additional curves outside a hyperplane
+X5,10,21,29,5641/100,5941/100,59,60,56,229,169,60,56,4,59,4,yes,0,4,yes,,57 58 59,Chern inequality,outside the tested window
 X5,10,22,28,1446/25,1521/25,60,61,57,229,168,61,57,4,60,4,yes,0,4,yes,,58 59 60,Chern inequality,outside the tested window
 X5,10,23,27,5829/100,6129/100,61,62,58,229,167,62,58,4,61,4,yes,0,4,yes,,59 60 61,Chern inequality,outside the tested window
 X5,10,24,26,1444/25,1519/25,60,61,57,229,168,61,57,4,60,4,yes,0,4,yes,,58 59 60,Chern inequality,outside the tested window

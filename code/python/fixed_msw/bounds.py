@@ -413,7 +413,7 @@ def both_orientations(k, r, d, offset):
     return []
 
 
-def one_mark_test(k, r, d, i):
+def one_mark_test(k, r, d, i, low_evaluation=False):
     """Verify dimensions, signs and multiplicities of one primitive mark.
 
     The local deformation argument in CALCULATION.md uses the two evaluation
@@ -426,6 +426,8 @@ def one_mark_test(k, r, d, i):
     c = i - 1
     D = k * r - d
     for x in (d, D):
+        if x == d and low_evaluation:
+            continue
         if x <= k or not lift_bound(k, x - k, c) or not primitive_eval(k, x, c, 1):
             return False
     l = m(k, 1) + P(k, d) - d - c

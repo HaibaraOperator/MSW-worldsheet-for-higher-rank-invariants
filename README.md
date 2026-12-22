@@ -12,9 +12,9 @@ The polar tables include explicitly marked conditional predictions. Each coverag
 
 | Hypersurface (CSV) | κ | Ranks | Series | Computed | Zeros | Nonzero | Open | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,524 | 2,972 | 552 | 12,287 | [CSV](data/X5/X5_coverage.csv) |
-| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,432 | 1,084 | 348 | 4,717 | [CSV](data/X6/X6_coverage.csv) |
-| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 757 | 510 | 247 | 2,425 | [CSV](data/X8/X8_coverage.csv) |
+| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,526 | 2,972 | 554 | 12,285 | [CSV](data/X5/X5_coverage.csv) |
+| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,434 | 1,084 | 350 | 4,715 | [CSV](data/X6/X6_coverage.csv) |
+| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 758 | 510 | 248 | 2,424 | [CSV](data/X8/X8_coverage.csv) |
 | [X10 · decantic](data/X10/X10.csv) | 1 | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](data/X10/X10_coverage.csv) |
 
 The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise grade intervals, assumptions and revisions for all 640 series in the extension.
@@ -28,7 +28,7 @@ The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise g
 <details>
 <summary>Calculation flags and conditional entries</summary>
 
-For X5, X6 and X8, `D`, `S` and `L` retain the original direct, matrix-stack and local chart conventions. `F` extends the fixed-stability calculation. `Q` and `H` use the regular marked incidence calculation. `J` uses the [single missed graph evaluation](code/python/fixed_msw/CALCULATION.md#a-single-missed-evaluation-on-a-graph-flag-j). `S2`, `S4`, `L2`, `B`, `P`, `R`, `M` and `V` are conditional. Their assumptions concern local signs, the classification of boundary families, or both. The `scope` field marks each such row.
+For X5, X6 and X8, `D`, `S` and `L` retain the original direct, matrix-stack and local chart conventions. `F` extends the fixed-stability calculation. `Q` and `H` use the regular marked incidence calculation. `J` uses the first missed evaluation on a graph, for [one point](code/python/fixed_msw/CALCULATION.md#a-single-missed-evaluation-on-a-graph-flag-j) or [two or three points](code/python/fixed_msw/CALCULATION.md#a-divisor-of-two-or-three-points-on-the-graph-flag-j). `S2`, `S4`, `L2`, `B`, `P`, `R`, `M` and `V` are conditional. Their assumptions concern local signs, the classification of boundary families, or both. The `scope` field marks each such row.
 
 For the first ten X10 ranks, `D` denotes direct geometry, `S` a rational matrix-stack calculation, `L` a local chart or branch argument, `A` additional incidence assumptions and `T` conditional neutral entries.
 
@@ -44,13 +44,13 @@ For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Her
 
 ### X5, X6 and X8 through rank 10
 
-**All 300 sectors have at least three nonzero coefficients when conditional predictions are included.** Of these, 179 reach three without extra local assumptions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) identifies the 121 sectors that rely on predictions to reach three. The extension retains all 866 original polar rows.
+**All 300 sectors have at least three nonzero coefficients when conditional predictions are included.** Of these, 190 reach three without extra local assumptions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) identifies the 110 sectors that rely on predictions to reach three. The extension retains all 866 original polar rows.
 
 | Model | Primitive coefficients through grade 1,000 | ≥3 without extra assumptions | ≥3 with predictions | Still short |
 |---|---|---:|---:|---:|
-| X5 | [3 series](data/X5/X5_primitive_j1000.csv) | 96/145 | 145/145 | 0 |
-| X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 54/90 | 90/90 | 0 |
-| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 29/65 | 65/65 | 0 |
+| X5 | [3 series](data/X5/X5_primitive_j1000.csv) | 100/145 | 145/145 | 0 |
+| X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 58/90 | 90/90 | 0 |
+| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 32/65 | 65/65 | 0 |
 
 Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows include the rank-one polar entries already in the main tables. The [independent worldsheet trace check](code/python/fixed_msw/free_field.py) reproduces all 7,007 entries directly from the chosen lattice actions and oscillators.
 

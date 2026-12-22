@@ -39,7 +39,7 @@ from geometry import (
     start,
     support,
 )
-from graph_incidence import first_graph
+from graph_incidence import first_graph, larger_graph
 from low_rank import extra
 from marked_square import marked_square
 from middle_octic import adjacent, cubic
@@ -234,6 +234,8 @@ def cutoff(k, r, d):
         return 4 if k == 5 else 3
     if d >= 3 * k and d % k == 0:
         return 5 if r == 10 and d == 5 * k else 4
+    if d == 4 * k + 1:
+        return 3
     if k in (5, 3) and r >= 8 and d >= 2 * k + 1 and d % k:
         return 3
     return 2
@@ -446,6 +448,14 @@ def extension(k, r, d, i):
             return None, "pencil residual evaluation"
         B = correct(k, d, i, planar(k, d, i), small_conics(k), twisted_cubics() if k == 5 else 0)
         method, cell = "pencil subcurve with a generated quotient", "P"
+    elif (d, i) in ((3 * k + 1, 2), (4 * k + 1, 3)):
+        if not all_twists(k, k * r - d, i) or point_degree(k, i) > r - 1:
+            return None, "complementary graph evaluation"
+        B = planar(k, d, i)
+        B[i] += larger_graph(k, r, d)
+        if special is not None and B != special:
+            raise ArithmeticError("Length-two graph comparison")
+        method, cell = "first deficient divisor on the graph", "J"
     elif special is not None:
         if not all_twists(k, k * r - d, i) or r < 3:
             return None, "complementary support evaluation"

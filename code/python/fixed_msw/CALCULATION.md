@@ -178,7 +178,7 @@ For X5 use the strengthened quintic bound in the charged calculation. At absolut
 
 ## Evaluation at a fixed polynomial
 
-The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the regular marked incidence argument below. `J` uses the single missed graph evaluation at the end of these notes. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
+The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the regular marked incidence argument below. `J` uses the first missed evaluation on a graph, for a divisor of one to three points. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
 
 ### Maximal curves
 
@@ -1098,3 +1098,54 @@ In both cases the displayed limit is contained in the limiting ideal and has the
 The dimension of this family is the nonplanar dimension above plus $U-2$, equal to $m+1$ in both cases. Its general member is CM, so it is outside $t=0$, where the point modification persists. For $t\ne0$ the critical equations of $tq+g$ force the four variables of $q$ to vanish. A component of dimension $m+1$ therefore forces all derivatives of $g$ to vanish identically. The closure contains the entire singular family by density. The same dimension argument applies there since a component of this dimension through the point is generically CM. Thus the potential reduces to $tq$. Its Milnor Euler number at the intersection is zero by the circle acting with opposite weights on the paired variables of $q$.
 
 The marked sign consequently agrees with the regular incidence sign everywhere. The extra low choice contributes $2z$ per line before signs. The CM family contributes one or $s(l-1)-2z$ as above. With the common support factor removed, the two signs are $(-1)^{n_0-(U-1)}$ and $(-1)^{\dim(\mathrm{nonplanar})-1}$. This reproduces the corrections in the first-loss formulas and gives flag J when no additional assumption from the other orientation is needed.
+
+## A divisor of two or three points on the graph, flag J
+
+The same crossing of two local families also occurs at the first loss in degrees $d=ak+1$ with $a=3,4$. Put $i=a-1$, $s=m_1$, $z=s-2$, $B=m_a-m_{a-1}$, $l=B+i-1$, and $U=V_d$. Here the supporting section and high evaluation must still pass independently. These are the cases now covered by `larger_graph`.
+
+| Model | Two marks $(r,d)$ | Three marks $(r,d,j)$ |
+|---|---|---|
+| X5 | $7\le r\le10,\ d=16$ | $(9,21,49),(10,21,59)$ |
+| X6 | $7\le r\le10,\ d=10$ | $(9,13,31),(10,13,37)$ |
+| X8 | $8\le r\le10,\ d=7$ | $(10,9,27)$ |
+
+### Locating the only missed evaluation
+
+Apply the primitive extension inequality to any torsion-free kernel in degree $d$ through cost $i$. Here $A=(a-1)k+1$. Even at cost $i$ the semistable bound fails, including the separate equal-slope test when $A$ is even. The only possible positive smaller quotient has degree one, and equality is necessary. The extremal factors are $\mathcal O_S(a-1)$ and $D_R$ for a line $R$. The unit in the extension maps to the canonical section of $D_R$. Dividing by that unit gives
+$$
+0\longrightarrow\mathcal O_S(a-1)\longrightarrow J(-1)
+\longrightarrow\omega_R(-1)\longrightarrow0 .
+$$
+The extension is represented by multiplication on the line by a nonzero section of $\mathcal O_R(a-1)$. Indeed the maximal extension with the unit twisted by $a-1$ has quotient $\omega_R(a-2)$, and the extension group is the corresponding Hom on $R$ by CM duality. Torsion freeness excludes the zero map. Thus $J$ has hull $D_R(a)$ and is its modification on a divisor $Z$ of length $i$ along the canonical quotient. In particular a CM sheaf at positive cost cannot have this failure. Conversely the canonical quotient $\mathcal O_R(a-3)$ has one relation on such a divisor. This gives exactly the lost dimension. The argument also covers a vertical scheme on X8 without assuming that cubics separate the double fibre.
+
+For the remaining marks, the one-mark proof applies at cost two if $i=3$, with the preceding argument supplying the low evaluation. The cost-one primitive chart has at most two marks. The cost-zero chart has at most three, with the ambient argument for rigid graphs given above. For the octic graph, the defining ideal has degrees one and four in the ordinary and extra coordinates. The complementary degree four separates length three. Only the missed canonical quotient needs the extra local analysis below.
+
+### Nonplanar curves
+
+At degree $ak+1$ the required value of $g-1$ is $P(ak)$. Test a first equation of degree $j\le a$ or the full Hilbert function through $a$. The latter fails. For $j<a$ the rank-$j$ threshold excludes the semistable case. If a factor of degree $b$ has the same slope, the integrality of $bd/j-kb(j-b)/2$ is necessary and the energy is at least $kjb(j-b)/8$. The code checks this as well. At $j=a$ the semistable case is the minimal line ideal after twisting, by the section test at rank $a$ and degree one. In a residual split, a piece of degree one lies in a hyperplane, so it cannot require a factor of degree greater than one in a minimal equation. Apply the hyperplane gap also to the other piece whenever its factor has degree greater than one. Only a split on a quadric with one line and the maximal degree-$ak$ part remains. This maximal part is a complete intersection of type $(1,a)$.
+
+The resulting ideal is $H I_R+(Q_a)$ with $Q_a\in I_R(a)$ and $H\nmid Q_a$. In the split case the quotient onto $\mathcal O_R(-1)$ must use the linear form, since a single positive-degree section cannot generate the line bundle on $R$. In the semistable case use the degree-one embedding of the line ideal on $Q_a$. As for quadrics, the quotient of the ideal of $(H,Q_a)$ by $I_C$ is $\mathcal O_R(-1)$. Multiples of $H$ give all the missing values in degrees $a$ and $r$. Thus $Q_a$ lifts in families, the line ideal on it lifts by the unique dual section, and the parameter space is smooth with dimension $s+B-3$. The equation $Q_a$ is taken modulo $H I_R(a-1)$. The Euler number is $s(B-1)-za$, after deleting multiples of $H$ through the graph.
+
+### The local equation at repeated points
+
+At a missed quotient the entire point module is the cyclic algebra $A_Z=\mathcal O_Z$ of the divisor on $R$. Work on an affine chart containing it and write the divisor by a monic polynomial of degree $i$. The coefficient of degree $i-1$ in the remainder gives a linear functional $\tau$ such that $(v,w)\mapsto\tau(vw)$ is nondegenerate. This is true with arbitrary multiplicities, by multiplying a polynomial of degree $j$ by the monomial of degree $i-1-j$.
+
+The critical chart for the point uses a copy of the shifted simple point for each distinct support, with its multiplicity. The curvilinear module is triangular in a filtration basis. Around a cyclic curvilinear point the commuting equations with a cyclic vector cut out a smooth chart: use the cyclic coordinate in companion form and two arbitrary polynomials in it for the other coordinates. Thus the trace potential in the normal directions consists of quadratic pairs. After fixing the cyclic vector using the canonical quotient, the forward equations are the ordinary quotient equations over $A_Z$. At zero reverse arrows the trace is the only point potential. First eliminate its normal quadratic pairs and then the independent quotient equations with their reverse variables. This is the same triangular chart argument used for a single point. It applies to a double or triple point without passing from distinct points by constancy of the weight.
+
+In this chart $\lambda,u$ are now in $A_Z$. The two primitive equations eliminate the two normal coordinates as polynomials in the cyclic coordinate. Of the low sections $i-1$ lift the polynomials of degrees through $i-2$ on $R$. They eliminate exactly these coefficients of the last relation. At $\lambda=u=0$ the remaining quadratic part transverse to the singular family is
+$$
+\tau(\lambda f+u U'),\qquad \lambda,f,u,U'\in A_Z .
+$$
+Here $f,U'$ denote the evaluations of the degree-$a$ and degree-$(r-1)$ entries. Both evaluations are independent and onto. The relation is identically zero when $\lambda=u=0$ after the canonical entries have been eliminated. The derivatives there in $\lambda,u$ give precisely the two displayed pairings, so the singular locus is cut out by $\lambda=u=f|_Z=U'|_Z=0$ with the canonical entries zero. This also proves nondegeneracy in the $4i$ transverse variables.
+
+The singular family is irreducible for each $R$ and has dimension
+$$
+m=i+(z-1)+(B-i-1)+(U-i-1).
+$$
+The nonplanar family has dimension $s+B-3+U-i-1=m+1$. At general contact choose $T$ of degree $a-1$ cutting $Z$ on the line and $K$ linear with $f|_R=-KT|_R$. The same perturbation $H_\epsilon=H+\epsilon K$, $Q_\epsilon=H_\epsilon T+\epsilon f$ gives limiting ideal $(H I_R,HT,f I_R)$. Its difference from the ground ideal is $\mathcal O_Z$ up to twist. Ambient high sections supply all these values. The relative dual specializes to the marked sheaf, as can be checked at the $i$ distinct points of a general divisor. This puts the entire singular family, including repeated divisors, in the closure. The dimension argument of the one-point case eliminates the higher term in the remaining reverse variable. The circle acting on the two sides of the nondegenerate pairing gives Milnor Euler number zero.
+
+Finally, the missed choices have Euler number $z(i+1)$ from $\operatorname{Sym}^i R$. These replace the $za$ deleted choices. The two signed terms agree in parity and the net correction to the regular $B_i$ is
+$$
+(-1)^{s+B-3-i}\,N s(B-1).
+$$
+For two marks this independently reproduces the previous first-loss correction. Three marks supply the additional fourth terms in the table.
