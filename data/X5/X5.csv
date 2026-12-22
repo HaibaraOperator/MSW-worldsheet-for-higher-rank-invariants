@@ -295,7 +295,7 @@ X5,5,8,17,8,11,282/25,-15107/600,15107/600,109/2,95,0,0,0,below first allowed le
 X5,5,8,17,8,12,307/25,-14507/600,14507/600,109/2,94,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,8,17,8,13,332/25,-13907/600,13907/600,109/2,93,-566602500,0,-566602500,maximum-genus flags,D,full coefficient in stated window
 X5,5,8,17,8,14,357/25,-13307/600,13307/600,109/2,92,274746684000,0,274746684000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,5,8,17,8,15,382/25,-12707/600,12707/600,109/2,91,216564971634375,0,216564971634375,pencil subcurve with a generated quotient,P,conditional on pencil residual classification and intersection weights
+X5,5,8,17,8,15,382/25,-12707/600,12707/600,109/2,91,216564971634375,0,216564971634375,generated pencil quotient and its marked limits,J,full coefficient in stated window
 X5,5,9,16,9,0,3/25,-21803/600,21803/600,107/2,104,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,9,16,9,1,28/25,-21203/600,21203/600,107/2,103,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,9,16,9,2,53/25,-20603/600,20603/600,107/2,102,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -482,7 +482,7 @@ X5,6,8,22,8,15,226/15,-1273/30,1273/30,82,167,0,0,0,below first allowed level,Z,
 X5,6,8,22,8,16,241/15,-1243/30,1243/30,82,166,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,8,22,8,17,256/15,-1213/30,1213/30,82,165,-1005262500,0,-1005262500,maximum-genus flags,D,full coefficient in stated window
 X5,6,8,22,8,18,271/15,-1183/30,1183/30,82,164,489765828000,0,489765828000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,6,8,22,8,19,286/15,-1153/30,1153/30,82,163,387913081059375,0,387913081059375,pencil subcurve with a generated quotient,P,conditional on pencil residual classification and intersection weights
+X5,6,8,22,8,19,286/15,-1153/30,1153/30,82,163,387913081059375,0,387913081059375,generated pencil quotient and its marked limits,J,full coefficient in stated window
 X5,6,9,21,9,0,7/20,-1143/20,1143/20,81,179,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,9,21,9,1,27/20,-1123/20,1123/20,81,178,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,9,21,9,2,47/20,-1103/20,1103/20,81,177,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -776,7 +776,7 @@ X5,7,8,27,8,18,662/35,-56387/840,56387/840,229/2,269,0,0,0,below first allowed l
 X5,7,8,27,8,19,697/35,-55547/840,55547/840,229/2,268,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,8,27,8,20,732/35,-54707/840,54707/840,229/2,267,-1626697500,0,-1626697500,maximum-genus flags,F,full coefficient in stated window
 X5,7,8,27,8,21,767/35,-53867/840,53867/840,229/2,266,794376282000,0,794376282000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,7,8,27,8,22,802/35,-53027/840,53027/840,229/2,265,630656236078125,0,630656236078125,pencil subcurve with a generated quotient,P,conditional on pencil residual classification and intersection weights
+X5,7,8,27,8,22,802/35,-53027/840,53027/840,229/2,265,630656236078125,0,630656236078125,generated pencil quotient and its marked limits,J,full coefficient in stated window
 X5,7,9,26,9,0,23/35,-71723/840,71723/840,227/2,284,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,9,26,9,1,58/35,-70883/840,70883/840,227/2,283,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,9,26,9,2,93/35,-70043/840,70043/840,227/2,282,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1191,7 +1191,7 @@ X5,8,8,32,8,22,114/5,-1508/15,1508/15,152,406,0,0,0,below first allowed level,Z,
 X5,8,8,32,8,23,119/5,-1493/15,1493/15,152,405,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,8,32,8,24,124/5,-1478/15,1478/15,152,404,2461370000,0,2461370000,maximum-genus flags,F,full coefficient in stated window
 X5,8,8,32,8,25,129/5,-1463/15,1463/15,152,403,-1203509931000,0,-1203509931000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,8,8,32,8,26,134/5,-1448/15,1448/15,152,402,-956693610956250,0,-956693610956250,pencil subcurve with a generated quotient,P,conditional on pencil residual classification and intersection weights
+X5,8,8,32,8,26,134/5,-1448/15,1448/15,152,402,-956693610956250,0,-956693610956250,generated pencil quotient and its marked limits,J,full coefficient in stated window
 X5,8,9,31,9,0,1/80,-29597/240,29597/240,151,425,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,9,31,9,1,81/80,-29357/240,29357/240,151,424,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,9,31,9,2,161/80,-29117/240,29117/240,151,423,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1803,7 +1803,7 @@ X5,9,8,37,8,26,1202/45,-51809/360,51809/360,389/2,583,0,0,0,below first allowed 
 X5,9,8,37,8,27,1247/45,-51449/360,51449/360,389/2,582,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,8,37,8,28,1292/45,-51089/360,51089/360,389/2,581,-3539742500,0,-3539742500,maximum-genus flags,F,full coefficient in stated window
 X5,9,8,37,8,29,1337/45,-50729/360,50729/360,389/2,580,1732098660000,0,1732098660000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,9,8,37,8,30,1382/45,-50369/360,50369/360,389/2,579,1377924379959375,0,1377924379959375,pencil subcurve with a generated quotient,P,conditional on pencil residual classification and intersection weights
+X5,9,8,37,8,30,1382/45,-50369/360,50369/360,389/2,579,1377924379959375,0,1377924379959375,generated pencil quotient and its marked limits,J,full coefficient in stated window
 X5,9,9,36,9,0,2/5,-6809/40,6809/40,387/2,605,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,9,36,9,1,7/5,-6769/40,6769/40,387/2,604,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,9,36,9,2,12/5,-6729/40,6729/40,387/2,603,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2620,7 +2620,7 @@ X5,10,8,42,8,30,766/25,-29779/150,29779/150,242,805,0,0,0,below first allowed le
 X5,10,8,42,8,31,791/25,-29629/150,29629/150,242,804,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,8,42,8,32,816/25,-29479/150,29479/150,242,803,-4892277500,0,-4892277500,maximum-genus flags,F,full coefficient in stated window
 X5,10,8,42,8,33,841/25,-29329/150,29329/150,242,802,2395074354000,0,2395074354000,primitive series on a hyperplane,H,full coefficient in stated window
-X5,10,8,42,8,34,866/25,-29179/150,29179/150,242,801,1906247717353125,0,1906247717353125,pencil subcurve with a generated quotient,P,conditional on pencil residual classification and intersection weights
+X5,10,8,42,8,34,866/25,-29179/150,29179/150,242,801,1906247717353125,0,1906247717353125,generated pencil quotient and its marked limits,J,full coefficient in stated window
 X5,10,9,41,9,0,81/100,-68507/300,68507/300,241,830,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,9,41,9,1,181/100,-68207/300,68207/300,241,829,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,9,41,9,2,281/100,-67907/300,67907/300,241,828,0,0,0,below first allowed level,Z,full coefficient in stated window

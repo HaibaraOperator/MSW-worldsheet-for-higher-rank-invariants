@@ -1,12 +1,13 @@
-"""Small residual systems at a fixed pencil subcurve, flag P.
+"""Small residual systems at a fixed pencil subcurve.
 
-These are conditional on the boundary and weight hypotheses in
-CALCULATION.md. Only a complete proposed coefficient is returned.
+For the degree-eight quintic and degree-five sextic the direct tests are
+in pencil_checks and CALCULATION.md. Flag P retains additional assumptions.
 """
 
 from math import comb
 
-from geometry import MODELS, lines, m, sign
+from bounds import primitive_bound
+from geometry import MODELS, P, lines, m, sign, support
 
 
 def simple(s, product, vanishing, cost):
@@ -72,9 +73,52 @@ def correct(k, d, i, regular, C, T):
         # The residual elliptic family has Euler number zero.
         b[2] += (2 + simple(s, 5, 1, 2)) * T - 3 * 2 * N * C
     elif (k, d, i) == (3, 5, 2):
-        # The disjoint elliptic and pencil configuration occurs once
-        # per graph at the special Picard point.
-        b[2] += (-2 + simple(s, 4, 1, 2)) * C + 2 * 2 * U + N
+        # One repeated graph target and one disjoint elliptic pencil
+        # per line. They have different generic multiplicities on the graph.
+        repeated = N
+        elliptic = N
+        b[2] += (-2 + simple(s, 4, 1, 2)) * C + 2 * 2 * U + repeated + elliptic
     else:
         raise ValueError((k, d, i))
     return b
+
+
+def pencil_checks(k, r, d, C, T):
+    """Finite comparisons for the degree-eight or degree-five calculation."""
+    if (k, d) not in ((5, 8), (3, 5)):
+        raise ValueError((k, d))
+    s = m(k, 1)
+    target = P(k, d) - 2
+    # The nonconstant-functions alternative, and the support of a
+    # section of the canonical sheaf with two linear twists removed.
+    if (
+        s + (6 if k == 5 else 4) <= 2 * d - target
+        or [x for x in range(1, d) if P(k, x) >= x] != [k]
+        or target >= d
+    ):
+        raise ArithmeticError("Pencil subcurve bound")
+    for x in range(1, d):
+        if P(k, x) + P(k, d - x) >= target and (k != 3 or k not in (x, d - x)):
+            raise ArithmeticError("Split with nonconstant functions")
+    # Cost-two primitive CM vanishing. A nonvanishing H^1 leads to
+    # a low-degree ideal by the linear relations counted here.
+    a = d - k
+    n = int(primitive_bound(k, d)) - 2 + 1
+    rel = (s - 1) * n - int(primitive_bound(k, d + k)) + 2
+    if (a, n, rel) not in ((3, 4, 5), (2, 3, 2)) or rel <= comb(n - 1, 2):
+        raise ArithmeticError("Primitive relations")
+    U = support(k, r, d)
+    # Twisted cubic or conic. One mark with a unique supporting hyperplane.
+    h1 = s - 2 + U - 2
+    first_family = 2 * s - (5 if k == 5 else 4) - 1
+    if first_family + U - 3 != h1:
+        raise ArithmeticError("Rational smoothing dimension")
+    # Residual elliptic curve. Two marks, with a pencil of hyperplanes.
+    h0 = 1 + (s - 1) + (U - 1)
+    elliptic_family = 2 * s - (5 if k == 5 else 4)
+    if elliptic_family + U - 3 != h0 - 2:
+        raise ArithmeticError("Elliptic smoothing dimension")
+    if k == 5:
+        return (2 + 3) * T - 6 * lines(k) * C
+    N = lines(k)
+    return -(2 + 2) * C + 2 * N * (N - 1) + N + N

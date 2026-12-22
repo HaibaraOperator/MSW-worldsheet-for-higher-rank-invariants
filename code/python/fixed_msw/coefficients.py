@@ -44,7 +44,7 @@ from low_rank import extra
 from marked_square import marked_square
 from middle_octic import adjacent, cubic
 from middle_octic import correction as octic_middle_second
-from pencil import correct
+from pencil import correct, pencil_checks
 from primitive import expand
 from projection import projection_test
 from quadric import conic as residual_conic
@@ -448,6 +448,11 @@ def extension(k, r, d, i):
             return None, "pencil residual evaluation"
         B = correct(k, d, i, planar(k, d, i), small_conics(k), twisted_cubics() if k == 5 else 0)
         method, cell = "pencil subcurve with a generated quotient", "P"
+        if (k, d) in ((5, 8), (3, 5)):
+            check = pencil_checks(k, r, d, small_conics(k), twisted_cubics() if k == 5 else 0)
+            if B[2] - planar(k, d, 2)[2] != check:
+                raise ArithmeticError("Pencil residual comparison")
+            method, cell = "generated pencil quotient and its marked limits", "J"
     elif (d, i) in ((3 * k + 1, 2), (4 * k + 1, 3)):
         if not all_twists(k, k * r - d, i) or point_degree(k, i) > r - 1:
             return None, "complementary graph evaluation"

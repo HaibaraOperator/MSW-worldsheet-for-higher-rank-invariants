@@ -82,7 +82,7 @@ def first_pair(C):
     proper = (m(k, r - 1) - 1) * 2 * C
     if high + proper != V * 2 * C:
         raise ArithmeticError("Conic support rank")
-    nonplanar = -2 * C + 4 * comb(N, 2) + N
+    nonplanar = -2 * C + 4 * comb(N, 2) + 2 * N
     return sign(V - 1) * (V * nonplanar - high - proper)
 
 

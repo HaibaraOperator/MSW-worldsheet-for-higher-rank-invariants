@@ -178,7 +178,7 @@ For X5 use the strengthened quintic bound in the charged calculation. At absolut
 
 ## Evaluation at a fixed polynomial
 
-The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the regular marked incidence argument below. `J` uses the first missed evaluation on a graph, for a divisor of one to three points, and the two further pair calculations below. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
+The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the regular marked incidence argument below. `J` uses the first missed evaluation on a graph, for a divisor of one to three points, the two further pair calculations and the generated pencil quotients below. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
 
 ### Maximal curves
 
@@ -334,7 +334,7 @@ For rows marked B we assume both completeness of the listed strata at the stated
 
 ### A pencil subcurve with a small residual quotient, flag P
 
-[pencil.py](pencil.py) concerns X5 at degrees 7 and 8 and X6 at degree 5. This is a separate conditional extension. Its hypotheses are that the pencil subcurve and the residual types listed below exhaust the exceptional loci, that the displayed compactifications give their signed dimensions, and that the same signs extend to the incident marks and singular intersections. In particular the argument does not establish a general formula for singular or nonreduced curves.
+[pencil.py](pencil.py) concerns X5 at degrees 7 and 8 and X6 at degree 5. Flag P is a conditional extension. The later section on generated pencil quotients treats the regular opposite-row cases of quintic degree eight and sextic degree five under flag J. Its hypotheses are that the pencil subcurve and the residual types listed below exhaust the exceptional loci, that the displayed compactifications give their signed dimensions, and that the same signs extend to the incident marks and singular intersections. In particular the argument does not establish a general formula for singular or nonreduced curves.
 
 Let $B$ be a pencil curve cut by two independent linear forms. For $d=k+q$ a CM curve containing $B$ gives a pure quotient
 
@@ -348,7 +348,7 @@ One way to detect the pencil is a section of $\omega_C(-2)$. Its image on its CM
 
 For a simple residual with its generating pencil fixed, let $p$ be the rank of multiplication by the ordinary coordinates, and $z$ the number of independent linear forms through its support. The relation space has dimension $n=2s-p$. Dependent entries account for $2z$ in Euler number, giving $(-1)^{n-1}(n-2z)$ when the parameter base is zero dimensional. The sign in $B_\alpha$ also includes the parity of the lost high sections. The simple relations used below have odd dimension at loss one and even contribution to the total parity there. In `simple` the degree-seven simple term has its sign adjusted for this shift.
 
-At cost two in degree 8 on X5 there are the following corrections to the regular primitive expression. A mark on the twisted cubic loses a direction at each point. Its independent presentation uses $(p,z)=(5,1)$. A line and conic have disjoint spans, with $3\cdot2$ choices in Euler number and odd dimension. The elliptic pencils have constant relation rank and Euler number zero. The total correction is $5T-6NC$. For X6 degree 5 the corresponding conic mark and relation $(4,1)$ both contribute $-2C$. Two lines give $4U$. At the special degree-two bundle on each residual elliptic curve the extra relation gives an affine family of Euler number one. Hence the correction is $-4C+4U+N$.
+At cost two in degree 8 on X5 there are the following corrections to the regular primitive expression. A mark on the twisted cubic loses a direction at each point. Its independent presentation uses $(p,z)=(5,1)$. A line and conic have disjoint spans, with $3\cdot2$ choices in Euler number and odd dimension. The elliptic pencils have constant relation rank and Euler number zero. The total correction is $5T-6NC$. For X6 degree 5 the corresponding conic mark and relation $(4,1)$ both contribute $-2C$. Two lines give $4U$. At the special degree-two bundle on each residual elliptic curve the extra relation gives an affine family of Euler number one. The repeated-line target contributes a second copy of $N$. The correction is $-4C+4U+2N$. See the revision below.
 
 For X5 degree 7 the cost-one conic has $2(s-3)$ missed marked directions on the ground family and two independent relations per conic. The skew pair family is the blowup of $\mathbb P^2\times\mathbb P^2$ at the pair of equal hyperplanes. Its exceptional $\mathbb P^3$ is the dependent limit. Count $-12U$ and undo the $-3U$ already in the primitive expression. Altogether add $6C-9U$. At cost two the corrections are as follows.
 
@@ -537,8 +537,8 @@ These are **conditional predictions**. They use the completeness and sign assump
 
 | Model | $r$ | $d$ | $D=kr-d$ | Low term at $i=2$ | Extra contribution | $\overline\Omega$ |
 |---|---:|---:|---:|---:|---:|---:|
-| X6 | 3 | 4 | 5 | 86,893,193,556 | −1,202,318,640 | 85,690,874,916 |
-| X6 | 4 | 5 | 7 | −447,587,940,564 | −1,621,013,472 | −449,208,954,036 |
+| X6 | 3 | 4 | 5 | 86,893,193,556 | −1,202,413,248 | 85,690,780,308 |
+| X6 | 4 | 5 | 7 | −447,587,711,928 | −1,621,013,472 | −449,208,725,400 |
 | X5 | 4 | 9 | 11 | 921,527,947,500 | −1,760,650,000 | 919,767,297,500 |
 | X8 | 5 | 5 | 5 | 2,320,024,427,520 | 11,119,467,520 | 2,331,143,895,040 |
 
@@ -582,7 +582,7 @@ On the primitive side take $J=\ker(K_D\to k_p)$ for the same functional. Its fib
 
 For a primitive CM cost $a$, put $w=\ell W$ and $z=\ell Z$. The high jump is multiplied by $L_d-a-w$ choices of the low section, and the proper extension by $m_{r-1}-z$ choices of $P'$. Their sum is $V_D-2$ because $a+w+z=2$ and $V_D=m_{r-1}+L_d$. The signs agree by $V_d+L_d=V_D+L_D$ under the common sign hypothesis. Extra low sections and failures to lift $P'$ must be paired before using this identity. The three relevant checks are as follows.
 
-* **X6, rank three.** At degree five the ground module $I_L(2)$ on $S$ fails to separate a length-two scheme only along the residual elliptic double curve. In the chart of the graph equation the two low generators have ratio $t$ and the contraction is $t=0$. The residual equation there is the quadratic defining that double curve. In the other chart the ordinary coordinates and the ratio recover the point and tangent. Thus the deficient pairs form a symmetric square of Euler number zero. At cost one $K_D=D_C(1)$ for a smooth conic and all sections come from the unit. The two missed directions in Euler number on the conic have $L_d-1=2$ low sections and $m_2-1=10$ quadratic supports. This gives $4C+20C$. The nonplanar contribution is $-12(-2C+4U+N)$ under the degree-five pencil assumptions. The total is $-12(-4C+4U+N)$, checked by `first_pair`.
+* **X6, rank three.** At degree five the ground module $I_L(2)$ on $S$ fails to separate a length-two scheme only along the residual elliptic double curve. In the chart of the graph equation the two low generators have ratio $t$ and the contraction is $t=0$. The residual equation there is the quadratic defining that double curve. In the other chart the ordinary coordinates and the ratio recover the point and tangent. Thus the deficient pairs form a symmetric square of Euler number zero. At cost one $K_D=D_C(1)$ for a smooth conic and all sections come from the unit. The two missed directions in Euler number on the conic have $L_d-1=2$ low sections and $m_2-1=10$ quadratic supports. This gives $4C+20C$. The nonplanar contribution is $-12(-2C+4U+2N)$ under the degree-five pencil assumptions. The total is $-12(-4C+4U+2N)$, checked by `first_pair`.
 * **X5 and X6, rank four.** The first missed direction on the high side is on the graph. The other module is $I_L(2)$, which is generated. The quintic line has no cost-one CM term. On the sextic the cost-one conic gives $I_C(3)$ on the high side, also generated. Thus no simultaneous failure occurs. The terms at the second loss are those of the residual quadric computation. The low calculation is respectively the primitive reduction in degree nine or the pencil computation in degree five.
 * **X8, rank five.** Write $L,L'$ for the graph and its conjugate on $S$. Then $T=I_L(-1)$, $K_d=I_L(3)$ and $K_D=D_L(2)$. A high miss at $p\in L$ and a low miss at $q\in L'$ can occur together. The high extension on $S$ is represented by
 $$
@@ -1189,3 +1189,101 @@ x&y
 \end{pmatrix}.
 $$
 The two minors involving the last row give $\epsilon f$ by a linear combination. The limit contains $(H\mathfrak m_p,f)$, and equality follows from the Hilbert polynomial. For general nonzero parameter no common factor divides the minors, since it would divide the irreducible $f$. Pullback inserts exactly the length-two fibre as the embedded quotient. High forms through it lift and the relative dual has the required marked limit. The dimension argument again removes any extra term in the reverse variable. The signed calculation retains the actual ranks of both low equations, giving 12 extra incidences compared with independent evaluation, followed by the nonplanar contribution 3 or 46. This proves the indicated J rows. The low-rank cases with an additional defective high row have separate flags.
+
+## Generated pencil quotients at loss two, flag J
+
+This argument applies on X5 for $d=8$, ranks 5 through 10, and on X6 for $d=5$, ranks 6 through 10. [pencil.py](pencil.py) performs the numerical checks. Where a second boundary is present the combined row retains its separate flag.
+
+### The low primitive calculation
+
+Put $a=d-k$, so $a=3,2$ respectively. At cost two write $J=K_d(-1)$ of degree $a$. Its Euler characteristic and that of $J^\vee(1)$ vanish. We need $H^1(J(1))=0$ to lift the hyperplane through the low curve.
+
+On X6 a section in degree one or two would require a line of negative genus or a degree-two curve of genus $-1$. The latter would be two disjoint graph lines. Their projections are skew on a general sextic and they lie in no common hyperplane. On X5 the required genus in degree three is $-1$. A line and conic span the full four-space by the dimension count on pairs, and the multiple and three-line cases have smaller genus. The dual degree-two case on X5 can involve a minimal ribbon. In that case $J(1)$ is its ideal twisted by two on the supporting hyperplane. The two linear normals in the three-space restrict to a basepoint-free pair of quadratics in the conormal quotient $\mathcal O_L(1)$. Together with the linear factors their products span the four cubics on the line. The ordinary quadrics therefore restrict onto the ribbon, proving the required vanishing in this case.
+
+Otherwise all cohomology of $J$ vanishes. Restriction to a general integral pencil curve gives $h^1(J(1))\le1$, by the low-degree bound on the dual restriction of degree $k-a$. Also $H^1(J(2))=0$. Indeed every integral cut maps $H^1(J(1))$ onto $H^1(J(2))$, since the degree on the cut exceeds $2k$. If both groups were one dimensional, the multiplication would vanish on an entire hyperplane of linear forms. Such a subsystem contains an integral cut. In the ordinary three-space or plane its members through a general or fixed point are not all forced to contain one of the finite set of lines, conics or projected graph lines causing a nonintegral cut. The restriction of a CM module is torsion free on an integral cut even through a nonfree point.
+
+If the first group had dimension one, $J(1)$ would have four independent sections on X5, three on X6. Their linear relations on the supporting hyperplane would have dimensions at least five and two respectively. In the two cases the generic ranks of the relation matrices are three and two. Indeed maximal minors vanish on the supporting surface, hence identically by degree. For rank $p$ there can be at most $\binom{p+1}2$ independent linear relations. At a general point, relations vanishing there take their values in the fixed $p$-space of evaluated relations by differentiating the rank bound. Apply induction to the corresponding $p$ independent sections.
+
+The primitive left-kernel vector has degree at most two. Use the maximal nonzero minors. In the four-section case a common factor must divide the cubics, since otherwise each further column is a constant combination of the first three, by extension across codimension two. The entries are independent since the sections are. A linear vector would give a section of $J$. On X6 three relatively prime ordinary quadratic entries have at most a finite base in the plane, hence extend across it by depth, giving a section of $J(-1)$. On X5 the four quadrics give a map of an ideal to $J(-1)$ of degree $-2$. The curve base has degree at most two. A nonplanar curve of degree at least three has at least four linear values and at least three more quadratic values from its plane cut. For a planar curve of that degree all quadrics contain its plane. Thus the map needs exactly degree two and no curve gain, identifying $J(-1)$ with the CM ideal of a degree-two curve. This would be the ribbon considered above, which has only three independent quadrics in its span. These contradictions prove the vanishing.
+
+### The pencil and its quotient
+
+Let $B$ now denote the pencil subcurve. It is forced at the nonplanar loss under consideration. The only equality split by global functions is the sextic split of degrees three and two. For constant functions on X5 the spanning cut of length eight gives at least six quadratic values. To see this choose a maximal plane cut. For lengths four to six the plane gives at least four and its residual at least two. At length three the residual still spans. At length seven the plane part supplies at least five, since no six are collinear on the general quintic section. On X6 the spanning cut has at least four quadratic values, by linear growth in the ordinary plane or the extra coordinate. This forces a section of $\omega_C(-2)$ as in the one-line calculation. The only possible supporting degree is $k$ at maximum genus.
+
+Write $I_B/I_C=A(-1)$, with $A$ generated by two independent sections, of degree $a$ and characteristic two. A general generating section covers each component that is generically cyclic. For a noncyclic rank-two part on a line use the splitting on the reduced line. The possibilities are the following.
+
+* A smooth rational twisted cubic on X5 or conic graph on X6, with $A=\mathcal O_{\mathbb P^1}(1)$.
+* A plane elliptic cubic on X5 or the elliptic double curve on X6, with a degree-two line bundle $A$.
+* A disjoint line and conic on X5, or two distinct graph lines on X6. Each carries the unit.
+* On X6 one graph line with $A=\mathcal O_R^2$.
+
+Indeed the small-curve classification above applies to the cyclic image. A double structure on a line already has characteristic at least three and a triple structure at least five. On a line with noncyclic top the two generators trivialize the two-dimensional generic fibre of multiplicity two. If the total multiplicity is three on a single line, either there are too many generic generators or the nonzero nilpotent layer is a quotient of the positive conormal bundle tensored with the generated top. This exceeds characteristic two. For distinct components the rigid small curves are disjoint. In the last case above both pencil entries vanish on the same graph line. This pencil is unique and the quotient is unique modulo the two target generators. Its kernel is $I_B I_R$. It is nonplanar since no nonzero pencil entry maps to zero. The ideal has a triple structure generically along $R$, unlike the double structure on the elliptic component in the coincident elliptic pencil. The two cases must be counted separately.
+
+Except for the special sextic bundle below, multiplication of the two generators by linear forms is onto $H^0(A(1))$. Linear and quadratic restriction to $C$ is then onto. The argument with $\omega_C(-2)$ lifts the pencil over infinitesimal extensions and identifies the Hilbert germ with that of the two-generator relation. The two linear entries, modulo the scalar, parametrize the relation once the generators of $A$ have been fixed. The rational term has dimension four on X5, three on X6, and Euler number three or two after deleting dependent entries. The distinct-component terms are products of projective spaces of dimensions two and one, or one and one respectively. Their signed contributions are $-6NC$ and $4\binom N2$. For the repeated graph the quotient is rigid, since $\operatorname{Ext}^1_X(\mathcal O_R,\mathcal O_R)=0$. The two restrictions to $R$ determine its pencil uniquely even infinitesimally. It contributes $+N$. High restriction is onto in all these cases, including the special bundle, since $r\ge3$ and the additional elliptic generator in weight two is then available for multiplication.
+
+### The special sextic pencil
+
+Let $E$ be the elliptic residual and $L=\mathcal O_E(1)$. For $A\ne L$ the pencil sequence gives an isomorphism $H^0(L)\otimes H^0(A)\to H^0(LA)$. Both linear entries must vanish on $E$. For each $A$ the choices are a copy of $\operatorname{PGL}_2$, of Euler number zero. For $A=L$ either the same condition holds, or the restriction is a nonzero multiple of the skew relation. The latter gives an affine four-space, with $B$ disjoint from $E$. Its signed contribution to $B_2$ is one per graph.
+
+Here is a check on the weight of the intervening $\operatorname{PGL}_2$. Near it the generated relation space is locally $\delta\lambda=0$ over three smooth parameters, with $\delta$ the Picard parameter and $\lambda$ the extra relation. Indeed the rank drop is simple, by the obstruction to lifting the constant section of $AL^{-1}$ in the nontrivial Picard direction. We must check the full germ of the curve as the rank jumps.
+
+Use linear coordinates $x,y$ along the projected line and $h,f$ normal to it, chosen so that on $C$ one has $h=xu$, $f=yu$. The kernel of $\mathcal O_C\to\mathcal O_B$ is $\mathcal O_E u$, with $u^2=0$. Let $z$ denote the extra coordinate of weight two. All sections of $\mathcal O_C(2)$ come from the ambient space except for $uz$. For an embedded first-order deformation $\phi$ write
+
+$$
+D=\phi(yh-xf),\qquad (a,b,c)=\phi(h^2,hf,f^2).
+$$
+
+The identities $ya-xb=xuD$, $yb-xc=yuD$ imply that on $B$ the triple is a global constant times $(x^2,xy,y^2)$. It vanishes on the open graph component away from $E$ because the ideal there contains $h,f$. Hence all three lie in $uH^0(\mathcal O_E(2))$. For their $uz$ coefficients and the $z$ coefficient in $D|_E$ one obtains
+$$
+y a_z-x b_z=x D_z,\qquad y b_z-x c_z=y D_z .
+$$
+Thus $D_z=0$. The $z$ coefficient on $B$ is the same as on $E$. Lifting $uz$ locally by $zh/x,zf/y$ gives discrepancy $\pm zD/(xy)$ to first order. Its image on $B$ is pulled from $zH^1(\mathbb P^1,\mathcal O)=0$, and $H^1(E,\mathcal O_E(2))=0$. Consequently the extra section lifts as well. Duality lifts the pencil as before, so the Hilbert tangent space has dimension five.
+
+For the local critical description take $I_B$ and $\mathcal O_E[-1]$. They have no negative maps or off-diagonal degree-zero maps. In particular $\operatorname{Ext}^1(\mathcal O_E,I_B)=\operatorname{Hom}(\mathcal O_E,\mathcal O_B)=0$ on global sections because of the intersection with the graph. The Koszul resolution gives four forward and four reverse arrows. The deformations of the two constituents are smooth, of dimensions four and one. On the zero-reverse locus the equations are precisely the generated relations. As in the preceding incidence arguments, remove the scalar and three independent pairs. This leaves a potential $t(\delta\lambda+O(t))$ in six variables. The tangent dimension just computed forces a nonzero coefficient of $t^2$. Eliminating $t$ leaves a unit times $(\delta\lambda)^2$. The Milnor Euler number is zero and the weight constant along this three-dimensional stratum. Its integral vanishes. Thus the elliptic term is exactly the contribution of the disjoint pencils.
+### Marked smoothing
+
+Let $V=m_r-rd+P(d)$. At primitive cost one the rational residual $R$ is the twisted cubic or the conic graph. The hyperplane through it is unique. The low sections of $D_R(1)$ are the unit times linear forms. One mark misses a generator precisely at the canonical quotient over $R$. For the other cost-one quintic type the ideal of two skew lines is generated in degree two. At cost zero the residual is elliptic, and $D_E(1)$ adds one section lifting the constant canonical section. A missed pair must be the canonical quotient over a divisor on $E$. Indeed with primitive unit value $\lambda$, the differences of the low sections on a length-two algebra force $\lambda=0$ when linear forms separate the divisor. In the cyclic presentation at a nonreduced point this follows as well by taking the derivative of the section given by the constant linear value, then the derivatives of the affine coordinates. A semisimple two-dimensional quotient cannot miss a direction since the low generators span the fibre. On X6 one must check the double fibres separately, as below.
+
+Away from the double fibres the argument with the functional $\tau$ gives the nondegenerate form $\tau(\lambda f+uU')$ in four variables per point, with the canonical coefficient eliminated for a pair. The singular locus requires both $f$ and $U'$ to vanish on the divisor. Here $f$ is the low linear entry and $U'$ is the high entry of degree $r-1$. The ambient evaluations give independent coordinates.
+
+The following common degeneration supplies the second component. Use a general divisor $Z$ of length one on $R$ or two on $E$, and write $A=\mathcal O(Z)$ with basis $a,b$ such that $a$ cuts $Z$. Write $f|_{R\ \mathrm{or}\ E}=av$. Perturb the hyperplane $H$ through the residual by $H_\epsilon$ restricting to $\epsilon bv$. This lift is possible by linear restriction. The pencil $(H_\epsilon,f)$ maps to $A(-1)$ by sending its two generators to $\epsilon b,a$. The kernel specializes to
+$$
+H I_Z + f I_{R\ \mathrm{or}\ E} .
+$$
+Indeed any multiple of $H$ with coefficient vanishing on $Z$ lifts by adding an $\epsilon$ multiple of $f$, since the restriction of the coefficient is divisible by $a$. The stated ideal has the right Hilbert polynomial. The difference from $(H)+f I_{R\ \mathrm{or}\ E}$ is exactly the divisor module, up to twist. On a general such divisor the high equation lifts just when $U'|_Z=0$. The relative dual construction in the graph argument gives the marked limit.
+
+For the elliptic family the unmarked hull dimension is $n_0=1+(s-1)+(V-1)$, and the singular family has dimension $m=n_0-3$. With $p=5,4$ on X5, X6 respectively, the generated family has dimension $2s-p+V-3=m+1$. For the rational family $n_0=s-2+V-2$, $m=n_0-1$, and the generated dimension is $2s-p-1+V-3=m+1$. Thus in each ordinary case the dimension argument removes the higher powers of the reverse coordinate. This also applies over repeated points by closure.
+
+For clarity, consider the double fibre on X6 in the presentation $I_{R_0/S}(2)$, with $R_0$ the complementary graph in the hyperplane $S$. On the projected plane take $p$ normal to its line, $x$ along that line, and shift the weight-two coordinate $y$ by the equation of the graph. In the chart where the quotient on $y$ is a unit put $\lambda=p/y$. In affine trivializations the low evaluation is
+$$
+(1,\lambda,\lambda x,\lambda^2 y).
+$$
+The equations of the primitive module, after eliminating $p$, cut out $E$ at $\lambda=0$. The other chart is separated by the affine coordinates including $y$ when $p\ne0$, and by the conormal relation at $p=0$. Equivalently, using $p$ as unit, the section ratios include $x,p,y/p$ and reconstruct $y$. In the chart above, at a vertical pair $y$ is cyclic even at a branch point. Take the difference in the length-two algebra to mean the coefficient of $y$ in its remainder. The three differences generate the ideal
+$$
+(\lambda_1,\lambda_2\delta,\lambda_2^2),
+$$
+where $\lambda=\lambda_2+\lambda_1 y$ and $\delta$ is the difference of $x$. At $\lambda=0$ the divisor $\delta=0$ of the vertical pairs is simple, by the Abel map calculation. In particular the only missed quotients are the asserted canonical ones.
+
+Eliminate the constant equation. Pair $\lambda_1$ with a linear coefficient, and the two ambient unit values with the high evaluations. In the remaining equation the dependence is $\lambda_2(\delta F+\lambda_2 G)$ after these six variables are removed. Here $F$ is the coefficient of the third entry and $G$ is a unit at $\delta=F=0$ by the nonzero low section. This reduction follows by writing the three differences in the displayed generators. Terms in the two ambient unit values are absorbed into the high coordinates. At a crossing, after splitting off the seventh quadratic variable the residual function at zero reverse coordinate is a unit times $\delta^2 F^2$.
+
+The two singular branches are both in the generated closure. For $F=0$ use the general elliptic perturbation above. For $\delta=0$ take $A=L$, so that $v$ is constant and the perturbed pencil is disjoint from $E$. Denote the last reverse coordinate by $t$. After splitting the seven squares the potential is $t(Q_7+g(t,\delta,F,\mathbf y))$, where $\mathbf y$ comprises the common smooth parameters. For $t\ne0$ the two generated families give distinct hypersurfaces in the remaining $m+2$ variables. On each, $g$ and its derivatives vanish, since the critical value is constant and their closures meet $t=0$. Both reduced defining equations therefore divide $g$ with multiplicity at least two. On restricting to $t=0$, one contains the $\delta=0$ branch and the other the $F=0$ branch. The exact order of $g(0,\cdot)$ forces simple transverse defining equations there and a unit residual factor. After changing coordinates the local model is
+$$
+t(Q_7+\delta^2 F^2).
+$$
+At a general point of either branch this agrees with the nondegenerate argument. At the crossing use the circle with opposite weights on $\delta,F$, then the circle with weights $1,-2$ on the quadratic variables and $t$. The Milnor Euler number is again zero.
+
+These local models give the regular sign on the marked locus. The elliptic missed-pair contribution integrates to zero since $e(\operatorname{Sym}^2 E)=0$. The rational marks give $2T$ on X5 and $-2C$ on X6. The generated rational contributions are $3T$ and $-2C$, respectively. Together with the disjoint and repeated terms above this gives the corrections used by the code.
+### Revision of eight X6 values
+
+Relative to `b8c5d24`, including the repeated graph target changes the degree-five cost-two curve factor by $+N=7{,}884$. For rank three this degree is on the complementary side of the representative $d=4$. With $V=m_r-5r+5$ the change in both the rational and integral coefficient is $(-1)^{V-1}(V-2)N$. The multicover term is unchanged. Ranks three to five still carry flag M for the additional boundary calculation. The higher ranks use the generated-pencil argument above.
+
+| Rank | $d$ | $j$ | Previous $\overline\Omega$ | Change | Revised $\overline\Omega$ |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 4 | 5 | 85,690,874,916 | −94,608 | 85,690,780,308 |
+| 4 | 5 | 8 | −449,208,954,036 | 228,636 | −449,208,725,400 |
+| 5 | 5 | 10 | 895,164,181,272 | −457,272 | 895,163,724,000 |
+| 6 | 5 | 12 | 1,574,274,825,432 | −804,168 | 1,574,274,021,264 |
+| 7 | 5 | 15 | 2,531,186,974,224 | −1,292,976 | 2,531,185,681,248 |
+| 8 | 5 | 17 | −3,812,214,528,252 | 1,947,348 | −3,812,212,580,904 |
+| 9 | 5 | 19 | 5,463,659,688,264 | −2,790,936 | 5,463,656,897,328 |
+| 10 | 5 | 22 | 7,531,824,655,008 | −3,847,392 | 7,531,820,807,616 |
