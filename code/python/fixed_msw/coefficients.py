@@ -25,6 +25,7 @@ from complement import (
     octic_middle_first,
     quintic_eight,
 )
+from five_points import point_five
 from fixed_quiver import quiver
 from geometry import (
     MODELS,
@@ -231,7 +232,7 @@ def cutoff(k, r, d):
     if (k, d) in ((5, 3), (3, 2)):
         return 4 if k == 5 else 3
     if d >= 3 * k and d % k == 0:
-        return 4
+        return 5 if r == 10 and d == 5 * k else 4
     if k in (5, 3) and r >= 8 and d >= 2 * k + 1 and d % k:
         return 3
     return 2
@@ -460,6 +461,12 @@ def extension(k, r, d, i):
         if not all_twists(k, d, i) or not all_twists(k, k * r - d, i):
             return None, "evaluation on a modified primitive sheaf"
         B = planar(k, d, i)
+        if i == 5 and (
+            not point_five()
+            or not one_mark_test(k, r, d, i)
+            or point_degree(k, i) > min(r - 1, d // k, r - d // k)
+        ):
+            return None, "length-five neutral incidence"
         if B[:3] != intersection(k, d):
             raise ArithmeticError(("Inconsistent neutral prefix", k, r, d))
         method, cell = "neutral primitive series with finite modifications", "H"

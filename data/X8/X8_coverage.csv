@@ -63,4 +63,4 @@ X8,10,6,14,189/10,209/10,20,21,18,101,80,21,18,3,20,3,yes,0,2,short,20,19,Chern 
 X8,10,7,13,889/40,969/40,24,25,22,102,77,25,22,3,24,3,yes,0,2,short,24,23,Chern inequality,outside the tested window
 X8,10,8,12,108/5,123/5,24,25,21,102,77,25,21,4,24,4,yes,0,4,yes,,22 23 24,Chern inequality,nonplanar complete-intersection competitor
 X8,10,9,11,961/40,1041/40,26,27,24,102,75,27,24,3,26,3,yes,0,3,yes,,25 26,Chern inequality,outside the tested window
-X8,10,10,10,45/2,53/2,26,27,22,102,75,27,22,5,26,5,yes,0,5,yes,,23 24 25 26,Chern inequality,outside the tested window
+X8,10,10,10,45/2,55/2,27,28,22,102,74,28,22,6,27,6,yes,0,6,yes,,23 24 25 26 27,Chern inequality,outside the tested window

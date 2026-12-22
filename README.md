@@ -12,9 +12,9 @@ The polar tables include explicitly marked conditional predictions. Each coverag
 
 | Hypersurface (CSV) | κ | Ranks | Series | Computed | Zeros | Nonzero | Open | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,523 | 2,972 | 551 | 12,288 | [CSV](data/X5/X5_coverage.csv) |
-| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,431 | 1,084 | 347 | 4,718 | [CSV](data/X6/X6_coverage.csv) |
-| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 756 | 510 | 246 | 2,426 | [CSV](data/X8/X8_coverage.csv) |
+| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,524 | 2,972 | 552 | 12,287 | [CSV](data/X5/X5_coverage.csv) |
+| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,432 | 1,084 | 348 | 4,717 | [CSV](data/X6/X6_coverage.csv) |
+| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 757 | 510 | 247 | 2,425 | [CSV](data/X8/X8_coverage.csv) |
 | [X10 · decantic](data/X10/X10.csv) | 1 | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](data/X10/X10_coverage.csv) |
 
 The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise grade intervals, assumptions and revisions for all 640 series in the extension.

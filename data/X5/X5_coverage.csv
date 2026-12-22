@@ -143,4 +143,4 @@ X5,10,21,29,5641/100,5841/100,58,59,56,229,170,59,56,3,58,3,yes,0,3,yes,,57 58,C
 X5,10,22,28,1446/25,1521/25,60,61,57,229,168,61,57,4,60,4,yes,0,4,yes,,58 59 60,Chern inequality,outside the tested window
 X5,10,23,27,5829/100,6129/100,61,62,58,229,167,62,58,4,61,4,yes,0,4,yes,,59 60 61,Chern inequality,outside the tested window
 X5,10,24,26,1444/25,1519/25,60,61,57,229,168,61,57,4,60,4,yes,0,4,yes,,58 59 60,Chern inequality,outside the tested window
-X5,10,25,25,225/4,241/4,60,61,56,229,168,61,56,5,60,5,yes,0,5,yes,,57 58 59 60,Chern inequality,outside the tested window
+X5,10,25,25,225/4,245/4,61,62,56,229,167,62,56,6,61,6,yes,0,6,yes,,57 58 59 60 61,Chern inequality,outside the tested window

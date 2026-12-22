@@ -88,4 +88,4 @@ X6,10,11,19,1981/60,2161/60,36,37,33,143,106,37,33,4,36,4,yes,0,4,yes,,34 35 36,
 X6,10,12,18,162/5,177/5,35,36,32,143,107,36,32,4,35,4,yes,0,4,yes,,33 34 35,Chern inequality,nonplanar complete-intersection competitor
 X6,10,13,17,2089/60,2209/60,36,37,34,142,105,37,34,3,36,3,yes,0,3,yes,,35 36,Chern inequality,additional curves outside a hyperplane
 X6,10,14,16,529/15,574/15,38,39,35,143,104,39,35,4,38,4,yes,0,4,yes,,36 37 38,Chern inequality,outside the tested window
-X6,10,15,15,135/4,151/4,37,38,33,142,104,38,33,5,37,5,yes,0,5,yes,,34 35 36 37,Chern inequality,outside the tested window
+X6,10,15,15,135/4,155/4,38,39,33,142,103,39,33,6,38,6,yes,0,6,yes,,34 35 36 37 38,Chern inequality,outside the tested window
