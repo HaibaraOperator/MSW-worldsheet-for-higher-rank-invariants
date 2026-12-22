@@ -440,9 +440,9 @@ Undo the twist, add $ca/12$ and round down on the Euler lattice. The classical t
 
 For an ordinary rank-one source take the smaller of this bound and the ideal estimate plus the upper bound for its torsion. The torsion bound adds the earlier support estimates on all ordinary slope factors at slopes at most $b$. A signature is discarded only if the joint maximum is below $m_r-rd+P(d)-i$. This procedure never attaches enumerative weights to filtration factors.
 
-## Complementary graph matrices, flag M
+## Complementary graph matrices, flags G and M
 
-[complement.py](complement.py) concerns a first high-row failure at $D=kr-d=ka+1$, $a=2,3$, $i=a-1$. Put $b=r-a$ so $d=kb-1$. This is a conditional calculation. It assumes that the two orientations and the matrices below exhaust the exceptional sheaves, with the signed dimension valid on the compact incidence including deficient pivots. Any low-row qualification in `fixed_low_row` also applies.
+[complement.py](complement.py) concerns a first high-row failure at $D=kr-d=ka+1$, $a=2,3$, $i=a-1$. Put $b=r-a$ so $d=kb-1$. The [lifting and smoothing argument](#first-complementary-graph-matrices-flag-g) below gives G on sixteen rows. At X8 rank six the low calculation still carries its degree-five qualification, so the combined coefficient retains M.
 
 The section test now needs a section of either the hull or its surface dual twisted by one. In the full two-ideal description a hyperplane through the positive curve gives a section of the twisted dual. If the positive curve vanishes, dualize the inclusion into the unit. The same argument works on the degree-$(r-1)$ quotient in the primitive kernel case. For a proper image at zero remaining loss and zero positive curve, lift the dual section using the extremal primitive $H^1$ vanishing. The program retains any other numerical possibility unless the individual-factor bound excludes it.
 
@@ -2113,3 +2113,102 @@ $$
  \Delta B_2=(4e+15)C+(-4e-36)U-(e+18)N.
 $$
 This reproduces the revised values for all seven ranks with an independently regular complementary evaluation. The formula by itself says nothing about the additional degree-eight contribution at rank three.
+
+## First complementary graph matrices, flag G
+
+[graph_matrices.py](graph_matrices.py) tests the additional hypotheses of this argument, and [complement.py](complement.py) performs the two-column count given earlier. The ranks are $r=a+b$ and the two curve degrees are $d=kb-1$ and $D=ka+1$, at loss $i=a-1$. The numerical section test in at least one orientation is a separate requirement. The following are the rows which pass, including the one with a remaining low-side qualification.
+
+| Models | $(a,b)$ | $(r,i)$ |
+|---|---|---|
+| X5, X6, X8 | $(2,1),(3,1)$ | $(3,1),(4,2)$ |
+| X5, X6, X8 | $(2,2),(3,2)$ | $(4,1),(5,2)$ |
+| X5, X6, X8 | $(3,3)$ | $(6,2)$ |
+| X8 | $(2,3),(3,4)$ | $(5,1),(7,2)$ |
+
+On X8 at $(r,d,i)=(6,5,2)$ the rank-ten calculation used for comparison is itself subject to the degree-five assumption R. Its matrix term is tested here but the combined row retains M.
+
+### Sheaves without an ordinary section
+
+Denote the CM hull by $F$ and its surface dual twisted by one by $G$. The full determinant surface is $P$. The complementary nonplanar threshold is exactly $i$, and the primitive evaluation in degree $D$ through this loss fails only for the canonical length-$i$ quotient on a graph. For $a=2$ use the cost-one vanishing test, generation on the other CM cases and $D_R(2)/\mathcal O_S(2)=\mathcal O_R(-1)$. For $a=3$ use the [primitive extension test](#locating-the-only-missed-evaluation) and the classification there. In particular there is no CM failure of first cohomology. These are statements about fixed primitive modules and curves, independent of the high support rank.
+
+Suppose $F$ has no section. If $G$ has a full section, $F=I_{C'/P}(1)$, where $C'$ has no hyperplane equation. Thus all the loss is used by the nonplanar curve and there is no extra finite modification. Its ideal is $H I_R+(Q)$ for $H$ linear, $Q\in I_R(a)$, $H\nmid Q$. Writing the support as $Hg-QF_b$ gives exactly the matrix
+$$
+ E=\mathcal O(-a)\oplus\mathcal O(1-r)
+ \longrightarrow A= I_R\oplus\mathcal O(1-a),\qquad
+ \begin{pmatrix}Q&g\\ H&F_b\end{pmatrix}.
+$$
+Here $g\in I_R(r-1)$ and $F_b$ has degree $b$. The cokernel description follows by taking the row $(H,-Q)$ into the ideal and using the second column for the support equation.
+
+By slope the only proper support of a section of $G$ has degree $r-1$. Call it $T$, and let $S$ denote the hyperplane remainder. Set $\delta=D/r-k/2$. For a saturation gain $x$ use $0\le x\le(r-1)\delta$. The difference of required and maximal characteristics is
+$$
+ V_D-i-m_{r-1}+(r-1)x-P(x)-C(D-k(r-1)-x).
+$$
+It is $-i$ at zero. The only other nonpositive case is $x=1$ for $b<a$, with equality. At equality the saturation is $D_{R/T}$ and its quotient is the primitive unit twisted by $1-b$. Dualizing gives
+$$
+ 0\longrightarrow\mathcal O_S(1-a)\longrightarrow F\longrightarrow I_{R/T}\longrightarrow0.
+$$
+Pull back along $I_R\to I_{R/T}$. The extension splits there because $\operatorname{Ext}^1(I_R,\mathcal O_S(1-a))=0$. Resolve the hyperplane, then use CY duality and the ambient line restriction in positive degrees. This gives the matrix with $Q=0$ after a row operation.
+
+At zero gain write the quotient of $G$ by $\mathcal O_T$ as $J\subset J_0$ with primitive CM hull $J_0$ and point quotient $U$. If $U=0$, the unit of $T$ lifts on dualizing, since the obstruction group is dual to $H^1(J_0(r-1))=0$. For $U\ne0$, CM depth excludes a pullback of an extension of $J_0$. Thus the class must have nonzero boundary in $\operatorname{Ext}^2_X(U,\mathcal O_T)$. The dual test is evaluation from $H^0(J_0(r-1))$ on the restriction of $U$ to $T$, by the two-term resolution of $T$. More explicitly the map from this section space to $\operatorname{Ext}^1_X(\mathcal O_T,J_0)$ followed by restriction onto $\operatorname{Ext}^1_X(\mathcal O_T,U)$ already supplies those values. Hence all the loss must occur in $U$, on the canonical graph divisor $Z$ of length $i$ inside $T$, and $J_0(r-1)=D_R(a)$ on $S$. The point quotient is cyclic up to a line twist. The relative dual sequence gives
+$$
+ 0\longrightarrow I_{R/S}(1-a)\longrightarrow F\longrightarrow I_{Z/T}\longrightarrow0 .
+$$
+Indeed the finite dual term has full length by CM depth and is the dual of the cyclic divisor module.
+
+Pulling this extension back to $I_Z$ gives the unique nonzero class up to scale. Its dimension is one by the same evaluation defect, using $H^1(I_{R/S}(1-a))=0$. A zero class would give a map from $I_Z$ lifting the unit on $T$, which would extend by depth to a section of $F$. Lift a polynomial $p$ of degree $a-1$ cutting $Z$ on $R$. The extension over $I_Z$ has explicit middle term
+$$
+ \frac{I_R\oplus\mathcal O(1-a)}{(Hp,H)\mathcal O(-a)}
+ \longrightarrow I_Z,\qquad (u,v)\mapsto u-pv .
+$$
+The kernel is as required and the class cannot split, since the middle term has depth at least two at the points and $I_Z$ has depth one. Lifting the equation of $T$ gives the second column. This proves exhaustiveness at both proper limits. All sheaves in this case are CM.
+
+### Stability and the matrix germ
+
+Here slopes are in degree units, with $\mu=-kr/2+d/r$. Use the pivot conditions of the [parameter count](#complementary-graph-matrices-flags-g-and-m). The linear entry $H$ cannot vanish in a stable matrix, since the degree-$a$ graph ideal then has slope $-ka/2-1/a>\mu$. If $F_b$ vanishes modulo $H$, the rank-$(r-1)$ graph ideal has slope $\mu+\delta-1/(r-1)$. If $Q$ vanishes modulo $H I_R(a-1)$, the primitive submodule has slope $k(1/2-a)$. These comparisons force the indicated pivots. For $b=1$ allow all column changes.
+
+Conversely, in the full case $I_{C'/P}(1)$ only a rank-$(r-1)$ subsupport needs a curve loss to prevent destabilization. Outside the hyperplane $H$ at least $k(a-1)$ curve degrees remain after cutting away any other hyperplane. This follows by using the complete intersection $(H,Q)$, on which that linear cut removes at most $k$ degrees, also for a multiple component. This exceeds $(r-1)\delta$. For $H$ itself to be a component would require $H\mid F_b$. The residual degree there is one, sufficient exactly when this pivot may vanish.
+
+For a proper presentation let $K$ denote the primitive submodule in the displayed extension. Its slope is smaller than $\mu$, except possibly for $K=I_{R/S}(1-a)$ in the X8 middle sectors. There the code checks $r\chi(K)<V_d-i$. A proper image of rank at most $r-2$ inside the quotient on $T$ has slope at most $-kr/2$. For a rank-$(r-1)$ subsheaf disjoint from $K$, if $F_b$ is nonzero modulo $H$, it must lose at least $k(a-1)$ curve degrees. Indeed away from points of the residual graph on the intersection the obstruction to splitting the two hypersurface pieces is the restriction of $F_b$ to $S\cap T$. Equivalently push the extension along the primitive inclusion into the line bundle and use the hypersurface resolution. A subideal on $T$ on which the extension splits is annihilated there by this entry modulo $T$. On $S$ the quotient by $T$ and $F_b$ has degree at most $kb$ out of $k(r-1)$. In the graph-ideal quotient case $T$ contains $R$, and a previous loss on $R$ is included in this bound by measuring the image inside the unit of $T$. If $H$ divides $T$, a nonzero entry on $S$ already obstructs generic splitting. When the bottom pivot may vanish $(r-1)\delta<1$. A loss of one suffices, and splitting on a finite-colength subideal of $I_{Z/T}$ is impossible by the nonzero class over $I_Z$ and depth. This verifies stability for the counted matrices.
+
+The germ is particularly simple in this presentation. One has $\operatorname{Ext}^1(A,A)=\operatorname{Ext}^1(E,E)=0$ by graph rigidity and restriction of sections. Also $\operatorname{Ext}^{0,1,2}(A,E)=0$ by duality and the positive twists of the entries. Hence $\operatorname{Ext}^1(A,F)=0$ and every map from $A$ to $F$ comes uniquely from an endomorphism of $A$. The quotient map lifts and the kernel stays isomorphic to $E$ in a small extension. A different graph has no map from its ideal to $F$ by the same vanishing and the double duals of line ideals. This gives a smooth germ of dimension $\dim\operatorname{Hom}(E,A)-\dim\operatorname{Aut}(E)-\dim\operatorname{Aut}(A)+1$ after removing the scalar automorphism. The pivot counts thus carry their actual dimension sign, including at a proper section.
+
+### The ordinary incidence and its one missed evaluation
+
+For $2d<kr$ we can use the conjugate ideal chart as in the small-curve calculation. The hull with a section becomes $I_{C/P}$ after dualizing, and a finite modification is $I_{W/P}$. The proper subsupport slope test for these ideals is strict. First count the support incidence as though $I_W(r)$ had no first cohomology. Its signed answer is the usual fixed low factor multiplied by $(-1)^{V_d-1}(V_d-i)$, with the point convolution. One way to recover this fixed factor is to do the same incidence in rank ten at the same $d,i$. The available ordinary rank-ten calculation has independent high evaluation. Its projective bundle over the very same Hilbert scheme on $X$ has fibre dimension $V_d(10)-i-1$, so dividing out the signed fibre gives the intrinsic Hilbert weight. This argument uses the rank-ten result of the present calculation only, and the generator independently uses the low factors.
+
+Let $C$ be the CM curve in $W$. On a hyperplane, modulo its equation, $I_C(r)$ is the primitive module of complementary degree $D$. For curve loss $c$ the finite quotient has length $i-c$. The multiples of the hyperplane equation supply all their values, and the primitive test leaves a single possibility. It requires the ground primitive module, so $C$ is residual to $R$ in $(H,F_b)$, and the point quotient must be the canonical length-$i$ divisor on $R$. For $b=1$ the linear equations form a pencil. The low curves outside the hyperplane at these losses have the independent high restrictions already checked for the generated families. In particular at loss two only unmarked restriction is needed there. For an X8 degree-three nonplanar curve at loss one, the pencil times the graph ideal and the quadratic lift of the linear syzygy generate in weight at most five, sufficient at the single remaining point.
+
+There is one apparent exception to the monomial test, X8 at $r=4,d=1,i=2$. On a vertical cyclic pair the two linear generators $h,f$ of the projected line can be multiplied only by ordinary cubics, but the last generator $g$ of the graph has weight four. A missed value on a cyclic pair would require the images of $h,f,g$ in the quotient to be proportional to one generator by constants. The Koszul relations would then force their actual restrictions to be proportional by the same constants. Since $g$ is nonconstant in the vertical algebra, both linear equations must vanish and map to zero. The hypersurface relation would now force the conjugate graph equation to vanish on the entire double fibre, impossible. The split quotient is separated by the generators themselves. This leaves only the canonical divisor on the conjugate graph, as before.
+
+At such a divisor use normal coordinates $x,y$ for $R$ and write $H=xA+yB$, $F_b=xC+yD'$. The residual ideal is generated by $H,F_b,g$, with $g=AD'-BC$. The two relations express $xg,yg$ in terms of $H,F_b$. The canonical quotient maps $g$ to one and the other generators to zero. Near it the two relations eliminate the two normal coordinates of the point scheme, leaving the two generator values $\alpha,\beta$ and the divisor parameters. This gives a smooth ambient ideal chart. To check the lifting test one can apply the finite-quotient argument to $I_C$ itself. Its depth at points is at least two, its CM curve deforms on the smooth ground family, and the two normal motions supply all the relations on a cyclic divisor. The unit generator $g$ is local. On overlaps its values transform by units.
+
+Represent a support locally by $HU+F_b T+gL$. The canonical coefficients $L$ on the graph are the sections of $\mathcal O_R(a-3)$, of dimension $i-1$. Eliminate these $i-1$ values. The last equation has the perfect pairing $\tau(\alpha U+\beta T)$ on the divisor algebra, as in the repeated-point calculation. Both $U,T$ vary freely there in degrees $r-1,a$. At a singular point $L$ restricts identically to zero on the line, so the support is $HU+F_b T$ with $U,T$ vanishing on the divisor. If $l$ is the ground curve dimension, the singular family has dimension $l+V_d-2i$, including the choice of divisor. Its incidence is a projective bundle, hence irreducible for the fixed graph. The matrix germ above has dimension exactly one more. We describe the required smoothing below.
+
+### The two X8 middle sectors
+
+Here use the original positive orientation throughout, since a subsheaf on a proper support can have the same slope. The ordinary hull has its unique unit by the curve bound and is stable by the proper-support estimate with at most $d$ degrees of pole. The no-unit classification above used only a section of the twisted dual and the stability test on $F$ itself. It remains valid.
+
+For a quotient of the ordinary hull $D_C$ let $z'$ be the length generated by its ambient unit. If $z'<i$ the high multiples evaluate on that image, by the primitive test with strictly smaller length. The remaining relations are the low ones. The ground low primitive module for $b=a+1$ can also be written $D_{R'}(a)$ for the conjugate graph $R'$, by the residual pencil. Its only missed low evaluation is the entire canonical divisor on $R'$ with zero ambient value. The two normal equations are then solved in the low graph chart. The paired high coefficient uses only the multiples of $H$ of degree $r-1$, which evaluate independently. Thus the low smoothing works here as in the earlier one- and two-mark arguments. In particular the ambient value distinguishes this case from the following case also at branch contacts.
+
+If $z'=i$ normalize the ambient value to one. The support-and-lift equations are the transposed residual presentation. The three entries of the high form in the preceding chart, plus a linear combination of the two relations with arbitrary coefficients $\alpha,\beta$ in the divisor algebra, must vanish there. The sole possible miss in evaluation on $I_C\otimes\mathcal O_Z(r)$ again requires the ground residual curve and a divisor on $R$. Indeed a nonzero annihilating functional gives a cyclic quotient of length at most $i$ by the perfect pairing on the length-one or length-two cyclic algebra. A shorter quotient evaluates, and equality requires the canonical quotient. The first two equations use $U,T$, and one eliminates $i-1$ values of $L$ as before. The last equation now has the pairing $\tau(x\alpha+y\beta)$ with the normal displacements to $R$. Its singular family has the same dimension and same generic member as before. Consequently the finite-modification integral has exactly one extra support choice per such divisor. At zero ambient image the other, low correction is already included in the low curve factor.
+
+### A limit of nonzero determinants
+
+Take a general divisor of the indicated length, disjoint from the residual curve, cut on the line by $p$ of degree $a-1$. Lift $p$ to the ambient space. Take a singular support $HU+F_b T$ from the preceding description. Lift $T|_R/p$ and $U|_R/p$ to forms $K,L$ of degrees one and $b$, respectively. Set
+$$
+ H_\epsilon=H+\epsilon K,\qquad F_\epsilon=F_b-\epsilon L,\qquad
+ Q_\epsilon=pH_\epsilon-\epsilon T,\qquad
+ g_\epsilon=pF_\epsilon+\epsilon U.
+$$
+The upper row vanishes on the graph. The determinant up to sign is $\epsilon(H_\epsilon U+F_\epsilon T)$, so after removing the common parameter this is a family of the required surfaces. For general choices on the open disc the pivots are in the stable locus.
+
+To see the sheaf limit replace the target of the columns by
+$$
+ \mathcal A=\ker\left[\mathcal O\oplus\mathcal O(1-a)
+      \xrightarrow{(\epsilon,p)}\mathcal O_R\right].
+$$
+Off zero the change of row variables $(u,v)\mapsto((u-pv)/\epsilon,v)$ identifies the old target with this one. The columns become $(-T,H_\epsilon)$ and $(U,F_\epsilon)$. The image ideal $(\epsilon,p)$ on the line is flat over the parameter. At zero $\mathcal A$ specializes to $I_Z\oplus I_R(1-a)$, since the second value must vanish on the graph and the first must vanish modulo $p$ there. Injectivity of the columns on the special fibre gives a flat family of cokernels. With $I_Z$ replaced by the unit the special cokernel is $D_C$. Indeed the quotient by that unit is $I_R/(H,F_b)$ twisted by $1-a$, which is $\omega_C(-r)$ by linkage, with the extension given by the support equation. Equivalently dualize the two relations of the residual ideal. Thus we get precisely the positive marked limit at the general divisor.
+
+For the conjugate ideal chart take the relative surface dual. It is flat over the parameter and injects on the special fibre into $I_{C/P}$ by the Hom sequence. It is an isomorphism away from $Z$ by CM duality and base change there. Its image has colength $i$ by the Hilbert polynomial. At each of the $i$ distinct points a loss is necessary. Otherwise a local unit dual map would lift, giving a nearby injection into the surface unit with flat point quotient. This contradicts depth of the CM general member. Hence this limit is exactly $I_{W/P}$ at the general missed divisor.
+
+The closure and dimension test now give the one-reverse potential with the regular sign throughout the singular family. The extra support contribution is the signed count of the ground curves times $i+1$. As $i+1=a$, it restores precisely the removed zero determinants in the parameter count. [audit_matrices in verify.py](verify.py) reconstructs the sum from the rank-ten rows and the smoothing dimension minus the dimension of the matrix base, without using the generator's separate counts of the matrix entries.

@@ -21,7 +21,7 @@ X8,3,0,0,0,2,2,-23/4,23/4,9,18,-775368,-4/9,-6978316/9,surface incidence and ext
 X8,3,1,5,1,0,7/12,-43/6,43/6,8,18,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,3,1,5,1,1,19/12,-37/6,37/6,8,17,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,3,1,5,1,2,31/12,-31/6,31/6,8,16,-472064,0,-472064,degree-one graph,D,full coefficient in stated window
-X8,3,1,5,1,3,43/12,-25/6,25/6,8,15,127988352,0,127988352,complementary graph matrix,M,"conditional on complementary presentations, low-row and intersection weights"
+X8,3,1,5,1,3,43/12,-25/6,25/6,8,15,127988352,0,127988352,complementary graph matrix,G,full coefficient in stated window
 X8,3,1,5,1,4,55/12,-19/6,19/6,8,14,-16688465536,0,-16688465536,marked graph pencil and proper sections,V,conditional on vertical and proper-section strata and their common weight
 X8,3,2,4,2,0,1/3,-89/12,89/12,7,17,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,3,2,4,2,1,4/3,-77/12,77/12,7,16,-96,0,-96,maximum-genus flags,D,full coefficient in stated window
@@ -41,7 +41,7 @@ X8,4,1,7,1,1,17/16,-557/48,557/48,15,33,0,0,0,below first allowed level,Z,full c
 X8,4,1,7,1,2,33/16,-509/48,509/48,15,32,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,1,7,1,3,49/16,-461/48,461/48,15,31,914624,0,914624,degree-one graph,D,full coefficient in stated window
 X8,4,1,7,1,4,65/16,-413/48,413/48,15,30,-260225280,0,-260225280,one point on a graph hull,D,full coefficient in stated window
-X8,4,1,7,1,5,81/16,-365/48,365/48,15,29,36350137664,0,36350137664,complementary graph matrix,M,"conditional on complementary presentations, low-row and intersection weights"
+X8,4,1,7,1,5,81/16,-365/48,365/48,15,29,36350137664,0,36350137664,complementary graph matrix,G,full coefficient in stated window
 X8,4,2,6,2,0,1/4,-149/12,149/12,14,32,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,2,6,2,1,5/4,-137/12,137/12,14,31,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,2,6,2,2,9/4,-125/12,125/12,14,30,-180,0,-180,maximum-genus flags,D,full coefficient in stated window
@@ -52,7 +52,7 @@ X8,4,3,5,3,1,25/16,-533/48,533/48,13,29,0,0,0,below first allowed level,Z,full c
 X8,4,3,5,3,2,41/16,-485/48,485/48,13,28,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,3,5,3,3,57/16,-437/48,437/48,13,27,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,3,5,3,4,73/16,-389/48,389/48,13,26,4602624,0,4602624,maximum-genus flags,D,full coefficient in stated window
-X8,4,3,5,3,5,89/16,-341/48,341/48,13,25,-1724066240,0,-1724066240,complementary graph matrix,M,"conditional on complementary presentations, low-row and intersection weights"
+X8,4,3,5,3,5,89/16,-341/48,341/48,13,25,-1724066240,0,-1724066240,complementary graph matrix,G,full coefficient in stated window
 X8,4,3,5,3,6,105/16,-293/48,293/48,13,24,-216419364608,0,-216419364608,graph matrix and vertical evaluation,V,conditional on vertical and proper-section strata and their common weight
 X8,4,4,4,4,0,0,-38/3,38/3,12,29,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,4,4,4,1,1,-35/3,35/3,12,28,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -83,7 +83,7 @@ X8,5,3,7,3,3,79/20,-469/30,469/30,22,49,0,0,0,below first allowed level,Z,full c
 X8,5,3,7,3,4,99/20,-439/30,439/30,22,48,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,3,7,3,5,119/20,-409/30,409/30,22,47,-8320128,0,-8320128,maximum-genus flags,D,full coefficient in stated window
 X8,5,3,7,3,6,139/20,-379/30,379/30,22,46,3196168320,0,3196168320,one marked graph and its smoothing,J,full coefficient in stated window
-X8,5,3,7,3,7,159/20,-349/30,349/30,22,45,394866804480,0,394866804480,complementary graph matrix,M,"conditional on complementary presentations, low-row and intersection weights"
+X8,5,3,7,3,7,159/20,-349/30,349/30,22,45,394866804480,0,394866804480,complementary graph matrix,G,full coefficient in stated window
 X8,5,4,6,4,0,4/5,-1127/60,1127/60,21,50,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,4,6,4,1,9/5,-1067/60,1067/60,21,49,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,4,6,4,2,14/5,-1007/60,1007/60,21,48,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -98,7 +98,7 @@ X8,5,5,5,5,3,15/4,-95/6,95/6,20,45,0,0,0,below first allowed level,Z,full coeffi
 X8,5,5,5,5,4,19/4,-89/6,89/6,20,44,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,5,5,5,5,23/4,-83/6,83/6,20,43,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,5,5,5,6,27/4,-77/6,77/6,20,42,-14870016,0,-14870016,maximum-genus flags,D,full coefficient in stated window
-X8,5,5,5,5,7,31/4,-71/6,71/6,20,41,6014449408,0,6014449408,complementary graph matrix,M,"conditional on complementary presentations, low-row and intersection weights"
+X8,5,5,5,5,7,31/4,-71/6,71/6,20,41,6014449408,0,6014449408,complementary graph matrix,G,full coefficient in stated window
 X8,5,5,5,5,8,35/4,-65/6,65/6,20,40,2331143895040,0,2331143895040,complementary section and primitive excess,M,"conditional on complementary presentations, low-row and intersection weights"
 X8,6,0,0,0,0,0,-29,29,36,94,-94,0,-94,surface with points,D,full coefficient in stated window
 X8,6,0,0,0,1,1,-28,28,36,93,27528,0,27528,surface with points,D,full coefficient in stated window
@@ -259,7 +259,7 @@ X8,7,7,7,7,10,41/4,-187/6,187/6,42,107,0,0,0,below first allowed level,Z,full co
 X8,7,7,7,7,11,45/4,-181/6,181/6,42,106,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,7,7,7,12,49/4,-175/6,175/6,42,105,-68154240,0,-68154240,maximum-genus flags,F,full coefficient in stated window
 X8,7,7,7,7,13,53/4,-169/6,169/6,42,104,28941299712,0,28941299712,primitive series on a hyperplane,H,full coefficient in stated window
-X8,7,7,7,7,14,57/4,-163/6,163/6,42,103,14359722672896,0,14359722672896,complementary graph matrix,M,"conditional on complementary presentations, low-row and intersection weights"
+X8,7,7,7,7,14,57/4,-163/6,163/6,42,103,14359722672896,0,14359722672896,complementary graph matrix,G,full coefficient in stated window
 X8,8,0,0,0,0,0,-172/3,172/3,64,200,-200,0,-200,surface with points,F,full coefficient in stated window
 X8,8,0,0,0,1,1,-169/3,169/3,64,199,58904,0,58904,surface with points,F,full coefficient in stated window
 X8,8,0,0,0,2,2,-166/3,166/3,64,198,-8527464,0,-8527464,surface with points,F,full coefficient in stated window

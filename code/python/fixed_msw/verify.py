@@ -349,6 +349,39 @@ def audit_two_sides(k, c, h, genus, seen, paired, tally):
         tally["two orientations"] += 1
 
 
+def audit_matrices(k, c, h, rows, tally):
+    """Transport the ordinary term from rank ten. Use the exceptional
+    projective bundle's base and smoothing dimension for the added term.
+    """
+    s = (2 * k + c) // 12
+    N = abs(h[1][1]) // (s - 2)
+
+    def width(t):
+        val = lambda j: (2 * k * j**3 + c * j) // 12 if j else 1
+        return val(t) - val(t - 1)
+
+    for (r, d, i), row in rows.items():
+        if row["cell"] != "G" and (k, r, d, i) != (2, 6, 5, 2):
+            continue
+        a = i + 1
+        b = r - a
+        require(d == k * b - 1, "graph charge", row)
+        other = rows[10, d, i]
+        x = int(row["chi"])
+        y = int(other["chi"])
+        ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+        ground = 2 * (s - 4) if b == 1 else s + width(b) - b - 5
+        dim = ground + x - i + 1
+        if b == 1:
+            base, degree = comb(s, 2), 2 * (s - 2)
+        else:
+            t = width(b) if b < a else width(a) - 1
+            base, degree = s * t, s + t - 2
+        total = ordinary + (-1) ** dim * N * base * (dim - degree + 1)
+        require(Q(row["bar_Omega"]) == total, "matrix dimension and rank ten", row, total)
+        tally["graph matrices"] += 1
+
+
 def check_model(root, name, k, c, grade):
     path = root / name
     h = check_primitive(read(path / f"{name}_primitive_j{grade}.csv"), name, k, c, grade)
@@ -359,6 +392,7 @@ def check_model(root, name, k, c, grade):
     offset, indices = 0, {}
     seen, tally = {}, Counter()
     genus, paired = {}, []
+    supported = {}
     for (r, d), cov in zip(series, sectors):
         n = int(cov["computed"])
         first = Q(cov["first_E"])
@@ -401,9 +435,11 @@ def check_model(root, name, k, c, grade):
             require((row["cell"] == "Z") == (E < first), "bound", row)
             require(E >= first or (z == 0 and correction == 0), "zero", row)
             i = j - floor(first)
-            if row["cell"] in ("M", "V") or (k, r, d, i) in ((5, 3, 7, 2), (3, 4, 4, 2)):
+            if i >= 0:
+                supported[r, d, i] = row
+            if row["cell"] in ("M", "V", "G") or (k, r, d, i) in ((5, 3, 7, 2), (3, 4, 4, 2)):
                 paired.append((r, d, i, z + correction))
-            if row["cell"] in ("Q", "H", "J", "Y"):
+            if row["cell"] in ("Q", "H", "J", "Y", "G"):
                 marked.append(str(j))
             cond = row["scope"].startswith("conditional")
             if cond:
@@ -442,6 +478,7 @@ def check_model(root, name, k, c, grade):
         audit_factors(name, k, c, r, d, h, first, part, seen, tally)
     require(offset == len(rows), "extra rows", name)
     audit_two_sides(k, c, h, genus, seen, paired, tally)
+    audit_matrices(k, c, h, supported, tally)
     print(name, dict(tally))
     print(
         name,

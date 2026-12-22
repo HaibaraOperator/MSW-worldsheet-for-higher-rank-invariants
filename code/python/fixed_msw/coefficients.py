@@ -46,6 +46,7 @@ from graph_incidence import (
     larger_graph,
     neutral_three,
 )
+from graph_matrices import check_matrix
 from line_ideals import curve_factor, separates
 from line_marks import joined, quadric_joined
 from low_rank import extra, neutral_check, octic_graph_check
@@ -463,8 +464,10 @@ def extension(k, r, d, i):
         if blockers:
             return None, " / ".join(blockers)
         B = fixed_low_row(k, d, i)
+        check_matrix(k, r, d, i, point_degree)
         value = assemble(k, r, d, i, B) + graph_term(k, r, d, i)
-        return (value, "complementary graph matrix", "M"), ""
+        flag = "M" if (k, r, d, i) == (2, 6, 5, 2) else "G"
+        return (value, "complementary graph matrix", flag), ""
     blockers = projection_test(k, r, d, i) if by_plane else check_maps(k, r, d, i)
     if blockers:
         return None, " / ".join(blockers)
