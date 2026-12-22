@@ -39,7 +39,7 @@ from geometry import (
 )
 from low_rank import extra
 from marked_square import marked_square
-from middle_octic import adjacent
+from middle_octic import adjacent, cubic
 from middle_octic import correction as octic_middle_second
 from pencil import correct
 from primitive import expand
@@ -288,6 +288,14 @@ def extension(k, r, d, i):
         return None, "outside the tested window"
     by_plane = use_plane(k, r, d)
     a, ell = divmod(k * r - d, k)
+    if (k, r, d, i) == (2, 3, 3, 2):
+        B = line_join(k, i)
+        U = planar(k, d, i)
+        low = assemble(k, r, d, i, B)
+        high = low - assemble(k, r, d, i, U)
+        if assemble(k, r, d, 1, B) - assemble(k, r, d, 1, U) != octic_middle_first():
+            raise ArithmeticError("Previous cubic boundary")
+        return (cubic(low, high, lines(k)), "cubic matrix and vertical evaluation", "V"), ""
     if (k, r, d, i) == (2, 4, 3, 2):
         low = assemble(k, r, d, i, first_boundary(k, d, i))
         D = k * r - d

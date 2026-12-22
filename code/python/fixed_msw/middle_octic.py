@@ -127,3 +127,46 @@ def adjacent(low, excess, N):
     nonplanar_high = 2 * (s * h - 2 * z) + 2
     jumps = high + proper + coincident + nonplanar_low + nonplanar_high
     return low + excess + N * (jumps + graph_matrix())
+
+
+def cubic_matrix():
+    """No-section cubic. Count the determinant image in two ways."""
+    from collections import Counter
+    from itertools import combinations
+
+    vertices = range(4)
+    edges = tuple(combinations(vertices, 2))
+    ranks = []
+    for pencil in combinations(edges, 2):
+        image = set()
+        for u in edges:
+            degrees = Counter(sum(pencil + (u,), ()))
+            if u in pencil or len(degrees) < 4:
+                continue
+            # A spanning tree gives one determinant monomial.
+            for a in (2, 3):
+                image.add(tuple(degrees[i] - 1 + (i == a) for i in vertices))
+        ranks.append(len(image))
+    # Vary the graph line in Gr(2,4). The two ordinary orbits are
+    # pencils contained in the Klein quadric and its transverse secants.
+    lines = 4 * comb(3, 1)
+    secants = comb(6, 2) - lines
+    base = comb(4, 2)
+    contained = comb(3, 2)
+    flags = lines * (5 * contained + 6 * (base - contained))
+    flags += secants * (2 * 6 + (base - 2) * 8)
+    if flags != base * sum(ranks):
+        raise ArithmeticError("Cubic graph incidence mismatch")
+    return sum(ranks)
+
+
+def cubic(low, excess, N):
+    """Rank-three middle, loss two. The ordinary determinants are cubic."""
+    if no_section_profiles(3, 3, 2) != ((0, ((2, -1), (1, -1), (1, -4), (2, -9))),):
+        raise ArithmeticError("Additional cubic profiles")
+    s = m(2, 1)
+    high = (s - 2) * (s - 1) * 3
+    proper = (s - 2) * (s - 1)
+    simultaneous = (s - 2) * (4 - 2)
+    nonplanar = 2 + 2
+    return low + excess - N * (high + proper + simultaneous + nonplanar + cubic_matrix())

@@ -32,6 +32,7 @@ X8,3,3,3,3,1,5/4,-13/2,13/2,6,15,0,0,0,below first allowed level,Z,full coeffici
 X8,3,3,3,3,2,9/4,-11/2,11/2,6,14,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,3,3,3,3,3,13/4,-9/2,9/2,6,13,-2301312,0,-2301312,maximum-genus flags,D,full coefficient in stated window
 X8,3,3,3,3,4,17/4,-7/2,7/2,6,12,832012800,0,832012800,complementary fibre and proper sections,V,conditional on vertical and proper-section strata and their common weight
+X8,3,3,3,3,5,21/4,-5/2,5/2,6,11,97289707264,0,97289707264,cubic matrix and vertical evaluation,V,conditional on vertical and proper-section strata and their common weight
 X8,4,0,0,0,0,0,-38/3,38/3,16,36,-36,0,-36,surface with points,D,full coefficient in stated window
 X8,4,0,0,0,1,1,-35/3,35/3,16,35,10360,0,10360,surface with points,D,full coefficient in stated window
 X8,4,0,0,0,2,2,-32/3,32/3,16,34,-1464312,0,-1464312,surface with points,D,full coefficient in stated window

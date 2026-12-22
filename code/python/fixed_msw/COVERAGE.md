@@ -10,8 +10,8 @@ The first count in each rank table includes conditional predictions. The second 
 |---|---:|---:|---:|---:|---:|---:|
 | [X5](#x5) | 145 | 143 | 96 | 2 | 3 | 71 |
 | [X6](#x6) | 90 | 88 | 54 | 2 | 2 | 51 |
-| [X8](#x8) | 65 | 64 | 29 | 1 | 1 | 52 |
-| **All** | **300** | **295** | **179** | **5** | **6** | **174** |
+| [X8](#x8) | 65 | 65 | 29 | 0 | 0 | 53 |
+| **All** | **300** | **296** | **179** | **4** | **5** | **175** |
 
 ## X5
 
@@ -63,13 +63,13 @@ Of the 1,426 polar rows, 1,084 are below the support threshold, 291 use the dire
 
 [Polar data](../../../data/X8/X8.csv) · [Exact grades and first obstruction](../../../data/X8/X8_coverage.csv) · [Primitive series through grade 1,000](../../../data/X8/X8_primitive_j1000.csv)
 
-Of the 755 polar rows, 510 are below the support threshold, 193 use the direct calculation without extra local assumptions and 52 are conditional. The number of open polar grades is 2,427.
+Of the 756 polar rows, 510 are below the support threshold, 193 use the direct calculation without extra local assumptions and 53 are conditional. The number of open polar grades is 2,426.
 
 | Rank | ≥3 with predictions | ≥3 without predictions | One term at degrees | Two terms at degrees | Need predictions for three at degrees |
 |---:|---:|---:|---|---|---|
 | 1 | 2/2 | 2/2 | — | — | — |
 | 2 | 3/3 | 1/3 | — | — | 1, 2 |
-| 3 | 3/4 | 1/4 | — | 3 | 1, 2 |
+| 3 | 4/4 | 1/4 | — | — | 1, 2, 3 |
 | 4 | 5/5 | 1/5 | — | — | 1, 2, 3, 4 |
 | 5 | 6/6 | 3/6 | — | — | 3, 4, 5 |
 | 6 | 7/7 | 3/7 | — | — | 3, 4, 5, 6 |
@@ -80,7 +80,7 @@ Of the 755 polar rows, 510 are below the support threshold, 193 use the direct c
 
 | Calculation flag | `B` | `D` | `F` | `H` | `L` | `L2` | `M` | `Q` | `R` | `S` | `S2` | `S4` | `V` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 28 | 48 | 101 | 13 | 2 | 3 | 8 | 27 | 4 | 2 | 1 | 1 | 7 | 510 |
+| Polar rows | 28 | 48 | 101 | 13 | 2 | 3 | 8 | 27 | 4 | 2 | 1 | 1 | 8 | 510 |
 
 ## How to audit a sector
 

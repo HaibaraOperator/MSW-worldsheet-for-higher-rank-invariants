@@ -790,3 +790,54 @@ $$
 -210{,}610{,}735{,}104-5{,}837{,}720{,}448+(922+64)\cdot29{,}504
 =-216{,}419{,}364{,}608 .
 $$
+
+## The middle cubic on X8, flag V
+
+The remaining X8 coefficient at $(r,d,j)=(3,3,5)$ is **conditional**. It uses the preceding degree-three and vertical intersection hypotheses, identification of the no-section family by the presentation below, and the signed dimension of that family. The determinant multiplicity is calculated independently by two finite counts in `cubic_matrix`.
+
+### The ordinary cubic module
+
+The sole profile without a section in either orientation has zero slack and terms $(2,-1),(1,-1),(1,-4),(2,-9)$. Write $V=\Omega^1_{\mathbb P^2}(1)$. The two extreme factors are the minimal rank-two bundles, the outer terms of the Euler sequence up to twist. The bundles in the upper and lower halves are
+$$
+E=V\oplus\mathcal O(-1),\qquad B=V(-4)\oplus\mathcal O(-4).
+$$
+The relevant extensions of their adjacent factors vanish by the Euler sequence. The upper part is invariant under the ordinary coordinate $x$. The map from $E(-4)$ to $B$ supplied by the weight-four coordinate has full rank. A smaller image, after saturation together with $E$, violates the slope bound $-5/2$. The scalar on $V(-4)$ must therefore be nonzero. Eliminate this block to obtain a linear determinant and cokernel $\mathcal O_L(-4)$ on a graph.
+
+Let $\pi:X_8\to\mathbb P^3$ be the double cover. Denote the ordinary module with plane bundle $E$ by $A$. It gives the extension
+$$
+0\to\pi^*A\to F\to\mathcal O_L(-4)\to0.
+$$
+Dualizing with twist $-2$ gives the kernel of a surjection $\pi^*A'\to\mathcal O_L$ with $A'=\mathcal Ext^1_{\mathbb P^3}(A,\mathcal O(-2))$. The target of this surjection uses $\omega_L(2)=\mathcal O_L$. The ordinary module $A'$ has plane bundle $V\oplus\mathcal O$ and exactly one section. Its projection to the graph must be nonzero. The ordinary projection line $\ell$ is therefore contained in the determinant cubic.
+
+A presentation independent of the choice of projection centre is
+$$
+0\to\mathcal O(-3)\xrightarrow{x}\mathcal O(-2)^4
+ \longrightarrow\mathcal O\oplus\mathcal O(-1)^2\longrightarrow A'\to0
+$$
+on ordinary three-space. One way to obtain it is to generate the section module over the plane polynomial ring. The unit and the three degree-one generators of $V$ have one plane relation in degree two. Adding the $x$ action gives one degree-one relation, three degree-two relations and one syzygy in degree three. Cancel the degree-one relation against a generator. This cancellation is necessary. If $x$ preserves the unit, then $V$ in $E$ is invariant. Its pullback has the same slope and Euler characteristic eight, which exceeds $2\chi(F)/3=22/3$. The four entries of the final syzygy have no common zero by local CM depth and hence are a coordinate basis.
+
+Conversely projection away from the support splits off the single unit in the stated plane presentation. The Euler sequence gives the bundle $V$ for the remaining two ranks. More explicitly the displayed resolution has just one intermediate cohomology in degree one, a one-dimensional space at twist $-1$. Its plane bundle has rank three and first Chern class $-1$. Removing the Euler-sequence summand for this one cohomology leaves a trivial line. The unit has no linear annihilator since all remaining relations are quadratic.
+
+For the stability test let $g,h$ be the ranks in the upper and lower halves of an invariant subobject. Full generic rank of the weight-four map gives $g\le h$. The degree ceilings in positive ranks $1,2,3$ are $-1,-1,-2$ and $-4,-9,-13$ respectively. The case $g<h$ is strictly below slope $-5/2$. Equality at $g=h=2$ requires the invariant $V$ just excluded. At $g=h=1$ equality forces the lower $\mathcal O(-4)$ and its corresponding upper line. Their combined Euler characteristic is three, below $11/3$. This also explains the asymmetry of the reduced-constant test.
+
+### The determinant integral
+
+The first map of the presentation has cokernel $T_{\mathbb P^3}(-3)$. The two linear rows are a pencil in $H^0(\Omega^1(2))=\Lambda^2\mathbb C^{4*}$. Change the quadratic row by the linear rows so that the chosen map to $\mathcal O_\ell$ uses the unit alone. The quadratic row now belongs to $H^0(I_\ell\Omega^1(3))$, of dimension twelve. If $J$ is the two-space of linear equations of $\ell$, its generators are the products of $J$ with the six alternating rows. The row changes have dimension four, so the projective fibre has dimension seven. The base dimension is eight. We use sign $(-1)^{15}$.
+
+Fix $\ell$ by $x_2=x_3=0$. For coordinate pencils choose two of the six edges on four vertices. Each edge $(a,b)$ represents $x_a e_b-x_b e_a$. A third edge from the quadratic row contributes a nonzero determinant precisely when the three edges are a spanning tree. Expanding its minors and dividing by the corresponding coordinate gives the monomial with exponents $\deg(v)-1$. Multiply by $x_2$ or $x_3$ and count distinct monomials. This gives ranks five and six for six pencils each among the adjacent pairs, and ranks six, eight, eight among the disjoint pairs. The sum of ranks is 88. Taking the rank already deletes the projective kernel of zero determinants.
+
+A second computation varies $J$ in a Grassmannian of Euler number six. For a pencil contained in the Klein quadric the quadratic determinant space before multiplication by $J$ is a fixed linear factor times a three-space $R$. The product rank is six, dropping to five when $J\subset R$, a locus of Euler number three. For a transverse secant it is the product of two complementary two-spaces. The rank is eight, dropping to six when $J$ equals either of the two spaces. These assertions follow by testing whether both generators of $J$ times the same linear form lie in the quadratic space. The tangent orbit has Euler number zero. Indeed the fibre of noncontained tangent directions is a three-space in projective coordinates with a smooth quadric removed, of Euler number $4-4=0$. The flag integral is therefore
+$$
+\frac{12(3\cdot5+3\cdot6)+3(2\cdot6+4\cdot8)}6=88 .
+$$
+
+### Combining the orientations
+
+Here both curve degrees are three. The degree-three correction on the complementary side first reproduces the previously computed $i=1$ entry. At $i=2$ the two-row excess is computed after subtracting the ordinary primitive term. The extra high and proper multiplicities are 18 and 6 as in the adjacent octic sector. The two disjoint graph-and-pencil orientations contribute two each.
+
+For the simultaneous misses the primitive kernel is now $I_L$ on the supporting hyperplane. The plane extension of the point ideal is the kernel of $\mathcal O_S^2\to\mathcal O_L(1)$ using two independent linear sections, one of which cuts out the high point. On twisting by two, the restrictions at the conjugate point obey the resulting single linear relation over the projected line. At distinct base points the low functional has one affine lift killing the whole evaluation. At the same base point with distinct lifts its value on the free entry is fixed and nonzero. For coincident points the local relation excludes the lift as before. This adds four. Using the negative sign for all these corrections, one obtains
+$$
+96{,}529{,}920{,}256+763{,}327{,}488
+-(88+18+6+4+2+2)\cdot29{,}504
+=97{,}289{,}707{,}264 .
+$$
