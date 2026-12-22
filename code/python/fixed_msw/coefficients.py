@@ -55,6 +55,7 @@ from pencil import correct, pencil_checks, quintic_seven
 from pencil_marks import octic_low, three_marks, three_marks_check
 from primitive import expand
 from projection import projection_test
+from punctual import double_series, octic_high
 from quadric import conic as residual_conic
 from quadric import graph as residual_graph
 from quadric import quintic_twelve
@@ -250,7 +251,7 @@ def cutoff(k, r, d):
     if (k, d) in ((5, 2), (5, 3), (3, 2)):
         return {(5, 2): max(2, r - 1), (5, 3): max(4, r - 2), (3, 2): max(3, r - 3)}[k, d]
     if d == k and r >= {5: 4, 3: 5, 2: 6}[k]:
-        return 5 if k == 2 else 3
+        return r if k == 2 else 3
     if (k, d) in ((5, 10), (3, 6)) and r >= {5: 5, 3: 6}[k]:
         return 3
     if d >= 3 * k and d % k == 0:
@@ -524,6 +525,13 @@ def extension(k, r, d, i):
         B = short_curves(k, d)
         method = "rigid graph with points" if d == 1 else "small curve families"
         cell = "F" if d == 1 else "Q"
+    elif (k, d) == (2, 2) and i >= 6:
+        if not octic_high(r, i, point_degree):
+            return None, "octic high ideal does not pass the full point test"
+        B = list(double_series(10)[: i + 1])
+        if B[:6] != octic_low(5):
+            raise ArithmeticError("Punctual flag comparison")
+        method, cell = "octic pencil ideals with arbitrary collision types", "I"
     elif d == k and i >= 3:
         if point_degree(k, i) > r - 1 or not all_twists(k, k * r - d, i):
             return None, "pencil high evaluation"

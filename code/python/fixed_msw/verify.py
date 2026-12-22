@@ -212,6 +212,21 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             expected = -marked + (width - 3) * graphs - projected
             require(b == expected, "vertical triple", row, b, expected)
             tally["triple"] += 1
+        elif k == 2 and d == 2 and 4 <= i <= 10:
+            from branch_lines import graph_conics, incidence_series
+
+            n = abs(h[1][1]) // 2
+            graphs = graph_conics()[2]
+            pairs = comb(n, 2) - n // 2
+            doubled = sum((j + 1) * (i - 4 - 2 * j) for j in range((i - 5) // 2 + 1))
+            expected = (
+                incidence_series(10)[i]
+                - (i - 2) * graphs
+                + pairs * comb(i - 1, 3)
+                + 2 * n * doubled
+            )
+            require(expected == b, "octic curve support and point factors", row, b, expected)
+            tally["octic pencil"] += 1
         elif row["cell"] == "H":
             genus = Q(r * d, 2) + Q(d * d, 2 * k * r) - first
             dim = (2 * k + c) // 12 + genus - d

@@ -193,6 +193,8 @@ X8,7,2,12,2,7,50/7,-2879/84,2879/84,47,126,-71105832,0,-71105832,marked complete
 X8,7,2,12,2,8,57/7,-2795/84,2795/84,47,125,25557087000,0,25557087000,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,7,2,12,2,9,64/7,-2711/84,2711/84,47,124,-5647061917336,0,-5647061917336,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,7,2,12,2,10,71/7,-2627/84,2627/84,47,123,753695843803584,0,753695843803584,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,7,2,12,2,11,78/7,-2543/84,2543/84,47,122,-69150253838628928,0,-69150253838628928,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
+X8,7,2,12,2,12,85/7,-2459/84,2459/84,47,121,4749844525845495472,0,4749844525845495472,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
 X8,7,3,11,3,0,23/28,-1705/42,1705/42,46,129,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,3,11,3,1,51/28,-1663/42,1663/42,46,128,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,3,11,3,2,79/28,-1621/42,1621/42,46,127,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -290,6 +292,9 @@ X8,8,2,14,2,8,65/8,-1181/24,1181/24,62,184,-103837088,0,-103837088,marked comple
 X8,8,2,14,2,9,73/8,-1157/24,1157/24,62,183,37415575368,0,37415575368,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,8,2,14,2,10,81/8,-1133/24,1133/24,62,182,-8288429588348,0,-8288429588348,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,8,2,14,2,11,89/8,-1109/24,1109/24,62,181,1109097136003648,0,1109097136003648,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,8,2,14,2,12,97/8,-1085/24,1085/24,62,180,-102024964679944320,0,-102024964679944320,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
+X8,8,2,14,2,13,105/8,-1061/24,1061/24,62,179,7026629505176394128,0,7026629505176394128,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
+X8,8,2,14,2,14,113/8,-1037/24,1037/24,62,178,-382512217107080462740,0,-382512217107080462740,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
 X8,8,3,13,3,0,9/32,-5477/96,5477/96,61,188,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,3,13,3,1,41/32,-5381/96,5381/96,61,187,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,3,13,3,2,73/32,-5285/96,5285/96,61,186,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -420,6 +425,10 @@ X8,9,2,16,2,9,82/9,-2453/36,2453/36,79,258,-145597656,0,-145597656,marked comple
 X8,9,2,16,2,10,91/9,-2417/36,2417/36,79,257,52545370872,0,52545370872,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,9,2,16,2,11,100/9,-2381/36,2381/36,79,256,-11658450409984,0,-11658450409984,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,9,2,16,2,12,109/9,-2345/36,2345/36,79,255,1562540163983040,0,1562540163983040,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,9,2,16,2,13,118/9,-2309/36,2309/36,79,254,-143968561270588096,0,-143968561270588096,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
+X8,9,2,16,2,14,127/9,-2273/36,2273/36,79,253,9931493099495126896,0,9931493099495126896,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
+X8,9,2,16,2,15,136/9,-2237/36,2237/36,79,252,-541534150061709419160,0,-541534150061709419160,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
+X8,9,2,16,2,16,145/9,-2201/36,2201/36,79,251,24203407069261522641864,0,24203407069261522641864,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
 X8,9,3,15,3,0,3/4,-153/2,153/2,78,262,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,3,15,3,1,7/4,-151/2,151/2,78,261,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,3,15,3,2,11/4,-149/2,149/2,78,260,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -591,6 +600,11 @@ X8,10,2,18,2,10,101/10,-2747/30,2747/30,98,350,-197516200,0,-197516200,marked co
 X8,10,2,18,2,11,111/10,-2717/30,2717/30,98,349,71355386904,0,71355386904,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,10,2,18,2,12,121/10,-2687/30,2687/30,98,348,-15848206026072,0,-15848206026072,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,10,2,18,2,13,131/10,-2657/30,2657/30,98,347,2126280144714176,0,2126280144714176,marked pencil with isolated residual curves,Q,full coefficient in stated window
+X8,10,2,18,2,14,141/10,-2627/30,2627/30,98,346,-196114654329226304,0,-196114654329226304,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
+X8,10,2,18,2,15,151/10,-2597/30,2597/30,98,345,13542945135675173040,0,13542945135675173040,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
+X8,10,2,18,2,16,161/10,-2567/30,2567/30,98,344,-739237093735031905520,0,-739237093735031905520,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
+X8,10,2,18,2,17,171/10,-2537/30,2537/30,98,343,33074775397437060821352,0,33074775397437060821352,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
+X8,10,2,18,2,18,181/10,-2507/30,2507/30,98,342,-1244399703690398492897640,0,-1244399703690398492897640,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
 X8,10,3,17,3,0,9/40,-12173/120,12173/120,97,355,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,3,17,3,1,49/40,-12053/120,12053/120,97,354,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,3,17,3,2,89/40,-11933/120,11933/120,97,353,0,0,0,below first allowed level,Z,full coefficient in stated window
