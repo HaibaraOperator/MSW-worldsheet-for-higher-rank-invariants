@@ -877,3 +877,60 @@ On X6 at rank four, five projected profiles survive the first test. For each, th
 In quintic degree six the complementary degree nine passes the regular tests. In degree seven use the pencil quotient calculation and at loss two the excess $5T-6NC$ from degree eight. The deficient pairs on the residual elliptic curve have Euler number zero. At a missed mark of the twisted cubic the opposite quadratic ideal is generated. In the ribbon case the quadratic layer on the line is generated as for degree eight above. There is no simultaneous missed mark. The proper image in the opposite orientation cannot gain a positive curve degree at these losses. For degree six such a gain would already cost three.
 
 In sextic degree four use the graph-joining calculation. Its complement in degree eight first fails at loss two on the elliptic double cover. The section excess and the residual configuration give $-4(7-2)N$ times $V_8-2=25$. A proper saturation gain of one would cost three, and threefold sections in degree three already separate a pair. These uses of the signed boundary factors have the same qualifications as the corresponding higher-rank entries.
+
+## Two successive twists on X6 at rank five
+
+For $(r,d,j)=(5,7,11)$ the support threshold is $137/15$ and $i=2$. The term is a **conditional** prediction (flag M, using B and R). The section test in `sextic_five` is separate from the weights.
+
+### Small ideals and the first twist
+
+Suppose neither $F$ nor $G(1)$ has a section, again using the CM hull. Write $Y=F,G(1)$ with $d'=7,8$ respectively. For a nonzero map from an ideal into $Y$, denote the actual curve intersection degree by $x$. Zero gives a section by depth. For $1\le x\le 3$ use the full-image cost $5x+P(d')-P(x)-P(d'+x)$ and add the hyperplane gap in degree $d'+x$. For proper images use the slope and primitive inequalities of the earlier section test. Here are the sums in the full case and the only possible proper cases.
+
+| $d'$ | Sums at $x=1,2,3$ | Proper $(x,y)$ | Residual cost |
+|---:|---|---|---|
+| 7 | 5, 5, 4 | $(2,0),(3,0)$ | 0, 0 |
+| 8 | 4, 5, 5 | $(1,0),(3,0)$ | 1, 1 |
+
+All sums exceed two. All proper images have degree four. In order, the dual primitive lifting tests use degrees $3-d'-x=-6,-7,-6,-8$ and pass. Thus `five_ideal` excludes every such map. In particular independent sections of $Y(1)$ have no linear relation in pairs. Two independent entries of a relation give a pencil ideal of degree three, and proportional entries would give a section supported on a hyperplane, excluded by slope.
+
+Three independent sections of $Y(1)$ would give the first-twist evaluation kernel with $H\mathrm{ch}_2\ge s(9/2-d'/5)$. The first degree $-1$ possibility has rank two. A fixed two-space would give sections on a hyperplane, and a moving one gives three independent linear forms with finite base. In every other surviving case $s=5$ and the factors are $(2,-2),(1,-3)$ with bound $33/2$. The last factor maps to $\mathcal O(-3)$, giving an opposite ideal of degree at most one or two as above. Consequently both first-twist dimensions are at most two.
+
+### Counting sections of the next twist
+
+Put $(h,g)=(h^0(F(1)),h^0(G(2)))$ and $(f,b)=(h^0(F(2)),h^0(G(3)))$. For the plane filtration $A$ let $B$ be its dual with twist $-8$, and let $S(A,t)$ be the Euler sum `sections(A,t)` before subtracting the unused allowance $u$. Write
+$$
+l=\max(0,S(A,1)-h),\qquad v=\max(0,S(B,2)-g).
+$$
+The factors on the two ends used below are disjoint. Thus $l+v\le u$, $f\ge S(A,2)-u+v$ and $b\ge S(B,3)-u+l$. At the first stage 101 profiles survive. Requiring $S(A,1)+S(B,2)-u\le4$ leaves 25 before allocating the loss. Testing each $0\le h,g\le 2$ gives at least one of the following.
+
+* $h=1$ and $f\ge11$.
+* $h=2$ and $f\ge11$.
+* $g=2$ and $b\ge11$.
+
+When $h=g=2$ use $f+b\ge\chi(F(2))\ge 55-2+14-45=22$ by duality. The bounds allow all finite hull losses.
+
+### Evaluation with generators of two degrees
+
+Choose the resulting orientation and now denote its first-twist dimension by $a$. Use all $4a$ independent linear multiples and complete them to eleven sections by $11-4a$ new generators. Take the kernel $K$ of the map
+$$
+\mathcal E=\mathcal O(1)^a\oplus\mathcal O^{11-4a}\longrightarrow Y(2).
+$$
+For image degree $s$, the rank of $K$ is $11-3a$, its first Chern class is $(a-s)H$ and
+$$
+H\mathrm{ch}_2(K)\ge 3a/2+s(3/2-d'/5).
+$$
+Its maximal slope is strictly negative. Indeed a rank-one subsheaf of the old summands with nonnegative degree would extend to a constant or linear relation. A rank-two kernel there with nonnegative degree would put both generators on support of degree at most two. Only $d'=8$ could allow degree two, by slope. Either generator would already give $\mathcal O_{P_2}$ with no allowed curve gain, since $2(8/5-3/2)<1$. A finite enlargement is impossible by depth. There is then only one section. For a subsheaf involving new generators the projection to the trivial summands has nonpositive degree. Equality with nonnegative total degree requires zero intersection with the old summands and a constant projected space with no divisor of zeros. Its lift to the old summands extends across codimension two. This expresses a new generator as a linear multiple or combination of the old ones.
+
+For $a=2$ only $s=5$ with factors $(4,-1),(1,-2)$ survives. The bound $7/2$ permits an opposite ideal of degree at most one. For $a=1$ the test is needed only for $d'=7$. Apart from a first factor of degree $-1$ there is only $s=5$ with $(7,-2),(1,-2)$, bound two and no curve allowance. In each case the last factor maps to $\mathcal O(-2)$ and $\operatorname{Hom}(\mathcal E,\mathcal O(-2))=0$, giving the opposite map as in the first twist.
+
+In the remaining case the saturated first factor $A_1$ of degree $-1$ has rank $p\ge4$. Projection to the trivial summands has full rank on $A_1$. An intersection with the old summand would have degree at most $1-3=-2$ by the support bound. The projected Plücker coordinates are linear. In a moving span a fixed vector lifts across codimension two, which was excluded above. With no fixed vector the row description needs at least $p+1$ independent linear forms, but there are only four. In a constant $p$-space the quotient of $\mathcal O(1)\oplus\mathcal O^p$ by $A_1$ is torsion free of rank one, hence is $I_C(2)$, allowing a finite part of $C$. It still maps nontrivially to $Y(2)$ via the old summand. Its curve degree is
+$$
+9/2+H\mathrm{ch}_2(A_1)\le 2
+$$
+by the rounded ordinary-slope bound. This contradicts the small-ideal test and finishes the section argument.
+
+### The two contributions
+
+The low family has $K_7=D_L(2)$ and uses the residual quadric graph calculation of flag R. Its first three signed factors are $-110376,45536904,53720146188$. The complementary family has $K_8=I_{L/S}(3)$ on the primitive surface $S$. It first misses a pair on the elliptic double curve, as in flag B. It is generated at a single mark. The pair already uses both units of loss, so there is no extra low mark in this comparison. The degree-four support sections separate a pair, and the primitive cost-one calculation evaluates a single point. The proper orientation can only have degree four with zero positive gain, since $4(3/2-7/5)=2/5$. Under the signed incidence hypothesis the high and proper terms therefore have total multiplier $V_8-2=51$.
+
+The low contribution is $2\,236\,080\,903\,372$. The correction is $-4(7-2)\cdot 7884\cdot 51=-8\,041\,680$. The predicted rational index is **2,236,072,861,692**. Its charge is primitive and its exponent is $167/15-195/8=-1589/120$. The arithmetic check does not establish the local weights.

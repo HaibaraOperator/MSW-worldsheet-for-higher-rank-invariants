@@ -47,7 +47,7 @@ from projection import projection_test
 from quadric import conic as residual_conic
 from quadric import graph as residual_graph
 from two_end import quintic as quintic_sections
-from two_end import sextic_four
+from two_end import sextic_five, sextic_four
 
 
 @cache
@@ -272,6 +272,8 @@ def section_test(k, r, d, i):
         return "original window"
     if r == 2:
         return "fixed presentation"
+    if (k, r, d, i) == (3, 5, 7, 2):
+        return "evaluation at two successive twists"
     if (k, r, d, i) in ((5, 3, 6, 2), (5, 3, 7, 1), (5, 3, 7, 2), (3, 4, 4, 2)):
         return "dual evaluation kernels"
     return "plane projection" if use_plane(k, r, d) else "Chern inequality"
@@ -292,6 +294,21 @@ def extension(k, r, d, i):
         return None, "outside the tested window"
     by_plane = use_plane(k, r, d)
     a, ell = divmod(k * r - d, k)
+    if (k, r, d, i) == (3, 5, 7, 2):
+        if not sextic_five():
+            return None, "unresolved mixed evaluation kernels"
+        D = k * r - d
+        low = assemble(k, r, d, i, fixed_low_row(k, d, i))
+        correction = assemble(k, r, D, i, first_boundary(k, D, i)) - assemble(
+            k, r, D, i, planar(k, D, i)
+        )
+        if correction != -20 * lines(k) * (support(k, r, D) - i):
+            raise ArithmeticError("Sextic complementary pair mismatch")
+        return (
+            low + correction,
+            "residual quadric graph and complementary elliptic pair",
+            "M",
+        ), ""
     if (k, r, d, i) == (3, 4, 4, 2):
         if not sextic_four():
             return None, "unresolved evaluation kernels"

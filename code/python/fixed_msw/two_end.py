@@ -86,9 +86,9 @@ def quintic(k, r, d, i):
     return evaluation(k, r, d, i, 5) and evaluation(k, r, k * r - d, i, euler - 4)
 
 
-def sextic_map(d, x):
-    """Degree-x map in the rank-four sextic. x>0 is the actual intersection."""
-    k, r, i = 3, 4, 2
+def sextic_map(d, x, r=4):
+    """Degree-x map at rank four or five. x>0 is the actual intersection."""
+    k, i = 3, 2
     target = support(k, r, d) - i
     for s in range(1, r):
         upper = floor(x + s * (Q(d, r) - Q(k * (r - s), 2)))
@@ -140,3 +140,89 @@ def sextic_four():
     if len(missing) != 5 or min(missing) < 7:
         return False
     return sextic_evaluation(4, 3) and sextic_evaluation(8, 5)
+
+
+def five_ideal(d, xmax):
+    """No map of this degree can avoid a section in both orientations."""
+    return all(sextic_map(d, x, 5) for x in range(1, floor(xmax) + 1))
+
+
+def five_kernel(d, h, t):
+    """Three first-twist sections, or eleven second-twist sections.
+
+    h denotes the number of old generators. Zero denotes the unmixed
+    first-twist test. The geometric exclusions are given in CALCULATION.md.
+    """
+    if (d, h, t) not in ((7, 0, 1), (8, 0, 1), (7, 1, 2), (7, 2, 2), (8, 2, 2)):
+        raise ValueError((d, h, t))
+    n = 3 if t == 1 else 11 - 3 * h
+    for s in range(h + 1, 6):
+        need = Q(3 * h, 2) + s * (Q(3 * (5 - 2 * t), 2) - Q(d, 5))
+        for parts, upper in pieces(3, n, s - h):
+            if upper < need:
+                continue
+            a, u = parts[0]
+            if t == 1 and u == -1 and a >= 2:
+                # Linear Pluecker test with finite base on the sextic.
+                continue
+            if h == 1 and u == -1:
+                # The old generator has support of degree at least three.
+                # The first factor projects to the new summands in full
+                # rank. Only a constant span is possible when a>=4.
+                if a < 4:
+                    return False
+                degree = Q(9, 2) + 3 * refined_ch2(3, a, -1)
+                if not five_ideal(d, degree):
+                    return False
+                continue
+            if s != 5 or parts[-1] != (1, t - 4) or not five_ideal(15 - d, upper - need):
+                return False
+    return True
+
+
+@cache
+def sextic_five():
+    """Either F or its surface dual twisted by one has a section."""
+    from geometry import start
+    from projection import profiles, reverse, sections
+
+    for d in (7, 8):
+        if not five_ideal(d, 3) or not five_kernel(d, 0, 1):
+            return False
+    # The two first-twist dimensions are now at most two. Use the
+    # disjoint plane portions in both orientations to force the next
+    # evaluation. The allowance also includes any loss in taking the hull.
+    missing = small = 0
+    tests = set()
+    for u, A in profiles(3, 5, 7, start(3, 5, 7) + 2):
+        B = reverse(A, 8)
+        if B[0] == (1, -1) or sections(B, 1) > u:
+            continue
+        missing += 1
+        l = sections(A, 1)
+        v = sections(B, 2)
+        if l + v - u > 4:
+            continue
+        small += 1
+        for h in range(3):
+            for g in range(3):
+                left = max(0, l - h)
+                right = max(0, v - g)
+                if left + right > u:
+                    continue
+                f = sections(A, 2) - u + right
+                b = sections(B, 3) - u + left
+                if h == g == 2:
+                    # Serre duality gives f_actual+b_actual >= 22.
+                    if support(3, 5, 7) - 2 + 2 * 7 - 3 * 15 < 22:
+                        return False
+                    tests.update(((7, 2), (8, 2)))
+                elif h in (1, 2) and f >= 11:
+                    tests.add((7, h))
+                elif g == 2 and b >= 11:
+                    tests.add((8, g))
+                else:
+                    return False
+    if (missing, small) != (101, 25) or tests != {(7, 1), (7, 2), (8, 2)}:
+        return False
+    return all(five_kernel(d, h, 2) for d, h in tests)

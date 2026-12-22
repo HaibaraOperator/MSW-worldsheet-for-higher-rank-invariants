@@ -163,6 +163,7 @@ X6,5,7,8,7,7,107/15,-2069/120,2069/120,61/2,57,0,0,0,below first allowed level,Z
 X6,5,7,8,7,8,122/15,-1949/120,1949/120,61/2,56,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,5,7,8,7,9,137/15,-1829/120,1829/120,61/2,55,-6070680,0,-6070680,maximum-genus flags,D,full coefficient in stated window
 X6,5,7,8,7,10,152/15,-1709/120,1709/120,61/2,54,3674894832,0,3674894832,residual curves and exceptional marks,B,conditional on the boundary stratification and its weights
+X6,5,7,8,7,11,167/15,-1589/120,1589/120,61/2,53,2236072861692,0,2236072861692,residual quadric graph and complementary elliptic pair,M,"conditional on complementary presentations, low-row and intersection weights"
 X6,6,0,0,0,0,0,-75/2,75/2,54,129,129,0,129,surface with points,D,full coefficient in stated window
 X6,6,0,0,0,1,1,-73/2,73/2,54,128,-26112,0,-26112,surface with points,D,full coefficient in stated window
 X6,6,0,0,0,2,2,-71/2,71/2,54,127,2577846,0,2577846,surface with points,D,full coefficient in stated window
