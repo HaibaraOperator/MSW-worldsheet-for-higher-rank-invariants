@@ -251,6 +251,13 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
         elif (k, d) in ((5, 2), (5, 3), (3, 2)):
             require(b == ideal_curve_factor(k, d, i, h, e), "ideal factor", row, b)
             tally["local product"] += 1
+        elif d == k + 1 and i == 2:
+            s = (2 * k + c) // 12
+            N = abs(h[1][1]) // (s - 2)
+            extra = {5: 5 * e + 18, 3: 4 * e + 14, 2: 3 * e + 16}[k]
+            expected = (-1) ** (s - 2) * (s - 3) * h[1][3] - N * extra
+            require(b == expected, "two marks on graph pencil", row, b, expected)
+            tally["graph pencil"] += 1
         elif d == k and i == 3:
             s = (2 * k + c) // 12
             p3 = inverse_points(-e, 4)[3]
@@ -438,6 +445,9 @@ def main():
 
     checked = sum(edge_check(edge) for edge in DEPTH)
     print(checked, "fixed curve ideal signs checked.")
+    from line_marks import tangent_cones
+
+    print(tangent_cones(), "graded dimension checks for repeated and split marks.")
     from branch_lines import graph_conics, strata
     from pencil_marks import pencil_euler, primitive_unit
 

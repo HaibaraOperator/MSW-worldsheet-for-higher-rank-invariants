@@ -47,6 +47,7 @@ from graph_incidence import (
     neutral_three,
 )
 from line_ideals import curve_factor, separates
+from line_marks import joined
 from low_rank import extra, neutral_check, octic_graph_check
 from marked_square import marked_square
 from marked_square import tests as square_tests
@@ -371,7 +372,9 @@ def extension(k, r, d, i):
             if section_gap(k, D) <= i or not all_twists(k, D, i):
                 return None, "complementary section evaluation"
             value = assemble(k, r, d, i, line_join(k, i))
-            return (value, "degree-six graph boundary after dual evaluation", "B"), ""
+            if line_join(k, i)[2] - planar(k, d, i)[2] != joined(k, r):
+                raise ArithmeticError("Quintic graph marking")
+            return (value, "graph pencil with two marks after dual evaluation", "J"), ""
         low = correct(k, d, i, planar(k, d, i), conics(), twisted_cubics())
         quintic_seven(r, low, conics(), twisted_cubics())
         value = assemble(k, r, d, i, low)
@@ -518,6 +521,10 @@ def extension(k, r, d, i):
             if B[1] - planar(k, d, 1)[1] != corr:
                 raise ArithmeticError("Graph incidence comparison")
             method, cell = "one marked graph and its smoothing", "J"
+        elif i == 2 and d == k + 1:
+            if B[2] - planar(k, d, i)[2] != joined(k, r):
+                raise ArithmeticError("Graph and pencil at two marks")
+            method, cell = "graph pencil with two marks and its nonplanar limits", "J"
         elif (k, d, i) == (3, 8, 2):
             if B[2] - planar(k, d, 2)[2] != elliptic_pair(r):
                 raise ArithmeticError("Elliptic pair comparison")
@@ -633,7 +640,7 @@ def twisted_cubic_fixed():
 
 
 def line_join(k, i):
-    """Degree k+1. See the separate sign qualification for this boundary."""
+    """Degree k+1. The second-mark calculation is checked in line_marks."""
     N, s, e = lines(k), m(k, 1), MODELS[k][2]
     z = s - 2
     B = planar(k, k + 1, i)

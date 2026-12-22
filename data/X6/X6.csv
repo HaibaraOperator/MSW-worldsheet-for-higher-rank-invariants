@@ -131,7 +131,7 @@ X6,5,4,11,4,5,83/15,-2261/120,2261/120,67/2,65,0,0,0,below first allowed level,Z
 X6,5,4,11,4,6,98/15,-2141/120,2141/120,67/2,64,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,5,4,11,4,7,113/15,-2021/120,2021/120,67/2,63,-2980152,0,-2980152,maximum-genus flags,D,full coefficient in stated window
 X6,5,4,11,4,8,128/15,-1901/120,1901/120,67/2,62,1540863432,0,1540863432,one marked graph and its smoothing,J,full coefficient in stated window
-X6,5,4,11,4,9,143/15,-1781/120,1781/120,67/2,61,407729600532,0,407729600532,residual curves and exceptional marks,B,conditional on the boundary stratification and its weights
+X6,5,4,11,4,9,143/15,-1781/120,1781/120,67/2,61,407729600532,0,407729600532,graph pencil with two marks and its nonplanar limits,J,full coefficient in stated window
 X6,5,5,10,5,0,1/3,-577/24,577/24,65/2,68,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,5,5,10,5,1,4/3,-553/24,553/24,65/2,67,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,5,5,10,5,2,7/3,-529/24,529/24,65/2,66,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -216,7 +216,7 @@ X6,6,4,14,4,7,67/9,-541/18,541/18,50,110,0,0,0,below first allowed level,Z,full 
 X6,6,4,14,4,8,76/9,-523/18,523/18,50,109,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,6,4,14,4,9,85/9,-505/18,505/18,50,108,5108832,0,5108832,maximum-genus flags,D,full coefficient in stated window
 X6,6,4,14,4,10,94/9,-487/18,487/18,50,107,-2659232052,0,-2659232052,one marked graph and its smoothing,J,full coefficient in stated window
-X6,6,4,14,4,11,103/9,-469/18,469/18,50,106,-708513732072,0,-708513732072,residual curves and exceptional marks,B,conditional on the boundary stratification and its weights
+X6,6,4,14,4,11,103/9,-469/18,469/18,50,106,-708513732072,0,-708513732072,graph pencil with two marks and its nonplanar limits,J,full coefficient in stated window
 X6,6,5,13,5,0,25/36,-1325/36,1325/36,49,114,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,6,5,13,5,1,61/36,-1289/36,1289/36,49,113,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,6,5,13,5,2,97/36,-1253/36,1253/36,49,112,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -347,7 +347,7 @@ X6,7,4,17,4,9,197/21,-7685/168,7685/168,139/2,173,0,0,0,below first allowed leve
 X6,7,4,17,4,10,218/21,-7517/168,7517/168,139/2,172,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,4,17,4,11,239/21,-7349/168,7349/168,139/2,171,-8088984,0,-8088984,maximum-genus flags,F,full coefficient in stated window
 X6,7,4,17,4,12,260/21,-7181/168,7181/168,139/2,170,4224948120,0,4224948120,one marked graph and its smoothing,J,full coefficient in stated window
-X6,7,4,17,4,13,281/21,-7013/168,7013/168,139/2,169,1129611516228,0,1129611516228,residual curves and exceptional marks,B,conditional on the boundary stratification and its weights
+X6,7,4,17,4,13,281/21,-7013/168,7013/168,139/2,169,1129611516228,0,1129611516228,graph pencil with two marks and its nonplanar limits,J,full coefficient in stated window
 X6,7,5,16,5,0,2/21,-9245/168,9245/168,137/2,179,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,5,16,5,1,23/21,-9077/168,9077/168,137/2,178,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,5,16,5,2,44/21,-8909/168,8909/168,137/2,177,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -524,7 +524,7 @@ X6,8,4,20,4,11,34/3,-200/3,200/3,92,257,0,0,0,below first allowed level,Z,full c
 X6,8,4,20,4,12,37/3,-197/3,197/3,92,256,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,4,20,4,13,40/3,-194/3,194/3,92,255,-12062520,0,-12062520,maximum-genus flags,F,full coefficient in stated window
 X6,8,4,20,4,14,43/3,-191/3,191/3,92,254,6312569544,0,6312569544,one marked graph and its smoothing,J,full coefficient in stated window
-X6,8,4,20,4,15,46/3,-188/3,188/3,92,253,1691075228436,0,1691075228436,residual curves and exceptional marks,B,conditional on the boundary stratification and its weights
+X6,8,4,20,4,15,46/3,-188/3,188/3,92,253,1691075228436,0,1691075228436,graph pencil with two marks and its nonplanar limits,J,full coefficient in stated window
 X6,8,5,19,5,0,25/48,-3719/48,3719/48,91,264,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,5,19,5,1,73/48,-3671/48,3671/48,91,263,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,5,19,5,2,121/48,-3623/48,3623/48,91,262,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -780,7 +780,7 @@ X6,9,4,23,4,13,359/27,-20213/216,20213/216,235/2,365,0,0,0,below first allowed l
 X6,9,4,23,4,14,386/27,-19997/216,19997/216,235/2,364,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,4,23,4,15,413/27,-19781/216,19781/216,235/2,363,-17171352,0,-17171352,maximum-genus flags,F,full coefficient in stated window
 X6,9,4,23,4,16,440/27,-19565/216,19565/216,235/2,362,8996654232,0,8996654232,one marked graph and its smoothing,J,full coefficient in stated window
-X6,9,4,23,4,17,467/27,-19349/216,19349/216,235/2,361,2412957144132,0,2412957144132,residual curves and exceptional marks,B,conditional on the boundary stratification and its weights
+X6,9,4,23,4,17,467/27,-19349/216,19349/216,235/2,361,2412957144132,0,2412957144132,graph pencil with two marks and its nonplanar limits,J,full coefficient in stated window
 X6,9,5,22,5,0,26/27,-22877/216,22877/216,233/2,373,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,5,22,5,1,53/27,-22661/216,22661/216,233/2,372,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,5,22,5,2,80/27,-22445/216,22445/216,233/2,371,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1109,7 +1109,7 @@ X6,10,4,26,4,15,229/15,-3817/30,3817/30,146,500,0,0,0,below first allowed level,
 X6,10,4,26,4,16,244/15,-3787/30,3787/30,146,499,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,4,26,4,17,259/15,-3757/30,3757/30,146,498,23557392,0,23557392,maximum-genus flags,F,full coefficient in stated window
 X6,10,4,26,4,18,274/15,-3727/30,3727/30,146,497,-12351760092,0,-12351760092,one marked graph and its smoothing,J,full coefficient in stated window
-X6,10,4,26,4,19,289/15,-3697/30,3697/30,146,496,-3315309538752,0,-3315309538752,residual curves and exceptional marks,B,conditional on the boundary stratification and its weights
+X6,10,4,26,4,19,289/15,-3697/30,3697/30,146,496,-3315309538752,0,-3315309538752,graph pencil with two marks and its nonplanar limits,J,full coefficient in stated window
 X6,10,5,25,5,0,5/12,-1705/12,1705/12,145,510,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,5,25,5,1,17/12,-1693/12,1693/12,145,509,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,5,25,5,2,29/12,-1681/12,1681/12,145,508,0,0,0,below first allowed level,Z,full coefficient in stated window
