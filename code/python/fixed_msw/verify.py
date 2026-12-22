@@ -146,6 +146,48 @@ def ideal_curve_factor(k, d, i, h, e):
     return value
 
 
+def audit_first_pair(k, c, r, d, i, V, h, e, row):
+    """Check from primitive coefficients, point products and the recorded chi."""
+    N = abs(h[1][1]) // ((2 * k + c) // 12 - 2)
+    C = -h[2][2] // 2 if k == 5 else 0
+    base = {
+        (5, 0): N,
+        (3, 0): N,
+        (2, 0): N,
+        (5, 1): C,
+        (3, 1): N,
+        (5, 2): C,
+        (5, 3): 3 * N,
+        (2, 1): 6,
+        (3, 2): 6,
+    }
+    shift = {
+        (5, 0): 2,
+        (3, 0): 2,
+        (2, 0): 2,
+        (5, 1): 1,
+        (3, 1): 0,
+        (5, 2): 0,
+        (5, 3): -1,
+        (2, 1): -2,
+        (3, 2): -2,
+    }
+    require(i == r + shift[k, d], "first pair loss", row)
+    n = int(row["chi"])
+    p = inverse_points(-e, i + 1)
+    if d == 0:
+        ordinary = p[i]
+    elif d == 1:
+        ordinary = N * sum((a + 1) * p[i - a] for a in range(i + 1))
+    else:
+        ordinary = sum(ideal_curve_factor(k, d, a, h, e) * p[i - a] for a in range(i + 1))
+    # Every curve space here has even dimension. On the diagonal the
+    # deletion and the extra support dimension cancel exactly.
+    pair = (-1) ** (n - r - 1) * (n - r) * N * base[k, d]
+    result = (-1) ** (V - 1) * n * ordinary + pair
+    require(Q(row["bar_Omega"]) == result, "first pair", row, result)
+
+
 def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
     """Invert the point contribution after reading the exported coefficients.
 
@@ -160,6 +202,10 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
     p = inverse_points(e, len(rows))
     reduced = []
     for i, row in enumerate(rows):
+        if row["cell"] == "Y":
+            audit_first_pair(k, c, r, d, i, V, h, e, row)
+            tally["first pair"] += 1
+            break
         if (k, r, d, i) == (2, 2, 1, 1):
             N = abs(h[1][1]) // 2
             require(Q(row["bar_Omega"]) == N * (6 * e + 22), "octic graph plane", row)
@@ -325,7 +371,7 @@ def check_model(root, name, k, c, grade):
             i = j - floor(first)
             if row["cell"] in ("M", "V") or (k, r, d, i) in ((5, 3, 7, 2), (3, 4, 4, 2)):
                 paired.append((r, d, i, z + correction))
-            if row["cell"] in ("Q", "H", "J"):
+            if row["cell"] in ("Q", "H", "J", "Y"):
                 marked.append(str(j))
             cond = row["scope"].startswith("conditional")
             if cond:

@@ -51,6 +51,8 @@ from low_rank import extra, neutral_check, octic_graph_check
 from marked_square import marked_square
 from middle_octic import adjacent, cubic
 from middle_octic import correction as octic_middle_second
+from pairs import correction as pair_correction
+from pairs import loss as pair_loss
 from pencil import correct, pencil_checks, quintic_seven
 from pencil_marks import octic_low, three_marks, three_marks_check
 from primitive import expand
@@ -233,6 +235,8 @@ def low_two(k, d, i):
 
 def cutoff(k, r, d):
     """Numerical ceiling to test. These are upper limits, not promises."""
+    if (last := pair_loss(k, r, d)) is not None:
+        return last
     if r == 2:
         return 3 if d == 0 else 2
     if d == 0:
@@ -321,6 +325,16 @@ def extension(k, r, d, i):
         return None, "low-rank incidence or stack weight"
     if i > cutoff(k, r, d):
         return None, "outside the tested window"
+    if i == pair_loss(k, r, d):
+        if d == 0:
+            B = [1] + [0] * i
+        elif d == 1:
+            B = short_curves(k, d)
+        else:
+            T = twisted_cubics() if d == 3 else 0
+            B = [curve_factor(k, d, j, small_conics(k), T) for j in range(i + 1)]
+        value = assemble(k, r, d, i, B) + pair_correction(k, r, d, i, point_degree)
+        return (value, "first pair of nonzero curve degrees at fixed support rank", "Y"), ""
     by_plane = use_plane(k, r, d)
     a, ell = divmod(k * r - d, k)
     if (k, r, d, i) == (3, 5, 7, 2):

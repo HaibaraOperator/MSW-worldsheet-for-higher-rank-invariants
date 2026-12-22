@@ -1,0 +1,97 @@
+"""First occurrence of two nonzero curve degrees at a fixed Hilbert polynomial.
+
+The chart with a section and the chart with a pair of curve ideals are disjoint.
+Only the stated degree and rank ranges have an evaluation and sign calculation.
+"""
+
+from bounds import costs, middle
+from geometry import MODELS, P, curve_family, lines, m, sign
+
+MIN_RANK = {
+    (5, 0): 4,
+    (3, 0): 6,
+    (2, 0): 7,
+    (5, 1): 4,
+    (3, 1): 6,
+    (5, 2): 4,
+    (5, 3): 5,
+    (2, 1): 8,
+    (3, 2): 7,
+}
+
+
+def loss(k, r, d):
+    if r < MIN_RANK.get((k, d), 11) or r > 10:
+        return None
+    return r - P(k, 1) + P(k, d) - P(k, d + 1)
+
+
+def ordinary_evaluation(k, r, d, i, degree):
+    """Numerical hypotheses for the ideal containing the prescribed points."""
+    if d == 0:
+        w = MODELS[k][3]
+        # Only the last pure ordinary power can fail. The graph is then on X.
+        return i == r + 2 and i > k * w and all(j * w + i // (j + 1) - 1 <= r for j in range(1, k))
+    if d == k - 1 and k in (3, 2):
+        if i != r - 2 or degree(k, i) > r - 1:
+            return False
+        if k == 3:
+            for c in range(1, i + 1):
+                n = i - c
+                b = 2 if c == 1 else c + 2
+                # Three values on a triple fibre are treated in the text.
+                if n == 3 and c >= 2 and r == b + 3:
+                    continue
+                if r < b + degree(k, n):
+                    return False
+        return True
+    if d == 1:
+        if k == 5:
+            # Relation of degree five in the collinear quotient.
+            return i == r + 1 and i >= 5
+        return degree(k, i) <= r - 1 and i < 2 * (r - 2)
+    if k != 5 or d not in (2, 3):
+        return False
+    for c in range(-P(k, d), i - P(k, d) + 1):
+        n = i - P(k, d) - c
+        if c == -P(k, d):
+            # After the two linear entries use the residual plane curve.
+            if r - 1 < degree(k, n):
+                return False
+            if d == 2 and n >= 3 * (r - 2):
+                return False
+            if d == 3 and n > 2 * (r - 3) + 1:
+                return False
+        else:
+            b = c if d == 2 else c + 2
+            if r < b - 1 or (n and r < b + degree(k, n)):
+                return False
+    return True
+
+
+def correction(k, r, d, i, degree):
+    """Signed addition to the ordinary independent-evaluation answer."""
+    if i != loss(k, r, d) or not middle(k, r, d, i):
+        raise ValueError((k, r, d, i))
+    if costs(k, r, d, i) != (("full", 0, d, 0, 0), ("full", 1, d + 1, i, 0)):
+        raise ArithmeticError("Unresolved pair competitor")
+    if not ordinary_evaluation(k, r, d, i, degree):
+        raise ArithmeticError("Point evaluation for the first pair")
+    if any(2 * (r * (d + 1) - a * d) >= k * a * r * (r - a) for a in range(1, r)):
+        raise ArithmeticError("Proper subsupport for the pair")
+    if any(2 * P(k, x) >= r * x for x in range(1, d + 2)):
+        raise ArithmeticError("Extra section on the maximal curve")
+    count, dim = curve_family(k, d + 1)
+    N = lines(k)
+    M = m(k, r) - (d + 2) * r + P(k, 1) + P(k, d + 1)
+    if M <= 0 or r < k * MODELS[k][3] - 1:
+        raise ArithmeticError("Pair restriction bound")
+    value = sign(dim + M - 1) * N * count * M
+    if d == 0 or (d == k - 1 and k in (3, 2)):
+        # The locus of tensors with zero determinant is omitted.
+        deleted = r + 3 if d == 0 else r - 1
+        value -= sign(dim + M - 1) * N * deleted
+        # At a divisor of length i on a fixed graph the support fibre jumps.
+        V = m(k, r) - r * d + P(k, d)
+        value += sign(V - 1) * N * (i + 1)
+    return value

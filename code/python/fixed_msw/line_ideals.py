@@ -17,7 +17,7 @@ ONE = ((0, 0),)
 TWO = ONE + ((1, 0),)
 THREE = TWO + ((2, 0),)
 FORK = TWO + ((0, 1),)
-DEPTH = {ONE: 9, TWO: 7, THREE: 2, FORK: 3}
+DEPTH = {ONE: 10, TWO: 8, THREE: 3, FORK: 4}
 
 
 def neighbours(a, b, c):

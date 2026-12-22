@@ -173,6 +173,7 @@ X8,7,0,0,0,5,5,-437/12,437/12,49,135,2141104752000,0,2141104752000,surface with 
 X8,7,0,0,0,6,6,-425/12,425/12,49,134,-95591336233632,0,-95591336233632,surface with points,F,full coefficient in stated window
 X8,7,0,0,0,7,7,-413/12,413/12,49,133,3581717234793040,0,3581717234793040,surface with points,F,full coefficient in stated window
 X8,7,0,0,0,8,8,-401/12,401/12,49,132,-114852245234091684,0,-114852245234091684,surface with points,F,full coefficient in stated window
+X8,7,0,0,0,9,9,-389/12,389/12,49,131,3197941269220110848,0,3197941269220110848,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X8,7,1,13,1,0,15/28,-1717/42,1717/42,48,136,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,1,13,1,1,43/28,-1675/42,1675/42,48,135,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,1,13,1,2,71/28,-1633/42,1633/42,48,134,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -269,6 +270,7 @@ X8,8,0,0,0,6,6,-154/3,154/3,64,194,-138393427084512,0,-138393427084512,surface w
 X8,8,0,0,0,7,7,-151/3,151/3,64,193,5197529521165840,0,5197529521165840,surface with points,F,full coefficient in stated window
 X8,8,0,0,0,8,8,-148/3,148/3,64,192,-167057811249587904,0,-167057811249587904,surface with points,F,full coefficient in stated window
 X8,8,0,0,0,9,9,-145/3,145/3,64,191,4662647351432305152,0,4662647351432305152,surface with points,F,full coefficient in stated window
+X8,8,0,0,0,10,10,-142/3,142/3,64,190,-114257307220042410232,0,-114257307220042410232,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X8,8,1,15,1,0,1/32,-5501/96,5501/96,63,196,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,1,15,1,1,33/32,-5405/96,5405/96,63,195,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,1,15,1,2,65/32,-5309/96,5309/96,63,194,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -280,6 +282,7 @@ X8,8,1,15,1,7,225/32,-4829/96,4829/96,63,189,236873778624,0,236873778624,rigid g
 X8,8,1,15,1,8,257/32,-4733/96,4733/96,63,188,-22292862215168,0,-22292862215168,rigid graph with points,F,full coefficient in stated window
 X8,8,1,15,1,9,289/32,-4637/96,4637/96,63,187,1544402090521664,0,1544402090521664,rigid graph with points,F,full coefficient in stated window
 X8,8,1,15,1,10,321/32,-4541/96,4541/96,63,186,-83941470792856320,0,-83941470792856320,rigid graph with points,F,full coefficient in stated window
+X8,8,1,15,1,11,353/32,-4445/96,4445/96,63,185,3725226509916442048,0,3725226509916442048,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X8,8,2,14,2,0,1/8,-1373/24,1373/24,62,192,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,2,14,2,1,9/8,-1349/24,1349/24,62,191,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,2,14,2,2,17/8,-1325/24,1325/24,62,190,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -400,6 +403,7 @@ X8,9,0,0,0,7,7,-281/4,281/4,81,269,7244225083904720,0,7244225083904720,surface w
 X8,9,0,0,0,8,8,-277/4,277/4,81,268,-233184861535883116,0,-233184861535883116,surface with points,F,full coefficient in stated window
 X8,9,0,0,0,9,9,-273/4,273/4,81,267,6517941585510081024,0,6517941585510081024,surface with points,F,full coefficient in stated window
 X8,9,0,0,0,10,10,-269/4,269/4,81,266,-159960229886259537448,0,-159960229886259537448,surface with points,F,full coefficient in stated window
+X8,9,0,0,0,11,11,-265/4,265/4,81,265,3475951499542896842944,0,3475951499542896842944,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X8,9,1,17,1,0,19/36,-1381/18,1381/18,80,271,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,1,17,1,1,55/36,-1363/18,1363/18,80,270,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,1,17,1,2,91/36,-1345/18,1345/18,80,269,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -412,6 +416,7 @@ X8,9,1,17,1,8,307/36,-1237/18,1237/18,80,263,31186291290368,0,31186291290368,rig
 X8,9,1,17,1,9,343/36,-1219/18,1219/18,80,262,-2163814693672064,0,-2163814693672064,rigid graph with points,F,full coefficient in stated window
 X8,9,1,17,1,10,379/36,-1201/18,1201/18,80,261,117788838048040320,0,117788838048040320,rigid graph with points,F,full coefficient in stated window
 X8,9,1,17,1,11,415/36,-1183/18,1183/18,80,260,-5235453473352044800,0,-5235453473352044800,rigid graph with points,F,full coefficient in stated window
+X8,9,1,17,1,12,451/36,-1165/18,1165/18,80,259,195240608790023880960,0,195240608790023880960,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X8,9,2,16,2,0,1/9,-2777/36,2777/36,79,267,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,2,16,2,1,10/9,-2741/36,2741/36,79,266,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,2,16,2,2,19/9,-2705/36,2705/36,79,265,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -572,6 +577,7 @@ X8,10,0,0,0,8,8,-281/3,281/3,100,362,-314973581626827194,0,-314973581626827194,s
 X8,10,0,0,0,9,9,-278/3,278/3,100,361,8812647611869435392,0,8812647611869435392,surface with points,F,full coefficient in stated window
 X8,10,0,0,0,10,10,-275/3,275/3,100,360,-216487529169373810080,0,-216487529169373810080,surface with points,F,full coefficient in stated window
 X8,10,0,0,0,11,11,-272/3,272/3,100,359,4708930522324155145024,0,4708930522324155145024,surface with points,F,full coefficient in stated window
+X8,10,0,0,0,12,12,-269/3,269/3,100,358,-91278520452422383979916,0,-91278520452422383979916,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X8,10,1,19,1,0,1/40,-12197/120,12197/120,99,365,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,1,19,1,1,41/40,-12077/120,12077/120,99,364,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,1,19,1,2,81/40,-11957/120,11957/120,99,363,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -586,6 +592,7 @@ X8,10,1,19,1,10,401/40,-10997/120,10997/120,99,355,2931886321578560,0,2931886321
 X8,10,1,19,1,11,441/40,-10877/120,10877/120,99,354,-159759573444468480,0,-159759573444468480,rigid graph with points,F,full coefficient in stated window
 X8,10,1,19,1,12,481/40,-10757/120,10757/120,99,353,7108134908051045440,0,7108134908051045440,rigid graph with points,F,full coefficient in stated window
 X8,10,1,19,1,13,521/40,-10637/120,10637/120,99,352,-265346310015845498880,0,-265346310015845498880,rigid graph with points,F,full coefficient in stated window
+X8,10,1,19,1,14,561/40,-10517/120,10517/120,99,351,8474344332637093279872,0,8474344332637093279872,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X8,10,2,18,2,0,1/10,-3047/30,3047/30,98,360,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,2,18,2,1,11/10,-3017/30,3017/30,98,359,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,2,18,2,2,21/10,-2987/30,2987/30,98,358,0,0,0,below first allowed level,Z,full coefficient in stated window

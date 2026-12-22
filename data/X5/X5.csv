@@ -96,6 +96,7 @@ X5,4,0,0,0,2,2,-59/3,59/3,40,68,-1326000,0,-1326000,surface with points,D,full c
 X5,4,0,0,0,3,3,-56/3,56/3,40,67,82678000,0,82678000,surface with points,F,full coefficient in stated window
 X5,4,0,0,0,4,4,-53/3,53/3,40,66,-3756980700,0,-3756980700,surface with points,F,full coefficient in stated window
 X5,4,0,0,0,5,5,-50/3,50/3,40,65,132456417600,0,132456417600,surface with points,F,full coefficient in stated window
+X5,4,0,0,0,6,6,-47/3,47/3,40,64,-3766057409500,0,-3766057409500,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,4,1,19,1,0,1/40,-2597/120,2597/120,39,68,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,1,19,1,1,41/40,-2477/120,2477/120,39,67,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,1,19,1,2,81/40,-2357/120,2357/120,39,66,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -104,6 +105,7 @@ X5,4,1,19,1,4,161/40,-2117/120,2117/120,39,64,-36432000,0,-36432000,one point on
 X5,4,1,19,1,5,201/40,-1997/120,1997/120,39,63,3460030875,0,3460030875,rigid graph with points,F,full coefficient in stated window
 X5,4,1,19,1,6,241/40,-1877/120,1877/120,39,62,-213114987000,0,-213114987000,rigid graph with points,F,full coefficient in stated window
 X5,4,1,19,1,7,281/40,-1757/120,1757/120,39,61,9560332245625,0,9560332245625,rigid graph with points,F,full coefficient in stated window
+X5,4,1,19,1,8,321/40,-1637/120,1637/120,39,60,-332603592365000,0,-332603592365000,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,4,2,18,2,0,1/10,-647/30,647/30,38,66,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,2,18,2,1,11/10,-617/30,617/30,38,65,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,2,18,2,2,21/10,-587/30,587/30,38,64,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -113,6 +115,7 @@ X5,4,2,18,2,5,51/10,-497/30,497/30,38,61,37164250,0,37164250,maximum-genus flags
 X5,4,2,18,2,6,61/10,-467/30,467/30,38,60,-7485772500,0,-7485772500,small curve families,Q,full coefficient in stated window
 X5,4,2,18,2,7,71/10,-437/30,437/30,38,59,734446543500,0,734446543500,small curve families,Q,full coefficient in stated window
 X5,4,2,18,2,8,81/10,-407/30,407/30,38,58,-46731397543500,0,-46731397543500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,4,2,18,2,9,91/10,-377/30,377/30,38,57,2165886726886250,0,2165886726886250,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,4,3,17,3,0,9/40,-2573/120,2573/120,37,64,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,3,17,3,1,49/40,-2453/120,2453/120,37,63,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,3,17,3,2,89/40,-2333/120,2333/120,37,62,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -203,6 +206,7 @@ X5,5,0,0,0,3,3,-803/24,803/24,125/2,122,-150548000,0,-150548000,surface with poi
 X5,5,0,0,0,4,4,-779/24,779/24,125/2,121,6887797950,0,6887797950,surface with points,F,full coefficient in stated window
 X5,5,0,0,0,5,5,-755/24,755/24,125/2,120,-244534924800,0,-244534924800,surface with points,F,full coefficient in stated window
 X5,5,0,0,0,6,6,-731/24,731/24,125/2,119,7001590862000,0,7001590862000,surface with points,F,full coefficient in stated window
+X5,5,0,0,0,7,7,-707/24,707/24,125/2,118,-165845589164375,0,-165845589164375,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,5,1,24,1,0,13/25,-21563/600,21563/600,123/2,122,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,1,24,1,1,38/25,-20963/600,20963/600,123/2,121,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,1,24,1,2,63/25,-20363/600,20363/600,123/2,120,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -212,6 +216,7 @@ X5,5,1,24,1,5,138/25,-18563/600,18563/600,123/2,117,6425771625,0,6425771625,rigi
 X5,5,1,24,1,6,163/25,-17963/600,17963/600,123/2,116,-398731266000,0,-398731266000,rigid graph with points,F,full coefficient in stated window
 X5,5,1,24,1,7,188/25,-17363/600,17363/600,123/2,115,18023577184375,0,18023577184375,rigid graph with points,F,full coefficient in stated window
 X5,5,1,24,1,8,213/25,-16763/600,16763/600,123/2,114,-631760455918500,0,-631760455918500,rigid graph with points,F,full coefficient in stated window
+X5,5,1,24,1,9,238/25,-16163/600,16163/600,123/2,113,17844300546890375,0,17844300546890375,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,5,2,23,2,0,2/25,-21827/600,21827/600,121/2,120,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,2,23,2,1,27/25,-21227/600,21227/600,121/2,119,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,2,23,2,2,52/25,-20627/600,20627/600,121/2,118,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -223,6 +228,7 @@ X5,5,2,23,2,7,177/25,-17627/600,17627/600,121/2,113,14098204875,0,14098204875,sm
 X5,5,2,23,2,8,202/25,-17027/600,17027/600,121/2,112,-1394203608000,0,-1394203608000,small curve families,Q,full coefficient in stated window
 X5,5,2,23,2,9,227/25,-16427/600,16427/600,121/2,111,89434226333250,0,89434226333250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,5,2,23,2,10,252/25,-15827/600,15827/600,121/2,110,-4179602248525000,0,-4179602248525000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,5,2,23,2,11,277/25,-15227/600,15227/600,121/2,109,151502728783796375,0,151502728783796375,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,5,3,22,3,0,17/25,-21467/600,21467/600,119/2,117,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,3,22,3,1,42/25,-20867/600,20867/600,119/2,116,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,3,22,3,2,67/25,-20267/600,20267/600,119/2,115,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -234,6 +240,7 @@ X5,5,3,22,3,7,192/25,-17267/600,17267/600,119/2,110,-67017500,0,-67017500,maximu
 X5,5,3,22,3,8,217/25,-16667/600,16667/600,119/2,109,47857144875,0,47857144875,small curve families,Q,full coefficient in stated window
 X5,5,3,22,3,9,242/25,-16067/600,16067/600,119/2,108,-8255393748000,0,-8255393748000,small curve families,Q,full coefficient in stated window
 X5,5,3,22,3,10,267/25,-15467/600,15467/600,119/2,107,765978410832250,0,765978410832250,small curve families,Q,full coefficient in stated window
+X5,5,3,22,3,11,292/25,-14867/600,14867/600,119/2,106,-47431971125900125,0,-47431971125900125,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,5,4,21,4,0,8/25,-21683/600,21683/600,117/2,115,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,4,21,4,1,33/25,-21083/600,21083/600,117/2,114,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,4,21,4,2,58/25,-20483/600,20483/600,117/2,113,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -374,6 +381,7 @@ X5,6,0,0,0,4,4,-107/2,107/2,90,201,11441713950,0,11441713950,surface with points
 X5,6,0,0,0,5,5,-105/2,105/2,90,200,-407558208000,0,-407558208000,surface with points,F,full coefficient in stated window
 X5,6,0,0,0,6,6,-103/2,103/2,90,199,11708542702000,0,11708542702000,surface with points,F,full coefficient in stated window
 X5,6,0,0,0,7,7,-101/2,101/2,90,198,-278284843980000,0,-278284843980000,surface with points,F,full coefficient in stated window
+X5,6,0,0,0,8,8,-99/2,99/2,90,197,5567754199582000,0,5567754199582000,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,6,1,29,1,0,1/60,-3449/60,3449/60,89,202,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,1,29,1,1,61/60,-3389/60,3389/60,89,201,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,1,29,1,2,121/60,-3329/60,3329/60,89,200,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -385,6 +393,7 @@ X5,6,1,29,1,7,421/60,-3029/60,3029/60,89,195,670281007500,0,670281007500,rigid g
 X5,6,1,29,1,8,481/60,-2969/60,2969/60,89,194,-30404991076250,0,-30404991076250,rigid graph with points,F,full coefficient in stated window
 X5,6,1,29,1,9,541/60,-2909/60,2909/60,89,193,1069559368353250,0,1069559368353250,rigid graph with points,F,full coefficient in stated window
 X5,6,1,29,1,10,601/60,-2849/60,2849/60,89,192,-30319840938504000,0,-30319840938504000,rigid graph with points,F,full coefficient in stated window
+X5,6,1,29,1,11,661/60,-2789/60,2789/60,89,191,710401659358945750,0,710401659358945750,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,6,2,28,2,0,1/15,-1723/30,1723/30,88,199,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,2,28,2,1,16/15,-1693/30,1693/30,88,198,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,2,28,2,2,31/15,-1663/30,1663/30,88,197,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -398,6 +407,7 @@ X5,6,2,28,2,9,136/15,-1453/30,1453/30,88,190,-2365166835000,0,-2365166835000,sma
 X5,6,2,28,2,10,151/15,-1423/30,1423/30,88,189,152279898891750,0,152279898891750,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,6,2,28,2,11,166/15,-1393/30,1393/30,88,188,-7143320206570000,0,-7143320206570000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,6,2,28,2,12,181/15,-1363/30,1363/30,88,187,259917838051056625,0,259917838051056625,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,6,2,28,2,13,196/15,-1333/30,1333/30,88,186,-7624455224329183500,0,-7624455224329183500,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,6,3,27,3,0,3/20,-1147/20,1147/20,87,196,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,3,27,3,1,23/20,-1127/20,1127/20,87,195,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,3,27,3,2,43/20,-1107/20,1107/20,87,194,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -412,6 +422,7 @@ X5,6,3,27,3,10,203/20,-947/20,947/20,87,186,-81664485750,0,-81664485750,small cu
 X5,6,3,27,3,11,223/20,-927/20,927/20,87,185,14141183735000,0,14141183735000,small curve families,Q,full coefficient in stated window
 X5,6,3,27,3,12,243/20,-907/20,907/20,87,184,-1317196519562000,0,-1317196519562000,small curve families,Q,full coefficient in stated window
 X5,6,3,27,3,13,263/20,-887/20,887/20,87,183,81887275229814750,0,81887275229814750,small curve families,Q,full coefficient in stated window
+X5,6,3,27,3,14,283/20,-867/20,867/20,87,182,-3755460266676303750,0,-3755460266676303750,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,6,4,26,4,0,4/15,-1717/30,1717/30,86,193,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,4,26,4,1,19/15,-1687/30,1687/30,86,192,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,4,26,4,2,34/15,-1657/30,1657/30,86,191,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -656,6 +667,7 @@ X5,7,0,0,0,5,5,-1945/24,1945/24,245/2,310,-631715222400,0,-631715222400,surface 
 X5,7,0,0,0,6,6,-1921/24,1921/24,245/2,309,18180601482000,0,18180601482000,surface with points,F,full coefficient in stated window
 X5,7,0,0,0,7,7,-1897/24,1897/24,245/2,308,-432887535080000,0,-432887535080000,surface with points,F,full coefficient in stated window
 X5,7,0,0,0,8,8,-1873/24,1873/24,245/2,307,8676650023351375,0,8676650023351375,surface with points,F,full coefficient in stated window
+X5,7,0,0,0,9,9,-1849/24,1849/24,245/2,306,-148119659683494925,0,-148119659683494925,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,7,1,34,1,0,18/35,-71843/840,71843/840,243/2,311,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,1,34,1,1,53/35,-71003/840,71003/840,243/2,310,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,1,34,1,2,88/35,-70163/840,70163/840,243/2,309,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -668,6 +680,7 @@ X5,7,1,34,1,8,298/35,-65123/840,65123/840,243/2,303,47488207711875,0,47488207711
 X5,7,1,34,1,9,333/35,-64283/840,64283/840,243/2,302,-1673611032345500,0,-1673611032345500,rigid graph with points,F,full coefficient in stated window
 X5,7,1,34,1,10,368/35,-63443/840,63443/840,243/2,301,47532667304633875,0,47532667304633875,rigid graph with points,F,full coefficient in stated window
 X5,7,1,34,1,11,403/35,-62603/840,62603/840,243/2,300,-1115813615676600000,0,-1115813615676600000,rigid graph with points,F,full coefficient in stated window
+X5,7,1,34,1,12,438/35,-61763/840,61763/840,243/2,299,22023920811966406000,0,22023920811966406000,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,7,2,33,2,0,2/35,-72227/840,72227/840,241/2,308,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,2,33,2,1,37/35,-71387/840,71387/840,241/2,307,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,2,33,2,2,72/35,-70547/840,70547/840,241/2,306,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -683,6 +696,7 @@ X5,7,2,33,2,11,387/35,-62987/840,62987/840,241/2,297,239296983972750,0,239296983
 X5,7,2,33,2,12,422/35,-62147/840,62147/840,241/2,296,-11246929686940000,0,-11246929686940000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,7,2,33,2,13,457/35,-61307/840,61307/840,241/2,295,410030814037763125,0,410030814037763125,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,7,2,33,2,14,492/35,-60467/840,60467/840,241/2,294,-12051557759453971500,0,-12051557759453971500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,7,2,33,2,15,527/35,-59627/840,59627/840,241/2,293,292949630980132857000,0,292949630980132857000,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,7,3,32,3,0,22/35,-71747/840,71747/840,239/2,304,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,3,32,3,1,57/35,-70907/840,70907/840,239/2,303,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,3,32,3,2,92/35,-70067/840,70067/840,239/2,302,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -699,6 +713,7 @@ X5,7,3,32,3,12,442/35,-61667/840,61667/840,239/2,292,-22320138652000,0,-22320138
 X5,7,3,32,3,13,477/35,-60827/840,60827/840,239/2,291,2083174930394250,0,2083174930394250,small curve families,Q,full coefficient in stated window
 X5,7,3,32,3,14,512/35,-59987/840,59987/840,239/2,290,-129766720309542500,0,-129766720309542500,small curve families,Q,full coefficient in stated window
 X5,7,3,32,3,15,547/35,-59147/840,59147/840,239/2,289,5963340746198810625,0,5963340746198810625,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,7,3,32,3,16,582/35,-58307/840,58307/840,239/2,288,-214017160080950950125,0,-214017160080950950125,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,7,4,31,4,0,8/35,-72083/840,72083/840,237/2,301,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,4,31,4,1,43/35,-71243/840,71243/840,237/2,300,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,4,31,4,2,78/35,-70403/840,70403/840,237/2,299,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1058,6 +1073,7 @@ X5,8,0,0,0,6,6,-352/3,352/3,160,454,-26711951692000,0,-26711951692000,surface wi
 X5,8,0,0,0,7,7,-349/3,349/3,160,453,636681991530000,0,636681991530000,surface with points,F,full coefficient in stated window
 X5,8,0,0,0,8,8,-346/3,346/3,160,452,-12774742053924500,0,-12774742053924500,surface with points,F,full coefficient in stated window
 X5,8,0,0,0,9,9,-343/3,343/3,160,451,218307083764272800,0,218307083764272800,surface with points,F,full coefficient in stated window
+X5,8,0,0,0,10,10,-340/3,340/3,160,450,-3200463695656971250,0,-3200463695656971250,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,8,1,39,1,0,1/80,-29597/240,29597/240,159,456,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,1,39,1,1,81/80,-29357/240,29357/240,159,455,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,1,39,1,2,161/80,-29117/240,29117/240,159,454,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1072,6 +1088,7 @@ X5,8,1,39,1,10,801/80,-27197/240,27197/240,159,446,-2471624239821500,0,-24716242
 X5,8,1,39,1,11,881/80,-26957/240,26957/240,159,445,70272548008511875,0,70272548008511875,rigid graph with points,F,full coefficient in stated window
 X5,8,1,39,1,12,961/80,-26717/240,26717/240,159,444,-1651404151201368000,0,-1651404151201368000,rigid graph with points,F,full coefficient in stated window
 X5,8,1,39,1,13,1041/80,-26477/240,26477/240,159,443,32630759686556117000,0,32630759686556117000,rigid graph with points,F,full coefficient in stated window
+X5,8,1,39,1,14,1121/80,-26237/240,26237/240,159,442,-548349874641694367500,0,-548349874641694367500,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,8,2,38,2,0,1/20,-7397/60,7397/60,158,452,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,2,38,2,1,21/20,-7337/60,7337/60,158,451,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,2,38,2,2,41/20,-7277/60,7277/60,158,450,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1089,6 +1106,7 @@ X5,8,2,38,2,13,261/20,-6617/60,6617/60,158,439,16680412610022500,0,1668041261002
 X5,8,2,38,2,14,281/20,-6557/60,6557/60,158,438,-608791513723865250,0,-608791513723865250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,8,2,38,2,15,301/20,-6497/60,6497/60,158,437,17913369866943488250,0,17913369866943488250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,8,2,38,2,16,321/20,-6437/60,6437/60,158,436,-435925048893360614000,0,-435925048893360614000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,8,2,38,2,17,341/20,-6377/60,6377/60,158,435,8927423471153030076250,0,8927423471153030076250,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,8,3,37,3,0,9/80,-29573/240,29573/240,157,448,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,3,37,3,1,89/80,-29333/240,29333/240,157,447,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,3,37,3,2,169/80,-29093/240,29093/240,157,446,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1108,6 +1126,7 @@ X5,8,3,37,3,15,1209/80,-25973/240,25973/240,157,433,3099707027012750,0,309970702
 X5,8,3,37,3,16,1289/80,-25733/240,25733/240,157,432,-193307666116284000,0,-193307666116284000,small curve families,Q,full coefficient in stated window
 X5,8,3,37,3,17,1369/80,-25493/240,25493/240,157,431,8893425126684039375,0,8893425126684039375,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,8,3,37,3,18,1449/80,-25253/240,25253/240,157,430,-319539509853489982500,0,-319539509853489982500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,8,3,37,3,19,1529/80,-25013/240,25013/240,157,429,9295803006057461788500,0,9295803006057461788500,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,8,4,36,4,0,1/5,-1847/15,1847/15,156,444,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,4,36,4,1,6/5,-1832/15,1832/15,156,443,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,4,36,4,2,11/5,-1817/15,1817/15,156,442,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1661,6 +1680,7 @@ X5,9,0,0,0,7,7,-1309/8,1309/8,405/2,638,-896695608380000,0,-896695608380000,surf
 X5,9,0,0,0,8,8,-1301/8,1301/8,405/2,637,18003342230862625,0,18003342230862625,surface with points,F,full coefficient in stated window
 X5,9,0,0,0,9,9,-1293/8,1293/8,405/2,636,-307856552714140800,0,-307856552714140800,surface with points,F,full coefficient in stated window
 X5,9,0,0,0,10,10,-1285/8,1285/8,405/2,635,4516209876493919500,0,4516209876493919500,surface with points,F,full coefficient in stated window
+X5,9,0,0,0,11,11,-1277/8,1277/8,405/2,634,-57018827002625177975,0,-57018827002625177975,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,9,1,44,1,0,23/45,-61241/360,61241/360,403/2,640,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,1,44,1,1,68/45,-60881/360,60881/360,403/2,639,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,1,44,1,2,113/45,-60521/360,60521/360,403/2,638,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1676,6 +1696,7 @@ X5,9,1,44,1,11,518/45,-57281/360,57281/360,403/2,629,99329062241244875,0,9932906
 X5,9,1,44,1,12,563/45,-56921/360,56921/360,403/2,628,-2335769835483016000,0,-2335769835483016000,rigid graph with points,F,full coefficient in stated window
 X5,9,1,44,1,13,608/45,-56561/360,56561/360,403/2,627,46183942039437213000,0,46183942039437213000,rigid graph with points,F,full coefficient in stated window
 X5,9,1,44,1,14,653/45,-56201/360,56201/360,403/2,626,-776622219569730040000,0,-776622219569730040000,rigid graph with points,F,full coefficient in stated window
+X5,9,1,44,1,15,698/45,-55841/360,55841/360,403/2,625,11182829481799073562500,0,11182829481799073562500,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,9,2,43,2,0,2/45,-61409/360,61409/360,401/2,636,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,2,43,2,1,47/45,-61049/360,61049/360,401/2,635,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,2,43,2,2,92/45,-60689/360,60689/360,401/2,634,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1695,6 +1716,7 @@ X5,9,2,43,2,15,677/45,-56009/360,56009/360,401/2,621,863149611923562375,0,863149
 X5,9,2,43,2,16,722/45,-55649/360,55649/360,401/2,620,-25414849696807695000,0,-25414849696807695000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,9,2,43,2,17,767/45,-55289/360,55289/360,401/2,619,618893590057317018500,0,618893590057317018500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,9,2,43,2,18,812/45,-54929/360,54929/360,401/2,618,-12683098171747934526000,0,-12683098171747934526000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,9,2,43,2,19,857/45,-54569/360,54569/360,401/2,617,221319154472173203297500,0,221319154472173203297500,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,9,3,42,3,0,3/5,-6801/40,6801/40,399/2,631,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,3,42,3,1,8/5,-6761/40,6761/40,399/2,630,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,3,42,3,2,13/5,-6721/40,6721/40,399/2,629,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1716,6 +1738,7 @@ X5,9,3,42,3,17,88/5,-6121/40,6121/40,399/2,614,-274747469896755500,0,-2747474698
 X5,9,3,42,3,18,93/5,-6081/40,6081/40,399/2,613,12648885388996093125,0,12648885388996093125,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,9,3,42,3,19,98/5,-6041/40,6041/40,399/2,612,-454786465186827603000,0,-454786465186827603000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,9,3,42,3,20,103/5,-6001/40,6001/40,399/2,611,13239477008612425705875,0,13239477008612425705875,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,9,3,42,3,21,108/5,-5961/40,5961/40,399/2,610,-319720776665975107730625,0,-319720776665975107730625,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,9,4,41,4,0,8/45,-61361/360,61361/360,397/2,627,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,4,41,4,1,53/45,-61001/360,61001/360,397/2,626,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,4,41,4,2,98/45,-60641/360,60641/360,397/2,625,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2469,6 +2492,7 @@ X5,10,0,0,0,8,8,-1327/6,1327/6,250,867,24503764072461375,0,24503764072461375,sur
 X5,10,0,0,0,9,9,-1321/6,1321/6,250,866,-419188324922084800,0,-419188324922084800,surface with points,F,full coefficient in stated window
 X5,10,0,0,0,10,10,-1315/6,1315/6,250,865,6152002430184630500,0,6152002430184630500,surface with points,F,full coefficient in stated window
 X5,10,0,0,0,11,11,-1309/6,1309/6,250,864,-77703890433330585600,0,-77703890433330585600,surface with points,F,full coefficient in stated window
+X5,10,0,0,0,12,12,-1303/6,1303/6,250,863,843655042513085878875,0,843655042513085878875,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,10,1,49,1,0,1/100,-68747/300,68747/300,249,870,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,1,49,1,1,101/100,-68447/300,68447/300,249,869,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,1,49,1,2,201/100,-68147/300,68147/300,249,868,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2486,6 +2510,7 @@ X5,10,1,49,1,13,1301/100,-64847/300,64847/300,249,857,3187507562116154000,0,3187
 X5,10,1,49,1,14,1401/100,-64547/300,64547/300,249,856,-63051761380794664000,0,-63051761380794664000,rigid graph with points,F,full coefficient in stated window
 X5,10,1,49,1,15,1501/100,-64247/300,64247/300,249,855,1060722041105621700000,0,1060722041105621700000,rigid graph with points,F,full coefficient in stated window
 X5,10,1,49,1,16,1601/100,-63947/300,63947/300,249,854,-15280218205404574779000,0,-15280218205404574779000,rigid graph with points,F,full coefficient in stated window
+X5,10,1,49,1,17,1701/100,-63647/300,63647/300,249,853,188971596599869584330250,0,188971596599869584330250,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,10,2,48,2,0,1/25,-34369/150,34369/150,248,865,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,2,48,2,1,26/25,-34219/150,34219/150,248,864,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,2,48,2,2,51/25,-34069/150,34069/150,248,863,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2507,6 +2532,7 @@ X5,10,2,48,2,17,426/25,-31819/150,31819/150,248,848,-34760955714343428000,0,-347
 X5,10,2,48,2,18,451/25,-31669/150,31669/150,248,847,846854395441918440500,0,846854395441918440500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,10,2,48,2,19,476/25,-31519/150,31519/150,248,846,-17362299438994745322000,0,-17362299438994745322000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,10,2,48,2,20,501/25,-31369/150,31369/150,248,845,303103218038713542287500,0,303103218038713542287500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,10,2,48,2,21,526/25,-31219/150,31219/150,248,844,-4538812188815156981219500,0,-4538812188815156981219500,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,10,3,47,3,0,9/100,-68723/300,68723/300,247,860,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,3,47,3,1,109/100,-68423/300,68423/300,247,859,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,3,47,3,2,209/100,-68123/300,68123/300,247,858,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2531,6 +2557,7 @@ X5,10,3,47,3,20,2009/100,-62723/300,62723/300,247,840,-17332893518363325000,0,-1
 X5,10,3,47,3,21,2109/100,-62423/300,62423/300,247,839,623473601783902547250,0,623473601783902547250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,10,3,47,3,22,2209/100,-62123/300,62123/300,247,838,-18158235242581362915750,0,-18158235242581362915750,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,10,3,47,3,23,2309/100,-61823/300,61823/300,247,837,438698836179399408059250,0,438698836179399408059250,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
+X5,10,3,47,3,24,2409/100,-61523/300,61523/300,247,836,-8940244907844036916430250,0,-8940244907844036916430250,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,10,4,46,4,0,4/25,-34351/150,34351/150,246,855,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,4,46,4,1,29/25,-34201/150,34201/150,246,854,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,4,46,4,2,54/25,-34051/150,34051/150,246,853,0,0,0,below first allowed level,Z,full coefficient in stated window

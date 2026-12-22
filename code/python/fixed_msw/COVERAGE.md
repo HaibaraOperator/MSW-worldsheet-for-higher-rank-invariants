@@ -17,7 +17,7 @@ The first count in each rank table includes conditional predictions. The second 
 
 [Polar data](../../../data/X5/X5.csv) · [Exact grades and first obstruction](../../../data/X5/X5_coverage.csv) · [Primitive series through grade 1,000](../../../data/X5/X5_primitive_j1000.csv)
 
-Of the 3,577 polar rows, 2,972 are below the support threshold, 569 use the direct calculation without extra local assumptions and 36 are conditional. The number of open polar grades is 12,234.
+Of the 3,604 polar rows, 2,972 are below the support threshold, 596 use the direct calculation without extra local assumptions and 36 are conditional. The number of open polar grades is 12,207.
 
 | Rank | ≥3 with predictions | ≥3 without predictions | One term at degrees | Two terms at degrees | Need predictions for three at degrees |
 |---:|---:|---:|---|---|---|
@@ -32,15 +32,15 @@ Of the 3,577 polar rows, 2,972 are below the support threshold, 569 use the dire
 | 9 | 23/23 | 20/23 | — | — | 6, 7, 11 |
 | 10 | 26/26 | 23/26 | — | — | 6, 7, 11 |
 
-| Calculation flag | `B` | `D` | `F` | `H` | `I` | `J` | `L` | `L2` | `M` | `P` | `Q` | `R` | `S` | `S2` | `Z` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 8 | 76 | 186 | 116 | 38 | 40 | 1 | 4 | 9 | 8 | 110 | 6 | 2 | 1 | 2972 |
+| Calculation flag | `B` | `D` | `F` | `H` | `I` | `J` | `L` | `L2` | `M` | `P` | `Q` | `R` | `S` | `S2` | `Y` | `Z` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Polar rows | 8 | 76 | 186 | 116 | 38 | 40 | 1 | 4 | 9 | 8 | 110 | 6 | 2 | 1 | 27 | 2972 |
 
 ## X6
 
 [Polar data](../../../data/X6/X6.csv) · [Exact grades and first obstruction](../../../data/X6/X6_coverage.csv) · [Primitive series through grade 1,000](../../../data/X6/X6_primitive_j1000.csv)
 
-Of the 1,459 polar rows, 1,084 are below the support threshold, 350 use the direct calculation without extra local assumptions and 25 are conditional. The number of open polar grades is 4,690.
+Of the 1,473 polar rows, 1,084 are below the support threshold, 364 use the direct calculation without extra local assumptions and 25 are conditional. The number of open polar grades is 4,676.
 
 | Rank | ≥3 with predictions | ≥3 without predictions | One term at degrees | Two terms at degrees | Need predictions for three at degrees |
 |---:|---:|---:|---|---|---|
@@ -55,15 +55,15 @@ Of the 1,459 polar rows, 1,084 are below the support threshold, 350 use the dire
 | 9 | 14/14 | 12/14 | — | — | 4, 7 |
 | 10 | 16/16 | 14/16 | — | — | 4, 7 |
 
-| Calculation flag | `B` | `D` | `F` | `H` | `I` | `J` | `L` | `L2` | `M` | `Q` | `R` | `S` | `S2` | `Z` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 7 | 54 | 136 | 36 | 10 | 39 | 1 | 2 | 10 | 72 | 5 | 2 | 1 | 1084 |
+| Calculation flag | `B` | `D` | `F` | `H` | `I` | `J` | `L` | `L2` | `M` | `Q` | `R` | `S` | `S2` | `Y` | `Z` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Polar rows | 7 | 54 | 136 | 36 | 10 | 39 | 1 | 2 | 10 | 72 | 5 | 2 | 1 | 14 | 1084 |
 
 ## X8
 
 [Polar data](../../../data/X8/X8.csv) · [Exact grades and first obstruction](../../../data/X8/X8_coverage.csv) · [Primitive series through grade 1,000](../../../data/X8/X8_primitive_j1000.csv)
 
-Of the 787 polar rows, 510 are below the support threshold, 249 use the direct calculation without extra local assumptions and 28 are conditional. The number of open polar grades is 2,395.
+Of the 794 polar rows, 510 are below the support threshold, 256 use the direct calculation without extra local assumptions and 28 are conditional. The number of open polar grades is 2,388.
 
 | Rank | ≥3 with predictions | ≥3 without predictions | One term at degrees | Two terms at degrees | Need predictions for three at degrees |
 |---:|---:|---:|---|---|---|
@@ -78,12 +78,12 @@ Of the 787 polar rows, 510 are below the support threshold, 249 use the direct c
 | 9 | 10/10 | 8/10 | — | — | 3, 5 |
 | 10 | 11/11 | 9/11 | — | — | 3, 5 |
 
-| Calculation flag | `B` | `D` | `F` | `H` | `I` | `J` | `L` | `L2` | `M` | `Q` | `R` | `S` | `S2` | `S4` | `V` | `Z` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 5 | 48 | 101 | 14 | 14 | 26 | 2 | 1 | 8 | 42 | 4 | 2 | 1 | 1 | 8 | 510 |
+| Calculation flag | `B` | `D` | `F` | `H` | `I` | `J` | `L` | `L2` | `M` | `Q` | `R` | `S` | `S2` | `S4` | `V` | `Y` | `Z` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Polar rows | 5 | 48 | 101 | 14 | 14 | 26 | 2 | 1 | 8 | 42 | 4 | 2 | 1 | 1 | 8 | 7 | 510 |
 
 ## How to audit a sector
 
-For a given `(X,r,d)` read `first_supported_j`, `last_j` and `first_uncomputed_j` in coverage. The first two bound the supported polar part when that interval is nonempty. `last_available_j` includes the rank-one file. `reason` explains the first open step. The `cell` and `scope` columns in the polar table give the status of each coefficient. For a conservative subset select only `scope` beginning with `full coefficient`. To isolate the additional incidence arguments (Q, H, J), see `marked_incidence_grades`.
+For a given `(X,r,d)` read `first_supported_j`, `last_j` and `first_uncomputed_j` in coverage. The first two bound the supported polar part when that interval is nonempty. `last_available_j` includes the rank-one file. `reason` explains the first open step. The `cell` and `scope` columns in the polar table give the status of each coefficient. For a conservative subset select only `scope` beginning with `full coefficient`. To isolate the additional incidence arguments (Q, H, J, Y), see `marked_incidence_grades`.
 
 The arithmetic checks verify the charge lattice, the multicover sum, the row flags, the rank-one overlap and reproducibility. They cannot establish the geometric hypotheses.
