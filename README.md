@@ -28,7 +28,7 @@ The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise g
 <details>
 <summary>Calculation flags and conditional entries</summary>
 
-For X5, X6 and X8, `D`, `S` and `L` retain the original direct, matrix-stack and local chart conventions. `F` extends the fixed-stability calculation. `Q` and `H` use the [marked incidence argument](code/python/fixed_msw/CALCULATION.md). `S2`, `S4`, `L2`, `B`, `P`, `R`, `M` and `V` are conditional. Their assumptions concern local signs, the classification of boundary families, or both. The `scope` field marks each such row.
+For X5, X6 and X8, `D`, `S` and `L` retain the original direct, matrix-stack and local chart conventions. `F` extends the fixed-stability calculation. `Q` and `H` use the regular marked incidence calculation. `J` uses the [single missed graph evaluation](code/python/fixed_msw/CALCULATION.md#a-single-missed-evaluation-on-a-graph-flag-j). `S2`, `S4`, `L2`, `B`, `P`, `R`, `M` and `V` are conditional. Their assumptions concern local signs, the classification of boundary families, or both. The `scope` field marks each such row.
 
 For the first ten X10 ranks, `D` denotes direct geometry, `S` a rational matrix-stack calculation, `L` a local chart or branch argument, `A` additional incidence assumptions and `T` conditional neutral entries.
 

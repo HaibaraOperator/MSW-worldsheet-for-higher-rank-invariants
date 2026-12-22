@@ -39,6 +39,7 @@ from geometry import (
     start,
     support,
 )
+from graph_incidence import first_graph
 from low_rank import extra
 from marked_square import marked_square
 from middle_octic import adjacent, cubic
@@ -449,6 +450,11 @@ def extension(k, r, d, i):
         if not all_twists(k, k * r - d, i) or r < 3:
             return None, "complementary support evaluation"
         B, method, cell = special, "residual curves and exceptional marks", "B"
+        if i == 1:
+            corr = first_graph(k, r, d)
+            if B[1] - planar(k, d, 1)[1] != corr:
+                raise ArithmeticError("Graph incidence comparison")
+            method, cell = "one marked graph and its smoothing", "J"
     elif d < k:
         if not regular_small(k, r, d, i):
             return None, "low-degree quotient evaluation"

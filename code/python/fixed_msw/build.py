@@ -131,7 +131,7 @@ def calculate(k, grade=1000):
                 row = charges(k, r, d, j)
                 if j >= idx:
                     tests[section_test(k, r, d, j - idx)] = None
-                if flag in ("Q", "H"):
+                if flag in ("Q", "H", "J"):
                     incidence.append(j)
                 if flag in QUALIFIED:
                     qualified.add((r, d, j))

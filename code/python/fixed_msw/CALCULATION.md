@@ -178,7 +178,7 @@ For X5 use the strengthened quintic bound in the charged calculation. At absolut
 
 ## Evaluation at a fixed polynomial
 
-The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the additional marked incidence argument below. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
+The original cells `D`, `L` and `S` use direct geometry, an exceptional local presentation and the connected matrix stack respectively. `F` denotes the extension by the section and evaluation tests. `Q` and `H` use the regular marked incidence argument below. `J` uses the single missed graph evaluation at the end of these notes. Their absolute grades are also listed in `marked_incidence_grades` so that these arguments can be tested separately. All signs use the original identification of the fixed MSW index with the signed sheaf count. None of the deformation arguments is a formal verification in Lean.
 
 ### Maximal curves
 
@@ -326,7 +326,7 @@ Add the marked families per conic in the first row and per line in the other thr
 
 ### First losses of section independence, flag B
 
-Here we assume both completeness of the listed strata at the stated loss and the indicated signed weights at nontransverse intersections. In particular a smooth piece alone would not justify exporting a coefficient. `first_boundary` handles only the stated exceptions to the ordinary hyperplane test.
+For rows marked B we assume both completeness of the listed strata at the stated loss and the indicated signed weights at nontransverse intersections. In particular a smooth piece alone would not justify exporting a coefficient. `first_boundary` handles only the stated exceptions to the ordinary hyperplane test. The special one-mark cases separately marked J have a direct argument below.
 
 * **X8 in degrees four and six at loss two.** The hyperplane calculation for two marks retains the actual rank of both low rows on each of the four vertical pairs in Euler number. Off the hyperplane the models are full inverse images of skew lines or a degree-three curve with a Hilbert–Burch presentation. For skew lines use the Euler number 3 of unordered skew pairs. Double lines with the same Hilbert polynomial have an isomorphism of two-dimensional spaces up to scale, of Euler number zero. For cubics enumerate the monomial three-spaces of quadrics with no common factor and two linear syzygies. The test is that the twelve products by the variables give ten distinct monomials. There are 46 such spaces. The calculation assumes the signed incidence extends over the degenerations and the dependent vertical marks.
 * **A residual curve at the first missing evaluation.** For $d=2k+1$ at $i=1$, $d=3k+1$ at $i=2$, and $(k,d,i)=(3,8,2)$ put $d=ak+\ell$. The model for the extra curves is $I_C=H I_R+(T_a)$ with $T_a\in I_R$ and $H\nmid T_a$. Here $R$ is the graph for $\ell=1$, and the residual elliptic curve for $(k,d)=(3,8)$. The degree-$ak$ part lies on $H$. The dimension for $T_a$ modulo $H I_R(a-1)$ is $b-\ell$ with $b=m_a-m_{a-1}$. The deleted choices for $H$ through $R$ have Euler number $(s-2)h$, $h=a$ for a line and $h=2$ for the elliptic case. The missed direction in evaluation of $D_R(a)$ is the canonical quotient on the line or the special degree-two pencil on the elliptic curve. These marks restore $(s-2)h$. Add $(-1)^{s+b-\ell-2+i}Ns(b-\ell)$ to the last $B_i$.
@@ -1040,3 +1040,61 @@ Here is the list of module types to which those checks are applied.
 3. Otherwise both top and socle have dimension at least two. The radical then has dimension three, the socle has dimension two and the second radical has dimension one. In fact if the middle layer had dimension one with the second radical two-dimensional, commutativity would make the successive products span at most a line. Write the basis as $p,q,z,y,w$, with $y,w$ in the socle. Commutativity makes the map from the top to the middle nonsocle line proportional to the map from it to the bottom. Normalize $Xp=z$, $Xz=y$, $Xq\in\mathbb Cw$. The other two operators $Y,Z$ map the top to the socle. Shears by $X^2$ kill their $p$-to-$y$ entries. If either has a $q$-to-$w$ entry, normalize $Yq=w$ and $Zq\in\mathbb Cy$. Change $p$ by a multiple of $q$ to kill $Yp$, and $X$ by a multiple of $Y$ to kill $Xq$, absorbing a $y$ component by changing $q$ by a multiple of $z$. What remains allows $Zp\in\mathbb Cw$. Use weights $(3,-4,1)$ on $X,Y,Z$ and $(0,5,3,6,1)$ on the basis. If there is no such entry, independence allows $Yp=w,Zq=y$, the other two images zero. The weights $(0,1,-1)$ give two spaces of dimensions three and two with both maps nonzero.
 
 Thus every case has trace factor one. The middle-sector calculation still requires the numerical support and evaluation inequalities separately.
+
+## A single missed evaluation on a graph, flag J
+
+This argument concerns the first correction at $d=k+1,2k+1$ when the section in the original orientation is forced and the opposite row evaluates. It gives a separate check of 39 previously conditional entries with unchanged values. [graph_incidence.py](graph_incidence.py) tests the numerical cases and computes the two contributions separately. The proof below does not extend automatically to two marks, to a defective opposite evaluation or to the other residual types.
+
+Write $d=ak+1$ with $a=1,2$, $s=m_1$, $z=s-2$, $l=m_a-m_{a-1}$ and $U=V_d$. Fix a rigid line $R$. The ground curve is given by
+$$
+I_C=(H)+f I_R
+$$
+with $H$ a hyperplane through $R$ and $f$ of degree $a$ modulo $H$. Indeed $D_R(a)$ has canonical quotient $\mathcal O_R(a-3)$ without sections. All its sections are multiples of the unit. The primitive ground chart is smooth also at a singular $H$ section. Undoing the twist, the unique section of $D_R$ lifts by vanishing of its first cohomology, dual to restriction of linear forms to $R$. The ideal recovers the rigid $R$ and the hyperplane through it. With the high support the dimension of the CM chart is
+$$
+n_0=(z-1)+(l-1)+(U-1).
+$$
+
+### Curves outside the hyperplane locus at loss one
+
+For $a=1$ the genus is $k$. If there are nonconstant global functions, the equality split of the genus bound has degrees $k,1$ with both pieces maximal. The degree-$k$ pencil $B$ is a subcurve, since both the quotient and the image of multiplication by the shifted function are cyclic. Otherwise the hyperplane slice spans, so quadrics have at least $s+(s-1)$ independent values on the curve. This exceeds $\chi(\mathcal O_C(2))$. A nonzero section of $\omega_C(-2)$ with CM image on a subcurve of degree $x$ gives a section of that subcurve's dualizing sheaf twisted by $-2$ by finite duality. It requires $g_x-1\ge x$. Only $x=k$ is possible and again gives $B$.
+
+The ideal of $B$ surjects onto $\mathcal O_R$, by subtracting the two Hilbert polynomials. The two linear entries of this quotient are independent, since a dependence puts the curve in a hyperplane. Their Koszul relation says that the restrictions of the pencil forms to $R$ are either proportional as an ordered pair to the two entries or both zero. The first locus consists of pencils disjoint from $R$, a space of linear splittings with Euler number one. The second has fibre $\mathrm{PGL}_2$ of Euler number zero. The whole incidence is smooth of dimension $2z$. At zero restriction the four restriction coordinates vary freely and are constrained to the line spanned by the chosen pair.
+
+This description captures infinitesimal deformations. Linear forms and quadrics restrict onto the curve, since they do so on $B$ and the two entries generate the missing values on $R$. In degrees one and two the cohomology ranks therefore persist, by lifting sections and base change. The generator of $H^0(\omega_C(-2))$ lifts and multiplication by linear forms onto $H^0(\omega_C(-1))$ stays surjective. These groups are the corresponding sections of $\mathcal O_B$ and $\mathcal O_B(1)$, since the residual dual terms have negative degree on $R$. Its two linear annihilators thus lift, recovering the pencil. Dualizing the lifted injection from $\mathcal O_B$ recovers the original quotient with flat residual part. The residual line is rigid. The same restriction argument gives the required evaluations in degree $r$.
+
+For $a=2$ the no-quadric estimate is strict. On a quadric $Q$ the semistable case has the rank-two minimal ideal in degree one after twisting. Concretely $I_{C/Q}(1)$ is $I_{R/Q}$, using the empty no-section projection list for its dual and the slope exclusion for a proper image. The embedding into $\mathcal O_Q(1)$ is multiplication by a linear form $H$, since the additional dual term has negative degree on $R$. In an unstable split the numerical bound leaves only $x=1$ and a maximal degree-$2k$ part $B$ of type $(1,2)$. The quotient $I_B\to\mathcal O_R(-1)$ must be nonzero on the linear entry, since a single linear section cannot generate $\mathcal O_R(1)$. Subtracting a multiple of that entry from the quadratic gives the same description
+$$
+I_C=H I_R+(Q),\qquad Q\in I_R(2),\qquad H\nmid Q .
+$$
+Here $Q$ is taken modulo $H I_R(1)$. For infinitesimal deformations, sections of $\mathcal O_C(2)$ lift from ambient quadrics by the exact sequence with $\mathcal O_B(2)$ and $\mathcal O_R(1)$. Thus a suitable $Q$ lifts. The inclusion of $I_{R/Q}$ in the unit lifts uniquely up to scale by duality and surjectivity of quadrics on $R$. The same argument in degree one higher recovers $H$. Forgetting $Q$ modulo $H I_R(1)$ gives a smooth projective bundle with the indicated deleted locus. Its dimension is $s+l-3$ and its Euler number is $s(l-1)-2z$. Evaluation for degree $r$ follows from $I_B/I_C=\mathcal O_R(-1)$.
+
+### The intersection with the marked family
+
+For a quotient of the ground CM sheaf by $k_p$ let $u$ be its value on the ambient unit. If $u\ne0$ the high equations evaluate. With $u=0$ the only missed low direction is the canonical quotient along $R$. At that quotient denote the value on the unit of $D_R(a)$ by $\lambda$, after normalizing the other generator to one. With local normal coordinates $x,y$ to the line and $H=xA+yB$, the dual-ideal relations at the quotient have the form
+$$
+x+\lambda B+u v_1=0,\qquad y-\lambda A+u v_2=0 .
+$$
+They eliminate $x,y$ near $u=\lambda=0$. Redundant entries in this presentation can be eliminated at a free point. A lift of the low section is $f$ times a lift of the primitive unit plus a form $U'$ of degree $r-1$ times the ambient unit. This leaves the single equation
+$$
+q=\lambda f(p)+uU'(p)=0 .
+$$
+The two evaluations are independent coordinates at their common zero, by varying the low form and the degree-$(r-1)$ entry. Away from the canonical quotient a low variation is available. The singular part has $p\in R$, $u=\lambda=f(p)=U'(p)=0$, and is an irreducible family for the fixed $R$ of dimension
+$$
+m=1+(z-1)+(l-2)+(U-2)=n_0-1.
+$$
+
+For the local weight use the analytic cyclic model described above, now for the ground CM sheaf and $k_p[-1]$. The two off-diagonal arrow spaces have the same dimension by the square presentation. Set the reverse arrows to zero. The derivatives in those arrows are the obstruction to keeping the quotient while deforming the CM sheaf and point. They give precisely the incidence just calculated, scheme-theoretically. Indeed the upper triangular twisted object is a sheaf, a point and a varying morphism, and in a local free presentation the morphism is specified by generator values killing the relations. The potential restricted to zero reverse arrows vanishes up to a constant, since the CM chart and the point chart are smooth. Eliminate all independent relation equations with the paired reverse coordinates. One reverse variable $t$ remains at the singular locus. The potential is then $t(q+O(t))$, up to a change of variables and removal of quadratic pairs. The parameter-dependent holomorphic Morse lemma in the four variables of $q$ puts it in the form
+$$
+t q+g(t,y),\qquad y\in\mathbb C^m,\qquad g(0,y)=0 .
+$$
+
+The term $g$ must be checked. The following degeneration shows why the extra CM locus has the dimension needed to force it to vanish. Work at a general point of the singular family so that $f|_R$ has simple zeros and $H$ is smooth there.
+
+* For $a=1$ perturb $H$ so that the pencil with $f$ misses $R$. The family of disjoint unions limits in the Hilbert scheme to the product ideal $(H,f)I_R$.
+* For $a=2$ choose linear forms $T,K$ with $T$ cutting out $p$ on $R$ and $f|_R=-KT|_R$. Set $H_\epsilon=H+\epsilon K$ and $Q_\epsilon=H_\epsilon T+\epsilon f$. The ideals $H_\epsilon I_R+(Q_\epsilon)$ limit to $(H I_R,HT,f I_R)$. For the last generators, subtract $H_\epsilon T I_R$ from $Q_\epsilon I_R$ and divide by $\epsilon$.
+
+In both cases the displayed limit is contained in the limiting ideal and has the correct Hilbert polynomial. It differs from $(H)+f I_R$ by a single embedded point, with quotient $k_p$ generated by $H$. The high forms through this limit are exactly those with $U'(p)=0$. They lift, since the ambient high sections surject onto the ground curve and the extra value is supplied by a multiple of $H$. On the family of high supports take the relative dual of the curve ideal. It is flat over the disc by torsion freeness over the parameter. On the special fibre the ordinary dual is the ground hull, since the embedded point disappears under this duality. The relative dual maps into it with quotient of length one by the Hilbert polynomial, supported at $p$. The unit lifts. At the general point the primitive quotient killing the unit is unique. Hence the marked sheaf lies in the closure of the extra CM family.
+
+The dimension of this family is the nonplanar dimension above plus $U-2$, equal to $m+1$ in both cases. Its general member is CM, so it is outside $t=0$, where the point modification persists. For $t\ne0$ the critical equations of $tq+g$ force the four variables of $q$ to vanish. A component of dimension $m+1$ therefore forces all derivatives of $g$ to vanish identically. The closure contains the entire singular family by density. The same dimension argument applies there since a component of this dimension through the point is generically CM. Thus the potential reduces to $tq$. Its Milnor Euler number at the intersection is zero by the circle acting with opposite weights on the paired variables of $q$.
+
+The marked sign consequently agrees with the regular incidence sign everywhere. The extra low choice contributes $2z$ per line before signs. The CM family contributes one or $s(l-1)-2z$ as above. With the common support factor removed, the two signs are $(-1)^{n_0-(U-1)}$ and $(-1)^{\dim(\mathrm{nonplanar})-1}$. This reproduces the corrections in the first-loss formulas and gives flag J when no additional assumption from the other orientation is needed.

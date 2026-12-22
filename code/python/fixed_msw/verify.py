@@ -131,7 +131,7 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
     for i, row in enumerate(rows):
         if (k, r, d, i) in ((5, 3, 7, 2), (3, 4, 4, 2)):
             break  # additional term in the opposite orientation
-        if row["cell"] not in ("D", "F", "H", "Q", "B", "P", "R"):
+        if row["cell"] not in ("D", "F", "H", "Q", "J", "B", "P", "R"):
             break
         require(V > i, "support dimension", row)
         reduced.append(Q(row["bar_Omega"]) * (-1) ** (V - 1) / (V - i))
@@ -248,7 +248,7 @@ def check_model(root, name, k, c, grade):
             i = j - floor(first)
             if row["cell"] in ("M", "V") or (k, r, d, i) in ((5, 3, 7, 2), (3, 4, 4, 2)):
                 paired.append((r, d, i, z + correction))
-            if row["cell"] in ("Q", "H"):
+            if row["cell"] in ("Q", "H", "J"):
                 marked.append(str(j))
             cond = row["scope"].startswith("conditional")
             if cond:

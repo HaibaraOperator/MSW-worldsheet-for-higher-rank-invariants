@@ -107,7 +107,7 @@ def report(root):
                 "@last_available_j@ includes the rank-one file. @reason@ explains the first open step. "
                 "The @cell@ and @scope@ columns in the polar table give the status of each coefficient. "
                 "For a conservative subset select only @scope@ beginning with @full coefficient@. "
-                "To isolate the additional regular incidence argument, see @marked_incidence_grades@."
+                "To isolate the additional incidence arguments (Q, H, J), see @marked_incidence_grades@."
             ),
             "",
             (
