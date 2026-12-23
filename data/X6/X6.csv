@@ -187,6 +187,7 @@ X6,6,1,17,1,7,253/36,-1097/36,1097/36,53,119,1193006280816,0,1193006280816,rigid
 X6,6,1,17,1,8,289/36,-1061/36,1061/36,53,118,-55125337999536,0,-55125337999536,rigid graph with points,F,full coefficient in stated window
 X6,6,1,17,1,9,325/36,-1025/36,1025/36,53,117,1976697250398000,0,1976697250398000,rigid graph with points,F,full coefficient in stated window
 X6,6,1,17,1,10,361/36,-989/36,989/36,53,116,-57167799632811936,0,-57167799632811936,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,6,1,17,1,11,397/36,-953/36,953/36,53,115,1367879359368490560,0,1367879359368490560,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
 X6,6,2,16,2,0,1/9,-673/18,673/18,52,123,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,6,2,16,2,1,10/9,-655/18,655/18,52,122,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,6,2,16,2,2,19/9,-637/18,637/18,52,121,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -197,6 +198,8 @@ X6,6,2,16,2,6,55/9,-565/18,565/18,52,117,922428,0,922428,maximum-genus flags,D,f
 X6,6,2,16,2,7,64/9,-547/18,547/18,52,116,-885867408,0,-885867408,small curve families,Q,full coefficient in stated window
 X6,6,2,16,2,8,73/9,-529/18,529/18,52,115,162017925030,0,162017925030,small curve families,Q,full coefficient in stated window
 X6,6,2,16,2,9,82/9,-511/18,511/18,52,114,-15558659046936,0,-15558659046936,small curve families,Q,full coefficient in stated window
+X6,6,2,16,2,10,91/9,-493/18,493/18,52,113,989748160781508,0,989748160781508,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,6,2,16,2,11,100/9,-475/18,475/18,52,112,-46295180118603648,0,-46295180118603648,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
 X6,6,3,15,3,0,1/4,-149/4,149/4,51,120,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,6,3,15,3,1,5/4,-145/4,145/4,51,119,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,6,3,15,3,2,9/4,-141/4,141/4,51,118,0,0,0,below first allowed level,Z,full coefficient in stated window

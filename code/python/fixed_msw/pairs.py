@@ -14,9 +14,9 @@ MIN_RANK = {
     (5, 1): 4,
     (3, 1): 6,
     (5, 2): 4,
-    (5, 3): 5,
-    (2, 1): 8,
-    (3, 2): 7,
+    (5, 3): 4,
+    (2, 1): 7,
+    (3, 2): 6,
 }
 
 
@@ -24,6 +24,83 @@ def loss(k, r, d):
     if r < MIN_RANK.get((k, d), 11) or r > 10:
         return None
     return r - P(k, 1) + P(k, d) - P(k, d + 1)
+
+
+def pair_test(k, r, d, i):
+    """Test the two possible full images, including the low-rank reductions."""
+    from bounds import Q, ceil, floor, gap, tail
+    from geometry import GAMMA, start
+
+    j = loss(k, r, d)
+    expected = (("full", 0, d, 0, 0), ("full", 1, d + 1, j, 0))
+    signatures = costs(k, r, d, i)
+    if signatures == expected:
+        return True
+    if (k, r, d, i) not in (
+        (5, 4, 3, 3),
+        (3, 6, 2, 4),
+        (3, 6, 2, 5),
+        (2, 7, 1, 5),
+        (2, 7, 1, 6),
+        (3, 6, 1, 7),
+    ):
+        return False
+
+    D = k * r - d
+    t = D - k
+    allowed = {
+        *expected,
+        ("twist", D, 0, 0, 0),
+        ("kernel", 0, 0, 0, -t),
+        ("kernel", 1, 0, j, 1 - t),
+        ("proper", 0, 0, 0, -t),
+        ("proper", 1, 0, j, 1 - t),
+        ("proper", 1, 1, j + 1, -t),
+    }
+    if not set(expected) <= set(signatures) <= allowed or i - j not in (0, 1):
+        return False
+    # A nonzero image of the unit or a graph ideal has full support.
+    if any(-Q(a, 2) - Q(1, k * a) <= -Q(r, 2) + Q(d, k * r) for a in range(1, r)):
+        return False
+    # The complementary curve either has a linear equation or has a
+    # residual line on a minimal quadric. Check every other possibility.
+    last = 2 if k == 5 else 3
+    tests = [last * D - m(k, last) + tail(k, D, last + 1, D)]
+    for a in range(2, last + 1):
+        tests.append(floor(Q(a * D, 2) + Q(D * D, 2 * k * a) + k * a * GAMMA[k]))
+        for b in range(1, a):
+            v = a - b
+            for x in range(1, ceil(Q(b * D, a) - Q(k * b * v, 2))):
+                if (a, x) == (2, 1):
+                    continue
+                h = P(k, x) + v * x + P(k, D - x)
+                if b > 1:
+                    h -= gap(k, x)
+                if v > 1:
+                    h -= gap(k, D - x)
+                tests.append(h)
+    if max(tests) >= P(k, D) - i or P(k, 1) + 1 + P(k, D - 1) != P(k, D) - j:
+        return False
+    # Lifting the unit through a primitive kernel on the hyperplane.
+    u = (t + k) % (2 * k)
+
+    def eta(x):
+        return start(k, 1, x % k)
+
+    E = eta(t) + i + Q(k, 4) - Q(t * t, 4 * k)
+    if E >= start(k, 2, min(u, 2 * k - u)):
+        return False
+    candidates = [
+        (x, eta(x) + eta(t - x) + Q(x * (t - x), k) - eta(t)) for x in range(1, ceil(Q(t, 2)))
+    ]
+    if [(x, p) for x, p in candidates if p <= i] != [(1, j)]:
+        return False
+    # For graph kernels the restriction of the dual is tested using
+    # the unit, a line or the disjoint graph conic, as in the note.
+    a, b = divmod(t - 1, k)
+    if b == 0:
+        return a + 1 >= MODELS[k][3]
+    return b == 1 and ((k, a, i - j) == (5, 2, 0) or (k, a, i - j) == (3, 4, 1))
 
 
 def ordinary_evaluation(k, r, d, i, degree):
@@ -73,7 +150,7 @@ def correction(k, r, d, i, degree):
     """Signed addition to the ordinary independent-evaluation answer."""
     if i != loss(k, r, d) or not middle(k, r, d, i):
         raise ValueError((k, r, d, i))
-    if costs(k, r, d, i) != (("full", 0, d, 0, 0), ("full", 1, d + 1, i, 0)):
+    if not pair_test(k, r, d, i):
         raise ArithmeticError("Unresolved pair competitor")
     if not ordinary_evaluation(k, r, d, i, degree):
         raise ArithmeticError("Point evaluation for the first pair")
@@ -107,7 +184,7 @@ def marked_loss(k, r, d):
         return r
     if k in (3, 2) and d == k - 1 and MIN_RANK[k, d] <= r <= 10:
         return r - 1
-    if k == 3 and d == 1 and 7 <= r <= 10:
+    if k == 3 and d == 1 and 6 <= r <= 10:
         return r + 1
     return None
 
@@ -118,7 +195,7 @@ def marked_correction(k, r, d, i, C, T):
 
     if i != marked_loss(k, r, d) or not middle(k, r, d, i):
         raise ValueError((k, r, d, i))
-    if costs(k, r, d, i) != (("full", 0, d, 0, 0), ("full", 1, d + 1, i - 1, 0)):
+    if not pair_test(k, r, d, i):
         raise ArithmeticError("New competing map for marked pair")
     if any(2 * (r * (d + 1) - a * d) >= k * a * r * (r - a) for a in range(1, r)):
         raise ArithmeticError("Proper subsupport for marked pair")

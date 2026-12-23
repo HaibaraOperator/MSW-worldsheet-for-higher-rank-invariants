@@ -285,11 +285,11 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
         (3, 2): -2,
     }
     if i == r + shift[k, d] + 1:
-        pencil = (k == 3 and d == 2 and r >= 7) or (k == 2 and d == 1 and r >= 8)
+        pencil = (k == 3 and d == 2 and r >= 6) or (k == 2 and d == 1 and r >= 7)
         allowed = pencil or (
             (d == 0 and r >= {5: 4, 3: 6, 2: 8}[k])
             or (k == 5 and ((d == 1 and r >= 4) or (d in (2, 3) and r >= 5)))
-            or (k == 3 and d == 1 and r >= 7)
+            or (k == 3 and d == 1 and r >= 6)
         )
         require(allowed, "marked pair", row)
         n = int(row["chi"])

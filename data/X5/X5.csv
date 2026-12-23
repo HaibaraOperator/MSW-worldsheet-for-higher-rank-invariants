@@ -130,6 +130,7 @@ X5,4,3,17,3,5,209/40,-1973/120,1973/120,37,59,0,0,0,below first allowed level,Z,
 X5,4,3,17,3,6,249/40,-1853/120,1853/120,37,58,-35336500,0,-35336500,maximum-genus flags,D,full coefficient in stated window
 X5,4,3,17,3,7,289/40,-1733/120,1733/120,37,57,25026213375,0,25026213375,small curve families,Q,full coefficient in stated window
 X5,4,3,17,3,8,329/40,-1613/120,1613/120,37,56,-4280574536000,0,-4280574536000,small curve families,Q,full coefficient in stated window
+X5,4,3,17,3,9,369/40,-1493/120,1493/120,37,55,393728485161875,0,393728485161875,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,4,4,16,4,0,2/5,-319/15,319/15,36,62,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,4,16,4,1,7/5,-304/15,304/15,36,61,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,4,16,4,2,12/5,-289/15,289/15,36,60,0,0,0,below first allowed level,Z,full coefficient in stated window

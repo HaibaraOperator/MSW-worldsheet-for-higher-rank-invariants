@@ -26,8 +26,8 @@ X6,5,5,10,25/3,31/3,10,11,8,25,14,11,8,3,10,3,yes,0,3,yes,,9 10,original window 
 X6,5,6,9,36/5,46/5,9,10,7,25,15,10,7,3,9,3,yes,0,3,yes,,8 9,original window / Chern inequality,outside the tested window
 X6,5,7,8,137/15,167/15,11,12,9,25,13,12,9,3,11,3,yes,0,3,yes,,10 11,original window / Chern inequality / evaluation at two successive twists,outside the tested window
 X6,6,0,0,0,9,9,10,0,38,28,10,0,10,9,10,yes,0,10,yes,,8 9,original window / Chern inequality,outside the tested window
-X6,6,1,17,145/36,361/36,10,11,4,38,27,11,4,7,10,7,yes,0,7,yes,,10,original window / Chern inequality,outside the tested window
-X6,6,2,16,55/9,82/9,9,10,6,38,28,10,6,4,9,4,yes,0,4,yes,,7 8 9,original window / Chern inequality,outside the tested window
+X6,6,1,17,145/36,397/36,11,12,4,38,26,12,4,8,11,8,yes,0,8,yes,,10 11,original window / Chern inequality,outside the tested window
+X6,6,2,16,55/9,100/9,11,12,6,38,26,12,6,6,11,6,yes,0,6,yes,,7 8 9 10 11,original window / Chern inequality,outside the tested window
 X6,6,3,15,25/4,37/4,9,10,6,38,28,10,6,4,9,4,yes,0,4,yes,,7 8 9,original window / Chern inequality,outside the tested window
 X6,6,4,14,85/9,103/9,11,12,9,38,26,12,9,3,11,3,yes,0,3,yes,,10 11,original window / Chern inequality,outside the tested window
 X6,6,5,13,385/36,457/36,12,13,10,37,24,13,10,3,12,3,yes,0,3,yes,,11 12,original window / Chern inequality,outside the tested window

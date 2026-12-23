@@ -19,14 +19,14 @@ These are research calculations. The [geometric arguments](CALCULATION.md), incl
 
 [Polar data](../../../data/X5/X5.csv) · [Exact grades and first obstruction](../../../data/X5/X5_coverage.csv) · [Primitive series through grade 1,000](../../../data/X5/X5_primitive_j1000.csv)
 
-Of the 3,645 polar rows, 2,972 are below the support threshold, 673 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,166.
+Of the 3,646 polar rows, 2,972 are below the support threshold, 674 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,165.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
 | 1 | 0–2 | 3/3 | 999–1,001 | — | 0, 1, 2 | 0 |
 | 2 | 0–5 | 6/6 | 3–5 | — | 2, 3 | 4 |
 | 3 | 0–7 | 8/8 | 3–5 | — | — | 41 |
-| 4 | 0–10 | 11/11 | 3–8 | — | — | 129 |
+| 4 | 0–10 | 11/11 | 3–8 | — | — | 128 |
 | 5 | 0–12 | 13/13 | 3–9 | — | — | 296 |
 | 6 | 0–15 | 16/16 | 3–10 | — | — | 633 |
 | 7 | 0–17 | 18/18 | 3–11 | — | — | 1,139 |
@@ -41,7 +41,7 @@ Of the 3,645 polar rows, 2,972 are below the support threshold, 673 use the dire
 | 0 | **0–1000** | 0–4 | 0–4 | 0–7 | 0–8 | 0–9 | 0–10 | 0–11 | 0–12 | 0–13 |
 | 1 | **1–1000** | 2–4 | 2–5 | 3–9 | 3–10 | 4–12 | 4–13 | 5–15 | 5–16 | 6–18 |
 | 2 | **2–1000** | **3–5** | 4–6 | 5–9 | 6–12 | 7–14 | 8–16 | 9–18 | 10–20 | 11–22 |
-| 3 |  | **3–5** | 4–6 | 6–8 | 7–12 | 9–15 | 10–17 | 12–20 | 13–22 | 15–25 |
+| 3 |  | **3–5** | 4–6 | 6–9 | 7–12 | 9–15 | 10–17 | 12–20 | 13–22 | 15–25 |
 | 4 |  | 2–4 | 4–6 | 6–8 | 8–10 | 10–12 | 12–14 | 14–16 | 16–18 | 18–20 |
 | 5 |  | 1–4 | 3–5 | 5–9 | 8–12 | 10–14 | 12–16 | 15–19 | 17–21 | 20–24 |
 | 6 |  |  | 5–7 | 7–9 | 10–12 | 13–15 | 16–18 | 19–21 | 22–24 | 25–27 |
@@ -67,13 +67,13 @@ Of the 3,645 polar rows, 2,972 are below the support threshold, 673 use the dire
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 76 | 187 | 14 | 121 | 38 | 62 | 1 | 117 | 2 | 1 | 1 | 53 | 2972 |
+| Polar rows | 76 | 187 | 14 | 121 | 38 | 62 | 1 | 117 | 2 | 1 | 1 | 54 | 2972 |
 
 ## X6
 
 [Polar data](../../../data/X6/X6.csv) · [Exact grades and first obstruction](../../../data/X6/X6_coverage.csv) · [Primitive series through grade 1,000](../../../data/X6/X6_primitive_j1000.csv)
 
-Of the 1,494 polar rows, 1,084 are below the support threshold, 410 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 4,655.
+Of the 1,497 polar rows, 1,084 are below the support threshold, 413 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 4,652.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
@@ -82,7 +82,7 @@ Of the 1,494 polar rows, 1,084 are below the support threshold, 410 use the dire
 | 3 | 0–4 | 5/5 | 3 | — | — | 19 |
 | 4 | 0–6 | 7/7 | 3–4 | — | — | 58 |
 | 5 | 0–7 | 8/8 | 3–7 | — | — | 124 |
-| 6 | 0–9 | 10/10 | 3–10 | — | — | 254 |
+| 6 | 0–9 | 10/10 | 3–10 | — | — | 251 |
 | 7 | 0–10 | 11/11 | 3–11 | — | — | 437 |
 | 8 | 0–12 | 13/13 | 3–12 | — | — | 760 |
 | 9 | 0–13 | 14/14 | 3–13 | — | — | 1,172 |
@@ -93,8 +93,8 @@ Of the 1,494 polar rows, 1,084 are below the support threshold, 410 use the dire
 | Degree | r=1 | r=2 | r=3 | r=4 | r=5 | r=6 | r=7 | r=8 | r=9 | r=10 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | **0–1000** | 0–3 | 0–2 | 0–3 | 0–6 | 0–9 | 0–10 | 0–11 | 0–12 | 0–13 |
-| 1 | **1–1000** | **2–4** | 2–4 | 3–5 | 3–6 | 4–10 | 4–12 | 5–14 | 5–15 | 6–17 |
-| 2 |  | **2–4** | 3–5 | 4–6 | 5–7 | 6–9 | 7–13 | 8–15 | 9–17 | 10–19 |
+| 1 | **1–1000** | **2–4** | 2–4 | 3–5 | 3–6 | 4–11 | 4–12 | 5–14 | 5–15 | 6–17 |
+| 2 |  | **2–4** | 3–5 | 4–6 | 5–7 | 6–11 | 7–13 | 8–15 | 9–17 | 10–19 |
 | 3 |  | **0–3** | 2–4 | 3–5 | 4–7 | 6–9 | 7–10 | 9–12 | 10–13 | 12–15 |
 | 4 |  |  | 3–5 | 5–7 | 7–9 | 9–11 | 11–13 | 13–15 | 15–17 | 17–19 |
 | 5 |  |  |  | 6–8 | 8–10 | 10–12 | 13–15 | 15–17 | 17–19 | 20–22 |
@@ -111,13 +111,13 @@ Of the 1,494 polar rows, 1,084 are below the support threshold, 410 use the dire
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 54 | 136 | 13 | 43 | 10 | 50 | 1 | 72 | 2 | 1 | 1 | 27 | 1084 |
+| Polar rows | 54 | 136 | 13 | 43 | 10 | 50 | 1 | 72 | 2 | 1 | 1 | 30 | 1084 |
 
 ## X8
 
 [Polar data](../../../data/X8/X8.csv) · [Exact grades and first obstruction](../../../data/X8/X8_coverage.csv) · [Primitive series through grade 1,000](../../../data/X8/X8_primitive_j1000.csv)
 
-Of the 803 polar rows, 510 are below the support threshold, 293 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 2,379.
+Of the 805 polar rows, 510 are below the support threshold, 295 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 2,377.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
@@ -127,7 +127,7 @@ Of the 803 polar rows, 510 are below the support threshold, 293 use the direct c
 | 4 | 0–4 | 5/5 | 3 | — | — | 38 |
 | 5 | 0–5 | 6/6 | 3–4 | — | — | 76 |
 | 6 | 0–6 | 7/7 | 3–6 | — | — | 138 |
-| 7 | 0–7 | 8/8 | 3–10 | — | — | 237 |
+| 7 | 0–7 | 8/8 | 3–10 | — | — | 235 |
 | 8 | 0–8 | 9/9 | 3–12 | — | — | 385 |
 | 9 | 0–9 | 10/10 | 3–13 | — | — | 599 |
 | 10 | 0–10 | 11/11 | 3–14 | — | — | 891 |
@@ -137,7 +137,7 @@ Of the 803 polar rows, 510 are below the support threshold, 293 use the direct c
 | Degree | r=1 | r=2 | r=3 | r=4 | r=5 | r=6 | r=7 | r=8 | r=9 | r=10 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | **0–1000** | 0–3 | 0–2 | 0–2 | 0–3 | 0–5 | 0–9 | 0–11 | 0–12 | 0–13 |
-| 1 | **1–1000** | **2–4** | 2–4 | 3–5 | 3–5 | 4–7 | 4–8 | 5–12 | 5–13 | 6–15 |
+| 1 | **1–1000** | **2–4** | 2–4 | 3–5 | 3–5 | 4–7 | 4–10 | 5–12 | 5–13 | 6–15 |
 | 2 |  | **0–3** | 1–3 | 2–4 | 3–6 | 4–9 | 5–12 | 6–14 | 7–16 | 8–18 |
 | 3 |  |  | 3–5 | 4–6 | 5–7 | 7–9 | 8–10 | 10–12 | 11–13 | 13–15 |
 | 4 |  |  |  | 3–5 | 4–6 | 6–8 | 8–10 | 10–12 | 12–14 | 14–16 |
@@ -150,7 +150,7 @@ Of the 803 polar rows, 510 are below the support threshold, 293 use the direct c
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `S4` | `V` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 48 | 102 | 15 | 14 | 14 | 35 | 2 | 43 | 2 | 1 | 1 | 1 | 2 | 13 | 510 |
+| Polar rows | 48 | 102 | 15 | 14 | 14 | 35 | 2 | 43 | 2 | 1 | 1 | 1 | 2 | 15 | 510 |
 
 ## How to audit a sector
 

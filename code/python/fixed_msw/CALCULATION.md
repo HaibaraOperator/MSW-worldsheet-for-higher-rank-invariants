@@ -1752,23 +1752,23 @@ Indeed in the basis $1,\gamma,\eta,\gamma\eta$, with $\gamma$ the projected nilp
 
 ## First pair of nonzero curve degrees, flag Y
 
-[The pair calculation](pairs.py) uses the same map test, allowing one more signature. It applies to 48 further coefficients at the following losses. The limit of the table is rank ten.
+[The pair calculation](pairs.py) uses the same map test, allowing one more full signature. It applies to 51 coefficients at the following losses. The limit of the table is rank ten.
 
 | Model | $d$ | Ranks | $i$ | Number |
 |---|---:|---:|---:|---:|
 | X5 | 0 | 4–10 | $r+2$ | 7 |
 | X5 | 1 | 4–10 | $r+1$ | 7 |
 | X5 | 2 | 4–10 | $r$ | 7 |
-| X5 | 3 | 5–10 | $r-1$ | 6 |
+| X5 | 3 | 4–10 | $r-1$ | 7 |
 | X6 | 0 | 6–10 | $r+2$ | 5 |
 | X6 | 1 | 6–10 | $r$ | 5 |
-| X6 | 2 | 7–10 | $r-2$ | 4 |
+| X6 | 2 | 6–10 | $r-2$ | 5 |
 | X8 | 0 | 7–10 | $r+2$ | 4 |
-| X8 | 1 | 8–10 | $r-2$ | 3 |
+| X8 | 1 | 7–10 | $r-2$ | 4 |
 
 ### Separating the two cases
 
-The numerical requirement is that `costs` consist **exactly** of the full signatures $(0,d,0)$ and $(1,d+1,i)$ in the order (first degree, second degree, minimum loss). Both are untwisted. In particular
+The map test must reduce to the two full signatures $(0,d,0)$ and $(1,d+1,i)$ in the order (first degree, second degree, minimum loss). Both are untwisted. At the lower endpoints for X5 degree three, X6 degree two and X8 degree one we first apply the [low-rank reduction](#low-rank-reduction-for-the-first-pair). Elsewhere `costs` gives the two signatures directly. In particular
 $$
  i=r+P(d)+1-P(d+1),\qquad
  V=m_r-rd+P(d),\qquad M=V-i-r .
@@ -1871,7 +1871,7 @@ $$
  \overline\Omega=(-1)^{V-1}(V-i)\sum_{a=0}^i B_a p_{i-a}
                    +(-1)^{M-1}MNG .}
 $$
-[The verifier](verify.py) uses $M=\chi-r$, the exported primitive coefficients and finite products for the ordinary curve factors to test all 48 rows. Agreement tests the arithmetic separately from the geometric arguments.
+[The verifier](verify.py) uses $M=\chi-r$, the exported primitive coefficients and finite products for the ordinary curve factors to test all 51 rows. Agreement tests the arithmetic separately from the geometric arguments.
 
 ## Two marks on a graph pencil, flag J
 
@@ -3396,7 +3396,7 @@ Thus no additional jump occurs here. The ordinary fixed-ideal computation extend
 
 ## A marked line and an elliptic residual on X6, flag Y
 
-Here $d=1$, $7\le r\le 10$ and $i=r+1$. Use $N=7884$ for the number of graph lines, $e=-204$ and $C=6028452$ for the number of smooth graph conics. As in the [small-curve calculation](#small-curve-ideals-flag-i), $C=h_{1,1}[2]+(e+2)N$. The full-signature and proper-support tests in [pairs.py](pairs.py) are the ones for [one more mark on a pair](#one-more-mark-on-a-pair-of-curve-ideals-flag-y). In rank six the first test fails at this loss.
+Here $d=1$, $6\le r\le 10$ and $i=r+1$. Use $N=7884$ for the number of graph lines, $e=-204$ and $C=6028452$ for the number of smooth graph conics. As in the [small-curve calculation](#small-curve-ideals-flag-i), $C=h_{1,1}[2]+(e+2)N$. The full-signature and proper-support tests in [pairs.py](pairs.py) are the ones for [one more mark on a pair](#one-more-mark-on-a-pair-of-curve-ideals-flag-y). Rank six uses the [low-rank reduction](#low-rank-reduction-for-the-first-pair) before this test.
 
 With $V=m_r-r-1$, $M=m_r-3r-1$, the addition to the ordinary signed point product is
 $$
@@ -3606,3 +3606,59 @@ Use the same incidence with frames as for three marks, working on smooth configu
 Inside an ambient hyperplane through the line the two normal entries are independent linear coordinates. The two remaining coefficients in the hypersurface equation are quartics, evaluating freely on any annihilator scheme of length at most four. Away from the line one uses just the determinant equation. At a nonfree point of the module on the supporting section the removed ambient normal coordinate is transverse to that hyperplane, exactly as with three marks. The simultaneous incidence therefore descends by generic smoothness. Motions on the annihilator scheme can be realized by volume-preserving jets in a spare normal coordinate for embedding dimension below three. At embedding dimension three the annihilator is $\mathfrak m^2$. A scalar dilation on its tangent space is absorbed by rescaling the socle relative to the top, so the volume constraint removes no required variation. The point weights through length four were [checked separately](#point-weights-for-the-longer-rows). This proves the required extension of the ground term.
 
 For all six entries [verify.py](verify.py) inverts the point convolution on the rational export and recovers $(-1)^{L-1}(L-i)h_{1,\ell}[j_0+i]$, with $\ell$ the primitive residue and $j_0$ its first supported grade. The five neutral entries also agree at each fixed degree after stripping the rank-dependent factors.
+
+## Low-rank reduction for the first pair
+
+This argument covers six additional coefficients. Here $j$ in the CSV is the **absolute** Fourier grade. Write $i$ for loss, $i_0=r+P(d)+1-P(d+1)$ for the [first pair](#first-pair-of-nonzero-curve-degrees-flag-y), $D=kr-d$ and $t=D-k$. The [numerical test](pairs.py) is `pair_test`. No curve-invariant value enters the reduction.
+
+| Threefold | $r$ | $d$ | $D$ | $i_0$ | Losses used here | CSV grades | $\overline\Omega$ in grade order |
+|---|---:|---:|---:|---:|---|---|---|
+| X5 | 4 | 3 | 17 | 3 | 3 | 9 | 393728485161875 |
+| X6 | 6 | 2 | 16 | 4 | 4, 5 | 10, 11 | 989748160781508, −46295180118603648 |
+| X8 | 7 | 1 | 13 | 5 | 5, 6 | 9, 10 | 57314875197535360, −2537181289313344128 |
+| X6 | 6 | 1 | 17 | 6 | 7 | 11 | 1367879359368490560 |
+
+### Reduction to a map of a line ideal
+
+Use the positive representative and work on the CM hull $F$. Taking the hull preserves slope semistability and consumes the length of the finite defect from the allowance. An image from the unit or a degree-one ideal on a proper surface of degree $a$ would have slope at least $-a/2-1/(ka)$. Indeed the kernel has divisorial part of degree $a$, and the image has at most one curve degree of vanishing on the surface. Equivalently intersect the kernel with the source in the unit. After removing the divisorial part, any remaining curve degree of the kernel only increases the image slope. The displayed lower bound exceeds $-r/2+d/(kr)$ at every $1\le a<r$. This excludes all the proper images returned by `costs`, since their source has curve degree at most one. Finite changes of the source make no difference by depth of $F$.
+
+It thus suffices to find a nonzero map of the unit or a graph ideal $I_L$ to $F$. Such a map has full surface image. For the latter map identify $F$ with the unit generically on its determinant surface. The intersection with the unit contains the restricted ideal of $L$, so its degree of vanishing is at most one. The [two-ideal construction](#separating-the-two-cases) now gives either a section or the pair of degrees $(1,d+1)$. This reasoning does not require the resulting map to be a factor of the numerical filtration. The remaining signatures to reduce are the twist of degrees $(D,0)$ and the primitive kernels with $(x,y)=(0,0),(1,0)$.
+
+### The complementary ideal
+
+The twisted signature gives a CM curve of degree $D$ with $p_a-1\ge P(D)-i$. A linear equation supplies a section. If there is no such equation, apply the [minimal equation test](#genus-and-hyperplane-containment). In the next table $l=2$ for X5 and $l=3$ otherwise. We show the bound when there is no equation through degree $l$, the largest bound from a semistable surface ideal in degrees $2,\ldots,l$, the largest of all residual bounds except $(a,b,x)=(2,1,1)$, and the bound for this exception. The floor at the left uses the largest loss in the row.
+
+| $(k,D)$ | Required minimum | No equation through $l$ | Semistable | Other splits | Residual line |
+|---|---:|---:|---:|---:|---:|
+| $(5,17)$ | 32 | 31 | 31 | 31 | 32 |
+| $(3,16)$ | 44 | 41 | 40 | 40 | 45 |
+| $(2,13)$ | 41 | 37 | 35 | 38 | 42 |
+| $(3,17)$ | 48 | 47 | 43 | 47 | 49 |
+
+Here the weak bound $E\ge-ka\gamma$ suffices for the semistable comparison. In a minimal cubic split the part assigned to the quadratic factor cannot have a linear equation, since replacing that factor by the linear one would give a quadratic equation on the whole curve. Use the hyperplane gap of that part. The exceptional quadric split gives a hyperplane equation $f$ for the degree-$(D-1)$ part and a CM residual line $L$ with $f I_L\subset I_C$. This inclusion follows directly from the residual ideal $(I_C:f)$, which is pure as its structure sheaf injects into a twist of the CM curve sheaf. It also works for a doubled hyperplane. Multiplication by $f$ followed by the twisted map now supplies the required map of $I_L$, extending across any finite discrepancy by depth. The composition is nonzero since a linear equation cannot kill the full image of degree $r>1$.
+
+### Lifting through the primitive kernel
+
+Write the extension as $0\to T\to F\to J\to0$, with $T$ a rank-one CM sheaf on the integral $S\in|H|$ of degree $-t+x$ there. It is CM by depth. The hull of $J$ contains the image of the degree-$x$ ideal on the complementary surface. Pull back through $J$ to an ideal $I'$ on $X$. For $x=0$ this is a point ideal $I_Z$. For $x=1$ it is contained in $I_L$ with finite colength. The cost $c$ of $T$ and this colength $w$ satisfy $c+w\le i-x i_0$.
+
+For $x=0$ the lifting obstruction in $\operatorname{Ext}^1_X(I_Z,T)$ is an extension on $S$ of $I_{Z\cap S/S}$ by $T$. Multiplication by the equation of $S$ is injective on $I_Z$, and the extra finite submodule of its restriction has zero Hom and first Ext into $T$. If the surface extension splits, the map lifts and extends to the unit by depth. Otherwise denote the middle term by $Q$. Its rank-two energy is at most
+$$
+ \eta(t)+i+k/4-t^2/(4k)
+$$
+since the restricted colength is at most $w$. In table order these upper bounds are $-11/20,-20/3,-55/8,-83/12$. The respective semistable thresholds in residue $t+k\bmod 2k$, up to sign, are $69/20,7/3,17/8,25/12$. Hence there is a destabilizing rank-one subsheaf with torsion-free quotient of degree $-t+z<-t/2$. This quotient receives $T$ nontrivially, since otherwise it is a quotient of the point ideal of rank one and hence has degree zero. Thus $z\ge0$. At zero the inclusion from $T$ is an isomorphism by CM depth, splitting the extension. For $0<z<t/2$ comparison of the two rank-one characteristics requires
+$$
+ \eta(z)+\eta(t-z)+z(t-z)/k-\eta(t)\le i .
+$$
+Only $z=1$ survives, with left side $i_0$. The destabilizing subsheaf therefore maps injectively to the point ideal as an ideal of degree one. Removing its finite defect gives $I_{L/S}$ for a graph $L$. Away from a finite set the restriction of $I_L$ on $X$ maps into this subsheaf through its image $I_{L/S}$. This lifts the original map there by the extension description. Extending over that finite set by depth of $F$ gives the required map globally.
+
+For $x=1$ we have $c+w\le1$, with zero allowance on X5. Use duality on $X$ to test $\operatorname{Ext}^2_X(T,I')$. Since $T$ is CM of codimension one, this is $H^1(T^\dagger\otimes I')$ for $T^\dagger=\mathcal Hom_S(T,\mathcal O_S(1))$. Indeed the negative tensor term has support of dimension at most one, so its second and third cohomology vanish. The following cases exhaust the primitive classes.
+
+* On X6 in degree two and X8 in degree one, $T=\mathcal O_S(2-r)$ since no neutral CM sheaf has cost one. Use $H^1(I'(r-1))=H^2(I'(r-2))=0$. The graph has surjective restriction and its ideal is generated through weight $w_X=2,4$ respectively, so an extra quotient of length one is separated in degree $r-1$.
+* On X5 and on X6 in degree one at cost zero, $T=I_{M/S}(-a)$ for a graph $M$, with $a=2,4$ respectively. The dual $T^\dagger$ is an extension of $\mathcal O_M(a-2)$ by $\mathcal O_S(a+1)$. After tensoring with $I'$ the first cohomology of both ends is zero. For the surface term apply the preceding restriction check in twist $a+1$. For the line term use disjointness of different graphs, and $I_L\otimes\mathcal O_L=\mathcal O_L(1)^2$ at coincidence. The extra point possible on X6 removes at most one value. A kernel introduced at the left by tensoring has dimension at most one, so the first cohomology still vanishes on the image.
+* On X6 in degree one at cost one the primitive classification gives $T^\dagger=I_{C/S}(6)$ for a smooth graph conic $C$, and $I'=I_L$. The [line and conic incidence count](#the-two-positive-degrees) excludes a meeting. For restriction to $C$ the degree-two generators of $I_L$ have no common zero. Two general combinations form a basepoint-free pencil there. Its multiples in degree six give all sections on $C$ by the pencil sequence and surjective ambient restriction in degree four. Tensor $0\to I_{C/S}(6)\to\mathcal O_S(6)\to\mathcal O_C(6)\to0$ with $I_L$. The last term has no higher Tor, and the surface term again has vanishing first cohomology. This proves the assertion.
+
+Consequently $I'$ lifts in every degree-one case. Extension across its finite discrepancy concludes the reduction.
+
+### Endpoint evaluations
+
+On X5 the maximal cubic leaves a conic separating exactly $2(r-3)+1=3$ values. On X6 in degree two the graph conic uses twist $r-2=4$ and the largest required point degree at the marked step is four. The ribbon requires at most two values on the elliptic residual, below $2(r-4)=4$. On X8 the graph case at the marked step uses weight $r-1=6$ for length six, including the sheet variable. Thus the [ordinary jump](#the-jump-and-its-sign) and both [marked-pencil jumps](RESIDUAL.md) have the same normal coefficients as in higher rank. On X6 in degree one the ordinary length seven is strictly between six and $2(r-2)=8$. The products of the graph and elliptic generators have degree at most six, so the four [contact coefficients](#a-mark-at-the-contact) vary independently even here. The original signed calculations therefore apply with no new weights.
