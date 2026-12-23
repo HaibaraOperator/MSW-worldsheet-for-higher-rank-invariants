@@ -2316,6 +2316,7 @@ X5,9,18,27,18,45,228/5,-5001/40,5001/40,369/2,522,-16537482000,0,-16537482000,ma
 X5,9,18,27,18,46,233/5,-4961/40,4961/40,369/2,521,9057809681250,0,9057809681250,primitive series on a hyperplane,H,full coefficient in stated window
 X5,9,18,27,18,47,238/5,-4921/40,4921/40,369/2,520,10431966750400000,0,10431966750400000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,9,18,27,18,48,243/5,-4881/40,4881/40,369/2,519,353373118099128750,0,353373118099128750,primitive series on a hyperplane,H,full coefficient in stated window
+X5,9,18,27,18,49,248/5,-4841/40,4841/40,369/2,518,-41562887790923663500,0,-41562887790923663500,maximal conic flag through the cut with a residual line,J,full coefficient in stated window
 X5,9,19,26,19,0,23/45,-61241/360,61241/360,367/2,563,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,19,26,19,1,68/45,-60881/360,60881/360,367/2,562,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,19,26,19,2,113/45,-60521/360,60521/360,367/2,561,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -3221,6 +3222,7 @@ X5,10,18,32,18,54,1356/25,-26239/150,26239/150,232,734,-23253854000,0,-232538540
 X5,10,18,32,18,55,1381/25,-26089/150,26089/150,232,733,12743521106250,0,12743521106250,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,18,32,18,56,1406/25,-25939/150,25939/150,232,732,14684999348640000,0,14684999348640000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,18,32,18,57,1431/25,-25789/150,25789/150,232,731,497718206802433750,0,497718206802433750,primitive series on a hyperplane,H,full coefficient in stated window
+X5,10,18,32,18,58,1456/25,-25639/150,25639/150,232,730,-58573181635857672500,0,-58573181635857672500,maximal conic flag through the cut with a residual line,J,full coefficient in stated window
 X5,10,19,31,19,0,61/100,-68567/300,68567/300,231,783,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,19,31,19,1,161/100,-68267/300,68267/300,231,782,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,19,31,19,2,261/100,-67967/300,67967/300,231,781,0,0,0,below first allowed level,Z,full coefficient in stated window

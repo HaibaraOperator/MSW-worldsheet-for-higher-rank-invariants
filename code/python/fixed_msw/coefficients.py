@@ -311,6 +311,8 @@ def cutoff(k, r, d):
         return 6
     if k in (3, 5) and d == 4 * k and r >= 8:
         return 5
+    if k == 5 and r >= 9 and d == 18:
+        return 4
     if (k, r) == (5, 10) and d in (19, 23):
         return 4
     if k == d == 5 and 4 <= r <= 10:
@@ -875,6 +877,14 @@ def extension(k, r, d, i):
             method, cell = "neutral quadric with three marks", "H"
         else:
             method, cell = "vertical triple and its projected curve limits", "J"
+    elif (k, d, i) == (5, 18, 4) and r >= 9:
+        from quintic_flags import conic_and_line
+
+        if not all_twists(k, k * r - d, i) or not all_twists(k, d, i - 1):
+            return None, "conic flag evaluation"
+        B = planar(k, d, i)
+        B[i] += conic_and_line(r)
+        method, cell = "maximal conic flag through the cut with a residual line", "J"
     elif d % k == 0 and i > 2:
         if section_gap(k, d) <= i:
             return None, "nonplanar complete-intersection competitor"
