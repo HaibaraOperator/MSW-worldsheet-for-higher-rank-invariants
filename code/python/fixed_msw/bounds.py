@@ -263,7 +263,44 @@ def section_gap(k, d):
                         p -= min(1, gap(k, d - x))
                     tests.append(p)
         v = max(v, P(k, d) - max(tests))
+    if (k, d) in ((5, 19), (5, 20), (5, 31), (3, 12)):
+        v = max(v, minimal_gap(k, d))
     return v
+
+
+@cache
+def minimal_gap(k, d):
+    """Use minimality on both residual parts and test two borderline cubics.
+
+    For a minimal equation of degree a, neither part on a factor of
+    degree at least two can have a linear equation. For a semistable CM
+    ideal on a cubic we test the entire projection list at the boundary.
+    """
+    from projection import profiles
+
+    bounds = [5 * d - m(k, 5) + tail(k, d, 6, d)]
+    for a in range(2, 6):
+        hilbert = (a - 1) * d - m(k, a - 1) + tail(k, d, a, d)
+        U = Q(a * d, 2) + Q(d * d, 2 * k * a)
+        u = min(d % (k * a), -d % (k * a))
+        semistable = floor(U - (start(k, a, u) if a == 2 else -k * a * GAMMA[k]))
+        if a == 3 and (k, d) in ((3, 12), (5, 19)):
+            ceiling = U - P(k, d) + 4
+            if profiles(k, a, u, ceiling, no_section=False):
+                raise ArithmeticError("Cubic ideal at the four-loss limit")
+            semistable = min(semistable, P(k, d) - 5)
+        estimates = [semistable]
+        for b in range(1, a):
+            v = a - b
+            for x in range(1, ceil(Q(b * d, a) - Q(k * b * v, 2))):
+                p = P(k, x) + v * x + P(k, d - x)
+                if b > 1:
+                    p -= gap(k, x)
+                if v > 1:
+                    p -= gap(k, d - x)
+                estimates.append(p)
+        bounds.append(min(hilbert, max(estimates)))
+    return P(k, d) - max(bounds)
 
 
 def lift_bound(k, A, cost):

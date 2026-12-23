@@ -298,6 +298,10 @@ def cutoff(k, r, d):
     """Numerical ceiling to test. These are upper limits, not promises."""
     if (k, r, d) in ((5, 3, 1), (2, 5, 2), (2, 6, 1)):
         return 3
+    if k == 5 and d == 20 and r >= 9:
+        return 5
+    if (k, r, d) == (5, 10, 19):
+        return 4
     if k == d == 5 and 4 <= r <= 10:
         return 4
     if (last := marked_loss(k, r, d)) is not None:
@@ -762,6 +766,10 @@ def extension(k, r, d, i):
             return None, "primitive section evaluation"
         if not all_twists(k, k * r - d, i):
             return None, "dual section evaluation"
+        if i == 4 and (
+            (k, r, d) != (5, 10, 19) or not one_mark_test(k, r, d, i) or point_degree(k, i) > 3
+        ):
+            return None, "four marks on a charged primitive chart"
         if i == 3 and (not one_mark_test(k, r, d, i) or point_degree(k, i) > r - 1):
             return None, "three-mark primitive incidence"
         B = planar(k, d, i)

@@ -3552,3 +3552,57 @@ $$
  \end{aligned}
 $$
 This uses the Euler characteristic of the universal incidence for the canonical quartic mark, retaining all singular fibres. Multiplication by $N^2$ gives the stated result.
+
+## Stronger bounds for a minimal equation
+
+These six further H entries use the same fixed-polynomial argument. At $r=8$ on X6 the middle degree is its own conjugate and is counted once.
+
+| Model | $r$ | $d$ | $i$ | $j$ | Power of $q$ | $\overline\Omega=\Omega$ |
+|---|---:|---:|---:|---:|---:|---:|
+| X5 | 9 | 20 | 5 | 49 | $-8725/72$ | 190,894,930,913,881,500 |
+| X5 | 10 | 19 | 4 | 58 | $-51167/300$ | −278,420,138,749,487,500 |
+| X5 | 10 | 20 | 5 | 59 | $-1021/6$ | 269,498,725,996,068,000 |
+| X6 | 8 | 12 | 4 | 25 | $-53$ | 127,795,858,344,528 |
+| X6 | 9 | 12 | 4 | 30 | $-1829/24$ | 187,513,549,159,728 |
+| X6 | 10 | 12 | 4 | 36 | $-1061/10$ | −263,355,016,495,032 |
+
+### Genus test on both pieces
+
+In [bounds.py](bounds.py) `minimal_gap` uses the [minimal equation test](#genus-and-hyperplane-containment) with one refinement. In the split on a minimal degree $a$ equation write $v=a-b$. For the residual pieces of degrees $x,n-x$ on equations of degrees $b,v$ respectively, use
+$$
+P(x)+vx+P(n-x)-[b>1]\,\mathrm{gap}(k,x)-[v>1]\,\mathrm{gap}(k,n-x).
+$$
+Indeed, a linear equation for either piece on a factor of degree at least two would multiply with the other factor to give a lower-degree equation of the whole curve. This follows by multiplication on the residual exact sequence, including on repeated factors. A finite defect in the plane restriction causes no problem. The product then vanishes generically on every component, and its image in the CM curve would be zero-dimensional and hence zero.
+
+In the cubic semistable case we need two extra tests. To give $p_a-1\ge P(n)-4$, the CM ideal would have
+$$
+ E\le 3n/2+n^2/(6k)-P(n)+4.
+$$
+This is $8/15$ at $(k,n)=(5,19)$ and $0$ at $(3,12)$. The [projection enumeration](projection.py) with `no_section=False` has no surviving list at those ceilings in residues $4$ and $3$ respectively. This tests all lists including those with sections, and lower energies only tighten the inequalities. Elsewhere we retain the earlier rank-two bound and the one-point inequality.
+
+The five columns below are upper bounds for $p_a-1$ according to the least equation degree. The last column subtracts the maximum from $P(n)$.
+
+| $k$ | $n$ | $P(n)$ | 2 | 3 | 4 | 5 | At least 6 | Gap |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 19 | 44 | 39 | 39 | 31 | 9 | −29 | 5 |
+| 5 | 20 | 50 | 44 | 43 | 37 | 15 | −24 | 6 |
+| 5 | 31 | 110 | 105 | 99 | 96 | 96 | 60 | 5 |
+| 3 | 12 | 30 | 24 | 25 | 19 | 5 | −19 | 5 |
+
+At degree 19 the complementary degree is 31, so both improvements matter. The degrees 20 and 12 use complementary degrees 25 or 30 and 12, 15 or 18. The section, primitive evaluation and opposite evaluation tests in [coefficients.py](coefficients.py) are still required.
+
+### The two neutral reductions
+
+At degree 20 the low equation on the quintic has degree four. That suffices to separate every length-five scheme, since its largest possible standard monomial has degree four. The complementary equation has degree at least five. Thus the [length-five argument](#length-five-in-the-middle-sector-of-rank-ten) applies, including the one-mark calculation on CM cost four. At degree 12 on X6 the degrees of both equations are at least four, the weighted bound through length four. Use [the neutral primitive calculation](#neutral-primitive-reduction), including the isolated cost-three charts with one mark. At rank eight the middle stability inequality is strict.
+
+### Four marks at degree nineteen
+
+The primitive residue is a quintic line up to duality. There is no CM loss one. At CM loss four take the primitive index directly. At loss three the [one-mark proof](#one-remaining-mark-on-a-primitive-cm-sheaf) applies, with both evaluations tested. At loss two the primitive CM module up to duality and twist is the [elliptic quartic ideal](#cm-curves-and-their-deformations). It is isolated and reduced on a smooth surface for general $X$. To see this, the choice of its span and a pencil of quadrics in that span has dimension $4+16=20$. Quintics evaluate onto the complete intersection, a space of dimension 20 by its Koszul resolution. Singular complete intersections form a proper lower-dimensional locus, and a general equation through a smooth member has smooth hyperplane section along it by variation of the two cubic coefficients. The ideal twist $I_{E/S}(1)$ has no sections, its dual twist has just one, and their first cohomology vanishes by linear restriction. Thus the section recovers and lifts the curve. The remaining two marks use the smooth-surface argument.
+
+It remains to check the ground line with four marks. We extend the [argument for three marks](#three-marks-on-the-ground-primitive-chart). The annihilator scheme of a quotient module of length at most four on a smooth threefold has length at most four. The cyclic and dual cyclic cases are immediate. For a direct sum take the union. Otherwise both top and socle have dimension at least two. A socle vector outside the radical would split off a simple, so the radical and socle agree and have dimension two. The annihilator algebra is then spanned by the identity and at most three square-zero coordinate operators.
+
+Use the same incidence with frames as for three marks, working on smooth configuration strata. In the last module type the coordinates are three maps from a two-dimensional top to a two-dimensional socle. The strata of spans follow from a matrix, a matrix pencil or a hyperplane of matrices, according to dimension. For a pencil the projective determinant has two simple roots, a double root or vanishes identically. In the last case there is a common kernel or image. For a hyperplane the dual matrix has rank one or two. In particular these configurations admit finite smooth orbit stratifications under coordinate and frame changes. For direct sums of two tangents at the same point one separates coincident and distinct directions. The cyclic algebras and their duals use the length-four strata of the neutral calculation.
+
+Inside an ambient hyperplane through the line the two normal entries are independent linear coordinates. The two remaining coefficients in the hypersurface equation are quartics, evaluating freely on any annihilator scheme of length at most four. Away from the line one uses just the determinant equation. At a nonfree point of the module on the supporting section the removed ambient normal coordinate is transverse to that hyperplane, exactly as with three marks. The simultaneous incidence therefore descends by generic smoothness. Motions on the annihilator scheme can be realized by volume-preserving jets in a spare normal coordinate for embedding dimension below three. At embedding dimension three the annihilator is $\mathfrak m^2$. A scalar dilation on its tangent space is absorbed by rescaling the socle relative to the top, so the volume constraint removes no required variation. The point weights through length four were [checked separately](#point-weights-for-the-longer-rows). This proves the required extension of the ground term.
+
+For all six entries [verify.py](verify.py) inverts the point convolution on the rational export and recovers $(-1)^{L-1}(L-i)h_{1,\ell}[j_0+i]$, with $\ell$ the primitive residue and $j_0$ its first supported grade. The five neutral entries also agree at each fixed degree after stripping the rank-dependent factors.

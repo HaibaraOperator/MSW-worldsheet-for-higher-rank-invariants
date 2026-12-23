@@ -115,7 +115,7 @@ X5,9,16,29,1928/45,2018/45,44,45,42,170,125,45,42,3,44,3,yes,0,3,yes,,43 44,Cher
 X5,9,17,28,2012/45,2102/45,46,47,44,170,123,47,44,3,46,3,yes,0,3,yes,,45 46,Chern inequality,additional curves outside a hyperplane
 X5,9,18,27,228/5,243/5,48,49,45,171,122,49,45,4,48,4,yes,0,4,yes,,46 47 48,Chern inequality,outside the tested window
 X5,9,19,26,2048/45,2183/45,48,49,45,171,122,49,45,4,48,4,yes,0,4,yes,,46 47 48,Chern inequality,outside the tested window
-X5,9,20,25,400/9,436/9,48,49,44,171,122,49,44,5,48,5,yes,0,5,yes,,45 46 47 48,Chern inequality,outside the tested window
+X5,9,20,25,400/9,445/9,49,50,44,171,121,50,44,6,49,6,yes,0,6,yes,,45 46 47 48 49,Chern inequality,outside the tested window
 X5,9,21,24,232/5,247/5,49,50,46,171,121,50,46,4,49,4,yes,0,4,yes,,47 48 49,Chern inequality,outside the tested window
 X5,9,22,23,2132/45,2267/45,50,51,47,171,120,51,47,4,50,4,yes,0,4,yes,,48 49 50,Chern inequality,outside the tested window
 X5,10,0,0,0,13,13,14,0,230,216,14,0,14,13,14,yes,0,14,yes,,12 13,Chern inequality,outside the tested window
@@ -137,8 +137,8 @@ X5,10,15,35,189/4,205/4,51,52,47,229,177,52,47,5,51,5,yes,0,5,yes,,48 49 50 51,C
 X5,10,16,34,1264/25,1314/25,52,53,50,229,176,53,50,3,52,3,yes,0,3,yes,,51 52,Chern inequality,additional curves outside a hyperplane
 X5,10,17,33,5289/100,5489/100,54,55,52,229,174,55,52,3,54,3,yes,0,3,yes,,53 54,Chern inequality,additional curves outside a hyperplane
 X5,10,18,32,1356/25,1431/25,57,58,54,229,171,58,54,4,57,4,yes,0,4,yes,,55 56 57,Chern inequality,outside the tested window
-X5,10,19,31,5461/100,5761/100,57,58,54,229,171,58,54,4,57,4,yes,0,4,yes,,55 56 57,Chern inequality,outside the tested window
-X5,10,20,30,54,58,58,59,54,230,171,59,54,5,58,5,yes,0,5,yes,,55 56 57 58,Chern inequality,outside the tested window
+X5,10,19,31,5461/100,5861/100,58,59,54,229,170,59,54,5,58,5,yes,0,5,yes,,55 56 57 58,Chern inequality,outside the tested window
+X5,10,20,30,54,59,59,60,54,230,170,60,54,6,59,6,yes,0,6,yes,,55 56 57 58 59,Chern inequality,outside the tested window
 X5,10,21,29,5641/100,5941/100,59,60,56,229,169,60,56,4,59,4,yes,0,4,yes,,57 58 59,Chern inequality,outside the tested window
 X5,10,22,28,1446/25,1521/25,60,61,57,229,168,61,57,4,60,4,yes,0,4,yes,,58 59 60,Chern inequality,outside the tested window
 X5,10,23,27,5829/100,6129/100,61,62,58,229,167,62,58,4,61,4,yes,0,4,yes,,59 60 61,Chern inequality,outside the tested window

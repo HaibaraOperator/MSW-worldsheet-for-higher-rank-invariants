@@ -19,7 +19,7 @@ These are research calculations. The [geometric arguments](CALCULATION.md), incl
 
 [Polar data](../../../data/X5/X5.csv) · [Exact grades and first obstruction](../../../data/X5/X5_coverage.csv) · [Primitive series through grade 1,000](../../../data/X5/X5_primitive_j1000.csv)
 
-Of the 3,640 polar rows, 2,972 are below the support threshold, 668 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,171.
+Of the 3,643 polar rows, 2,972 are below the support threshold, 671 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,168.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
@@ -31,8 +31,8 @@ Of the 3,640 polar rows, 2,972 are below the support threshold, 668 use the dire
 | 6 | 0–15 | 16/16 | 3–10 | — | — | 633 |
 | 7 | 0–17 | 18/18 | 3–11 | — | — | 1,139 |
 | 8 | 0–20 | 21/21 | 3–12 | — | — | 1,984 |
-| 9 | 0–22 | 23/23 | 3–13 | — | — | 3,112 |
-| 10 | 0–25 | 26/26 | 3–14 | — | — | 4,833 |
+| 9 | 0–22 | 23/23 | 3–13 | — | — | 3,111 |
+| 10 | 0–25 | 26/26 | 3–14 | — | — | 4,831 |
 
 ### X5 Fourier grades by rank and degree
 
@@ -57,8 +57,8 @@ Of the 3,640 polar rows, 2,972 are below the support threshold, 668 use the dire
 | 16 |  |  |  |  |  |  | 27–29 | 35–37 | 42–44 | 50–52 |
 | 17 |  |  |  |  |  |  | 28–30 | 36–38 | 44–46 | 52–54 |
 | 18 |  |  |  |  |  |  |  | 37–40 | 45–48 | 54–57 |
-| 19 |  |  |  |  |  |  |  | 36–38 | 45–48 | 54–57 |
-| 20 |  |  |  |  |  |  |  | 35–39 | 44–48 | 54–58 |
+| 19 |  |  |  |  |  |  |  | 36–38 | 45–48 | 54–58 |
+| 20 |  |  |  |  |  |  |  | 35–39 | 44–49 | 54–59 |
 | 21 |  |  |  |  |  |  |  |  | 46–49 | 56–59 |
 | 22 |  |  |  |  |  |  |  |  | 47–50 | 57–60 |
 | 23 |  |  |  |  |  |  |  |  |  | 58–61 |
@@ -67,13 +67,13 @@ Of the 3,640 polar rows, 2,972 are below the support threshold, 668 use the dire
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 76 | 187 | 14 | 116 | 38 | 62 | 1 | 117 | 2 | 1 | 1 | 53 | 2972 |
+| Polar rows | 76 | 187 | 14 | 119 | 38 | 62 | 1 | 117 | 2 | 1 | 1 | 53 | 2972 |
 
 ## X6
 
 [Polar data](../../../data/X6/X6.csv) · [Exact grades and first obstruction](../../../data/X6/X6_coverage.csv) · [Primitive series through grade 1,000](../../../data/X6/X6_primitive_j1000.csv)
 
-Of the 1,487 polar rows, 1,084 are below the support threshold, 403 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 4,662.
+Of the 1,490 polar rows, 1,084 are below the support threshold, 406 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 4,659.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
@@ -84,9 +84,9 @@ Of the 1,487 polar rows, 1,084 are below the support threshold, 403 use the dire
 | 5 | 0–7 | 8/8 | 3–7 | — | — | 124 |
 | 6 | 0–9 | 10/10 | 3–10 | — | — | 254 |
 | 7 | 0–10 | 11/11 | 3–11 | — | — | 437 |
-| 8 | 0–12 | 13/13 | 3–12 | — | — | 762 |
-| 9 | 0–13 | 14/14 | 3–13 | — | — | 1,174 |
-| 10 | 0–15 | 16/16 | 3–14 | — | — | 1,833 |
+| 8 | 0–12 | 13/13 | 3–12 | — | — | 761 |
+| 9 | 0–13 | 14/14 | 3–13 | — | — | 1,173 |
+| 10 | 0–15 | 16/16 | 3–14 | — | — | 1,832 |
 
 ### X6 Fourier grades by rank and degree
 
@@ -104,14 +104,14 @@ Of the 1,487 polar rows, 1,084 are below the support threshold, 403 use the dire
 | 9 |  |  |  |  |  | 11–13 | 15–18 | 19–22 | 24–27 | 28–31 |
 | 10 |  |  |  |  |  |  | 17–19 | 22–24 | 26–28 | 31–33 |
 | 11 |  |  |  |  |  |  |  | 22–24 | 27–30 | 33–36 |
-| 12 |  |  |  |  |  |  |  | 21–24 | 26–29 | 32–35 |
+| 12 |  |  |  |  |  |  |  | 21–25 | 26–30 | 32–36 |
 | 13 |  |  |  |  |  |  |  |  | 28–31 | 34–37 |
 | 14 |  |  |  |  |  |  |  |  |  | 35–38 |
 | 15 |  |  |  |  |  |  |  |  |  | 33–38 |
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 54 | 136 | 13 | 36 | 10 | 50 | 1 | 72 | 2 | 1 | 1 | 27 | 1084 |
+| Polar rows | 54 | 136 | 13 | 39 | 10 | 50 | 1 | 72 | 2 | 1 | 1 | 27 | 1084 |
 
 ## X8
 

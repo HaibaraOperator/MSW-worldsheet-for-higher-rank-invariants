@@ -830,6 +830,12 @@ def check_model(root, name, k, c, grade):
             marked_incidence_grades=" ".join(marked),
         )
         require(cov["reason"] and cov["section_test"], "missing reason", cov)
+        require(good >= 3, "fewer than three nonzero terms without extra hypotheses", cov)
+        # Regression floors for the refined minimal-equation test.
+        if (k, d) == (5, 20) and r >= 9:
+            require(n > floor(first) + 5, "fifth loss on the quintic", cov)
+        if ((k, d) == (3, 12) and r >= 8) or (k, r, d) == (5, 10, 19):
+            require(n > floor(first) + 4, "fourth loss from minimality", cov)
         audit_factors(name, k, c, r, d, h, first, part, seen, tally)
     require(offset == len(rows), "extra rows", name)
     audit_two_sides(k, c, h, genus, seen, paired, tally)

@@ -2410,6 +2410,7 @@ X5,9,20,25,20,45,409/9,-9013/72,9013/72,365/2,514,-31970800,0,-31970800,marked c
 X5,9,20,25,20,46,418/9,-8941/72,8941/72,365/2,513,5531679000,0,5531679000,marked complete intersection,Q,full coefficient in stated window
 X5,9,20,25,20,47,427/9,-8869/72,8869/72,365/2,512,-484506624000,0,-484506624000,neutral primitive series with finite modifications,H,full coefficient in stated window
 X5,9,20,25,20,48,436/9,-8797/72,8797/72,365/2,511,1218038764722850,0,1218038764722850,neutral primitive series with finite modifications,H,full coefficient in stated window
+X5,9,20,25,20,49,445/9,-8725/72,8725/72,365/2,510,190894930913881500,0,190894930913881500,neutral primitive series with finite modifications,H,full coefficient in stated window
 X5,9,21,24,21,0,2/5,-6809/40,6809/40,363/2,555,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,21,24,21,1,7/5,-6769/40,6769/40,363/2,554,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,21,24,21,2,12/5,-6729/40,6729/40,363/2,553,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -3274,6 +3275,7 @@ X5,10,19,31,19,54,5461/100,-52367/300,52367/300,231,729,-188628750,0,-188628750,
 X5,10,19,31,19,55,5561/100,-52067/300,52067/300,231,728,61710012000,0,61710012000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,19,31,19,56,5661/100,-51767/300,51767/300,231,727,-85363029219000,0,-85363029219000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,19,31,19,57,5761/100,-51467/300,51467/300,231,726,-44763190081310250,0,-44763190081310250,primitive series on a hyperplane,H,full coefficient in stated window
+X5,10,19,31,19,58,5861/100,-51167/300,51167/300,231,725,-278420138749487500,0,-278420138749487500,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,20,30,20,0,0,-1375/6,1375/6,230,779,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,20,30,20,1,1,-1369/6,1369/6,230,778,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,20,30,20,2,2,-1363/6,1363/6,230,777,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -3333,6 +3335,7 @@ X5,10,20,30,20,55,55,-1045/6,1045/6,230,724,-45032800,0,-45032800,marked complet
 X5,10,20,30,20,56,56,-1039/6,1039/6,230,723,7796109000,0,7796109000,marked complete intersection,Q,full coefficient in stated window
 X5,10,20,30,20,57,57,-1033/6,1033/6,230,722,-683230044000,0,-683230044000,neutral primitive series with finite modifications,H,full coefficient in stated window
 X5,10,20,30,20,58,58,-1027/6,1027/6,230,721,1718602640636350,0,1718602640636350,neutral primitive series with finite modifications,H,full coefficient in stated window
+X5,10,20,30,20,59,59,-1021/6,1021/6,230,720,269498725996068000,0,269498725996068000,neutral primitive series with finite modifications,H,full coefficient in stated window
 X5,10,21,29,21,0,41/100,-68627/300,68627/300,229,774,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,21,29,21,1,141/100,-68327/300,68327/300,229,773,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,21,29,21,2,241/100,-68027/300,68027/300,229,772,0,0,0,below first allowed level,Z,full coefficient in stated window
