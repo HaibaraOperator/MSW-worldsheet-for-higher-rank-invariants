@@ -90,7 +90,7 @@ from middle_octic import (
 from middle_octic import correction as octic_middle_second
 from octic_five import excess as octic_five
 from octic_five import marked_cubic, marked_middle_five
-from pair_projection import last_neutral
+from pair_projection import double_limit, double_neutral, last_neutral
 from pair_projection import neutral as projected_neutral
 from pairs import correction as pair_correction
 from pairs import loss as pair_loss
@@ -348,6 +348,8 @@ def cutoff(k, r, d):
         return last
     if d == 1 and (last := last_line(k, r)) is not None:
         return last
+    if d == 0 and (last := double_limit(k, r)) is not None:
+        return last
     if d == 0 and (last := last_neutral(k, r)) is not None:
         return last
     if (last := marked_loss(k, r, d)) is not None:
@@ -465,6 +467,14 @@ def first_open_test(k, r, d, i, stop):
             word = "profile" if count == 1 else "profiles"
             desc += f" with {count} unresolved projection {word} (slack {widths})"
         return reason("low rank", desc)
+    if not d and double_limit(k, r) is not None and i == double_limit(k, r) + 1:
+        if k == 2:
+            return reason(
+                "two curve ideals", "a mark on a pencil pair and a longer split-pencil quotient"
+            )
+        if k == 3 and r <= 8:
+            return reason("support", "additional signatures at the next marked degree-two pair")
+        return reason("two curve ideals", "two units of loss distributed over the degree-two pair")
     if not d and i >= r + 4 and i == 2 * r + {2: -4, 3: 0, 5: 2}[k]:
         label = {2: "two pencil curves", 3: "two elliptic curves", 5: "two conics"}[k]
         return reason("two curve ideals", f"{label} enter the degree-two pair test at this grade")
@@ -606,6 +616,15 @@ def extension(k, r, d, i):
     if d == 1 and last_line(k, r) is not None and i >= r - P(k, 2) + 2:
         value = projected_line(k, r, i, point_degree, small_conics(k) if k != 2 else 0)
         return (value, "line quotients of degree-one ideals and marked degree-two ideals", "Y"), ""
+    if d == 0 and double_limit(k, r) is not None and i >= 2 * r - 2 * P(k, 2):
+        value = double_neutral(
+            k, r, i, point_degree, small_conics(k) if k == 3 and i > 2 * r else 0
+        )
+        return (
+            value,
+            "point ideals and pairs of degree one and two at one Hilbert polynomial",
+            "Y",
+        ), ""
     if d == 0 and i >= r + 4 and last_neutral(k, r) is not None:
         value = projected_neutral(k, r, i, point_degree)
         return (value, "marked graph ideals with cancellation of the zero determinants", "Y"), ""

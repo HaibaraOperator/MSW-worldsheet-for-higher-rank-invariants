@@ -1,16 +1,17 @@
-"""Longer neutral prefixes from the two presentations at one Hilbert polynomial.
+"""Longer neutral prefixes from presentations at one Hilbert polynomial.
 
-See PAIR_PROJECTION.md. We only use the two signatures with a unit or a
-pair of rigid graph lines. No external curve counts or stability changes.
+See PAIR_PROJECTION.md and TWO_PAIRS.md. No external curve indices.
 """
 
+from math import comb
+
 from bounds import costs, middle
-from geometry import MODELS, lines, m, points, sign
+from geometry import MODELS, P, curve_family, lines, m, points, sign, support
 from line_ideals import DEPTH, ONE, term
 
 
 def last_neutral(k, r):
-    """Final grade with both the signature and independent line tests."""
+    """Final grade using only point ideals and pairs of lines."""
     if not {5: 4, 3: 6, 2: 9}[k] <= r <= 10:
         return None
     if (k, r) == (3, 6):
@@ -92,3 +93,111 @@ def neutral(k, r, n, point_degree):
         second = sign(t) * (t + 1)
         pair += sign(width - 1) * width * first * second
     return unit + lines(k) ** 2 * pair
+
+
+def double_limit(k, r):
+    """Last neutral grade with a degree-two pair covered by TWO_PAIRS.md."""
+    if not {5: 5, 3: 7, 2: 8}[k] <= r <= 10:
+        return None
+    return 2 * r - 2 * P(k, 2) + int(k == 5 or (k == 3 and r >= 8))
+
+
+def double_test(k, r, n, point_degree):
+    """Check support, ordinary functionals and both tensor restrictions."""
+    n2 = 2 * r - 2 * P(k, 2)
+    b = n - r - 2
+    if (k, r, n) == (2, 7, 10):
+        # Overlap with the rank-seven contact and map calculation.
+        from octic_seven import missed, signatures
+
+        signatures()
+        missed()
+    else:
+        top = double_limit(k, r)
+        if top is None or not n2 <= n <= top:
+            raise ValueError((k, r, n))
+        if costs(k, r, 0, n) != (
+            ("full", 0, 0, 0, 0),
+            ("full", 1, 1, r + 2, 0),
+            ("full", 2, 2, n2, 0),
+        ):
+            raise ArithmeticError("Another signature at the degree-two pair")
+    if (
+        b > DEPTH[ONE]
+        or any(4 >= k * a * (r - a) for a in range(1, r))
+        or any(2 * P(k, x) >= r * x for x in (1, 2))
+    ):
+        raise ArithmeticError("Proper subsupport, competing section or line chart")
+    if k == 5:
+        # Residual of a length-three cut or a length-five conic cut.
+        if (
+            r < 5
+            or n > 2 * r + 3
+            or n - 3 > 2 * (r - 1) + 2
+            or n - 5 > 2 * (r - 2) + 2
+            or 2 * r + 2 <= 10
+            or r + 1 <= 5
+            or n >= 2 * (r + 2)
+        ):
+            raise ArithmeticError("Quintic circuit bound")
+        # At the longest mark the exceptional quotient lies on a second line.
+        if b > r + 1 or (b == r + 1 and r - 1 < 4):
+            raise ArithmeticError("Quintic tensor restriction")
+        return
+    w = MODELS[k][3]
+    if (
+        n > 2 * r + 1
+        or r + 2 <= k * w
+        or n // 2 != r - w + 2
+        or r - w < 1
+        or any(r + 2 + 2 * (r - w * j + 1) <= n for j in range(1, k))
+    ):
+        raise ArithmeticError("Ordinary projection of a functional")
+    if k == 3:
+        if 3 * (r - 2) <= n or b >= 2 * (r - 4) or r < 7 or b > r - 1:
+            raise ArithmeticError("Triple sheet or elliptic remainder")
+        if point_degree(k, min(r - 2, b)) > r - 3:
+            raise ArithmeticError("Short sextic quotient")
+        if b == r - 1:
+            line_test(k, r - 3, b)
+    else:
+        # Two linear generators first, then the conjugate graph.
+        if b != r - 6 or r - 2 < point_degree(k, b) or r - 5 < b - 1 or n != 2 * (r - 2):
+            raise ArithmeticError("Split pencil restriction")
+
+
+def double_neutral(k, r, n, point_degree, conics=0):
+    """Three presentations. Mark a degree-two pair at most once."""
+    double_test(k, r, n, point_degree)
+    V = m(k, r)
+    N = lines(k)
+    e = MODELS[k][2]
+    b = n - r - 2
+    c = n - 2 * r + 2 * P(k, 2)
+    G, dim = curve_family(k, 2)
+    if dim % 2 or c not in (0, 1) or (c and k == 2):
+        raise ArithmeticError("Degree-two base and loss")
+    unit = sign(V - n - 1) * (V - n) * sign(n) * points(e, n)
+    width = V - n - r
+    graphs = 0
+    for a in range(b + 1):
+        t = b - a
+        graphs += (
+            sign(width - 1) * width * N * N * sign(a) * marked_ideal(e, a) * sign(t) * (t + 1)
+        )
+    # Signed integrals of the two individual ideals. An extra CM curve
+    # at loss one is a disjoint union on X5 and a graph conic on X6.
+    left = [G]
+    right = [G]
+    if c:
+        if k == 3 and conics <= 0:
+            raise ArithmeticError("Missing rank-one sextic input")
+        extra = comb(N, 2) if k == 5 else conics
+        curve_euler = -2 * P(k, 2)
+        left.append(extra - G * (e + curve_euler))
+        right.append(extra - G * curve_euler)
+    width2 = 2 * support(k, r, 2) - V - c
+    if width2 != V - n - 2 * r or width2 <= 0:
+        raise ArithmeticError("Degree-two width")
+    curves = sign(width2 - 1) * width2 * sum(left[a] * right[c - a] for a in range(c + 1))
+    return unit + graphs + curves

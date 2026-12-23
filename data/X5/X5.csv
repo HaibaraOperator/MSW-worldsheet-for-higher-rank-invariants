@@ -222,6 +222,8 @@ X5,5,0,0,0,8,8,-683/24,683/24,125/2,117,3306554881117625,0,3306554881117625,one 
 X5,5,0,0,0,9,9,-659/24,659/24,125/2,116,-56132771154828550,0,-56132771154828550,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,5,0,0,0,10,10,-635/24,635/24,125/2,115,816843419717230500,0,816843419717230500,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,5,0,0,0,11,11,-611/24,611/24,125/2,114,-10205585834802707475,0,-10205585834802707475,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
+X5,5,0,0,0,12,12,-587/24,587/24,125/2,113,108840513636297300750,0,108840513636297300750,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
+X5,5,0,0,0,13,13,-563/24,563/24,125/2,112,-970507886262006803500,0,-970507886262006803500,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X5,5,1,24,1,0,13/25,-21563/600,21563/600,123/2,122,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,1,24,1,1,38/25,-20963/600,20963/600,123/2,121,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,1,24,1,2,63/25,-20363/600,20363/600,123/2,120,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -410,6 +412,8 @@ X5,6,0,0,0,10,10,-95/2,95/2,90,195,1386896828688680250,0,1386896828688680250,mar
 X5,6,0,0,0,11,11,-93/2,93/2,90,194,-17449200752696867600,0,-17449200752696867600,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,6,0,0,0,12,12,-91/2,91/2,90,193,188754374884673030125,0,188754374884673030125,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,6,0,0,0,13,13,-89/2,89/2,90,192,-1744189356569728806000,0,-1744189356569728806000,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
+X5,6,0,0,0,14,14,-87/2,87/2,90,191,13565784683598057337000,0,13565784683598057337000,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
+X5,6,0,0,0,15,15,-85/2,85/2,90,190,-86208137554096043667000,0,-86208137554096043667000,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X5,6,1,29,1,0,1/60,-3449/60,3449/60,89,202,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,1,29,1,1,61/60,-3389/60,3389/60,89,201,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,1,29,1,2,121/60,-3329/60,3329/60,89,200,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -713,6 +717,8 @@ X5,7,0,0,0,12,12,-1777/24,1777/24,245/2,303,296205136589892460750,0,296205136589
 X5,7,0,0,0,13,13,-1753/24,1753/24,245/2,302,-2738931169354490801625,0,-2738931169354490801625,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,7,0,0,0,14,14,-1729/24,1729/24,245/2,301,21250656145984219857000,0,21250656145984219857000,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,7,0,0,0,15,15,-1705/24,1705/24,245/2,300,-133137783092491035977500,0,-133137783092491035977500,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
+X5,7,0,0,0,16,16,-1681/24,1681/24,245/2,299,607479323528854500985450,0,607479323528854500985450,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
+X5,7,0,0,0,17,17,-1657/24,1657/24,245/2,298,-1196505824534657990274500,0,-1196505824534657990274500,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X5,7,1,34,1,0,18/35,-71843/840,71843/840,243/2,311,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,1,34,1,1,53/35,-71003/840,71003/840,243/2,310,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,1,34,1,2,88/35,-70163/840,70163/840,243/2,309,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1143,6 +1149,8 @@ X5,8,0,0,0,14,14,-328/3,328/3,160,446,-31494432829481809215750,0,-31494432829481
 X5,8,0,0,0,15,15,-325/3,325/3,160,445,197678333992370012901000,0,197678333992370012901000,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,8,0,0,0,16,16,-322/3,322/3,160,444,-906523825459559992520200,0,-906523825459559992520200,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,8,0,0,0,17,17,-319/3,319/3,160,443,1865895520100198126967000,0,1865895520100198126967000,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
+X5,8,0,0,0,18,18,-316/3,316/3,160,442,13934136937182667554449000,0,13934136937182667554449000,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
+X5,8,0,0,0,19,19,-313/3,313/3,160,441,-185312160388171014755273900,0,-185312160388171014755273900,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X5,8,1,39,1,0,1/80,-29597/240,29597/240,159,456,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,1,39,1,1,81/80,-29357/240,29357/240,159,455,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,1,39,1,2,161/80,-29117/240,29117/240,159,454,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1780,6 +1788,8 @@ X5,9,0,0,0,16,16,-1237/8,1237/8,405/2,629,1283971193998990799049450,0,1283971193
 X5,9,0,0,0,17,17,-1229/8,1229/8,405/2,628,-2638782323347988275794500,0,-2638782323347988275794500,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,9,0,0,0,18,18,-1221/8,1221/8,405/2,627,-19890383688809634905206500,0,-19890383688809634905206500,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,9,0,0,0,19,19,-1213/8,1213/8,405/2,626,265119698970798336977822900,0,265119698970798336977822900,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
+X5,9,0,0,0,20,20,-1205/8,1205/8,405/2,625,-1609492370337175838280100000,0,-1609492370337175838280100000,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
+X5,9,0,0,0,21,21,-1197/8,1197/8,405/2,624,4943047215773335504579080000,0,4943047215773335504579080000,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X5,9,1,44,1,0,23/45,-61241/360,61241/360,403/2,640,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,1,44,1,1,68/45,-60881/360,60881/360,403/2,639,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,1,44,1,2,113/45,-60521/360,60521/360,403/2,638,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2628,6 +2638,8 @@ X5,10,0,0,0,18,18,-1267/6,1267/6,250,857,-27178033581911572637204000,0,-27178033
 X5,10,0,0,0,19,19,-1261/6,1261/6,250,856,362357856578996081692402400,0,362357856578996081692402400,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,10,0,0,0,20,20,-1255/6,1255/6,250,855,-2198949270717401760947220800,0,-2198949270717401760947220800,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X5,10,0,0,0,21,21,-1249/6,1249/6,250,854,6724531820646572159314180000,0,6724531820646572159314180000,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
+X5,10,0,0,0,22,22,-1243/6,1243/6,250,853,11203208251843305258374194500,0,11203208251843305258374194500,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
+X5,10,0,0,0,23,23,-1237/6,1237/6,250,852,-257393112727580962239905444000,0,-257393112727580962239905444000,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X5,10,1,49,1,0,1/100,-68747/300,68747/300,249,870,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,1,49,1,1,101/100,-68447/300,68447/300,249,869,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,1,49,1,2,201/100,-68147/300,68147/300,249,868,0,0,0,below first allowed level,Z,full coefficient in stated window

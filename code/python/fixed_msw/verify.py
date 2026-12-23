@@ -634,6 +634,15 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
                     )
                     # Checked after loading the adjacent degree-two sector.
                     continue
+                if d == 0 and j >= 2 * r + {5: 2, 3: 0, 2: -4}[k] and j >= r + 4:
+                    require(
+                        r >= {5: 5, 3: 7, 2: 8}[k]
+                        and j <= 2 * r + {5: 3, 3: int(r > 7), 2: -4}[k],
+                        "neutral two-curve range",
+                        rows[j],
+                    )
+                    # Reconstructed after the ordinary degree-two sector is loaded.
+                    continue
                 audit_first_pair(k, c, r, d, j, V, h, e, rows[j])
                 tally["marked pair" if j == i + 1 else "longer graph pairs"] += 1
             break
@@ -1174,6 +1183,50 @@ def audit_matrices(k, c, h, rows, tally):
         tally["elliptic matrices" if elliptic else "graph matrices"] += 1
 
 
+def audit_neutral_twos(k, c, h, rows, tally):
+    """Recover both degree-two factors from independent ordinary-sector rows."""
+    from coefficients import point_degree
+    from pair_projection import double_neutral
+
+    e = {5: -200, 3: -204, 2: -296}[k]
+    N = abs(h[1][1]) // ((2 * k + c) // 12 - 2)
+    for r in range(5 if k == 5 else 7, 11):
+        low = 2 * r + {5: 2, 3: 0, 2: -4}[k]
+        high = low + int(k == 5 or (k == 3 and r >= 8))
+        p = inverse_points(-e, high + 1)
+        V = int(rows[r, 0, 0]["chi"])
+        W = int(rows[r, 2, 0]["chi"])
+        ideal = []
+        for u in range(high - low + 1):
+            term = rows[r, 2, u]
+            require(term["cell"] not in ("Y", "G"), "two-curve cross-check source", term)
+            value = (-1) ** (W - 1) * Q(term["bar_Omega"]) / (W - u)
+            require(value.denominator == 1, "ordinary degree two integral", term)
+            ideal.append(value)
+        for j in range(low, high + 1):
+            row = rows[r, 0, j]
+            q = int(row["chi"])
+            b = j - r - 2
+            # The second ideal excludes free points. Remove one point
+            # product from the square of the first ideal series.
+            two = ideal[0] ** 2
+            if j > low:
+                two = 2 * ideal[0] * ideal[1] - e * two
+            one = N**2 * sum(comb(u + 3, 3) * p[b - u] for u in range(b + 1))
+            expect = (-1) ** (V - 1) * (q * p[j] + (q - r) * one + (q - 2 * r) * two)
+            require(
+                q == V - j and Q(row["bar_Omega"]) == expect,
+                "neutral from degree two",
+                row,
+                expect,
+            )
+            if (k, r) == (2, 7):
+                require(
+                    double_neutral(k, r, j, point_degree) == expect, "split pencil overlap", row
+                )
+            tally["neutral degree-two checks"] += 1
+
+
 def audit_long_lines(k, c, h, rows, tally):
     """Get the complete degree-two contribution from a different charge."""
     from charged_pairs import line as projected_line
@@ -1406,6 +1459,7 @@ def check_model(root, name, k, c, grade):
     )
     audit_two_sides(k, c, h, genus, seen, paired, tally)
     audit_matrices(k, c, h, supported, tally)
+    audit_neutral_twos(k, c, h, supported, tally)
     audit_long_lines(k, c, h, supported, tally)
     audit_long_twos(k, c, h, supported, tally)
     print(name, dict(tally))
