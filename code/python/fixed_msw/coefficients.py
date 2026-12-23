@@ -55,6 +55,7 @@ from low_rank import (
     marked_cubic_targets,
     marked_line_column,
     neutral_check,
+    neutral_cubic,
     octic_graph_check,
     quintic_neutral_four,
     quintic_two_columns,
@@ -296,6 +297,10 @@ def low_two(k, d, i):
 
 def cutoff(k, r, d):
     """Numerical ceiling to test. These are upper limits, not promises."""
+    if d == 0 and (k, r) in ((5, 3), (3, 3)):
+        return k
+    if d == 0 and (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6)):
+        return {(3, 4): 5, (2, 4): 3, (2, 5): 5, (2, 6): 7}[k, r]
     if (k, r, d) in ((5, 3, 1), (2, 5, 2)):
         return 3
     if k in (3, 5) and r == 10 and d == 5 * k:
@@ -368,7 +373,9 @@ def all_twists(k, D, i):
 
 
 def use_plane(k, r, d):
-    return d and (r < {5: 4, 3: 5, 2: 6}[k] or (k, r, d) == (2, 6, 3))
+    if not d:
+        return (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6))
+    return r < {5: 4, 3: 5, 2: 6}[k] or (k, r, d) == (2, 6, 3)
 
 
 def section_test(k, r, d, i):
@@ -378,6 +385,8 @@ def section_test(k, r, d, i):
         return "original window"
     if r == 2:
         return "fixed presentation"
+    if r == 3 and d == 0 and i == k:
+        return "plane projection and cubic presentation"
     if (k, r, d, i) == (3, 5, 7, 2):
         return "evaluation at two successive twists"
     if (k, r, d, i) in ((5, 3, 6, 2), (5, 3, 7, 1), (5, 3, 7, 2), (3, 4, 4, 2)):
@@ -398,6 +407,12 @@ def extension(k, r, d, i):
         return None, "low-rank incidence or stack weight"
     if i > cutoff(k, r, d):
         return None, "outside the tested window"
+    if r == 3 and d == 0 and i == k:
+        return (
+            neutral_cubic(k),
+            "three linear relations, cubic matrix stack and point incidence",
+            "J",
+        ), ""
     if i == marked_loss(k, r, d):
         if d == 0:
             value = assemble(k, r, d, i, [1] + [0] * i) + marked_correction(k, r, d, i, 0, 0)

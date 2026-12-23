@@ -24,6 +24,7 @@ X6,2,3,3,3,3,15/4,-3/4,3/4,3,5,759169980,0,759169980,three marks on the middle s
 X6,3,0,0,0,0,0,-69/8,69/8,27/2,24,-24,0,-24,surface with points,D,full coefficient in stated window
 X6,3,0,0,0,1,1,-61/8,61/8,27/2,23,4692,0,4692,surface with points,D,full coefficient in stated window
 X6,3,0,0,0,2,2,-53/8,53/8,27/2,22,-446556,0,-446556,surface with points,D,full coefficient in stated window
+X6,3,0,0,0,3,3,-45/8,45/8,27/2,21,27543120,-4/9,247888076/9,"three linear relations, cubic matrix stack and point incidence",J,full coefficient in stated window
 X6,3,1,8,1,0,5/9,-581/72,581/72,25/2,22,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,3,1,8,1,1,14/9,-509/72,509/72,25/2,21,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,3,1,8,1,2,23/9,-437/72,437/72,25/2,20,-157680,0,-157680,degree-one graph,D,full coefficient in stated window
@@ -50,6 +51,8 @@ X6,4,0,0,0,0,0,-15,15,24,46,-46,0,-46,surface with points,D,full coefficient in 
 X6,4,0,0,0,1,1,-14,14,24,45,9180,0,9180,surface with points,D,full coefficient in stated window
 X6,4,0,0,0,2,2,-13,13,24,44,-893112,0,-893112,surface with points,D,full coefficient in stated window
 X6,4,0,0,0,3,3,-12,12,24,43,56398112,0,56398112,surface with points,F,full coefficient in stated window
+X6,4,0,0,0,4,4,-11,11,24,42,-2596346046,0,-2596346046,surface with points,F,full coefficient in stated window
+X6,4,0,0,0,5,5,-10,10,24,41,92771087532,0,92771087532,surface with points,F,full coefficient in stated window
 X6,4,1,11,1,0,1/24,-359/24,359/24,23,44,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,4,1,11,1,1,25/24,-335/24,335/24,23,43,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,4,1,11,1,2,49/24,-311/24,311/24,23,42,0,0,0,below first allowed level,Z,full coefficient in stated window

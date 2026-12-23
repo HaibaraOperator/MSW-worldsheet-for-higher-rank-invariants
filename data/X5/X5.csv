@@ -43,6 +43,7 @@ X5,3,0,0,0,1,1,-87/8,87/8,45/2,34,-6800,0,-6800,surface with points,D,full coeff
 X5,3,0,0,0,2,2,-79/8,79/8,45/2,33,643500,0,643500,surface with points,D,full coefficient in stated window
 X5,3,0,0,0,3,3,-71/8,71/8,45/2,32,-39488000,0,-39488000,surface with points,F,full coefficient in stated window
 X5,3,0,0,0,4,4,-63/8,63/8,45/2,31,1764642450,0,1764642450,surface with points,F,full coefficient in stated window
+X5,3,0,0,0,5,5,-55/8,55/8,45/2,30,-60910558725,5/9,-548195028520/9,"three linear relations, cubic matrix stack and point incidence",J,full coefficient in stated window
 X5,3,1,14,1,0,8/15,-1361/120,1361/120,43/2,33,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,3,1,14,1,1,23/15,-1241/120,1241/120,43/2,32,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,3,1,14,1,2,38/15,-1121/120,1121/120,43/2,31,89125,0,89125,degree-one graph,D,full coefficient in stated window

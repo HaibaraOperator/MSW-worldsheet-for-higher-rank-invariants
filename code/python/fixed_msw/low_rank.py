@@ -1,4 +1,4 @@
-"""Rank-two local incidence models, flags G and J in the data.
+"""Rank-two and rank-three incidence calculations, flags G and J.
 
 Euler counts at the prescribed polynomial. Restrict all matrix families to
 nonzero determinant. No enumeration in a second stability condition.
@@ -474,3 +474,40 @@ def quintic_neutral_four():
     if repeated != point or distinct != off - 1 or same != comb(graph_forms + 1, 2):
         raise ArithmeticError("Framed dimensions")
     return chi * points(e, 4) + flags + e * valid + N * (N - 1) * off + N * same
+
+
+def neutral_cubic(k):
+    """Rank three at neutral grade k. The matrix term is a connected index."""
+    if k not in MODELS or any(profiles(k, 3, 0, a) for a in range(k)):
+        raise ArithmeticError("Neutral cubic support test")
+    w = MODELS[k][3]
+    expected = tuple((3, -3 * (1 + i * w)) for i in range(k))
+    if profiles(k, 3, 0, k) != [(0, expected)]:
+        raise ArithmeticError("No-section profile at neutral grade k")
+    s = m(k, 1)
+    if 3 * s - 3 * (3 + int(w == 1)) != 3:
+        raise ArithmeticError("Linear relations on three sections")
+    h = comb(s, 3)
+    dimension = 9 * (s - 2) + 1
+    V = m(k, 3)
+    base = 3 * (s - 3)
+    pairs = 3 * k - base
+    singular = base + V - k - pairs
+    if singular + 1 != dimension or pairs not in (3, 6, 9) or (V - 1 - dimension) % 2:
+        raise ArithmeticError("Cubic smoothing dimension")
+    jump = h
+    graphs = 0
+    if k == 5:
+        N = lines(k)
+        # A line on X has a projective five-space of collinear schemes.
+        jump += (k + 1 - 1) * N
+        # Two disjoint lines, or a repeated one with one reverse arrow.
+        off = V - 2 * (3 + 1)
+        same = comb(3 + 3 - 1, 3) + 2 * comb(3 + 2 - 1, 2)
+        deleted = 3 + 3
+        if same + deleted != off + 1 or off + 1 != dimension:
+            raise ArithmeticError("Repeated graph tensor")
+        graphs = N * (N - 1) * off + N * same
+    net = quiver(s, 3)[3][0] - sign(dimension) * h
+    result = sign(V - 1) * ((V - k) * points(MODELS[k][2], k) + jump) + net + graphs
+    return result

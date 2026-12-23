@@ -329,6 +329,63 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
     require(Q(row["bar_Omega"]) == result, "first pair", row, result)
 
 
+def cubic_log(s):
+    """Independent rank-three logarithm by subspace exclusion.
+
+    Only the coefficient of (q-1)^5 in a common polynomial numerator
+    survives. Its denominator has leading coefficient (3!)^2.
+    """
+
+    def product(*terms):
+        a = (1,)
+        for b in terms:
+            w = [0] * (len(a) + len(b) - 1)
+            for i, x in enumerate(a):
+                for j, y in enumerate(b):
+                    w[i + j] += x * y
+            a = tuple(w)
+        return a
+
+    def add(*terms):
+        return tuple(sum(a[i] for a in terms if i < len(a)) for i in range(max(map(len, terms))))
+
+    def q(n):
+        return (0,) * n + (1,)
+
+    def onto(b, n):
+        if b < n:
+            return (0,)
+        return product(*(add(q(b), product((-1,), q(j))) for j in range(n)))
+
+    def both(n):
+        # Enforce full target, then remove common source kernels by Mobius inversion.
+        return add(
+            *(
+                product(
+                    ((-1) ** a,),
+                    q(comb(a, 2)),
+                    (1,) if a in (0, n) else (1,) * n,
+                    onto(s * (n - a), n),
+                )
+                for a in range(n + 1)
+            )
+        )
+
+    p = (1, 1, 1)
+    forbidden = product(p, p, q(s), onto(s, 2), onto(s, 2))
+    good = add(both(3), product((-1,), forbidden))
+    ratio = product(q(2), p)
+    triple = product(q(3), (1, 1), p)
+    numerator = add(
+        good,
+        product((-1,), q(2 * (s - 2)), both(1), both(2), ratio, ratio),
+        product((Q(1, 3),), q(3 * (s - 2)), both(1), both(1), both(1), triple, triple),
+    )
+    expansion = [sum(a * comb(j, i) for j, a in enumerate(numerator)) for i in range(6)]
+    require(not any(expansion[:5]), "cubic logarithm has higher poles", s)
+    return Q((-1) ** (s + 1) * expansion[5], 36)
+
+
 def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
     """Invert the point contribution after reading the exported coefficients.
 
@@ -381,6 +438,17 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             N = abs(h[1][1]) // 2
             require(Q(row["bar_Omega"]) == N * (6 * e + 22), "octic graph plane", row)
             tally["octic graph plane"] += 1
+            break
+        if r == 3 and d == 0 and i == k:
+            from low_rank import neutral_cubic
+
+            s = (2 * k + c) // 12
+            target = (-1) ** (V - 1) * (V - i) * inverse_points(-e, i + 1)[i] + cubic_log(s)
+            if k == 5:
+                target += 3 * h[1][1] ** 2
+            require(Q(row["bar_Omega"]) == target == neutral_cubic(k), "neutral cubic", row)
+            require(Q(row["multicover"]) == Q(h[0][0], 9), "cubic cover", row)
+            tally["neutral cubic"] += 1
             break
         if (k, r, d, i) == (5, 2, 0, 4):
             target = (V - i) * inverse_points(-e, i + 1)[i] + 5 * h[0][1] + h[1][1] ** 2
@@ -831,6 +899,14 @@ def check_model(root, name, k, c, grade):
         )
         require(cov["reason"] and cov["section_test"], "missing reason", cov)
         require(good >= 3, "fewer than three nonzero terms without extra hypotheses", cov)
+        if d == 0 and r == 3:
+            require(n > k, "neutral cubic missing", cov)
+        if d == 0 and (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6)):
+            require(
+                n >= {(3, 4): 6, (2, 4): 4, (2, 5): 6, (2, 6): 8}[k, r],
+                "neutral interval missing",
+                cov,
+            )
         # Regression floors for the refined minimal-equation test.
         if k in (3, 5) and r == 10 and d == 5 * k:
             require(n > floor(first) + 6, "sixth loss at rank ten", cov)

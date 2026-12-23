@@ -37,6 +37,7 @@ X8,3,3,3,3,5,21/4,-5/2,5/2,6,11,97289707264,0,97289707264,cubic matrix and verti
 X8,4,0,0,0,0,0,-38/3,38/3,16,36,-36,0,-36,surface with points,D,full coefficient in stated window
 X8,4,0,0,0,1,1,-35/3,35/3,16,35,10360,0,10360,surface with points,D,full coefficient in stated window
 X8,4,0,0,0,2,2,-32/3,32/3,16,34,-1464312,0,-1464312,surface with points,D,full coefficient in stated window
+X8,4,0,0,0,3,3,-29/3,29/3,16,33,135443088,0,135443088,surface with points,F,full coefficient in stated window
 X8,4,1,7,1,0,1/16,-605/48,605/48,15,34,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,1,7,1,1,17/16,-557/48,557/48,15,33,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,1,7,1,2,33/16,-509/48,509/48,15,32,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -65,6 +66,8 @@ X8,5,0,0,0,0,0,-235/12,235/12,25,60,-60,0,-60,surface with points,D,full coeffic
 X8,5,0,0,0,1,1,-223/12,223/12,25,59,17464,0,17464,surface with points,D,full coefficient in stated window
 X8,5,0,0,0,2,2,-211/12,211/12,25,58,-2497944,0,-2497944,surface with points,D,full coefficient in stated window
 X8,5,0,0,0,3,3,-199/12,199/12,25,57,233947152,0,233947152,surface with points,D,full coefficient in stated window
+X8,5,0,0,0,4,4,-187/12,187/12,25,56,-16128178640,0,-16128178640,surface with points,F,full coefficient in stated window
+X8,5,0,0,0,5,5,-175/12,175/12,25,55,872301936000,0,872301936000,surface with points,F,full coefficient in stated window
 X8,5,1,9,1,0,11/20,-571/30,571/30,24,57,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,1,9,1,1,31/20,-541/30,541/30,24,56,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,1,9,1,2,51/20,-511/30,511/30,24,55,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -108,6 +111,8 @@ X8,6,0,0,0,2,2,-27,27,36,92,-3962256,0,-3962256,surface with points,D,full coeff
 X8,6,0,0,0,3,3,-26,26,36,91,373494576,0,373494576,surface with points,D,full coefficient in stated window
 X8,6,0,0,0,4,4,-25,25,36,90,-25920287100,0,-25920287100,surface with points,D,full coefficient in stated window
 X8,6,0,0,0,5,5,-24,24,36,89,1411543132800,0,1411543132800,surface with points,F,full coefficient in stated window
+X8,6,0,0,0,6,6,-23,23,36,88,-62776399914624,0,-62776399914624,surface with points,F,full coefficient in stated window
+X8,6,0,0,0,7,7,-22,22,36,87,2342927815240560,0,2342927815240560,surface with points,F,full coefficient in stated window
 X8,6,1,11,1,0,1/24,-695/24,695/24,35,91,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,1,11,1,1,25/24,-671/24,671/24,35,90,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,1,11,1,2,49/24,-647/24,647/24,35,89,0,0,0,below first allowed level,Z,full coefficient in stated window
