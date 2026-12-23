@@ -17,7 +17,7 @@ ONE = ((0, 0),)
 TWO = ONE + ((1, 0),)
 THREE = TWO + ((2, 0),)
 FORK = TWO + ((0, 1),)
-DEPTH = {ONE: 11, TWO: 15, THREE: 4, FORK: 5}
+DEPTH = {ONE: 11, TWO: 18, THREE: 5, FORK: 6}
 
 
 def neighbours(a, b, c):
@@ -48,12 +48,56 @@ def generators(edge, finite):
 
 
 @cache
-def fixed(edge, n):
+def layers(edge, size):
+    """Ordinary partitions containing the edge, with 'size' further boxes."""
+    from branch_lines import partitions
+
+    n = size + len(edge)
+    return tuple(
+        shape
+        for shape in partitions(n, n)
+        if all(c < len(shape) and b < shape[c] for b, c in edge)
+    )
+
+
+@cache
+def options(edge, n, cap):
+    """One slice in the nested sequence of ordinary partitions."""
+    if cap is None:
+        high = n
+    else:
+        high = min(n, sum(cap) - len(edge))
+    return tuple(
+        (n - size, shape)
+        for size in range(1, high + 1)
+        for shape in layers(edge, size)
+        if cap is None or (len(shape) <= len(cap) and all(x <= y for x, y in zip(shape, cap)))
+    )
+
+
+@cache
+def chart_count(edge, n, cap=None):
     if n == 0:
-        return (frozenset(),)
-    return tuple({step | {g} for step in fixed(edge, n - 1) for g in generators(edge, step)})
+        return 1
+    return sum(chart_count(edge, left, shape) for left, shape in options(edge, n, cap))
 
 
+def fixed(edge, n, cap=None, level=0, prefix=()):
+    """Visit each chart once in slice order without storing earlier levels."""
+    if n == 0:
+        yield frozenset(prefix)
+        return
+    for left, shape in options(edge, n, cap):
+        add = tuple(
+            (level, b, c)
+            for c, width in enumerate(shape)
+            for b in range(width)
+            if (b, c) not in edge
+        )
+        yield from fixed(edge, left, shape, level + 1, prefix + add)
+
+
+@cache
 def boundary(edge):
     return tuple(t[1:] for t in generators(edge, frozenset()))
 
@@ -77,13 +121,16 @@ def local_tangent(edge, finite):
         (j, l, max(a, d), max(b, e), max(c, f))
         for (j, (a, b, c)), (l, (d, e, f)) in combinations(enumerate(G, 1), 2)
     ]
-    # An overlap image in the edge must also exist on the other chart.
-    # Its exponent at this end is at most the total finite size plus
-    # the largest normal degree in the staircase.
-    outputs = tuple(finite) + tuple(
-        (i, j, l) for j, l in edge for i in range(DEPTH[edge] + len(edge))
-    )
-    weights = {(a - i, b - j, c - l) for a, b, c in outputs for i, j, l in G}
+    # A kernel vector needs some finite output. An overlap image needs a
+    # boundary slot with axial shift x, and the opposite slot has shift
+    # y+z-x bounded below by the negative remaining length.
+    weights = {(a - i, b - j, c - l) for a, b, c in finite for i, j, l in G}
+    remaining = DEPTH[edge] - len(finite)
+    for s in slots:
+        i, j, l = G[s - 1]
+        for b, c in edge:
+            y, z = b - j, c - l
+            weights.update((x, y, z) for x in range(-i, remaining + y + z + 1))
 
     def standard(a, b, c):
         return a >= 0 and ((b, c) in edge or (a, b, c) in finite)
@@ -138,16 +185,26 @@ def edge_check(edge):
     """Test isolation and parity for every permitted pair of fixed ideals."""
     top = DEPTH[edge]
     chi = sum(b + c + 1 for b, c in edge)
-    charts = [[local_tangent(edge, f) for f in fixed(edge, i)] for i in range(top + 1)]
+    # Keep only the smaller side. Every gluing has a side of size <= top/2.
+    charts = []
     n = 0
-    for i, rows in enumerate(charts):
-        for j in range(top + 1 - i):
-            for l in rows:
-                for h in charts[j]:
-                    p = tangent(l, h)
+    for i in range(top + 1):
+        if i <= top // 2:
+            charts.append([local_tangent(edge, f) for f in fixed(edge, i)])
+            rows = charts[i]
+        else:
+            rows = (local_tangent(edge, f) for f in fixed(edge, i))
+        count = 0
+        for left in rows:
+            count += 1
+            for j in range(min(i, top - i) + 1):
+                for right in charts[j]:
+                    p = tangent(left, right)
                     if (p - chi - i - j - len(edge)) % 2:
                         raise ArithmeticError("Tangent sign", edge, i, j, p)
-                    n += 1
+                n += len(charts[j]) * (1 if i == j else 2)
+        if count != chart_count(edge, i):
+            raise ArithmeticError("Layer count", edge, i, count)
     return n
 
 
@@ -158,7 +215,7 @@ def local_series(edge):
     h = tuple(points(1, i) for i in range(top + 1))
     v = []
     for n in range(top + 1):
-        v.append(len(fixed(edge, n)) - sum(v[n - i] * h[i] for i in range(1, n + 1)))
+        v.append(chart_count(edge, n) - sum(v[n - i] * h[i] for i in range(1, n + 1)))
     return tuple(sum(v[i] * v[n - i] for i in range(n + 1)) for n in range(top + 1))
 
 
@@ -192,7 +249,7 @@ def line_integral(e, n):
 
 
 def term(edge, n):
-    if edge == ONE and DEPTH[ONE] < n <= 19:
+    if edge == ONE and DEPTH[ONE] < n <= 21:
         return line_integral(0, n)
     return 0 if n < 0 else local_series(edge)[n]
 

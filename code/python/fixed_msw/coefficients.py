@@ -109,6 +109,8 @@ from punctual import double_series, octic_high
 from quadric import conic as residual_conic
 from quadric import graph as residual_graph
 from quadric import quintic_twelve
+from quintic_pairs import next_charged
+from quintic_pairs import window as charged_window
 from two_end import quintic as quintic_sections
 from two_end import sextic_five, sextic_four
 
@@ -344,6 +346,8 @@ def cutoff(k, r, d):
         return 4
     if k == d == 5 and 4 <= r <= 10:
         return 4
+    if k == 5 and (extent := charged_window(r, d)) is not None:
+        return extent[1]
     if d == 2 and (last := last_two(k, r)) is not None:
         return last
     if d == 1 and (last := last_line(k, r)) is not None:
@@ -478,6 +482,19 @@ def first_open_test(k, r, d, i, stop):
     if not d and i >= r + 4 and i == 2 * r + {2: -4, 3: 0, 5: 2}[k]:
         label = {2: "two pencil curves", 3: "two elliptic curves", 5: "two conics"}[k]
         return reason("two curve ideals", f"{label} enter the degree-two pair test at this grade")
+    if k == 5 and (extent := charged_window(r, d)) is not None and i == extent[1] + 1:
+        if (d == 1 and r == 5) or (d == 2 and r <= 7) or (d == 3 and r == 6):
+            return reason(
+                "two curve ideals", "further positive degree pairs enter the support test"
+            )
+        if d == 1:
+            return reason(
+                "two curve ideals",
+                "a conic quotient and degree-three ideals with two units of loss",
+            )
+        if d == 2:
+            return reason("two curve ideals", "a third unit of loss on a conic and a quartic")
+        return reason("degree four", "the third marked quartic and further cubic evaluations")
     if d == 2 and last_two(k, r) is not None and i == last_two(k, r) + 1:
         if k == 5:
             return reason(
@@ -602,6 +619,15 @@ def extension(k, r, d, i):
             octic_pencil_neutral(r),
             "two pencils, point incidence and any graph pairs at this grade",
             "J",
+        ), ""
+    if k == 5 and (extent := charged_window(r, d)) is not None and i >= extent[0]:
+        value = next_charged(
+            r, d, i, small_conics(k), twisted_cubics(), short_curves(k, 4), short_curves(k, 2)
+        )
+        return (
+            value,
+            "fixed quintic incidences with marked curves of degree at most four",
+            "Y",
         ), ""
     if d == 2 and last_two(k, r) is not None and i >= r + P(k, 2) + 3 - P(k, 3):
         pencil = intersection(k, k) + [three_marks(k, prim(k)[0][3])] if k == 3 else []

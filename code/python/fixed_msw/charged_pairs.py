@@ -120,14 +120,14 @@ def last_two(k, r):
 
 def ribbon_bound(r, c, n):
     """Test the square-ideal filtration of an arbitrary quintic ribbon."""
-    if c < 3 or c + n > 2 * r - 2:
+    if c < 3 or c + n > 2 * r + 1 or (c + n == 2 * r + 1 and r < 7):
         raise ArithmeticError("Characteristic or point budget")
     for l in range(n + 1):
         q = n - l
         degree = 4 - c - l
         # A miss coming from the quotient line. The kernel V of
         # the map to this line is generated in degree r.
-        if degree + r <= -2 and (q > r - 8 or q + 2 > r):
+        if degree + r <= -2 and (q > r - 5 or q + 2 > r):
             raise ArithmeticError("Large ribbon with excess square marks")
         if q < r:
             if q and q - 1 > r - 2:
@@ -135,11 +135,16 @@ def ribbon_bound(r, c, n):
             continue
         # A miss on the square forces one line. The remaining length
         # fits on the moving quotient in twist r-1.
-        if r > 5:
+        if q == 2 * r - 2:
+            # The equality case can lie on a smooth conic. Products
+            # of the line generators separate it (QUINTIC_PAIRS.md).
+            if q <= 10 or c != 3 or l != 0:
+                raise ArithmeticError("Conic on the square")
+        elif r > 5:
             line_test(5, r - 2, q)
-        elif q != 5:
+        elif q > 2 * r - 3:
             raise ArithmeticError("Quintic equation at five points")
-        if c + l > r - 2 or r - 1 + 4 - c < l - 1 or r + 2 < c - 4 or c - n <= -2 * (r + 2):
+        if c + l > r + 1 or r - 1 + 4 - c < l - 1 or r + 2 < c - 4 or c - n <= -2 * (r + 2):
             raise ArithmeticError("Ribbon conormal and unique low quotient")
 
 

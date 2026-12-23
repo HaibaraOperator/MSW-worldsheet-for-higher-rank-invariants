@@ -618,9 +618,12 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             tally["first pair"] += 1
             for j in range(i + 1, len(rows)):
                 require(rows[j]["cell"] == "Y", "unverified pair tail", row)
+                if k == 5 and d == 3 and j > i + 1:
+                    require(r >= 6 and j == r + 1, "cubic extension", rows[j])
+                    continue
                 if d == 2 and j > i + 1:
                     require(
-                        (k == 5 and 5 <= r and j <= 2 * r - 3)
+                        (k == 5 and 5 <= r and j <= 2 * r - 2 + min(2, r - 5))
                         or (k == 3 and 7 <= r and j <= (7 if r == 7 else r + 1)),
                         "degree two range",
                         rows[j],
@@ -628,7 +631,7 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
                     continue
                 if d == 1 and j > i + 1:
                     require(
-                        r >= {5: 5, 3: 7, 2: 9}[k] and j <= 2 * r - {5: 1, 3: 5, 2: 7}[k],
+                        r >= {5: 5, 3: 7, 2: 9}[k] and j <= 2 * r - {5: -1, 3: 5, 2: 7}[k],
                         "line range",
                         rows[j],
                     )
@@ -1183,6 +1186,77 @@ def audit_matrices(k, c, h, rows, tally):
         tally["elliptic matrices" if elliptic else "graph matrices"] += 1
 
 
+def audit_quintic_charges(h, rows, tally):
+    """Use only CSV values, including subtraction of earlier marked rows."""
+    from coefficients import short_curves, small_conics, twisted_cubics
+    from quintic_pairs import next_charged
+
+    e = -200
+    p = inverse_points(-e, 22)
+    inv = inverse_points(e, 3)
+    N = abs(h[1][1]) // 3
+
+    def recover(r, d, i):
+        # This helper is used only below the second positive pair.
+        V = int(rows[r, d, 0]["chi"])
+        row = rows[r, d, i]
+        f = r + 2 - d
+        u = (-1) ** (V - 1) * Q(row["bar_Omega"])
+        if i >= f:
+            require(d in (2, 3) and i - f <= 1, "too many earlier pair terms", row)
+            u -= (
+                (-1) ** d
+                * N
+                * (V - i - r)
+                * sum((t + 1) * recover(r, d + 1, i - f - t) for t in range(i - f + 1))
+            )
+        else:
+            require(row["cell"] not in ("Y", "G"), "source for marked subtraction", row)
+        value = u / (V - i)
+        require(value.denominator == 1, "degree projection", row, value)
+        return value
+
+    for r in range(5, 11):
+        dual = [sum(inv[t - v] * recover(r, 2, v) for v in range(t + 1)) for t in range(3)]
+        for d in range(1, 4 if r >= 6 else 3):
+            V = int(rows[r, d, 0]["chi"])
+            lo, hi = {
+                1: (2 * r, 2 * r + 1),
+                2: (2 * r - 2, min(2 * r, 3 * r - 7)),
+                3: (r - 1, r + 1),
+            }[d]
+            for i in range(lo, hi + 1):
+                row = rows[r, d, i]
+                q = int(row["chi"])
+                require(q == V - i, "quintic width", row)
+                if d == 1:
+                    a = N * sum((j + 1) * p[i - j] for j in range(i + 1))
+                else:
+                    a = sum(p[i - j] * ideal_curve_factor(5, d, j, h, e) for j in range(i + 1))
+                b = i - r - 2 + d
+                one = N * sum((j + 1) * recover(r, d + 1, b - j) for j in range(b + 1))
+                two = 0
+                if d != 3:
+                    t = i - 2 * r - 2 + 2 * d
+                    two = sum(dual[j] * recover(r, d + 2, t - j) for j in range(t + 1))
+                expect = (-1) ** (V - 1) * (q * a + (-1) ** d * (q - r) * one + (q - 2 * r) * two)
+                require(
+                    Q(row["bar_Omega"]) == expect, "quintic degree reconstruction", row, expect
+                )
+                if d == 3 and i <= r:
+                    direct = next_charged(
+                        r,
+                        d,
+                        i,
+                        small_conics(5),
+                        twisted_cubics(),
+                        short_curves(5, 4),
+                        short_curves(5, 2),
+                    )
+                    require(direct == expect, "quartic overlap", row)
+                tally["quintic cross-sector checks"] += 1
+
+
 def audit_neutral_twos(k, c, h, rows, tally):
     """Recover both degree-two factors from independent ordinary-sector rows."""
     from coefficients import point_degree
@@ -1459,6 +1533,8 @@ def check_model(root, name, k, c, grade):
     )
     audit_two_sides(k, c, h, genus, seen, paired, tally)
     audit_matrices(k, c, h, supported, tally)
+    if k == 5:
+        audit_quintic_charges(h, supported, tally)
     audit_neutral_twos(k, c, h, supported, tally)
     audit_long_lines(k, c, h, supported, tally)
     audit_long_twos(k, c, h, supported, tally)
@@ -1491,7 +1567,7 @@ def main():
     print(checked, "fixed curve ideal signs checked.")
     from charged_pairs import verify_leg
 
-    print(verify_leg(19), "one-leg partitions at length 19 by nested layers.")
+    print(verify_leg(21), "one-leg partitions at length 21 by nested layers.")
     print(neutral_normal_checks(), "neutral divisor and direction tests.")
     print(octic_pencil_checks(), "octic pencil specializations and the skew determinant checked.")
     print(split_contact_checks(), "polynomial commutator entries at split contacts.")
