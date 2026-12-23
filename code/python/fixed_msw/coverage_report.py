@@ -29,10 +29,18 @@ def report(root):
             "The rank-one totals use the longer primitive expansions, with no duplication of their polar terms."
         ),
         "",
-        "The first count in each rank table includes conditional predictions. The second excludes every grade listed in "
-        + "@qualified_grades@. The next two columns give the degrees still short, including all predictions. "
-        "The final column lists additional degrees that drop below three if those predictions are removed. "
-        "A dash means the set is empty. Open grades have no assigned number.",
+        (
+            "Each rank table gives the number of sectors meeting the target without extra local hypotheses, "
+            "the range of nonzero counts across the rank, and the degrees still short. A dash means the set is empty. "
+            "The grade tables give the inclusive interval from @first_supported_j@ through @last_available_j@. "
+            "Grades below it are computed zeros. Grades beyond it are open unless covered by a separate formula. "
+            "A bold interval covers every polar grade. The rank-one intervals also include nonpolar grades."
+        ),
+        "",
+        (
+            "These are research calculations. The [geometric arguments](CALCULATION.md), including the "
+            "[two degree-three sectors on X8](OCTIC.md), still require independent mathematical review."
+        ),
         "",
         "| Model | Total sectors | At least three | Without extra assumptions | Still short | Further terms for three | Conditional polar rows |",
         "|---|---:|---:|---:|---:|---:|---:|",
@@ -68,25 +76,46 @@ def report(root):
                     f"{qual:,} are conditional. The number of open polar grades is {sum(int(x['uncomputed']) for x in cov):,}."
                 ),
                 "",
-                "| Rank | ≥3 with predictions | ≥3 without predictions | One term at degrees | Two terms at degrees | Need predictions for three at degrees |",
-                "|---:|---:|---:|---|---|---|",
+                "| Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |",
+                "|---:|---|---:|---:|---|---|---:|",
             ]
         )
+        intervals = {}
         for rank in range(1, 11):
             subset = [x for x in cov if int(x["r"]) == rank]
-            y = sum(x["three_terms"] == "yes" for x in subset)
+            degrees = [int(x["d"]) for x in subset]
+            if sorted(degrees) != list(range(len(subset))):
+                raise ValueError((name, rank, "missing or duplicate charge sector"))
             c = sum(x["three_without_extra_assumptions"] == "yes" for x in subset)
-            one = show(subset, lambda x: int(x["nonzero_available"]) == 1)
-            two = show(subset, lambda x: int(x["nonzero_available"]) == 2)
-            dependent = show(
-                subset,
-                lambda x: (
-                    x["three_terms"] == "yes" and x["three_without_extra_assumptions"] == "short"
-                ),
-            )
+            counts = [int(x["nonzero_without_extra_assumptions"]) for x in subset]
+            nterms = f"{min(counts):,}"
+            if min(counts) != max(counts):
+                nterms += f"–{max(counts):,}"
+            short = show(subset, lambda x: x["three_without_extra_assumptions"] == "short")
+            complete = show(subset, lambda x: x["first_uncomputed_j"] == "")
+            remaining = sum(int(x["uncomputed"]) for x in subset)
             sections.append(
-                f"| {rank} | {y}/{len(subset)} | {c}/{len(subset)} | {one} | {two} | {dependent} |"
+                f"| {rank} | 0–{max(degrees)} | {c}/{len(subset)} | {nterms} | {short} | {complete} | {remaining:,} |"
             )
+            for x in subset:
+                lo = int(x["first_supported_j"])
+                hi = int(x["last_available_j"])
+                span = f"{lo}–{hi}" if lo <= hi else "none"
+                if not x["first_uncomputed_j"]:
+                    span = f"**{span}**"
+                intervals[rank, int(x["d"])] = span
+        sections.extend(
+            [
+                "",
+                f"### {name} Fourier grades by rank and degree",
+                "",
+                "| Degree | " + " | ".join(f"r={r}" for r in range(1, 11)) + " |",
+                "|---:|" + "---:|" * 10,
+            ]
+        )
+        for d in range(1 + max(d for r, d in intervals)):
+            row = [intervals.get((r, d), "") for r in range(1, 11)]
+            sections.append(f"| {d} | " + " | ".join(row) + " |")
         sections.extend(
             [
                 "",
@@ -106,8 +135,8 @@ def report(root):
                 "The first two bound the supported polar part when that interval is nonempty. "
                 "@last_available_j@ includes the rank-one file. @reason@ explains the first open step. "
                 "The @cell@ and @scope@ columns in the polar table give the status of each coefficient. "
-                "For a conservative subset select only @scope@ beginning with @full coefficient@. "
-                "To isolate the additional incidence arguments (Q, H, J, Y, G), see @marked_incidence_grades@."
+                "The coverage field @qualified_grades@ flags any additional assumptions. "
+                "For the marked incidence calculations (Q, H, J, Y, G, V), see @marked_incidence_grades@."
             ),
             "",
             (

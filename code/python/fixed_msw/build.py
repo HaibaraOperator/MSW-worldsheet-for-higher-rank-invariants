@@ -19,13 +19,13 @@ from primitive import expand
 # Grades in these cells depend on additional, explicit local hypotheses.
 # A lower-rank conditional input would also qualify the integer index.
 QUALIFIED = {
-    # S4 is now checked by the resolution and fixed-polynomial argument.
+    # For flags S4 and V see the separate resolution and marked-incidence tests.
     "B": "conditional on the boundary stratification and its weights",
     "L2": "conditional on the low-rank local charts and their weights",
     "P": "conditional on pencil residual classification and intersection weights",
     "R": "conditional on quadric residual classification and intersection weights",
     "M": "conditional on complementary presentations, low-row and intersection weights",
-    "V": "conditional on vertical and proper-section strata and their common weight",
+    # No sector in the current export needs one of these fallback models.
 }
 
 
@@ -130,7 +130,7 @@ def calculate(k, grade=1000):
                 row = charges(k, r, d, j)
                 if j >= idx:
                     tests[section_test(k, r, d, j - idx)] = None
-                if flag in ("Q", "H", "J", "Y", "G"):
+                if flag in ("Q", "H", "J", "Y", "G", "V"):
                     incidence.append(j)
                 if flag in QUALIFIED:
                     qualified.add((r, d, j))

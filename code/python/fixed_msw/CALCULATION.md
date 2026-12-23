@@ -4,7 +4,7 @@
 
 These are research calculations on **generic** hypersurfaces, in the same convention as *Higher-Rank D4 Counting* (sections on fixed flux, projection and charged residues). The program regenerates the tables from the weights, Chern numbers and the indicated geometric rules. It reads no reference coefficients, GV/PT archive or X10 output. Every D4 count uses the given reduced Hilbert polynomial. The tests on filtrations bound possible sheaves at a fixed charge. No change of stability, wall term or inversion of a curve series enters the count.
 
-The geometric arguments and their limits are given below so the numerical certificates can be audited separately from the local sign assumptions. In particular, **a row marked conditional is a prediction of the indicated local model**. It should be excluded when testing that model. A failed sufficient test leaves an empty interval in the data. It never produces a zero.
+These new geometric arguments are intended for independent review. The program checks numerical identities and selected local polynomial calculations. The interpretation as MSW coefficients uses the geometric assumptions and modular inputs below. The [degree-three octic note](OCTIC.md) treats the last two local sign cases. No row in the current three exports has an additional conditional flag. When a sufficient test fails, the uncomputed grades remain open.
 
 ## Files and usage
 
@@ -315,7 +315,7 @@ Multiply by $\binom e2,e$ and the vertical Euler number, respectively. The latte
 
 ## Additional local hypotheses
 
-The following sections record the original local models. The flags in `qualified_grades` track the hypotheses that remain after the later arguments. In particular B, P and R have no remaining entries. The numbers in these rows are conditional full coefficients, never a partial contribution with unknown terms set to zero. The tests outside the local models are the same as in the rest of the table.
+The following sections record the original local models. Later arguments check the additional hypotheses at the grades included in these tables. The coverage field `qualified_grades` is reserved for grades that still require an extra local assumption. It is empty in this release. The common assumptions on genericity and the geometric interpretation apply to every row.
 
 ### Isolated quadric calculations, flag L2
 
@@ -784,7 +784,7 @@ The rank-two and rank-one subtractions add up to $-16/4-4/16=-17/4$ on the shift
 
 ## The adjacent octic sector in rank four, flag V
 
-For $d=3$, $D=5$ and $i=2$ there is one further profile. The calculation is **conditional** on the matrix presentation, common sign on its intersections, and the hypotheses of the two lower degree V calculations. It uses no reference coefficients. The output at $j=6$ is $-216{,}419{,}364{,}608$.
+For $d=3$, $D=5$ and $i=2$ there is one further profile. The [marked calculation](OCTIC.md) treats the matrix presentation and local weights, including the two-sheet intersections, and checks the count independently. The output at $j=6$ is $-216{,}419{,}364{,}608$.
 
 ### The graph matrix
 
@@ -827,7 +827,7 @@ $$
 
 ## The middle cubic on X8, flag V
 
-The remaining X8 coefficient at $(r,d,j)=(3,3,5)$ is **conditional**. It uses the preceding degree-three and vertical intersection hypotheses, identification of the no-section family by the presentation below, and the signed dimension of that family. The determinant multiplicity is calculated independently by two finite counts in `cubic_matrix`.
+For $(r,d,j)=(3,3,5)$ the [degree-three octic calculation](OCTIC.md) checks the vertical intersections and dimension of the family with neither section. The determinant multiplicity is calculated independently by two finite counts in `cubic_matrix`.
 
 ### The ordinary cubic module
 

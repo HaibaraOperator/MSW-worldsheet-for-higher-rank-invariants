@@ -364,6 +364,27 @@ def audit_matrices(k, c, h, rows, tally):
         return val(t) - val(t - 1)
 
     for (r, d, i), row in rows.items():
+        if row["cell"] == "V":
+            require(k == 2 and r in (3, 4) and d == 3 and i == 2, "ordinary octic forms", row)
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            # Line choices from the primitive series. Integrate over
+            # the two pencil types or the five possible image ranks.
+            if r == 3:
+                determinant = comb(4, 2) * (5 + 6) + 6 + 2 * 8
+                correction = (2 * (-296) + 2) * 4 * x + 2 * (5 * (x + 1) - 4 * x)
+                correction += 4 * x - 4 * 3 + 2 * (x - 2)
+            else:
+                determinant = sum(j * b for j, b in enumerate((1, 6, 20, 2, 29), 13))
+                rank = width(3) + width(2) + s + 1
+                correction = 32 * (-296) * rank + 2 * 20 * (rank + 1)
+                correction += 2 * (3 * rank - 2 * 3) + 2 * (rank + 1) + 2 * (rank + 1 - 3)
+            correction += determinant + 2 * (s - 1) * ((s - 2) + 2 + 2) + 2
+            total = ordinary + (-1) ** x * N * correction
+            require(total == Q(row["bar_Omega"]), "degree three and rank ten", row, total)
+            tally["ordinary degree three"] += 1
+            continue
         if row["cell"] == "S4":
             require((k, r, d, i) == (2, 4, 4, 2), "square charge", row)
             other = rows[10, d, i]
@@ -600,7 +621,7 @@ def check_model(root, name, k, c, grade):
                 supported[r, d, i] = row
             if row["cell"] in ("M", "V", "G"):
                 paired.append((r, d, i, z + correction))
-            if row["cell"] in ("Q", "H", "J", "Y", "G"):
+            if row["cell"] in ("Q", "H", "J", "Y", "G", "V"):
                 marked.append(str(j))
             cond = row["scope"].startswith("conditional")
             if cond:

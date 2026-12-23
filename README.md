@@ -8,7 +8,7 @@ This repository contains Maldacena–Strominger–Witten (MSW) indices for D4–
 
 ## Higher-rank D4 indices
 
-The polar tables include explicitly marked conditional predictions. Each coverage file lists the computed interval and first open grade for every charge sector.
+Each coverage file lists the computed interval and first open grade for every charge sector. The X10 polar table includes explicitly marked conditional predictions.
 
 | Hypersurface (CSV) | κ | Ranks | Series | Computed | Zeros | Nonzero | Open | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -28,7 +28,7 @@ The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise g
 <details>
 <summary>Calculation flags and conditional entries</summary>
 
-For X5, X6 and X8 the `cell` column records the calculation used. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) identifies which sectors depend on additional hypotheses.
+For X5, X6 and X8 the `cell` column records the calculation used. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) maps each sector to its range of Fourier grades.
 
 | Flags | Method |
 |---|---|
@@ -42,7 +42,7 @@ For X5, X6 and X8 the `cell` column records the calculation used. The [rank and 
 | `Y` | [First pair of nonzero curve degrees](code/python/fixed_msw/CALCULATION.md#first-pair-of-nonzero-curve-degrees-flag-y), including the jump in point evaluation |
 | `S2` | [Two marks on the rank-two middle square](code/python/fixed_msw/CALCULATION.md#marked-square-flag-s2) and the extension count at one polynomial |
 | `S4` | [Equal-slope quartic and two extension orders](code/python/fixed_msw/CALCULATION.md#weights-of-the-middle-quartic-on-x8-flag-s4) |
-| `V` | Conditional on local signs, classification of boundary families, or both. See `scope` for each row. |
+| `V` | [Two marks in degree three on X8](code/python/fixed_msw/OCTIC.md), including two independent counts and the local signs at ranks 3 and 4 |
 
 For the first ten X10 ranks, `D` denotes direct geometry, `S` a rational matrix-stack calculation, `L` a local chart or branch argument, `A` additional incidence assumptions and `T` conditional neutral entries.
 
@@ -58,19 +58,19 @@ For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Her
 
 ### X5, X6 and X8 through rank 10
 
-**All 300 sectors have at least three nonzero coefficients when conditional predictions are included.** Of these, 298 reach three without extra local assumptions. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) identifies the 2 sectors that rely on predictions to reach three. The extension retains all 866 original polar rows.
+**All 300 sectors have at least three nonzero coefficients.** The extension retains all 866 original polar rows. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) gives the grade intervals and the first gaps. The new local calculations are research arguments that still need independent mathematical review.
 
-| Model | Primitive coefficients through grade 1,000 | ≥3 without extra assumptions | ≥3 with predictions | Still short |
-|---|---|---:|---:|---:|
-| X5 | [3 series](data/X5/X5_primitive_j1000.csv) | 145/145 | 145/145 | 0 |
-| X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 90/90 | 90/90 | 0 |
-| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 63/65 | 65/65 | 0 |
+| Model | Primitive coefficients through grade 1,000 | Sectors with at least three terms | Short sectors | Fourier grades |
+|---|---|---:|---:|---|
+| X5 | [3 series](data/X5/X5_primitive_j1000.csv) | 145/145 | 0 | [By rank and degree](code/python/fixed_msw/COVERAGE.md#x5-fourier-grades-by-rank-and-degree) |
+| X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 90/90 | 0 | [By rank and degree](code/python/fixed_msw/COVERAGE.md#x6-fourier-grades-by-rank-and-degree) |
+| X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 65/65 | 0 | [By rank and degree](code/python/fixed_msw/COVERAGE.md#x8-fourier-grades-by-rank-and-degree) |
 
 The revision tables list previous and updated values for [sixteen X5 coefficients](code/python/fixed_msw/CALCULATION.md#revision-of-sixteen-x5-values) and [eight X6 coefficients](code/python/fixed_msw/CALCULATION.md#revision-of-eight-x6-values) at ranks 3–10. They include the repeated-line contributions. A [further X5 correction](code/python/fixed_msw/CALCULATION.md#revision-of-x5-rank-four-degree-eight) at rank 4, degree 8, grade 11 removes unstable extensions.
 
 Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows include the rank-one polar entries already in the main tables. The [independent worldsheet trace check](code/python/fixed_msw/free_field.py) reproduces all 7,007 entries directly from the chosen lattice actions and oscillators.
 
-In coverage, `three_terms=short` identifies a series below the target even with predictions. `qualified_grades` lists the absolute grades with extra hypotheses. `three_without_extra_assumptions` excludes them. Computed zeros never count toward three.
+The target counts nonzero rational coefficients `bar_Omega` in each independent series. A short series would have `three_terms=short`. All three coverage tables now have empty `qualified_grades` and every sector passes `three_without_extra_assumptions`. The higher-rank tables remain partial. Their 19,271 open polar grades are omitted.
 
 The [calculation notes](code/python/fixed_msw/CALCULATION.md) give the geometric inputs, rank-one modular basis and boundary assumptions. The [Python generator](code/python/fixed_msw/build.py) reads no reference tables. The [verifier](code/python/fixed_msw/verify.py) checks lattice and multicover sums, tests tangent signs for 45,436 pairs of [fixed ideals](code/python/fixed_msw/line_ideals.py), recovers curve factors from the coefficients, compares them across ranks and rebuilds the files in a temporary directory. Run from the repository root with Python 3.10 or newer.
 

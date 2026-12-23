@@ -32,7 +32,7 @@ X8,3,3,3,3,1,5/4,-13/2,13/2,6,15,0,0,0,below first allowed level,Z,full coeffici
 X8,3,3,3,3,2,9/4,-11/2,11/2,6,14,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,3,3,3,3,3,13/4,-9/2,9/2,6,13,-2301312,0,-2301312,maximum-genus flags,D,full coefficient in stated window
 X8,3,3,3,3,4,17/4,-7/2,7/2,6,12,832012800,0,832012800,middle graph pencil and degree-one quotient,G,full coefficient in stated window
-X8,3,3,3,3,5,21/4,-5/2,5/2,6,11,97289707264,0,97289707264,cubic matrix and vertical evaluation,V,conditional on vertical and proper-section strata and their common weight
+X8,3,3,3,3,5,21/4,-5/2,5/2,6,11,97289707264,0,97289707264,cubic matrix and vertical evaluation,V,full coefficient in stated window
 X8,4,0,0,0,0,0,-38/3,38/3,16,36,-36,0,-36,surface with points,D,full coefficient in stated window
 X8,4,0,0,0,1,1,-35/3,35/3,16,35,10360,0,10360,surface with points,D,full coefficient in stated window
 X8,4,0,0,0,2,2,-32/3,32/3,16,34,-1464312,0,-1464312,surface with points,D,full coefficient in stated window
@@ -53,7 +53,7 @@ X8,4,3,5,3,2,41/16,-485/48,485/48,13,28,0,0,0,below first allowed level,Z,full c
 X8,4,3,5,3,3,57/16,-437/48,437/48,13,27,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,3,5,3,4,73/16,-389/48,389/48,13,26,4602624,0,4602624,maximum-genus flags,D,full coefficient in stated window
 X8,4,3,5,3,5,89/16,-341/48,341/48,13,25,-1724066240,0,-1724066240,complementary graph matrix,G,full coefficient in stated window
-X8,4,3,5,3,6,105/16,-293/48,293/48,13,24,-216419364608,0,-216419364608,graph matrix and vertical evaluation,V,conditional on vertical and proper-section strata and their common weight
+X8,4,3,5,3,6,105/16,-293/48,293/48,13,24,-216419364608,0,-216419364608,graph matrix and vertical evaluation,V,full coefficient in stated window
 X8,4,4,4,4,0,0,-38/3,38/3,12,29,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,4,4,4,1,1,-35/3,35/3,12,28,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,4,4,4,2,2,-32/3,32/3,12,27,0,0,0,below first allowed level,Z,full coefficient in stated window

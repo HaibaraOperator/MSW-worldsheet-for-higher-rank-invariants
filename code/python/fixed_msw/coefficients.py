@@ -61,7 +61,13 @@ from low_rank import (
 )
 from marked_square import marked_square
 from marked_square import tests as square_tests
-from middle_octic import adjacent, checked_square, cubic, first_middle_cubic
+from middle_octic import (
+    adjacent,
+    checked_square,
+    cubic,
+    first_middle_cubic,
+    marked_degree_three,
+)
 from middle_octic import correction as octic_middle_second
 from octic_five import excess as octic_five
 from octic_five import marked_cubic, marked_middle_five
@@ -431,7 +437,10 @@ def extension(k, r, d, i):
         high = low - assemble(k, r, d, i, U)
         if assemble(k, r, d, 1, B) - assemble(k, r, d, 1, U) != octic_middle_first():
             raise ArithmeticError("Previous cubic boundary")
-        return (cubic(low, high, lines(k)), "cubic matrix and vertical evaluation", "V"), ""
+        value = cubic(low, high, lines(k))
+        if value != low + marked_degree_three(r):
+            raise ArithmeticError("Cubic degree-three incidence")
+        return (value, "cubic matrix and vertical evaluation", "V"), ""
     if (k, r, d, i) == (2, 4, 3, 2):
         low = assemble(k, r, d, i, first_boundary(k, d, i))
         D = k * r - d
@@ -439,6 +448,8 @@ def extension(k, r, d, i):
         regular = planar(k, D, i)
         extra = assemble(k, r, D, i, high) - assemble(k, r, D, i, regular)
         value = adjacent(low, extra, lines(k))
+        if value != low + marked_degree_three(r):
+            raise ArithmeticError("Quartic degree-three incidence")
         return (value, "graph matrix and vertical evaluation", "V"), ""
     if (k, r, d, i) == (2, 4, 4, 2):
         low = assemble(k, r, d, i, first_boundary(k, d, i))
