@@ -263,7 +263,7 @@ def section_gap(k, d):
                         p -= min(1, gap(k, d - x))
                     tests.append(p)
         v = max(v, P(k, d) - max(tests))
-    if (k, d) in ((5, 19), (5, 20), (5, 23), (5, 27), (5, 31), (3, 12)):
+    if (k, d) in ((5, 19), (5, 20), (5, 23), (5, 25), (5, 27), (5, 31), (3, 12), (3, 15)):
         v = max(v, minimal_gap(k, d))
     return v
 
@@ -285,10 +285,11 @@ def minimal_gap(k, d):
         u = min(d % (k * a), -d % (k * a))
         semistable = floor(U - (start(k, a, u) if a == 2 else -k * a * GAMMA[k]))
         if a == 3 and (k, d) in ((3, 12), (5, 19)):
-            ceiling = U - P(k, d) + 4
+            loss = 5 if k == 3 else 4
+            ceiling = U - P(k, d) + loss
             if profiles(k, a, u, ceiling, no_section=False):
-                raise ArithmeticError("Cubic ideal at the four-loss limit")
-            semistable = min(semistable, P(k, d) - 5)
+                raise ArithmeticError("Cubic ideal at the tested limit")
+            semistable = min(semistable, P(k, d) - loss - 1)
         estimates = [semistable]
         for b in range(1, a):
             v = a - b

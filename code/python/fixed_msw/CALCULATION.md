@@ -4,7 +4,7 @@
 
 These are research calculations on **generic** hypersurfaces, in the same convention as *Higher-Rank D4 Counting* (sections on fixed flux, projection and charged residues). The program regenerates the tables from the weights, Chern numbers and the indicated geometric rules. It reads no reference coefficients, GV/PT archive or X10 output. Every D4 count uses the given reduced Hilbert polynomial. The tests on filtrations bound possible sheaves at a fixed charge. No change of stability, wall term or inversion of a curve series enters the count.
 
-These new geometric arguments are intended for independent review. The program checks numerical identities and selected local polynomial calculations. The interpretation as MSW coefficients uses the geometric assumptions and modular inputs below. The [degree-three octic note](OCTIC.md) treats the two octic local sign cases and the [neutral note](NEUTRAL.md) treats the two missed directions at $j=r+3$. See also the [rank-two calculation on X5](QUADRIC.md), [three marks at the rank-two middle degree](THREE.md) and [two marks on a primitive line bundle in quintic degree 23](TWO.md). The [residual calculation](RESIDUAL.md) handles the moving pencil on the two covers and checks the [two orientations of all marked pairs](RESIDUAL.md#orientation-of-the-marked-pairs). No row in the current three exports has an additional conditional flag. When a sufficient test fails, the uncomputed grades remain open.
+These new geometric arguments are intended for independent review. The program checks numerical identities and selected local polynomial calculations. The interpretation as MSW coefficients uses the geometric assumptions and modular inputs below. The [degree-three octic note](OCTIC.md) treats the two octic local sign cases and the [neutral note](NEUTRAL.md) treats the two missed directions at $j=r+3$. See also the [rank-two calculation on X5](QUADRIC.md), [three marks at the rank-two middle degree](THREE.md) and [two marks on a primitive line bundle in quintic degree 23](TWO.md). The [six-mark calculation](SIX.md) extends the rank-ten middle sectors of X5 and X6. The [residual calculation](RESIDUAL.md) handles the moving pencil on the two covers and checks the [two orientations of all marked pairs](RESIDUAL.md#orientation-of-the-marked-pairs). No row in the current three exports has an additional conditional flag. When a sufficient test fails, the uncomputed grades remain open.
 
 ## Files and usage
 
@@ -3580,14 +3580,14 @@ $$
 $$
 This is $8/15$ at $(k,n)=(5,19)$ and $0$ at $(3,12)$. The [projection enumeration](projection.py) with `no_section=False` has no surviving list at those ceilings in residues $4$ and $3$ respectively. This tests all lists including those with sections, and lower energies only tighten the inequalities. Elsewhere we retain the earlier rank-two bound and the one-point inequality.
 
-The five columns below are upper bounds for $p_a-1$ according to the least equation degree. The last column subtracts the maximum from $P(n)$.
+For $(3,12)$ the same list remains empty at the stronger ceiling $E=1$. The table includes that improvement. The five columns below are upper bounds for $p_a-1$ according to the least equation degree. The last column subtracts the maximum from $P(n)$.
 
 | $k$ | $n$ | $P(n)$ | 2 | 3 | 4 | 5 | At least 6 | Gap |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 5 | 19 | 44 | 39 | 39 | 31 | 9 | −29 | 5 |
 | 5 | 20 | 50 | 44 | 43 | 37 | 15 | −24 | 6 |
 | 5 | 31 | 110 | 105 | 99 | 96 | 96 | 60 | 5 |
-| 3 | 12 | 30 | 24 | 25 | 19 | 5 | −19 | 5 |
+| 3 | 12 | 30 | 24 | 24 | 19 | 5 | −19 | 6 |
 
 At degree 19 the complementary degree is 31, so both improvements matter. The degrees 20 and 12 use complementary degrees 25 or 30 and 12, 15 or 18. The section, primitive evaluation and opposite evaluation tests in [coefficients.py](coefficients.py) are still required.
 

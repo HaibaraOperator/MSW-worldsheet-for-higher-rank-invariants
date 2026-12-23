@@ -298,7 +298,9 @@ def cutoff(k, r, d):
     """Numerical ceiling to test. These are upper limits, not promises."""
     if (k, r, d) in ((5, 3, 1), (2, 5, 2), (2, 6, 1)):
         return 3
-    if k == 5 and d == 20 and r >= 9:
+    if k in (3, 5) and r == 10 and d == 5 * k:
+        return 6
+    if (k == 5 and d == 20 and r >= 9) or (k == 3 and d == 12 and r >= 8):
         return 5
     if (k, r) == (5, 10) and d in (19, 23):
         return 4
@@ -747,6 +749,11 @@ def extension(k, r, d, i):
             or point_degree(k, i) > min(r - 1, d // k, r - d // k)
         ):
             return None, "length-five neutral incidence"
+        if i == 6:
+            from six_marks import six
+
+            if not six(k, r, d, point_degree):
+                return None, "length-six neutral incidence"
         if B[:3] != intersection(k, d):
             raise ArithmeticError(("Inconsistent neutral prefix", k, r, d))
         method, cell = "neutral primitive series with finite modifications", "H"

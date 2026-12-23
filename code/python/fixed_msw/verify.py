@@ -832,9 +832,11 @@ def check_model(root, name, k, c, grade):
         require(cov["reason"] and cov["section_test"], "missing reason", cov)
         require(good >= 3, "fewer than three nonzero terms without extra hypotheses", cov)
         # Regression floors for the refined minimal-equation test.
-        if (k, d) == (5, 20) and r >= 9:
-            require(n > floor(first) + 5, "fifth loss on the quintic", cov)
-        if ((k, d) == (3, 12) and r >= 8) or ((k, r) == (5, 10) and d in (19, 23)):
+        if k in (3, 5) and r == 10 and d == 5 * k:
+            require(n > floor(first) + 6, "sixth loss at rank ten", cov)
+        if ((k, d) == (5, 20) and r >= 9) or ((k, d) == (3, 12) and r >= 8):
+            require(n > floor(first) + 5, "fifth loss in degree four times k", cov)
+        if (k, r) == (5, 10) and d in (19, 23):
             require(n > floor(first) + 4, "fourth loss from minimality", cov)
         audit_factors(name, k, c, r, d, h, first, part, seen, tally)
     require(offset == len(rows), "extra rows", name)
@@ -871,8 +873,11 @@ def main():
     print(split_contact_checks(), "polynomial commutator entries at split contacts.")
     from itertools import product
 
+    from six_marks import compare
     from two_marks import incidence, trace_polynomial
 
+    require(compare() == 252, "mixed length pairs")
+    print(compare(), "pairs of rectangular commuting blocks through length six.")
     checks = sum(incidence(a, b) for a, b in product(range(3, 6), range(5, 8)))
     print(checks, "two-mark multiplicity checks and", trace_polynomial(), "trace monomials.")
     from line_marks import tangent_cones
