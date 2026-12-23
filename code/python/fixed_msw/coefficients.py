@@ -60,6 +60,7 @@ from low_rank import (
     neutral_cubic,
     neutral_quartic,
     octic_graph_check,
+    octic_pencil_neutral,
     quintic_neutral_four,
     quintic_two_columns,
     sextic_two_columns,
@@ -303,7 +304,7 @@ def cutoff(k, r, d):
     if d == 0 and r == 3:
         return k + int(k != 5)
     if d == 0 and (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6)):
-        return {(3, 4): 6, (2, 4): 5, (2, 5): 5, (2, 6): 7}[k, r]
+        return {(3, 4): 6, (2, 4): 5, (2, 5): 6, (2, 6): 8}[k, r]
     if (k, r, d) in ((5, 3, 1), (2, 5, 2)):
         return 3
     if k in (3, 5) and r == 10 and d == 5 * k:
@@ -392,6 +393,8 @@ def section_test(k, r, d, i):
         return "plane projection and cubic presentation"
     if r == 4 and not d and k in (2, 3) and i >= 2 * k:
         return "plane projection and quadratic presentation"
+    if k == 2 and r in (5, 6) and d == 0 and i == 2 * r - 4:
+        return "plane projection, linear relation and pencil pairs"
     if (k, r, d, i) == (3, 5, 7, 2):
         return "evaluation at two successive twists"
     if (k, r, d, i) in ((5, 3, 6, 2), (5, 3, 7, 1), (5, 3, 7, 2), (3, 4, 4, 2)):
@@ -421,6 +424,11 @@ def first_open_test(k, r, d, i, stop):
             word = "profile" if count == 1 else "profiles"
             desc += f" with {count} unresolved projection {word} (slack {widths})"
         return reason("low rank", desc)
+    if k == 2 and not d and r in (5, 6, 7) and i >= 2 * r - 4:
+        return reason(
+            "two curve ideals",
+            "pencil pairs and graph pairs at the same grade, including evaluation jumps",
+        )
     j = pair_loss(k, r, d)
     if j is not None and i > j:
         slack = i - j
@@ -512,6 +520,12 @@ def extension(k, r, d, i):
         return (
             marked_quartic_octic(),
             "one mark on quadratic matrices and on the two pencils",
+            "J",
+        ), ""
+    if k == 2 and r in (5, 6) and d == 0 and i == 2 * r - 4:
+        return (
+            octic_pencil_neutral(r),
+            "two pencils, point incidence and any graph pairs at this grade",
             "J",
         ), ""
     if i == marked_loss(k, r, d):

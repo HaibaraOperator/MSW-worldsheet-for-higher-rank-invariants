@@ -1,4 +1,4 @@
-"""Incidence calculations in ranks two through four, flags G and J.
+"""Incidence calculations in ranks two through six, flags G and J.
 
 Euler counts at the prescribed polynomial. Restrict all matrix families to
 nonzero determinant. No enumeration in a second stability condition.
@@ -641,3 +641,67 @@ def marked_quartic_octic():
                 pencils += weight * (pole + other)
     matrix = cubic_point(s, 2) - deleted
     return sign(V - 1) * ((V - n) * points(e, n) + jump) + sign(dim) * e * (matrix + pencils)
+
+
+def octic_pencil_neutral(r):
+    """The first neutral pencil pairs in X8 ranks 5 and 6. See OCTIC_PENCILS.md."""
+    from geometry import P
+    from projection import reverse, sections
+
+    if r not in (5, 6):
+        raise ValueError(r)
+    k = 2
+    n = 2 * r - 4
+    V = m(k, r)
+    lists = profiles(k, r, 0, n)
+    if len(lists) != {5: 1, 6: 5}[r]:
+        raise ArithmeticError("Neutral plane lists")
+    # Either a top block has zero discriminant, or both ends consume one.
+    for slack, B in lists:
+        for T in (B, reverse(B, r + 3)):
+            if (
+                T[:2] != ((2, -2), (1, -2))
+                or T[2][1] >= -2 * T[2][0]
+                or (sections(T, 1), sections(T, 2)) != (2, 7)
+            ):
+                raise ArithmeticError("Pencil relation")
+        if slack > 2 or (slack == 2 and r != 6):
+            raise ArithmeticError("Simultaneous top defects")
+    if any(a * (r - a) <= 2 for a in range(1, r)):
+        raise ArithmeticError("Proper image of a pencil ideal")
+    degrees = [x for x in (1, 2) if r * x - 2 * P(k, x) <= n]
+    if degrees != ([2] if r == 5 else [1, 2]) or any(r * x - 2 * P(k, x) != n for x in degrees):
+        raise ArithmeticError("Pencil or line threshold")
+
+    # Tensors of two pencils. On the diagonal remove the kernel O_U(r-2).
+    def ideal(t):
+        return 2 * m(k, t - 1) - m(k, t - 2)
+
+    M = 2 * ideal(r - 1) - ideal(r - 2)
+    b = m(k, r - 2) - ideal(r - 2)
+    g = comb(m(k, 1), 2)
+    penc = g * g * M - g * b
+    dim = M + 7
+    if M != V - 4 * (r - 1) or (dim - (V - 1)) % 2:
+        raise ArithmeticError("Pencil dimension")
+    # The missing equation detects weights 1,1,r-2 on the double cover.
+    if (n - 1) // 2 + 3 > r or n - 2 > r or 4 + n // 2 - 1 != r + 1:
+        raise ArithmeticError("First missed monomial")
+    base = 4 + b - 1
+    transverse = 3 * n - base
+    if base + V - n - transverse + 1 != dim:
+        raise ArithmeticError("Pencil smoothing dimension")
+    jump = g * b
+    graphs = 0
+    if 1 in degrees:
+        # All different pairs, including the four contacts of conjugate lines.
+        N = lines(k)
+        raw = V - 2 * (r + 1)
+        kernel = r + 3
+        image = V - (r + 1) - 2 * r - (r - 4 + 1)
+        if image + kernel != dim or dim != raw + 1 or r - 1 < 4 - 1:
+            raise ArithmeticError("Repeated octic graph")
+        conjugate = N
+        graphs = (N * (N - 1) - conjugate) * raw + conjugate * raw + N * image
+        jump += n * N
+    return sign(V - 1) * ((V - n) * points(MODELS[k][2], n) + jump) + sign(dim) * (penc + graphs)

@@ -13,20 +13,20 @@ X8,4,1,7,49/16,81/16,5,6,3,13,7,6,3,3,5,3,yes,0,3,yes,,5,original window / plane
 X8,4,2,6,9/4,17/4,4,5,2,13,8,5,2,3,4,3,yes,0,3,yes,,4,original window / plane projection,i=3 / support / degree 6 complementary curve not excluded
 X8,4,3,5,73/16,105/16,6,7,4,13,6,7,4,3,6,3,yes,0,3,yes,,5 6,original window / plane projection,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks
 X8,4,4,4,3,5,5,6,3,13,7,6,3,3,5,3,yes,0,3,yes,,,original window / plane projection,i=3 / stability / middle-sector strict inequality unavailable
-X8,5,0,0,0,5,5,6,0,20,14,6,0,6,5,6,yes,0,6,yes,,,original window / plane projection,i=6 / support / degree 10 complementary curve not excluded
+X8,5,0,0,0,6,6,7,0,20,13,7,0,7,6,7,yes,0,7,yes,,6,"original window / plane projection / plane projection, linear relation and pencil pairs","i=7 / two curve ideals / pencil pairs and graph pairs at the same grade, including evaluation jumps"
 X8,5,1,9,71/20,111/20,5,6,3,20,14,6,3,3,5,3,yes,0,3,yes,,,original window / plane projection,i=3 / support / degree 9 complementary curve not excluded
 X8,5,2,8,16/5,31/5,6,7,3,20,13,7,3,4,6,4,yes,0,4,yes,,5 6,original window / plane projection,i=4 / pencil / additional curve families or point incidences at loss 4
 X8,5,3,7,119/20,159/20,7,8,5,19,11,8,5,3,7,3,yes,0,3,yes,,6 7,original window / plane projection,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks
 X8,5,4,6,24/5,34/5,6,7,4,19,12,7,4,3,6,3,yes,0,3,yes,,6,original window / plane projection,i=3 / support / degree 6 complementary curve not excluded
 X8,5,5,5,27/4,35/4,8,9,6,19,10,9,6,3,8,3,yes,0,3,yes,,7 8,original window / plane projection,i=3 / support / plane profiles do not force the required section
-X8,6,0,0,0,7,7,8,0,29,21,8,0,8,7,8,yes,0,8,yes,,,original window / plane projection,i=8 / support / plane profiles do not force the required section
+X8,6,0,0,0,8,8,9,0,29,20,9,0,9,8,9,yes,0,9,yes,,8,"original window / plane projection / plane projection, linear relation and pencil pairs","i=9 / two curve ideals / pencil pairs and graph pairs at the same grade, including evaluation jumps"
 X8,6,1,11,97/24,217/24,9,10,4,29,19,10,4,6,9,6,yes,0,6,yes,,8 9,original window / Chern inequality,"i=6 / two curve ideals / first pair at i=4, no full signed calculation at excess 2"
 X8,6,2,10,25/6,55/6,9,10,4,29,19,10,4,6,9,6,yes,0,6,yes,,6 7 8 9,original window / Chern inequality,i=6 / pencil / additional curve families or point incidences at loss 6
 X8,6,3,9,59/8,75/8,9,10,7,29,19,10,7,3,9,3,yes,0,3,yes,,8 9,original window / plane projection,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks
 X8,6,4,8,20/3,26/3,8,9,6,29,20,9,6,3,8,3,yes,0,3,yes,,8,original window / Chern inequality,i=3 / genus / hyperplane test guarantees loss at least 2 off a hyperplane in degree 4
 X8,6,5,7,217/24,265/24,11,12,9,29,17,12,9,3,11,3,yes,0,3,yes,,10 11,original window / Chern inequality,i=3 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X8,6,6,6,15/2,19/2,9,10,7,29,19,10,7,3,9,3,yes,0,3,yes,,9,original window / Chern inequality,i=3 / support / additional map signatures / competing two-curve hull / complementary curve / primitive kernel / proper image
-X8,7,0,0,0,9,9,10,0,42,32,10,0,10,9,10,yes,0,10,yes,,9,Chern inequality,"i=10 / two curve ideals / first pair at i=9, no full signed calculation at excess 1"
+X8,7,0,0,0,9,9,10,0,42,32,10,0,10,9,10,yes,0,10,yes,,9,Chern inequality,"i=10 / two curve ideals / pencil pairs and graph pairs at the same grade, including evaluation jumps"
 X8,7,1,13,127/28,295/28,10,11,4,41,30,11,4,7,10,7,yes,0,7,yes,,9 10,Chern inequality,"i=7 / two curve ideals / first pair at i=5, no full signed calculation at excess 2"
 X8,7,2,12,36/7,85/7,12,13,5,42,29,13,5,8,12,8,yes,0,8,yes,,6 7 8 9 10,Chern inequality,i=8 / pencil / additional curve families or point incidences at loss 8
 X8,7,3,11,247/28,303/28,10,11,8,41,30,11,8,3,10,3,yes,0,3,yes,,9 10,Chern inequality,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks

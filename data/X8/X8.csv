@@ -71,6 +71,7 @@ X8,5,0,0,0,2,2,-211/12,211/12,25,58,-2497944,0,-2497944,surface with points,D,fu
 X8,5,0,0,0,3,3,-199/12,199/12,25,57,233947152,0,233947152,surface with points,D,full coefficient in stated window
 X8,5,0,0,0,4,4,-187/12,187/12,25,56,-16128178640,0,-16128178640,surface with points,F,full coefficient in stated window
 X8,5,0,0,0,5,5,-175/12,175/12,25,55,872301936000,0,872301936000,surface with points,F,full coefficient in stated window
+X8,5,0,0,0,6,6,-163/12,163/12,25,54,-38521881767376,0,-38521881767376,"two pencils, point incidence and any graph pairs at this grade",J,full coefficient in stated window
 X8,5,1,9,1,0,11/20,-571/30,571/30,24,57,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,1,9,1,1,31/20,-541/30,541/30,24,56,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,1,9,1,2,51/20,-511/30,511/30,24,55,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -116,6 +117,7 @@ X8,6,0,0,0,4,4,-25,25,36,90,-25920287100,0,-25920287100,surface with points,D,fu
 X8,6,0,0,0,5,5,-24,24,36,89,1411543132800,0,1411543132800,surface with points,F,full coefficient in stated window
 X8,6,0,0,0,6,6,-23,23,36,88,-62776399914624,0,-62776399914624,surface with points,F,full coefficient in stated window
 X8,6,0,0,0,7,7,-22,22,36,87,2342927815240560,0,2342927815240560,surface with points,F,full coefficient in stated window
+X8,6,0,0,0,8,8,-21,21,36,86,-74828047594428526,0,-74828047594428526,"two pencils, point incidence and any graph pairs at this grade",J,full coefficient in stated window
 X8,6,1,11,1,0,1/24,-695/24,695/24,35,91,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,1,11,1,1,25/24,-671/24,671/24,35,90,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,1,11,1,2,49/24,-647/24,647/24,35,89,0,0,0,below first allowed level,Z,full coefficient in stated window

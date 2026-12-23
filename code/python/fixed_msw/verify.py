@@ -517,6 +517,17 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             require(Q(row["bar_Omega"]) == N * (6 * e + 22), "octic graph plane", row)
             tally["octic graph plane"] += 1
             break
+        if k == 2 and r in (5, 6) and d == 0 and i == 2 * r - 4:
+            target = -(V - i) * inverse_points(-e, i + 1)[i] - 36 * (V - 4 * r + 4)
+            if r == 6:
+                target -= Q((V - 2 * r - 2) * h[1][1] ** 2, 4)
+            require(
+                row["cell"] == "J" and Q(row["bar_Omega"]) == target == int(row["Omega"]),
+                "octic neutral pencil",
+                row,
+            )
+            tally["octic neutral pencil"] += 1
+            break
         if r == 4 and d == 0 and k != 5 and i == 2 * k:
             s = (16 * k + 2 * c) // 12
             graph = h[1][1] ** 2 if k == 3 else 0
@@ -1035,7 +1046,7 @@ def check_model(root, name, k, c, grade):
             require(n > k, "neutral cubic missing", cov)
         if d == 0 and (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6)):
             require(
-                n >= {(3, 4): 7, (2, 4): 6, (2, 5): 6, (2, 6): 8}[k, r],
+                n >= {(3, 4): 7, (2, 4): 6, (2, 5): 7, (2, 6): 9}[k, r],
                 "neutral interval missing",
                 cov,
             )
