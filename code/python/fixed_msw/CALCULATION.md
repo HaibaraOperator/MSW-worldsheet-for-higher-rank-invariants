@@ -395,7 +395,7 @@ These formulas are restricted to ranks where the complementary section and the h
 
 ### Residual quadrics at cost two, flag R
 
-[quadric.py](quadric.py) treats $d=2k+1$ and quintic degree 12. Here $b=m_2-s$, $s=m_1$. The degree-twelve argument and the [two-mark graph quadric on X5 and X6](#two-marks-on-a-graph-quadric-flag-j) are given in detail below under J. The [degree-five argument on X8](#degree-five-on-the-double-octic-flags-j-and-g) treats the remaining residual types and their intersections. For lower ranks the opposite orientation may still require an additional hypothesis. The closed simplifications in the code check the arithmetic of this model. They are not independent checks of its hypotheses.
+[quadric.py](quadric.py) treats $d=2k+1$ and quintic degree 12. Here $b=m_2-s$, $s=m_1$. The degree-twelve argument and the [two-mark graph quadric on X5 and X6](#two-marks-on-a-graph-quadric-flag-j) are given in detail below under J. The [degree-five argument on X8](#degree-five-on-the-double-octic-flags-j-and-g) treats the remaining residual types and their intersections. At lower ranks the opposite orientation needs its own argument. See the [complementary pencils](#complementary-pencils-in-rank-three-flag-g), [elliptic matrices](#elliptic-matrices-on-x6-flag-g) and [marked matrices](#marked-matrices-on-x5-and-x6-flag-g). The closed simplifications in the code check the arithmetic of this model. They are not independent checks of its hypotheses.
 
 A nonplanar curve at these losses must lie on a quadric by the no-quadric estimate. The rank-two bound costs at least $q$ for $d=2k+q$. At equality the ideal on the quadric is a twist of the minimal residual ideal. An unstable split leaves a line at $q=1$ or a line or conic at $q=2$. The other component at the allowed loss contains a complete intersection $D$ of degrees one and two. This uses the absence of a cost-one neutral primitive CM defect and the description of a maximal curve of degree $2k+1$ on a hyperplane. We count the pure quotient $I_D/I_C$. The applicable primitive CM vanishing and the absence of extra support types are part of this extension's hypotheses.
 
@@ -884,8 +884,8 @@ The following entries use [two_end.py](two_end.py). The section test is independ
 | Model | $r$ | $d$ | $j$ | Low term | Additional term | $\overline\Omega$ |
 |---|---:|---:|---:|---:|---:|---:|
 | X5 | 3 | 6 | 7 | 178,078,995,000 | 0 | 178,078,995,000 |
-| X5 | 3 | 7 | 7 | 44,350,457,875 | 0 | 44,350,457,875 |
-| X5 | 3 | 7 | 8 | 27,680,706,202,500 | −151,700,020,625 | 27,529,006,181,875 |
+| X5 | 3 | 7 | 7 | 44,350,621,750 | 0 | 44,350,621,750 |
+| X5 | 3 | 7 | 8 | 27,680,665,320,000 | −151,700,020,625 | 27,528,965,299,375 |
 | X6 | 4 | 4 | 7 | 207,206,846,172 | −3,942,000 | 207,202,904,172 |
 
 ### Forcing a section
@@ -909,9 +909,9 @@ On X6 at rank four, five projected profiles survive the first test. For each, th
 
 ### Application to the curve factors
 
-In quintic degree six the complementary degree nine passes the regular tests. In degree seven use the pencil quotient calculation and at loss two the excess $5T-6NC$ from degree eight. The deficient pairs on the residual elliptic curve have Euler number zero. At a missed mark of the twisted cubic the opposite quadratic ideal is generated. In the ribbon case the quadratic layer on the line is generated as for degree eight above. There is no simultaneous missed mark. The proper image in the opposite orientation cannot gain a positive curve degree at these losses. For degree six such a gain would already cost three.
+In quintic degree six the complementary degree nine passes the regular tests. In degree seven include the [repeated graph target](#revision-of-sixteen-x5-values) in the pencil quotient calculation and at loss two the excess $5T-6NC$ from degree eight. The deficient pairs on the residual elliptic curve have Euler number zero. At a missed mark of the twisted cubic the opposite quadratic ideal is generated. In the ribbon case the quadratic layer on the line is generated as for degree eight above. There is no simultaneous missed mark. The proper image in the opposite orientation cannot gain a positive curve degree at these losses. For degree six such a gain would already cost three.
 
-In sextic degree four use the graph-joining calculation. Its complement in degree eight first fails at loss two on the elliptic double cover. The section excess and the residual configuration give $-4(7-2)N$ times $V_8-2=25$. A proper saturation gain of one would cost three, and threefold sections in degree three already separate a pair. These uses of the signed boundary factors have the same qualifications as the corresponding higher-rank entries.
+In sextic degree four use the graph-joining calculation. Its complement in degree eight first fails at loss two on the elliptic double cover. The section excess and the residual configuration give $-4(7-2)N$ times $V_8-2=25$. A proper saturation gain of one would cost three, and threefold sections in degree three already separate a pair. The [elliptic matrix calculation](#elliptic-matrices-on-x6-flag-g) gives the local signs for these contributions.
 
 ## Two successive twists on X6 at rank five
 
@@ -1036,7 +1036,7 @@ The sum over the high choices for each $a$ is therefore $(U-1)\nu_a+\nu_T$. Ther
 
 ### Reverse arithmetic checks
 
-The verifier also starts from the exported rational indices. It divides by the signed support multiplicity, inverts the point series by its logarithmic derivative and compares the resulting factors at fixed degree across ranks. In a regular hyperplane row it checks the answer against the separately exported primitive series. For the simple two-orientation cases it reconstructs the complementary excess from the curve factors at other ranks. A positive saturation gain, simultaneous evaluation failures and the equal-slope square require different formulas and are excluded from this last test. These comparisons test the arithmetic and the implementation. They do not remove the assumptions on flags B, P, R, M or V.
+The verifier also starts from the exported rational indices. It divides by the signed support multiplicity, inverts the point series by its logarithmic derivative and compares the resulting factors at fixed degree across ranks. In a regular hyperplane row it checks the answer against the separately exported primitive series. For the simple two-orientation cases it reconstructs the complementary excess from the curve factors at other ranks. A positive saturation gain, simultaneous evaluation failures and the equal-slope square require different formulas and are excluded from this last test. The [table check](check_tables.py) compares the numerical MSW tables in these notes with the exports, including the revised columns and recorded changes. It keeps the [rank-two predictions](RANK_TWO.md) separate. These comparisons test the arithmetic and the implementation. The geometric and local weight arguments require independent review.
 
 ## Length five in the middle sector of rank ten
 
@@ -1310,7 +1310,7 @@ At a general point of either branch this agrees with the nondegenerate argument.
 These local models give the regular sign on the marked locus. The elliptic missed-pair contribution integrates to zero since $e(\operatorname{Sym}^2 E)=0$. The rational marks give $2T$ on X5 and $-2C$ on X6. The generated rational contributions are $3T$ and $-2C$, respectively. Together with the disjoint and repeated terms above this gives the corrections used by the code.
 ### Revision of eight X6 values
 
-Relative to `b8c5d24`, including the repeated graph target changes the degree-five cost-two curve factor by $+N=7{,}884$. For rank three this degree is on the complementary side of the representative $d=4$. With $V=m_r-5r+5$ the change in both the rational and integral coefficient is $(-1)^{V-1}(V-2)N$. The multicover term is unchanged. Ranks three to five still carry flag M for the additional boundary calculation. The higher ranks use the generated-pencil argument above.
+Relative to `b8c5d24`, including the repeated graph target changes the degree-five cost-two curve factor by $+N=7{,}884$. For rank three this degree is on the complementary side of the representative $d=4$. With $V=m_r-5r+5$ the change in both the rational and integral coefficient is $(-1)^{V-1}(V-2)N$. The multicover term is unchanged. The revised terms at ranks three to five use flag G for the [complementary pencil](#complementary-pencils-in-rank-three-flag-g), [marked matrix](#marked-matrices-on-x5-and-x6-flag-g) and [first graph matrix](#first-complementary-graph-matrices-flag-g) respectively. The higher ranks use the generated-pencil argument above.
 
 | Rank | $d$ | $j$ | Previous $\overline\Omega$ | Change | Revised $\overline\Omega$ |
 |---:|---:|---:|---:|---:|---:|
@@ -1357,11 +1357,11 @@ Integrate the mark first. Through $L$ and each point of $X\setminus L$ there is 
 $$
 e-2+3\cdot2\cdot2=e+10 .
 $$
-The same sign as in the hull factor gives $-(e+10)N$ in $B_2$. In addition the ordinary point factor multiplies the change in $B_1$ by $p_1=e$. The [local calculation](#quintic-degree-seven-at-the-second-loss-flag-j) below gives the weights, including at a singular contact. P remains on the rank-three combination with the opposite degree-eight boundary.
+The same sign as in the hull factor gives $-(e+10)N$ in $B_2$. In addition the ordinary point factor multiplies the change in $B_1$ by $p_1=e$. The [local calculation](#quintic-degree-seven-at-the-second-loss-flag-j) below gives the weights, including at a singular contact. The [complementary pencil calculation](#complementary-pencils-in-rank-three-flag-g) includes the opposite degree-eight boundary at rank three.
 
 ### Revision of sixteen X5 values
 
-Against `d34a7a9` the signed curve factors change by $-3N$ at loss one and $-(e+10)N$ at loss two. For $V=m_r-7r+6$, multiply $(-1)^{V-1}(V-i)N$ by $-3$ at $i=1$ and by $-4e-10=790$ at $i=2$. Both the integral and rational coefficients change by this amount. In the current release only the second row in rank three retains a qualification, for the simultaneous use of the complementary calculation.
+Against `d34a7a9` the signed curve factors change by $-3N$ at loss one and $-(e+10)N$ at loss two. For $V=m_r-7r+6$, multiply $(-1)^{V-1}(V-i)N$ by $-3$ at $i=1$ and by $-4e-10=790$ at $i=2$. Both the integral and rational coefficients change by this amount. Both rank-three values appear in the [two orientations table](#evaluation-in-the-two-orientations-on-x5-and-x6). Their flags are J and G respectively.
 
 | Rank | $d$ | $j$ | Previous $\overline\Omega$ | Change | Revised $\overline\Omega$ |
 |---:|---:|---:|---:|---:|---:|

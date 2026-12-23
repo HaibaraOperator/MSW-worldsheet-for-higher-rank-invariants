@@ -1366,6 +1366,10 @@ def main():
     print("Pencil, branch and conic integrals reproduced at independent weights.")
     for name, (k, c) in PARAMETERS.items():
         check_model(args.data, name, k, c, args.grade)
+    from check_tables import check as check_tables
+
+    mentions, unique = check_tables(args.data)
+    print(mentions, "documented results matched", unique, "distinct MSW coefficients.")
     with TemporaryDirectory() as folder:
         # Generate in a new process, using no installed packages or input files.
         subprocess.run(
