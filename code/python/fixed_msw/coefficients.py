@@ -87,6 +87,8 @@ from middle_octic import (
 from middle_octic import correction as octic_middle_second
 from octic_five import excess as octic_five
 from octic_five import marked_cubic, marked_middle_five
+from pair_projection import last_neutral
+from pair_projection import neutral as projected_neutral
 from pairs import correction as pair_correction
 from pairs import loss as pair_loss
 from pairs import marked_correction, marked_loss
@@ -339,6 +341,8 @@ def cutoff(k, r, d):
         return 4
     if k == d == 5 and 4 <= r <= 10:
         return 4
+    if d == 0 and (last := last_neutral(k, r)) is not None:
+        return last
     if (last := marked_loss(k, r, d)) is not None:
         return last
     if (last := pair_loss(k, r, d)) is not None:
@@ -454,6 +458,13 @@ def first_open_test(k, r, d, i, stop):
             word = "profile" if count == 1 else "profiles"
             desc += f" with {count} unresolved projection {word} (slack {widths})"
         return reason("low rank", desc)
+    if not d and i >= r + 4 and i == 2 * r + {2: -4, 3: 0, 5: 2}[k]:
+        label = {2: "two pencil curves", 3: "two elliptic curves", 5: "two conics"}[k]
+        return reason("two curve ideals", f"{label} enter the degree-two pair test at this grade")
+    if (k, r, d, i) == (3, 6, 0, 11):
+        return reason(
+            "support", "the primitive kernel and complementary curve remain possible at this loss"
+        )
     if k == 2 and not d and r in (5, 6, 7) and i >= 2 * r - 4:
         return reason(
             "two curve ideals",
@@ -558,6 +569,9 @@ def extension(k, r, d, i):
             "two pencils, point incidence and any graph pairs at this grade",
             "J",
         ), ""
+    if d == 0 and i >= r + 4 and last_neutral(k, r) is not None:
+        value = projected_neutral(k, r, i, point_degree)
+        return (value, "marked graph ideals with cancellation of the zero determinants", "Y"), ""
     if i == marked_loss(k, r, d):
         if d == 0:
             value = assemble(k, r, d, i, [1] + [0] * i) + marked_correction(k, r, d, i, 0, 0)

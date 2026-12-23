@@ -8,7 +8,7 @@ Each rank table gives the number of sectors meeting the target without extra loc
 
 The [rank-two modular test](RANK_TWO.md) predicts the remaining neutral polar terms on X6 and X8 and gives one relation among four gaps on X5. It assumes the rank-two MSW modular anomaly. The direct counts and open grades below exclude these conditional predictions.
 
-These are research calculations. The [geometric arguments](CALCULATION.md), including the [rank-two quintic term](QUADRIC.md), [neutral cubics](CUBIC.md), [neutral quartics](QUARTIC.md), [neutral pencil pairs on X8](OCTIC_PENCILS.md), [X8 at rank seven](OCTIC_SEVEN.md), [six marks in rank ten](SIX.md), [degree 23 on X5](TWO.md), [one point on a graph presentation](GRAPH_POINT.md), [two points on X5](GRAPH_TWO.md), [space cubics on X8](OCTIC_CUBICS.md), [longer complementary graph matrices](LONGER_GRAPHS.md), [residual lines on X5](QUINTIC_FLAGS.md), [three marks at the rank-two middle degree](THREE.md), [two degree-three sectors on X8](OCTIC.md), [the neutral terms at grade r + 3](NEUTRAL.md) and [the moving pencils on X6 and X8](RESIDUAL.md), still require independent mathematical review.
+These are research calculations. The [geometric arguments](CALCULATION.md), including the [rank-two quintic term](QUADRIC.md), [neutral cubics](CUBIC.md), [neutral quartics](QUARTIC.md), [neutral pencil pairs on X8](OCTIC_PENCILS.md), [X8 at rank seven](OCTIC_SEVEN.md), [six marks in rank ten](SIX.md), [degree 23 on X5](TWO.md), [one point on a graph presentation](GRAPH_POINT.md), [two points on X5](GRAPH_TWO.md), [space cubics on X8](OCTIC_CUBICS.md), [longer complementary graph matrices](LONGER_GRAPHS.md), [residual lines on X5](QUINTIC_FLAGS.md), [three marks at the rank-two middle degree](THREE.md), [two degree-three sectors on X8](OCTIC.md), [the neutral terms at grade r + 3](NEUTRAL.md), [the longer neutral prefixes](PAIR_PROJECTION.md) and [the moving pencils on X6 and X8](RESIDUAL.md), still require independent mathematical review.
 
 | Model | Total sectors | At least three | Without extra assumptions | Still short | Further terms for three | Conditional polar rows |
 |---|---:|---:|---:|---:|---:|---:|
@@ -24,8 +24,8 @@ Each unfinished sector appears once, grouped by one unresolved step for its next
 | Calculation needed next | X5 | X6 | X8 | Total sectors |
 |---|---:|---:|---:|---:|
 | Sharpen the genus bound or count curves off a hyperplane | 41 | 26 | 15 | 82 |
-| Determine the supporting surface or resolve competing maps | 35 | 23 | 17 | 75 |
-| Count the next modifications of two curve ideals | 28 | 18 | 11 | 57 |
+| Determine the supporting surface or resolve competing maps | 35 | 24 | 17 | 76 |
+| Count additional curve pairs, modifications or missed evaluations | 28 | 17 | 11 | 56 |
 | Extend the graph and pencil calculation beyond two marks | 8 | 8 | 8 | 24 |
 | Resolve the next curve or point strata on the pencil | 7 | 6 | 6 | 19 |
 | Classify the remaining low-rank presentations and local weights | 5 | 3 | 3 | 11 |
@@ -40,26 +40,26 @@ For each series the coverage CSV gives `first_uncomputed_j`. Its `reason` record
 
 [Polar data](../../../data/X5/X5.csv) · [Exact grades and first obstruction](../../../data/X5/X5_coverage.csv) · [Primitive series through grade 1,000](../../../data/X5/X5_primitive_j1000.csv) · [Separate rank-two constraint](../../../data/X5/X5_rank2_constraint.csv)
 
-Of the 3,688 polar rows, 2,972 are below the support threshold, 716 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,123.
+Of the 3,723 polar rows, 2,972 are below the support threshold, 751 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,088.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
 | 1 | 0–2 | 3/3 | 999–1,001 | — | 0, 1, 2 | 0 |
 | 2 | 0–5 | 6/6 | 3–5 | — | 2, 3 | 4 |
 | 3 | 0–7 | 8/8 | 3–6 | — | — | 40 |
-| 4 | 0–10 | 11/11 | 3–8 | — | — | 127 |
-| 5 | 0–12 | 13/13 | 3–9 | — | — | 295 |
-| 6 | 0–15 | 16/16 | 3–10 | — | — | 631 |
-| 7 | 0–17 | 18/18 | 3–11 | — | — | 1,133 |
-| 8 | 0–20 | 21/21 | 3–12 | — | — | 1,975 |
-| 9 | 0–22 | 23/23 | 3–13 | — | — | 3,100 |
-| 10 | 0–25 | 26/26 | 3–14 | — | — | 4,818 |
+| 4 | 0–10 | 11/11 | 3–10 | — | — | 125 |
+| 5 | 0–12 | 13/13 | 3–12 | — | — | 292 |
+| 6 | 0–15 | 16/16 | 3–14 | — | — | 627 |
+| 7 | 0–17 | 18/18 | 3–16 | — | — | 1,128 |
+| 8 | 0–20 | 21/21 | 3–18 | — | — | 1,969 |
+| 9 | 0–22 | 23/23 | 3–20 | — | — | 3,093 |
+| 10 | 0–25 | 26/26 | 3–22 | — | — | 4,810 |
 
 ### X5 Fourier grades by rank and degree
 
 | Degree | r=1 | r=2 | r=3 | r=4 | r=5 | r=6 | r=7 | r=8 | r=9 | r=10 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | **0–1000** | 0–4 | 0–5 | 0–7 | 0–8 | 0–9 | 0–10 | 0–11 | 0–12 | 0–13 |
+| 0 | **0–1000** | 0–4 | 0–5 | 0–9 | 0–11 | 0–13 | 0–15 | 0–17 | 0–19 | 0–21 |
 | 1 | **1–1000** | 2–4 | 2–5 | 3–9 | 3–10 | 4–12 | 4–13 | 5–15 | 5–16 | 6–18 |
 | 2 | **2–1000** | **3–5** | 4–6 | 5–10 | 6–12 | 7–14 | 8–16 | 9–18 | 10–20 | 11–22 |
 | 3 |  | **3–5** | 4–6 | 6–9 | 7–12 | 9–15 | 10–17 | 12–20 | 13–22 | 15–25 |
@@ -88,13 +88,13 @@ Of the 3,688 polar rows, 2,972 are below the support threshold, 716 use the dire
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 76 | 187 | 21 | 122 | 38 | 95 | 1 | 117 | 2 | 1 | 1 | 55 | 2972 |
+| Polar rows | 76 | 187 | 21 | 122 | 38 | 95 | 1 | 117 | 2 | 1 | 1 | 90 | 2972 |
 
 ## X6
 
 [Polar data](../../../data/X6/X6.csv) · [Exact grades and first obstruction](../../../data/X6/X6_coverage.csv) · [Primitive series through grade 1,000](../../../data/X6/X6_primitive_j1000.csv) · [Separate rank-two constraint](../../../data/X6/X6_rank2_constraint.csv)
 
-Of the 1,518 polar rows, 1,084 are below the support threshold, 434 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 4,631.
+Of the 1,537 polar rows, 1,084 are below the support threshold, 453 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 4,612.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
@@ -103,17 +103,17 @@ Of the 1,518 polar rows, 1,084 are below the support threshold, 434 use the dire
 | 3 | 0–4 | 5/5 | 3–5 | — | — | 17 |
 | 4 | 0–6 | 7/7 | 3–7 | — | — | 55 |
 | 5 | 0–7 | 8/8 | 3–9 | — | — | 118 |
-| 6 | 0–9 | 10/10 | 3–10 | — | — | 251 |
-| 7 | 0–10 | 11/11 | 3–11 | — | — | 436 |
-| 8 | 0–12 | 13/13 | 3–12 | — | — | 758 |
-| 9 | 0–13 | 14/14 | 3–13 | — | — | 1,169 |
-| 10 | 0–15 | 16/16 | 3–14 | — | — | 1,826 |
+| 6 | 0–9 | 10/10 | 3–11 | — | — | 250 |
+| 7 | 0–10 | 11/11 | 3–14 | — | — | 433 |
+| 8 | 0–12 | 13/13 | 3–16 | — | — | 754 |
+| 9 | 0–13 | 14/14 | 3–18 | — | — | 1,164 |
+| 10 | 0–15 | 16/16 | 3–20 | — | — | 1,820 |
 
 ### X6 Fourier grades by rank and degree
 
 | Degree | r=1 | r=2 | r=3 | r=4 | r=5 | r=6 | r=7 | r=8 | r=9 | r=10 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | **0–1000** | 0–3 | 0–4 | 0–6 | 0–8 | 0–9 | 0–10 | 0–11 | 0–12 | 0–13 |
+| 0 | **0–1000** | 0–3 | 0–4 | 0–6 | 0–8 | 0–10 | 0–13 | 0–15 | 0–17 | 0–19 |
 | 1 | **1–1000** | **2–4** | 2–4 | 3–5 | 3–8 | 4–11 | 4–12 | 5–14 | 5–15 | 6–17 |
 | 2 |  | **2–4** | 3–5 | 4–6 | 5–9 | 6–11 | 7–13 | 8–15 | 9–17 | 10–19 |
 | 3 |  | **0–3** | 2–4 | 3–5 | 4–7 | 6–9 | 7–10 | 9–12 | 10–13 | 12–15 |
@@ -132,13 +132,13 @@ Of the 1,518 polar rows, 1,084 are below the support threshold, 434 use the dire
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 54 | 139 | 16 | 43 | 10 | 60 | 1 | 72 | 2 | 1 | 1 | 35 | 1084 |
+| Polar rows | 54 | 139 | 16 | 43 | 10 | 60 | 1 | 72 | 2 | 1 | 1 | 54 | 1084 |
 
 ## X8
 
 [Polar data](../../../data/X8/X8.csv) · [Exact grades and first obstruction](../../../data/X8/X8_coverage.csv) · [Primitive series through grade 1,000](../../../data/X8/X8_primitive_j1000.csv) · [Separate rank-two constraint](../../../data/X8/X8_rank2_constraint.csv)
 
-Of the 824 polar rows, 510 are below the support threshold, 314 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 2,358.
+Of the 827 polar rows, 510 are below the support threshold, 317 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 2,355.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
@@ -150,14 +150,14 @@ Of the 824 polar rows, 510 are below the support threshold, 314 use the direct c
 | 6 | 0–6 | 7/7 | 3–9 | — | — | 133 |
 | 7 | 0–7 | 8/8 | 3–11 | — | — | 234 |
 | 8 | 0–8 | 9/9 | 3–12 | — | — | 384 |
-| 9 | 0–9 | 10/10 | 3–13 | — | — | 597 |
-| 10 | 0–10 | 11/11 | 3–14 | — | — | 889 |
+| 9 | 0–9 | 10/10 | 3–14 | — | — | 596 |
+| 10 | 0–10 | 11/11 | 3–16 | — | — | 887 |
 
 ### X8 Fourier grades by rank and degree
 
 | Degree | r=1 | r=2 | r=3 | r=4 | r=5 | r=6 | r=7 | r=8 | r=9 | r=10 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | **0–1000** | 0–3 | 0–3 | 0–5 | 0–6 | 0–8 | 0–10 | 0–11 | 0–12 | 0–13 |
+| 0 | **0–1000** | 0–3 | 0–3 | 0–5 | 0–6 | 0–8 | 0–10 | 0–11 | 0–13 | 0–15 |
 | 1 | **1–1000** | **2–4** | 2–4 | 3–5 | 3–6 | 4–9 | 4–10 | 5–12 | 5–13 | 6–15 |
 | 2 |  | **0–3** | 1–3 | 2–4 | 3–6 | 4–9 | 5–12 | 6–14 | 7–16 | 8–18 |
 | 3 |  |  | 3–5 | 4–6 | 5–7 | 7–9 | 8–10 | 10–12 | 11–13 | 13–15 |
@@ -171,7 +171,7 @@ Of the 824 polar rows, 510 are below the support threshold, 314 use the direct c
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `S4` | `V` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 48 | 107 | 19 | 14 | 14 | 42 | 2 | 43 | 2 | 1 | 1 | 1 | 2 | 18 | 510 |
+| Polar rows | 48 | 107 | 19 | 14 | 14 | 42 | 2 | 43 | 2 | 1 | 1 | 1 | 2 | 21 | 510 |
 
 ## How to audit a sector
 

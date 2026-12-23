@@ -220,4 +220,4 @@ In units of $\epsilon$ the excess over the independent point count per graph is
 $$
  \chi(J_1)+2\chi(J_2)=n(e+4)-2.
 $$
-The repeated-graph integral was $(e+4)(h-1)+2$, with no further contribution from the extra CM pairs. Adding and using $h+n=M$ gives $(e+4)(M-1)$, just as for each ordered pair of different graphs. There are $N^2$ ordered pairs including the diagonal. This proves the formula at the top of the note under the stated geometric assumptions. No assertion about grade $r+4$ follows from the two-direction calculation.
+The repeated-graph integral was $(e+4)(h-1)+2$, with no further contribution from the extra CM pairs. Adding and using $h+n=M$ gives $(e+4)(M-1)$, just as for each ordered pair of different graphs. There are $N^2$ ordered pairs including the diagonal. This proves the formula at the top of the note under the stated geometric assumptions. The [joint incidence calculation](PAIR_PROJECTION.md) treats longer neutral prefixes and recovers this formula on the overlap.

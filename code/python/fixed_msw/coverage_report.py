@@ -41,7 +41,7 @@ def report(root):
         "",
         (
             "These are research calculations. The [geometric arguments](CALCULATION.md), including the "
-            "[rank-two quintic term](QUADRIC.md), [neutral cubics](CUBIC.md), [neutral quartics](QUARTIC.md), [neutral pencil pairs on X8](OCTIC_PENCILS.md), [X8 at rank seven](OCTIC_SEVEN.md), [six marks in rank ten](SIX.md), [degree 23 on X5](TWO.md), [one point on a graph presentation](GRAPH_POINT.md), [two points on X5](GRAPH_TWO.md), [space cubics on X8](OCTIC_CUBICS.md), [longer complementary graph matrices](LONGER_GRAPHS.md), [residual lines on X5](QUINTIC_FLAGS.md), [three marks at the rank-two middle degree](THREE.md), [two degree-three sectors on X8](OCTIC.md), [the neutral terms at grade r + 3](NEUTRAL.md) and [the moving pencils on X6 and X8](RESIDUAL.md), still require independent mathematical review."
+            "[rank-two quintic term](QUADRIC.md), [neutral cubics](CUBIC.md), [neutral quartics](QUARTIC.md), [neutral pencil pairs on X8](OCTIC_PENCILS.md), [X8 at rank seven](OCTIC_SEVEN.md), [six marks in rank ten](SIX.md), [degree 23 on X5](TWO.md), [one point on a graph presentation](GRAPH_POINT.md), [two points on X5](GRAPH_TWO.md), [space cubics on X8](OCTIC_CUBICS.md), [longer complementary graph matrices](LONGER_GRAPHS.md), [residual lines on X5](QUINTIC_FLAGS.md), [three marks at the rank-two middle degree](THREE.md), [two degree-three sectors on X8](OCTIC.md), [the neutral terms at grade r + 3](NEUTRAL.md), [the longer neutral prefixes](PAIR_PROJECTION.md) and [the moving pencils on X6 and X8](RESIDUAL.md), still require independent mathematical review."
         ),
         "",
         "| Model | Total sectors | At least three | Without extra assumptions | Still short | Further terms for three | Conditional polar rows |",
@@ -150,7 +150,7 @@ def report(root):
     labels = {
         "genus": "Sharpen the genus bound or count curves off a hyperplane",
         "support": "Determine the supporting surface or resolve competing maps",
-        "two curve ideals": "Count the next modifications of two curve ideals",
+        "two curve ideals": "Count additional curve pairs, modifications or missed evaluations",
         "graph and pencil": "Extend the graph and pencil calculation beyond two marks",
         "pencil": "Resolve the next curve or point strata on the pencil",
         "low rank": "Classify the remaining low-rank presentations and local weights",

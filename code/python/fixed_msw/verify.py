@@ -349,6 +349,24 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
         (2, 1): -2,
         (3, 2): -2,
     }
+    if not d and i >= r + 4:
+        # Separate Euler product for the points and the four line factors.
+        # Here the line multiplicity is recovered from the primitive trace.
+        n = int(row["chi"])
+        g = i - r - 2
+        require(i <= 2 * r + {5: 1, 3: -1, 2: -5}[k] and n == V - i, "neutral prefix", row)
+        product = [1] + [0] * i
+        for j in range(1, i + 1):
+            power = -e * j
+            factor = [(-1) ** b * comb(power, b) for b in range(i // j + 1)]
+            product = [
+                sum(factor[b] * product[a - b * j] for b in range(a // j + 1))
+                for a in range(i + 1)
+            ]
+        marked = sum(comb(b + 3, 3) * product[g - b] for b in range(g + 1))
+        expect = (-1) ** (V - 1) * (n * product[i] + (n - r) * N * N * marked)
+        require(Q(row["bar_Omega"]) == expect, "two graph projections", row, expect)
+        return
     if i == r + shift[k, d] + 1:
         pencil = (k == 3 and d == 2 and r >= 5) or (k == 2 and d == 1 and r >= 6)
         allowed = pencil or (
@@ -598,12 +616,10 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
         if row["cell"] == "Y":
             audit_first_pair(k, c, r, d, i, V, h, e, row)
             tally["first pair"] += 1
-            if i + 1 < len(rows):
-                require(
-                    i + 2 == len(rows) and rows[i + 1]["cell"] == "Y", "unverified pair tail", row
-                )
-                audit_first_pair(k, c, r, d, i + 1, V, h, e, rows[i + 1])
-                tally["marked pair"] += 1
+            for j in range(i + 1, len(rows)):
+                require(rows[j]["cell"] == "Y", "unverified pair tail", row)
+                audit_first_pair(k, c, r, d, j, V, h, e, rows[j])
+                tally["marked pair" if j == i + 1 else "longer graph pairs"] += 1
             break
         if (k, r, d, i) == (2, 2, 1, 1):
             N = abs(h[1][1]) // 2
@@ -1260,6 +1276,18 @@ def check_model(root, name, k, c, grade):
                 "neutral interval missing",
                 cov,
             )
+        if not d and r >= {5: 4, 3: 6, 2: 9}[k]:
+            top = 10 if (k, r) == (3, 6) else 2 * r + {5: 1, 3: -1, 2: -5}[k]
+            require(n > top, "longer neutral prefix", cov)
+            from coefficients import point_degree
+            from pair_projection import neutral as project
+
+            for j in (r + 2, r + 3):
+                require(
+                    project(k, r, j, point_degree) == Q(part[j]["bar_Omega"]),
+                    "graph projections and the direct jump counts",
+                    part[j],
+                )
         # Regression floors for the refined minimal-equation test.
         if k in (3, 5) and r == 10 and d == 5 * k:
             require(n > floor(first) + 6, "sixth loss at rank ten", cov)
