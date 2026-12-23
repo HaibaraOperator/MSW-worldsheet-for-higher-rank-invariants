@@ -19,6 +19,7 @@ This creates three directories inside `new-data`. Use a fresh destination since 
 * `X*.csv` is the contiguous polar prefix in each charge sector, including the rank-one polar part.
 * `X*_primitive_j1000.csv` gives every independent rank-one sector through absolute Fourier grade 1,000, including the polar part **again**. Join on `(X,r,d,j)` to avoid duplication.
 * `X*_coverage.csv` gives one record per series. `last_j` is the last polar grade written. `last_available_j` also takes account of the primitive file. `three_terms` counts nonzero rational MSW coefficients, including qualified terms. `qualified_grades` lists the absolute grades requiring additional assumptions, separated by spaces. `three_without_extra_assumptions` omits these. The original geometric hypotheses and rank-one modularity apply throughout. `reason` records the first obstruction or the end of the chosen window.
+* `X*_rank2_constraint.csv` gives a [separate consequence of the rank-two modular anomaly](RANK_TWO.md). Its predictions are conditional and never enter these direct data or their coverage.
 
 ## Lattice and first allowed grade
 

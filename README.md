@@ -74,6 +74,8 @@ Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows
 
 The target counts nonzero rational coefficients `bar_Omega` in each independent series. A short series would have `three_terms=short`. All three coverage tables now have empty `qualified_grades` and every sector passes `three_without_extra_assumptions`. The higher-rank tables remain partial. Their 19,170 open polar grades are omitted.
 
+**A separate [rank-two modular test](code/python/fixed_msw/RANK_TWO.md)** uses the MSW modular anomaly as an additional assumption. It predicts the last neutral polar coefficient on [X6](data/X6/X6_rank2_constraint.csv) and [X8](data/X8/X8_rank2_constraint.csv) and gives one relation among the four open [X5](data/X5/X5_rank2_constraint.csv) entries. These conditional results are excluded from the direct coverage totals. No GV, PT or wall-crossing calculation enters this test.
+
 The [calculation notes](code/python/fixed_msw/CALCULATION.md) give the geometric inputs, rank-one modular basis and boundary assumptions. The [Python generator](code/python/fixed_msw/build.py) reads no reference tables. The [verifier](code/python/fixed_msw/verify.py) checks lattice and multicover sums, tests tangent signs for 100,022 pairs of [fixed ideals](code/python/fixed_msw/line_ideals.py), recovers curve factors from the coefficients, compares them across ranks and rebuilds the files in a temporary directory. Run from the repository root with Python 3.10 or newer.
 
 ```sh

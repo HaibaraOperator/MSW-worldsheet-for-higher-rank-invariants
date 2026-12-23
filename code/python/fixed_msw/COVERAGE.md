@@ -6,6 +6,8 @@ A sector is a conjugate pair at fixed rank and degree. The target is **three non
 
 Each rank table gives the number of sectors meeting the target without extra local hypotheses, the range of nonzero counts across the rank, and the degrees still short. A dash means the set is empty. The grade tables give the inclusive interval from `first_supported_j` through `last_available_j`. Grades below it are computed zeros. Grades beyond it are open unless covered by a separate formula. A bold interval covers every polar grade. The rank-one intervals also include nonpolar grades.
 
+The [rank-two modular test](RANK_TWO.md) predicts the remaining neutral polar terms on X6 and X8 and gives one relation among four gaps on X5. It assumes the rank-two MSW modular anomaly. The direct counts and open grades below exclude these conditional predictions.
+
 These are research calculations. The [geometric arguments](CALCULATION.md), including the [rank-two quintic term](QUADRIC.md), [neutral cubics](CUBIC.md), [neutral quartics](QUARTIC.md), [six marks in rank ten](SIX.md), [degree 23 on X5](TWO.md), [three marks at the rank-two middle degree](THREE.md), [two degree-three sectors on X8](OCTIC.md), [the neutral terms at grade r + 3](NEUTRAL.md) and [the moving pencils on X6 and X8](RESIDUAL.md), still require independent mathematical review.
 
 | Model | Total sectors | At least three | Without extra assumptions | Still short | Further terms for three | Conditional polar rows |
@@ -36,7 +38,7 @@ For each series the coverage CSV gives `first_uncomputed_j`. Its `reason` record
 
 ## X5
 
-[Polar data](../../../data/X5/X5.csv) · [Exact grades and first obstruction](../../../data/X5/X5_coverage.csv) · [Primitive series through grade 1,000](../../../data/X5/X5_primitive_j1000.csv)
+[Polar data](../../../data/X5/X5.csv) · [Exact grades and first obstruction](../../../data/X5/X5_coverage.csv) · [Primitive series through grade 1,000](../../../data/X5/X5_primitive_j1000.csv) · [Separate rank-two constraint](../../../data/X5/X5_rank2_constraint.csv)
 
 Of the 3,649 polar rows, 2,972 are below the support threshold, 677 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,162.
 
@@ -90,7 +92,7 @@ Of the 3,649 polar rows, 2,972 are below the support threshold, 677 use the dire
 
 ## X6
 
-[Polar data](../../../data/X6/X6.csv) · [Exact grades and first obstruction](../../../data/X6/X6_coverage.csv) · [Primitive series through grade 1,000](../../../data/X6/X6_primitive_j1000.csv)
+[Polar data](../../../data/X6/X6.csv) · [Exact grades and first obstruction](../../../data/X6/X6_coverage.csv) · [Primitive series through grade 1,000](../../../data/X6/X6_primitive_j1000.csv) · [Separate rank-two constraint](../../../data/X6/X6_rank2_constraint.csv)
 
 Of the 1,508 polar rows, 1,084 are below the support threshold, 424 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 4,641.
 
@@ -134,7 +136,7 @@ Of the 1,508 polar rows, 1,084 are below the support threshold, 424 use the dire
 
 ## X8
 
-[Polar data](../../../data/X8/X8.csv) · [Exact grades and first obstruction](../../../data/X8/X8_coverage.csv) · [Primitive series through grade 1,000](../../../data/X8/X8_primitive_j1000.csv)
+[Polar data](../../../data/X8/X8.csv) · [Exact grades and first obstruction](../../../data/X8/X8_coverage.csv) · [Primitive series through grade 1,000](../../../data/X8/X8_primitive_j1000.csv) · [Separate rank-two constraint](../../../data/X8/X8_rank2_constraint.csv)
 
 Of the 815 polar rows, 510 are below the support threshold, 305 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 2,367.
 

@@ -15,6 +15,7 @@ from bounds import check_ground
 from coefficients import extension, first_open_test, section_test
 from geometry import MODELS, delta, direct_primitive, exact, limit, start
 from primitive import expand
+from rank_two import constraint_rows
 
 # Grades in these cells depend on additional, explicit local hypotheses.
 # A lower-rank conditional input would also qualify the integer index.
@@ -200,6 +201,9 @@ def main():
         write(path / f"{name}.csv", records)
         write(path / f"{name}_coverage.csv", coverage)
         write(path / f"{name}_primitive_j{a.grade}.csv", extra)
+        # One-way diagnostic only. Keep the modular predictions out of records.
+        audit = constraint_rows(k, records, extra)
+        write(path / f"{name}_rank2_constraint.csv", audit)
         zeros, missing, short = (
             sum(row[f] for row in coverage) for f in ("zeros", "uncomputed", "needed_for_three")
         )

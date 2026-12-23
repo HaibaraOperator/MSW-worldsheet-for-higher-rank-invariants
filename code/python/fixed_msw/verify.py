@@ -1048,6 +1048,19 @@ def check_model(root, name, k, c, grade):
             require(n > floor(first) + 4, "fourth loss from minimality", cov)
         audit_factors(name, k, c, r, d, h, first, part, seen, tally)
     require(offset == len(rows), "extra rows", name)
+    from check_rank_two import audit
+
+    audit(
+        name,
+        k,
+        c,
+        h,
+        rows,
+        indices,
+        read(path / f"{name}_rank2_constraint.csv"),
+        exponent,
+        cover_sum,
+    )
     audit_two_sides(k, c, h, genus, seen, paired, tally)
     audit_matrices(k, c, h, supported, tally)
     print(name, dict(tally))
@@ -1125,11 +1138,11 @@ def main():
             check=True,
         )
         files = sorted(Path(folder).glob("*/*.csv"))
-        require(len(files) == 9, "file count")
+        require(len(files) == 12, "file count")
         for path in files:
             expected = args.data / path.relative_to(folder)
             require(filecmp.cmp(expected, path, shallow=False), "export mismatch", expected)
-    print("All nine CSV files reproduced byte for byte.")
+    print("All twelve CSV files reproduced byte for byte.")
 
 
 if __name__ == "__main__":
