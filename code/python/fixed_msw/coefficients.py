@@ -55,6 +55,7 @@ from graph_matrices import (
     elliptic_matrix,
     further_checks,
     marked_matrix,
+    sextic_eleven,
 )
 from line_ideals import curve_factor, separates
 from line_marks import joined, quadric_joined
@@ -321,6 +322,8 @@ def cutoff(k, r, d):
         return 6
     if k in (3, 5) and d == 4 * k and r >= 8:
         return 5
+    if (k, r, d) == (3, 10, 11):
+        return 4
     if k == 5 and d in (13, 14) and r >= 2 * (d - 10) + 1:
         return d - 10
     if k == 5 and d == 17 and r >= 7:
@@ -756,6 +759,12 @@ def extension(k, r, d, i):
         B = short_curves(k, d) if d == 1 else planar(k, d, i)
         if k == 2 and d == 9:
             B[i] += larger_graph(k, 10, d)
+        if (k, r, d) == (5, 8, 14):
+            from quintic_flags import plane_boundary
+
+            B[i] += plane_boundary(r + 1, i)
+        if (k, r, d) == (3, 9, 11):
+            B[i] += sextic_eleven()
         value = assemble(k, r, d, i, B) + graph_term(k, r, d, i)
         return (
             value,
@@ -908,6 +917,12 @@ def extension(k, r, d, i):
             method, cell = "neutral quadric with three marks", "H"
         else:
             method, cell = "vertical triple and its projected curve limits", "J"
+    elif (k, r, d, i) == (3, 10, 11, 4):
+        if not all_twists(k, k * r - d, i) or not all_twists(k, d, i - 1):
+            return None, "sextic elliptic evaluation"
+        B = planar(k, d, i)
+        B[i] += sextic_eleven()
+        method, cell = "two graph ideals and the residual elliptic family on a sextic cubic", "J"
     elif k == 5 and (d, i) in ((13, 3), (14, 4)) and r >= 2 * i + 1:
         from quintic_flags import plane_boundary
 

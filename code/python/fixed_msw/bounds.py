@@ -263,7 +263,7 @@ def section_gap(k, d):
                         p -= min(1, gap(k, d - x))
                     tests.append(p)
         v = max(v, P(k, d) - max(tests))
-    if (k, d) in ((5, 19), (5, 20), (5, 23), (5, 25), (5, 27), (5, 31), (3, 12), (3, 15)):
+    if (k, d) in ((5, 19), (5, 20), (5, 23), (5, 25), (5, 27), (5, 31), (3, 12), (3, 15), (3, 19)):
         v = max(v, minimal_gap(k, d))
     return v
 

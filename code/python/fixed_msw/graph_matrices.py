@@ -425,6 +425,8 @@ FURTHER_GRAPHS = {
     (3, 10, 14): 4,
     (2, 5, 1): 3,
     (2, 9, 9): 3,
+    (5, 8, 14): 4,
+    (3, 9, 11): 4,
 }
 PAIR_CHECKS = {(3, 5, 2): 3, (3, 6, 2): 4, (2, 6, 1): 4}
 
@@ -442,6 +444,12 @@ def further_checks(k, r, d, i, degree, all_twists):
         raise ArithmeticError("Section in one orientation")
     check_matrix(k, r, d, i, degree)
     if (k, r, d) in PAIR_CHECKS:
+        return
+    if (k, r, d) in ((5, 8, 14), (3, 9, 11)):
+        # The low-row calculation at the next twist includes the two
+        # residual curve families. They first occur without further marks.
+        if not all_twists(k, d, i - 1) or not all_twists(k, k * (r + 1) - d, i):
+            raise ArithmeticError("Residual flag tests")
         return
     if k == 2:
         if d == 9:
@@ -465,3 +473,62 @@ def further_checks(k, r, d, i, degree, all_twists):
         raise ArithmeticError("Regular primitive incidence in the next twist")
     if i == 4 and k == 3 and (degree(k, 4) > 4 or sextic_cost_two() != 46):
         raise ArithmeticError("Sextic length-four test")
+
+
+def sextic_eleven():
+    """First residual graph and elliptic families at degree eleven on X6."""
+    from bounds import check_maps, one_mark_test, tail
+    from geometry import start
+    from projection import profiles
+
+    k, d, i = 3, 11, 4
+    target = P(k, d) - i
+    if target != 20 or 3 * d - m(k, 3) + tail(k, d, 4, d) >= target:
+        raise ArithmeticError("Sextic equations")
+    for a in (2, 3):
+        u = min(d % (k * a), -d % (k * a))
+        E = Q(a * d, 2) + Q(d * d, 2 * k * a) - target
+        if E > start(k, a, u) or profiles(k, a, u, E) or Q(u, a) >= Q(k, 2):
+            raise ArithmeticError("Full section at the extremal energy")
+        for b in range(1, a):
+            v = a - b
+            for x in range(1, 1 + floor(Q(b * d, a) - Q(k * b * v, 2))):
+                top = P(k, x) + v * x + P(k, d - x)
+                if b > 1:
+                    top -= section_gap(k, x)
+                if v > 1:
+                    top -= section_gap(k, d - x)
+                if top >= target and (a != 2 or x not in (1, 2) or top != target):
+                    raise ArithmeticError("Residual bound")
+
+    def eta(x):
+        return start(k, 1, x % k)
+
+    t = d - k
+    if eta(t) + i + Q(k, 4) - Q(t * t, 4 * k) >= start(k, 2, 1):
+        raise ArithmeticError("Semistable primitive extension")
+    split = [(x, eta(x) + eta(t - x) + Q(x * (t - x), k) - eta(t)) for x in range(1, t // 2 + 1)]
+    if [(x, c) for x, c in split if c <= i] != [(1, 4), (2, 4)]:
+        raise ArithmeticError("Sextic first extension")
+    if (
+        section_gap(k, 19) <= i
+        or check_maps(k, 10, d, i)
+        or not one_mark_test(k, 10, d, i, low_evaluation=True)
+        or not lift_bound(k, 13, 3)
+        or sextic_cost_two() != 46
+    ):
+        raise ArithmeticError("Sextic primitive or high-side tests")
+    # Lift the linear relation through the extension over the threefold.
+    # The elliptic restriction has two sections per unit of positive twist.
+    N = lines(k)
+    L = m(k, 1) + P(k, d) - d - i
+    u, v = m(k, 3), m(k, 2)
+    usual = 1 + (u - 4) - (v - 3)
+    same = 4 + (u - 4) - v
+    elliptic = (u - 6) - (v - 4)
+    if (usual, same, elliptic, L) != (13, 13, 11, 13):
+        raise ArithmeticError("Sextic projective dimensions")
+    graphs = 2 * usual * N * (N - 1) + (2 * same - 4) * N
+    residual = (4 * elliptic - 2 * 4) * N
+    restored = (4 + 2 * 4) * N
+    return sign(L) * (graphs + residual + restored)

@@ -991,6 +991,7 @@ X6,9,11,16,11,27,749/27,-17093/216,17093/216,221/2,321,-86045976,0,-86045976,max
 X6,9,11,16,11,28,776/27,-16877/216,16877/216,221/2,320,56518318080,0,56518318080,primitive series on a hyperplane,H,full coefficient in stated window
 X6,9,11,16,11,29,803/27,-16661/216,16661/216,221/2,319,41716647218268,0,41716647218268,primitive series on a hyperplane,H,full coefficient in stated window
 X6,9,11,16,11,30,830/27,-16445/216,16445/216,221/2,318,-1562847146866656,0,-1562847146866656,primitive series on a hyperplane,H,full coefficient in stated window
+X6,9,11,16,11,31,857/27,-16229/216,16229/216,221/2,317,-89167907149158636,0,-89167907149158636,complementary graph matrix and a deficient divisor of length three or four,G,full coefficient in stated window
 X6,9,12,15,12,0,2/3,-2549/24,2549/24,219/2,344,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,12,15,12,1,5/3,-2525/24,2525/24,219/2,343,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,12,15,12,2,8/3,-2501/24,2501/24,219/2,342,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1353,6 +1354,7 @@ X6,10,11,19,11,33,1981/60,-6569/60,6569/60,139,449,-120357144,0,-120357144,maxim
 X6,10,11,19,11,34,2041/60,-6509/60,6509/60,139,448,79125645312,0,79125645312,primitive series on a hyperplane,H,full coefficient in stated window
 X6,10,11,19,11,35,2101/60,-6449/60,6449/60,139,447,58455615381084,0,58455615381084,primitive series on a hyperplane,H,full coefficient in stated window
 X6,10,11,19,11,36,2161/60,-6389/60,6389/60,139,446,-2191917696548832,0,-2191917696548832,primitive series on a hyperplane,H,full coefficient in stated window
+X6,10,11,19,11,37,2221/60,-6329/60,6329/60,139,445,-125172613836859500,0,-125172613836859500,two graph ideals and the residual elliptic family on a sextic cubic,J,full coefficient in stated window
 X6,10,12,18,12,0,2/5,-1421/10,1421/10,138,477,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,12,18,12,1,7/5,-1411/10,1411/10,138,476,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,12,18,12,2,12/5,-1401/10,1401/10,138,475,0,0,0,below first allowed level,Z,full coefficient in stated window

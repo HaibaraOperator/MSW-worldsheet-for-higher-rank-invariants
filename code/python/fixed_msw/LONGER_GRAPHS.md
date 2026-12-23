@@ -89,3 +89,46 @@ The [generator](coefficients.py) checks the same last expression at three previo
 | X8 | 6 | 1 | 4 | 13,630,848 | 685,483,294,450,624 |
 
 [verify.py](verify.py) reconstructs the new terms by matrix dimension and base dimension. It obtains the ordinary factor from a different rank where available. For the two new rank-ten entries it uses the primitive trace with a separately generated point series. No coefficient is compared to itself. These checks concern numerical consistency. They do not certify the geometric classification or local analytic arguments.
+
+## First sextic residuals at degree 11
+
+We can now combine the [length-four primitive calculation](#the-sextic-at-loss-four) and the [local projection calculation](QUINTIC_FLAGS.md#local-weight-at-the-missed-value). In the latter, only the Euler number of the full projective bundle is needed after the missing evaluation has been restored. All incidences here are at the same fixed polynomial.
+
+| Model | $r$ | $d$ | $j$ | Power of $q$ | Complementary correction | $\Omega=\overline\Omega$ |
+|---|---:|---:|---:|---:|---:|---:|
+| X6 | 10 | 11 | 37 | $-6329/60$ | 0 | −125,172,613,836,859,500 |
+| X6 | 9 | 11 | 31 | $-16229/216$ | −213,687,936 | −89,167,907,149,158,636 |
+| X5 | 8 | 14 | 37 | $-5153/60$ | −103,787,500 | 27,411,866,992,512,500 |
+
+### The two residual degrees on X6
+
+Start at rank ten. The minimal-equation argument on both pieces gives a hyperplane gap of five in degree 19. This suffices for the complementary signature, and the high evaluations hold. At degree 11 the target at loss four is $P(11)-4=20$. With no equation through degree three the bound is 13. The energy ceiling on a quadric is $13/12$ below the minimum $25/12$. On a cubic it equals the minimum $29/9$. In both cases the plane projection without either section has no surviving list. A proper section after normalization to degree one or two is excluded by slope. In the cubic case the resulting minimal residual is the [elliptic curve $E$](CALCULATION.md#the-elliptic-residual-on-x6) of degree two. The map to the unit after twisting the ideal is a linear multiplication since $H^0(\omega_E(-1))=0$.
+
+The residual splits on a quadric, including the tie, have bounds $20,20,19,17$ at $x=1,2,3,4$. A minimal cubic split falls short by the separate hyperplane tests on its two factors. Thus the possibilities are a graph and a maximal degree-ten flag, or an elliptic curve and a complete intersection of type $(1,3)$. The latter gives the same ideal $H I_E+(Q_3)$ as the cubic calculation since the linear generator of the complete intersection has nonzero image in $\mathcal O_E(-1)$ and the quadratic restriction to $E$ is onto. The two families are distinct. Their two ordinary quadratic equations have common linear factor $H$, and multiplication by that recovered $H$ gives residual degree one and two respectively.
+
+On the primitive surface the semistable extension test fails at $A=8$. The costs in the four splits are $4,4,5,7$. The only misses therefore occur at cost four with $x=1,2$ respectively. For $x=1$ the primitive kernel after restoring the twist is $D_M(3)$ on a hyperplane through a graph $M$, and for $x=2$ it is $\mathcal O_S(3)$. Exactly as in [the identification of the exceptional parameters](QUINTIC_FLAGS.md#why-the-same-parameters-occur-at-a-missed-evaluation), the quotient is the dualizing sheaf of the residual curve, so the first cohomology has dimension one.
+
+### The two projective bundles
+
+For $x=1$ take the [ordered-line construction](QUINTIC_FLAGS.md#a-projective-bundle-of-extensions) with $a=3$, now on X6. Let $N=7884$. The hyperplanes through $M$ form a pencil. With $m_3=24$ and $m_2=11$ the width is $1+(24-4)-(11-3)=13$ on distinct lines or $4+(24-4)-11=13$ on equal lines. This uses only rigidity, the splitting $N_{M/X}=\mathcal O(-1)^2$, and surjectivity of ordinary polynomial restriction to the graph. The smooth dimension is 13.
+
+Different graphs have skew projections and no common hyperplane. For the same graph the two conormal quadratics of a hyperplane have a common zero at exactly four choices counted with their points. Indeed the determinant for the two ordinary linear normals is the derivative of the cover equation along its weight-two variable on the graph, of degree four. Its simple roots give the four contacts with the residual elliptic curve. They give distinct hyperplanes for general coefficients. One way to check genericity is to use a general conormal matrix with two columns of quadratics and one of cubics. Its three minors of degrees five, five and four prescribe the normal coefficients of the sextic along the graph. A general pencil of pairs of quadratics misses the codimension-two locus of proportional pairs. The general matrix realizes the conormal sequence by its minors and is pointwise surjective. All three normal coefficients can be varied independently in a sextic containing the graph. These open conditions therefore hold on the general graph incidence. Each common zero gives a unique projective linear syzygy with no remaining zero, as in [the repeated-line calculation](QUINTIC_FLAGS.md#the-exceptional-parameters). Thus the omitted primitive case is CM with no remaining mark.
+
+For $x=2$ the bundle has target $I_E\oplus\mathcal O(-2)$ and column $(Q_3,H)$. The width is
+$$
+ h^0(I_E(3))-h^0(I_E(2))=(24-6)-(11-4)=11 .
+$$
+Here $H$ is any linear form. Both orders of the first Ext between the summands vanish by restriction and duality on the elliptic curve. The column lifts as in the plane argument since $H^{1,2,3}(I_E(3))=0$, and the elliptic curve is rigid. The smooth dimension is again 13. The omitted classes have $H$ through $E$ and $Q_3=Hv$ with nonzero restriction of $v$ to $E$, giving $2\cdot4$ choices in Euler number. On the primitive side the marks are precisely the degree-four divisors cut by the complete linear system of $\mathcal O_E(2)$. The primitive hull is $D_E(3)=I_{R/S}(4)$ for the graph $R$ residual to $E$.
+
+In both bundles the low dimension after four losses is $l=4+24-11-4=13$. The [auxiliary calculation](QUINTIC_FLAGS.md#restoring-the-plane-divisors) applies with $m'=13$. For the elliptic divisors the algebra is curvilinear, the ambient forms reach every length-four quotient in weight four, and the primitive normal motions are the ones for the smooth residual graph in the length-four calculation above. For the CM missed class the auxiliary unit space has dimension zero. The dimension sign of the full bundle is negative in both cases, so the final low factor is
+$$
+ B_4=13h_{1,1}[5]-2\cdot13N^2-4\cdot11N
+    =1\,750\,097\,083\,776\,804 .
+$$
+The other factors are the ordinary primitive ones. The two residual contributions together are $-1\,616\,440\,752$.
+
+### Simultaneous end grades
+
+In the second and third rows of the table, the first exceptional low and high grades coincide. Use the conjugate ideal presentation for the ordinary side, with the low coefficient from the preceding sextic calculation or [the quintic plane calculation](QUINTIC_FLAGS.md#a-residual-plane-cubic-or-quartic-in-degrees-13-and-14). Both ranks have $2d<kr$. To obtain the intrinsic signed Hilbert weight, the independently evaluating incidence one twist higher already includes the changes on the low side.
+
+For precision, every off-hyperplane curve under consideration occurs only at the full loss, with no remaining point quotient. Its high restriction at the smaller rank is still onto by the two displayed bundle presentations, or by the residual sequence in the conic case. For hyperplane curves the only high miss on the ideal of a curve with a point quotient occurs at the ground curve with the canonical quotient on a graph. Indeed its projection modulo the linear generator must have length four by the primitive extension test, and that generator has independent multiples on any shorter image. The ground curve is the residual to the graph in $(H,F_b)$ as before. At the high miss the [ordinary ideal chart](CALCULATION.md#the-ordinary-incidence-and-its-one-missed-evaluation) is smooth before the support equation. The generator with unit value on the cyclic divisor gives both normal motions. Thus the high correction compares to the very same intrinsic weight, even for special low sections. The [smoothing](CALCULATION.md#a-limit-of-nonzero-determinants) and matrix argument apply with $a=5$, $b=4$ on X6 or $b=3$ on X5. The matrix dimensions are 331 and 383. The two calculations need no product of exceptional corrections. In [verify.py](verify.py) the independent check uses the rank-ten low factor and those dimensions.

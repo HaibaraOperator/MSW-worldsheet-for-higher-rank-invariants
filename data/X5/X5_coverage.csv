@@ -88,7 +88,7 @@ X5,8,10,30,105/4,117/4,29,30,26,124,94,30,26,4,29,4,yes,0,4,yes,,27 28 29,Chern 
 X5,8,11,29,2361/80,2521/80,31,32,29,123,91,32,29,3,31,3,yes,0,3,yes,,30 31,Chern inequality,i=3 / genus / hyperplane test guarantees loss at least 1 off a hyperplane in degree 11
 X5,8,12,28,159/5,169/5,33,34,31,123,89,34,31,3,33,3,yes,0,3,yes,,32 33,Chern inequality,i=3 / genus / hyperplane test guarantees loss at least 2 off a hyperplane in degree 12
 X5,8,13,27,2649/80,2889/80,36,37,33,124,87,37,33,4,36,4,yes,0,4,yes,,34 35 36,Chern inequality,i=4 / genus / hyperplane test guarantees loss at least 3 off a hyperplane in degree 13
-X5,8,14,26,669/20,729/20,36,37,33,123,86,37,33,4,36,4,yes,0,4,yes,,34 35 36,Chern inequality,i=4 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
+X5,8,14,26,669/20,749/20,37,38,33,123,85,38,33,5,37,5,yes,0,5,yes,,34 35 36 37,Chern inequality,i=5 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X5,8,15,25,525/16,589/16,36,37,32,123,86,37,32,5,36,5,yes,0,5,yes,,33 34 35 36,Chern inequality,i=5 / genus / hyperplane test guarantees loss at least 5 off a hyperplane in degree 15
 X5,8,16,24,176/5,186/5,37,38,35,124,86,38,35,3,37,3,yes,0,3,yes,,36 37,Chern inequality,i=3 / genus / hyperplane test guarantees loss at least 2 off a hyperplane in degree 16
 X5,8,17,23,2929/80,3169/80,39,40,36,123,83,40,36,4,39,4,yes,0,4,yes,,37 38 39,Chern inequality,i=4 / genus / hyperplane test guarantees loss at least 3 off a hyperplane in degree 17

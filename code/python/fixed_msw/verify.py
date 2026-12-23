@@ -741,6 +741,11 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             )
             require(expected == b, "octic curve support and point factors", row, b, expected)
             tally["octic pencil"] += 1
+        elif (k, d, i) == (3, 11, 4):
+            N = -h[1][1] // 2
+            expected = 13 * h[1][5] - 26 * N * N - 44 * N
+            require(b == expected, "sextic elliptic and graph flags", row, b, expected)
+            tally["sextic eleven"] += 1
         elif k == 5 and (d, i) in ((13, 3), (14, 4)):
             N = h[1][1] // 3
             C = -h[2][2] // 2
