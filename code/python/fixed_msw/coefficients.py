@@ -55,6 +55,7 @@ from low_rank import (
     marked_cubic_neutral,
     marked_cubic_targets,
     marked_line_column,
+    marked_quartic_octic,
     neutral_check,
     neutral_cubic,
     neutral_quartic,
@@ -302,7 +303,7 @@ def cutoff(k, r, d):
     if d == 0 and r == 3:
         return k + int(k != 5)
     if d == 0 and (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6)):
-        return {(3, 4): 6, (2, 4): 4, (2, 5): 5, (2, 6): 7}[k, r]
+        return {(3, 4): 6, (2, 4): 5, (2, 5): 5, (2, 6): 7}[k, r]
     if (k, r, d) in ((5, 3, 1), (2, 5, 2)):
         return 3
     if k in (3, 5) and r == 10 and d == 5 * k:
@@ -389,7 +390,7 @@ def section_test(k, r, d, i):
         return "fixed presentation"
     if r == 3 and d == 0 and i >= k:
         return "plane projection and cubic presentation"
-    if r == 4 and not d and k in (2, 3) and i == 2 * k:
+    if r == 4 and not d and k in (2, 3) and i >= 2 * k:
         return "plane projection and quadratic presentation"
     if (k, r, d, i) == (3, 5, 7, 2):
         return "evaluation at two successive twists"
@@ -505,6 +506,12 @@ def extension(k, r, d, i):
         return (
             neutral_quartic(k),
             "quadratic matrices, ordered curve pairs and point incidence",
+            "J",
+        ), ""
+    if (k, r, d, i) == (2, 4, 0, 5):
+        return (
+            marked_quartic_octic(),
+            "one mark on quadratic matrices and on the two pencils",
             "J",
         ), ""
     if i == marked_loss(k, r, d):

@@ -126,10 +126,11 @@ def cubic_point(s=4, n=3):
 
     The first arrow evaluates at the point. A nonzero row c kills this
     arrow and must not kill any equal-dimensional subrepresentation.
-    The count still includes the Koszul matrices.
+    Includes zero determinants. Also used for two quadratic generators
+    on the double octic, where evaluation uses one of ten arrows.
     """
-    if n not in (1, 2, 3) or s != 4:
-        raise ValueError("Only the cubic and its two factors are used")
+    if (s, n) not in ((4, 1), (4, 2), (4, 3), (10, 2)):
+        raise ValueError("Unsupported marked matrix size")
 
     @memo(None)
     def flags(a, b, v):
@@ -166,7 +167,7 @@ def cubic_point(s=4, n=3):
     lead = at_one(numerator, 2 * n)
     norm = at_one(denom, 2 * n)
     if any(lead[:-1]) or any(norm[:-1]) or not norm[-1] or lead[-1] % norm[-1]:
-        raise ArithmeticError("Marked cubic pole")
+        raise ArithmeticError("Marked matrix pole")
     return lead[-1] // norm[-1]
 
 

@@ -593,3 +593,51 @@ def neutral_quartic(k):
         line = N * (N - 1) * (V - 10) + N * (b0 - 7)
     matrix = quiver(s, 2)[2][0] - sign(b0) * g * g
     return sign(V - 1) * ((V - n) * points(e, n) + jump) + matrix + sign(b0) * (pencil + line)
+
+
+def marked_quartic_octic():
+    """One mark on a quartic matrix or a pencil pair on X8. See QUARTIC.md."""
+    from fixed_quiver import cubic_point
+
+    k = 2
+    e = MODELS[k][2]
+    V = m(k, 4)
+    s = m(k, 2)
+    n = 5
+    shape = ((2, -2), (2, -4), (2, -10), (2, -12))
+    if profiles(k, 4, 0, n) != [(1, shape)]:
+        raise ArithmeticError("Marked quadratic hulls")
+    # In the twist by one, the first four ranks have total plane degree -2.
+    # Any partial second increment contributes at least -5 per rank.
+    if any(2 * (-2 - 5 * r) <= -5 * (4 + r) for r in range(4)):
+        raise ArithmeticError("An incomplete generated block is possible")
+    # A double fibre over a length-two subscheme of the base and one mark.
+    base = comb(4, 2) + 4 * 3
+    universal = 4 - 1 + 3
+    jump = (base + 2 * universal) * e
+    dim = 3 + 1 + 4 * s - 2 - 7
+    if 9 + V - n - (3 * n - 9) + 1 != dim or dim != 4 * s - 7 + 2:
+        raise ArithmeticError("Marked quartic sign")
+    # At a fixed projected point a pencil contains it, or misses it.
+    passing = comb(3, 2)
+    total = comb(4, 2)
+    pencils = 0
+    deleted = 0
+    b = s - 7
+    M = V - 6 * k + 1
+    for u in (0, 1):
+        for t in (0, 1):
+            a = passing if u else total - passing
+            c = passing if t else total - passing
+            for same in (0, 1):
+                diag = int(u == t) * a
+                weight = diag if same else a * c - diag
+                if not weight:
+                    continue
+                deleted += weight * (1 + int(bool(u or t)))
+                # The pole covector, then all directions with first row nonzero.
+                pole = t * (M - b * same)
+                other = (1 + u) * (M - 1 - t - (b - t) * same)
+                pencils += weight * (pole + other)
+    matrix = cubic_point(s, 2) - deleted
+    return sign(V - 1) * ((V - n) * points(e, n) + jump) + sign(dim) * e * (matrix + pencils)

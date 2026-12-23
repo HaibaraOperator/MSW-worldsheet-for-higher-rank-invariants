@@ -330,6 +330,27 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
     require(Q(row["bar_Omega"]) == result, "first pair", row, result)
 
 
+def quartic_collision_tangent():
+    """Hom(I, R/I) using the pair syzygies of the one nonplanar ideal."""
+    from five_points import rank
+
+    # Variables in order x,z,y. Each generator can map to any standard monomial.
+    generators = ((2, 0, 0), (0, 2, 0), (1, 0, 1), (0, 1, 1), (0, 0, 2))
+    basis = ((0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (0, 0, 1))
+    columns = []
+    for g in generators:
+        for value in basis:
+            col = []
+            for i, a in enumerate(generators):
+                for b in generators[:i]:
+                    product = tuple(max(x, z) - y + t for x, z, y, t in zip(a, b, g, value))
+                    col.extend(
+                        (int(g == a) - int(g == b)) * int(product == term) for term in basis
+                    )
+            columns.append(col)
+    return len(columns) - rank(columns)
+
+
 def independent_cubic_point():
     """Evaluate the other subspace count at integers and interpolate at q=1."""
 
@@ -509,6 +530,21 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             require(Q(row["bar_Omega"]) == target, "neutral quartic", row)
             require(Q(row["multicover"]) == Q((-1) ** (s - 1) * s, 4), "quartic cover", row)
             tally["neutral quartic"] += 1
+            if k == 2:
+                j = i + 1
+                require(len(rows) == j + 1, "missing marked quartic", row)
+                marked = rows[j]
+                require(quartic_collision_tangent() == 3 * j, "nonplanar collision tangent")
+                framed = comb(s - 1, 2) * (2 * s - 1)
+                target = -(V - j) * inverse_points(-e, j + 1)[j] - e * (
+                    framed + 72 * (V - 6 * k - 1)
+                )
+                require(
+                    Q(marked["bar_Omega"]) == target == int(marked["Omega"]),
+                    "marked quartic",
+                    marked,
+                )
+                tally["marked neutral quartic"] += 1
             break
         if r == 3 and d == 0 and i == k:
             from low_rank import neutral_cubic
@@ -999,7 +1035,7 @@ def check_model(root, name, k, c, grade):
             require(n > k, "neutral cubic missing", cov)
         if d == 0 and (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6)):
             require(
-                n >= {(3, 4): 7, (2, 4): 5, (2, 5): 6, (2, 6): 8}[k, r],
+                n >= {(3, 4): 7, (2, 4): 6, (2, 5): 6, (2, 6): 8}[k, r],
                 "neutral interval missing",
                 cov,
             )
