@@ -791,6 +791,7 @@ X8,10,9,11,9,24,961/40,-9317/120,9317/120,91,303,321829632,0,321829632,maximum-g
 X8,10,9,11,9,25,1001/40,-9197/120,9197/120,91,302,-139177448960,0,-139177448960,primitive series on a hyperplane,H,full coefficient in stated window
 X8,10,9,11,9,26,1041/40,-9077/120,9077/120,91,301,-76390460238848,0,-76390460238848,primitive series on a hyperplane,H,full coefficient in stated window
 X8,10,9,11,9,27,1081/40,-8957/120,8957/120,91,300,10431663752371200,0,10431663752371200,first deficient divisor on the graph,J,full coefficient in stated window
+X8,10,9,11,9,28,1121/40,-8837/120,8837/120,91,299,-393697122415935232,0,-393697122415935232,complementary graph matrix and a deficient divisor of length three or four,G,full coefficient in stated window
 X8,10,10,10,10,0,1/2,-607/6,607/6,90,322,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,10,10,10,1,3/2,-601/6,601/6,90,321,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,10,10,10,2,5/2,-595/6,595/6,90,320,0,0,0,below first allowed level,Z,full coefficient in stated window

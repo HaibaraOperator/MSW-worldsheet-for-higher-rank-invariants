@@ -1062,14 +1062,21 @@ def audit_matrices(k, c, h, rows, tally):
         require(d == k * b - h0, "matrix charge", row)
         x = int(row["chi"])
         if r == 10:
-            require(k in (3, 5) and i == 4 and a == b == 5, "primitive matrix charge", row)
+            require(k in (2, 3, 5) and i == 4 and a == b == 5, "primitive matrix charge", row)
             low = width(b) - b - 1
-            pts = inverse_points({5: 200, 3: 204}[k], i + 1)
+            e = {5: -200, 3: -204, 2: -296}[k]
+            pts = inverse_points(-e, i + 1)
             ordinary = (
                 (-1) ** (x + i + low)
                 * x
                 * sum((low - j) * h[1][j + 1] * pts[i - j] for j in range(i + 1))
             )
+            if k == 2:
+                # Before removing the one free point on the first graph
+                # family, compute both losses at once from the line trace.
+                w = width(4)
+                combined = s * (w - 1) * (e + 2) + (s - 1) * (w - 2) * e
+                ordinary += (-1) ** (x - 1 + s + w) * x * N * combined
         else:
             other = rows[10, d, i]
             y = int(other["chi"])

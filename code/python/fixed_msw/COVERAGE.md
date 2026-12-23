@@ -138,7 +138,7 @@ Of the 1,518 polar rows, 1,084 are below the support threshold, 434 use the dire
 
 [Polar data](../../../data/X8/X8.csv) · [Exact grades and first obstruction](../../../data/X8/X8_coverage.csv) · [Primitive series through grade 1,000](../../../data/X8/X8_primitive_j1000.csv) · [Separate rank-two constraint](../../../data/X8/X8_rank2_constraint.csv)
 
-Of the 820 polar rows, 510 are below the support threshold, 310 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 2,362.
+Of the 821 polar rows, 510 are below the support threshold, 311 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 2,361.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
@@ -151,7 +151,7 @@ Of the 820 polar rows, 510 are below the support threshold, 310 use the direct c
 | 7 | 0–7 | 8/8 | 3–11 | — | — | 234 |
 | 8 | 0–8 | 9/9 | 3–12 | — | — | 385 |
 | 9 | 0–9 | 10/10 | 3–13 | — | — | 598 |
-| 10 | 0–10 | 11/11 | 3–14 | — | — | 891 |
+| 10 | 0–10 | 11/11 | 3–14 | — | — | 890 |
 
 ### X8 Fourier grades by rank and degree
 
@@ -166,12 +166,12 @@ Of the 820 polar rows, 510 are below the support threshold, 310 use the direct c
 | 6 |  |  |  |  |  | 7–9 | 10–12 | 13–15 | 16–18 | 18–20 |
 | 7 |  |  |  |  |  |  | 12–14 | 15–17 | 18–20 | 22–24 |
 | 8 |  |  |  |  |  |  |  | 14–17 | 17–20 | 21–24 |
-| 9 |  |  |  |  |  |  |  |  | 19–22 | 24–27 |
+| 9 |  |  |  |  |  |  |  |  | 19–22 | 24–28 |
 | 10 |  |  |  |  |  |  |  |  |  | 22–27 |
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `S4` | `V` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 48 | 107 | 17 | 14 | 14 | 40 | 2 | 43 | 2 | 1 | 1 | 1 | 2 | 18 | 510 |
+| Polar rows | 48 | 107 | 18 | 14 | 14 | 40 | 2 | 43 | 2 | 1 | 1 | 1 | 2 | 18 | 510 |
 
 ## How to audit a sector
 

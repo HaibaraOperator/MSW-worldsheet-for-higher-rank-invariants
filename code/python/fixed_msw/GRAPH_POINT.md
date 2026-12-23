@@ -168,3 +168,38 @@ The first term counts one generator everywhere and an extra one along $R$. Off $
 | X6 | 4 | 22 | −29,214 | 6 | 662,256 | −95,175,648 |
 
 At $a=2$ the correction gives $18\,141\,250$ on X5 and $23\,746\,608$ on X6, in agreement with [the direct double-mark calculation](CALCULATION.md#two-marks-on-a-graph-quadric-flag-j) at all eleven ranks combined. This comparison uses only the arithmetic of the point and coprime contributions at $a=2$. The stronger primitive split test of this note is used only at $a=3,4$. The generator counts the individual loci while [verify.py](verify.py) removes the point series from the exported coefficients and tests the reduced expression with an independently computed section dimension.
+
+
+## Degree nine on X8 in rank ten
+
+At $k=2$, $d=9$, $r=10$, $i=4$, the two orientations are needed. The result is
+$$
+ [q^{-8837/120}]\ h_{10,-9}=-393\,697\,122\,415\,935\,232
+ \qquad (j=28,\ \chi=299).
+$$
+The multicover contribution vanishes. The following additions to the proof handle the covering coordinate of weight four and the failure of the high evaluation.
+
+### The quartic on the low side
+
+The target $p_a(C)-1$ is 19. The bounds with no quadratic or cubic equation are 19 and 13, respectively. The semistable energy ceilings on a quadric and a cubic are $1/8$ and $5/4$. The quadric minimum excludes the former, and the rank-three projection test allowing sections has no surviving list for the latter in residue three. The minimal splits after testing each factor leave only a quadric with residual degree one, bound 20. For nonconstant functions only the line and degree-eight split reaches 19. As above, the large piece is a complete intersection of types $1,4$. All high restrictions of the nonplanar families, including one point on the first family, are onto. In particular the quartic system now contains the equation of the graph over its projected line, so the two conormal values are available everywhere. The complete classification and weights of the two families therefore apply.
+
+On the primitive side $d-k=7$. The extension ceiling is two below the semistable minimum and the three split costs are $3,5,6$. The same argument as for X5 and X6 forces hull $D_R(4)$ for any failure. In passing from $\operatorname{Ext}^1(I_Z,I_{R/S}(-3))$ to functions on $R$, one evaluation needs care. The ambient quartics on $S$ can fail to evaluate on a length-four scheme. We give the check without any reducedness assumption.
+
+Work with the length-at-most-four intersection of $Z$ with $S$ and project to the ordinary plane. In its algebra $A$ let $B$ be the subalgebra of projected functions. The ordinary quartics span $B$ by the monomial length bound. The algebra $A$ is generated over $B$ by the extra coordinate $w$ with a monic quadratic relation. If $\dim A-\dim B\le1$, the quartics span $A$ since they also contain $w$. Otherwise necessarily $\dim A=4$, $\dim B=2$. In this case use the **full primitive module**. For the conjugate graph $R'$ on $S$ one has $D_R(4)=I_{R'/S}(5)$. Its pushforward by the double projection is
+$$
+ \mathcal O_{\mathbb P^2}(4)\oplus\mathcal O_{\mathbb P^2}(1).
+$$
+Indeed shift $w$ by the quartic describing $R'$ along the projected line. In the projected ideal the ordinary summand vanishes along that line, and the shifted summand is unrestricted. Both summands after twisting evaluate onto the length-two projection. The projected restriction to the whole scheme is a quotient of this evaluation by finiteness. Thus the full module has no miss in exactly the case where the ambient proof might fail. All surviving auxiliary classes have the description by $v$ above. This proves the low formula with $s=4$, $b=16$, $N=29\,504$ and $e=-296$.
+
+### The quintic on the high side
+
+The [matrix tests](graph_matrices.py) give a section in at least one orientation. The complementary degree is 11. Its first nonplanar and primitive tests are those at $a=5$ in [the longer graph calculation](LONGER_GRAPHS.md#existence-of-a-section). There is no positive saturation gain since $(r-1)\delta=9/10$. The only high miss in the ordinary ideal chart requires the ground and a canonical divisor of length four on the complementary graph. The hyperplane multiples have weight nine and evaluate on the entire defect. Thus the low calculation above first gives the intrinsic ideal weight times the **independent** support factor. This step does not presume actual independence at the exceptional divisors.
+
+For the [two columns](LONGER_GRAPHS.md#the-two-presentations) take $a=b=5$ in the notation there, so the two lower entries have degrees one and five and the upper target is $I_R$. Both pivots and stability are checked as in that calculation. The graph ideal is generated through degree four. To check the support sign without any smoothness assumption at the low misses, use [the support projection on the ideal](QUINTIC_FLAGS.md#the-sign-of-the-extra-support-choice). Here the first column at determinant zero is $(Hp,H)$ with $p|_R$ cutting the divisor. Its cokernel is
+$$
+ B_p=\ker\big(\mathcal O_X\oplus\mathcal O_S(-4)
+       \xrightarrow{(1,-p)}\mathcal O_R\big).
+$$
+The second column in this quotient has zero first entry and a nonzero quintic on $S$ through $R$. The dual triangle of $B_p$ has primitive term the modification of $D_R(5)$ on the divisor, by the dual of $p$. Exactly as in [the zero determinant argument](QUINTIC_FLAGS.md#the-zero-gain-and-zero-determinant-loci), the dual of the two-column complex represents the unique extra support direction. The smooth dimension of that complex is 314 by the same free presentation test, using the rigid target $I_R\oplus\mathcal O_X(-4)$. Thus each deleted determinant is restored with positive sign, including at a multiple root. There are $2\cdot 5\cdot 18$ such choices per graph in Euler number.
+
+After including the two low corrections $1\,770\,240$ and $-363\,253\,248$ in the convolution, the ordinary term is $-393\,697\,123\,203\,101\,952$. The net complementary term is $4\cdot23\cdot290N=787\,166\,720$. The verifier computes the two low corrections together before removing the free point and checks the matrix dimension against the ground family and support dimensions.

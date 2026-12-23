@@ -427,6 +427,7 @@ FURTHER_GRAPHS = {
     (2, 9, 9): 3,
     (5, 8, 14): 4,
     (3, 9, 11): 4,
+    (2, 10, 9): 4,
 }
 PAIR_CHECKS = {(3, 5, 2): 3, (3, 6, 2): 4, (2, 6, 1): 4}
 
@@ -452,7 +453,13 @@ def further_checks(k, r, d, i, degree, all_twists):
             raise ArithmeticError("Residual flag tests")
         return
     if k == 2:
-        if d == 9:
+        if d == 9 and i == 4:
+            # At length four the only possible failure of the ambient
+            # quartics has projection length two. The graph module has
+            # projected generators in degrees 0 and 3 in its basic twist.
+            if not graph_lift(k, 4) or degree(k, 4) > 5 or not all_twists(k, 2 * (r + 1) - d, i):
+                raise ArithmeticError("Quartic graph and opposite orientation")
+        elif d == 9:
             # The only non-Gorenstein local scheme of length three
             # has two-dimensional socle. Its dual cannot be cyclic.
             if not graph_lift(k, 4) or degree(k, i) > 4:

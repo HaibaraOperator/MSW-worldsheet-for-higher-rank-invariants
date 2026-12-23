@@ -239,7 +239,7 @@ def next_graph_test(k, a):
     from bounds import section_gap
     from geometry import GAMMA
 
-    if k not in (3, 5) or a not in (3, 4):
+    if not (k in (3, 5) and a in (3, 4) or (k, a) == (2, 4)):
         raise ValueError((k, a))
     d = a * k + 1
     target = P(k, d) - a
@@ -296,7 +296,7 @@ def next_graph(k, a):
     """
     from geometry import MODELS
 
-    if k not in (3, 5) or a not in (2, 3, 4):
+    if not (k in (3, 5) and a in (2, 3, 4) or (k, a) == (2, 4)):
         raise ValueError((k, a))
     if a != 2:
         next_graph_test(k, a)

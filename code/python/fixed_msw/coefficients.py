@@ -782,7 +782,9 @@ def extension(k, r, d, i):
         further_checks(k, r, d, i, point_degree, all_twists)
         B = short_curves(k, d) if d == 1 else planar(k, d, i)
         if k == 2 and d == 9:
-            B[i] += larger_graph(k, 10, d)
+            B[3] += larger_graph(k, 10, d)
+            if i == 4:
+                B[4] += next_graph(k, 4)
         if (k, r, d) == (5, 8, 14):
             from quintic_flags import plane_boundary
 
