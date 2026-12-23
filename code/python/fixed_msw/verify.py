@@ -351,6 +351,20 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
         expected = distinct * e * (e - 1) / 2 + same * e + v * vertical
         require(Q(rows[2]["bar_Omega"]) == expected, "square residue", rows[2])
         tally["two marks"] += 1
+        require(len(rows) == 4 and rows[3]["cell"] == "S3", "middle third loss", rows)
+        # Eliminate the hyperplane integral and the fibre strata algebraically.
+        b = e * (e - 1) * (e - 2) // 6
+        if k == 5:
+            want = -14 * h[0][3] - 63 * (b + e) - 84 * e * (e - 1)
+        else:
+            ram = 10 * e * e + 60 if k == 3 else 40 * e
+            want = 5 * h[0][3] - 20 * b - 35 * e * (e - 1) - 45 * e - ram + 20 * int(k == 3)
+        require(
+            Q(rows[3]["bar_Omega"]) == want and int(rows[3]["Omega"]) == want,
+            "three marks",
+            rows[3],
+        )
+        tally["three marks"] += 1
         return
     for i, row in enumerate(rows):
         if row["cell"] == "Y":

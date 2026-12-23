@@ -37,6 +37,7 @@ X5,2,5,5,5,0,1/4,-67/12,67/12,5,11,0,0,0,below first allowed level,Z,full coeffi
 X5,2,5,5,5,1,5/4,-55/12,55/12,5,10,-40,5/4,-155/4,linear square,S,full coefficient in stated window
 X5,2,5,5,5,2,9/4,-43/12,43/12,5,9,10800,0,10800,one point on a linear square,S,full coefficient in stated window
 X5,2,5,5,5,3,13/4,-31/12,31/12,5,8,-1420800,-200,-1421000,fixed square with two marks,S2,full coefficient in stated window
+X5,2,5,5,5,4,17/4,-19/12,19/12,5,7,460250,0,460250,three marks on the middle square and the primitive residual,S3,full coefficient in stated window
 X5,3,0,0,0,0,0,-95/8,95/8,45/2,35,35,0,35,surface with points,D,full coefficient in stated window
 X5,3,0,0,0,1,1,-87/8,87/8,45/2,34,-6800,0,-6800,surface with points,D,full coefficient in stated window
 X5,3,0,0,0,2,2,-79/8,79/8,45/2,33,643500,0,643500,surface with points,D,full coefficient in stated window

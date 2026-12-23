@@ -60,7 +60,7 @@ from low_rank import (
     quintic_two_columns,
     sextic_two_columns,
 )
-from marked_square import marked_square
+from marked_square import marked_square, square_three
 from marked_square import tests as square_tests
 from middle_octic import (
     adjacent,
@@ -234,6 +234,12 @@ def low_two(k, d, i):
     if d == k and i == 2:
         square_tests(k)
         return marked_square(k), "fixed square with two marks", "S2"
+    if d == k and i == 3:
+        return (
+            square_three(k, prim(k)[0][3]),
+            "three marks on the middle square and the primitive residual",
+            "S3",
+        )
     if k == 5 and d == 0 and i == 4:
         return (
             quintic_neutral_four(),
@@ -299,7 +305,7 @@ def cutoff(k, r, d):
     if (last := pair_loss(k, r, d)) is not None:
         return last
     if r == 2:
-        return (4 if k == 5 else 3) if d == 0 else 2
+        return (4 if k == 5 else 3) if d == 0 else (3 if d == k else 2)
     if d == 0:
         return {
             5: r + 1,

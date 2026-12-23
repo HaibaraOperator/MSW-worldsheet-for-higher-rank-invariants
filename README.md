@@ -12,9 +12,9 @@ Each coverage file lists the computed interval and first open grade for every ch
 
 | Hypersurface (CSV) | κ | Ranks | Series | Computed | Zeros | Nonzero | Open | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,639 | 2,972 | 667 | 12,172 | [CSV](data/X5/X5_coverage.csv) |
-| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,486 | 1,084 | 402 | 4,663 | [CSV](data/X6/X6_coverage.csv) |
-| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 802 | 510 | 292 | 2,380 | [CSV](data/X8/X8_coverage.csv) |
+| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,640 | 2,972 | 668 | 12,171 | [CSV](data/X5/X5_coverage.csv) |
+| [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,487 | 1,084 | 403 | 4,662 | [CSV](data/X6/X6_coverage.csv) |
+| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 803 | 510 | 293 | 2,379 | [CSV](data/X8/X8_coverage.csv) |
 | [X10 · decantic](data/X10/X10.csv) | 1 | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](data/X10/X10_coverage.csv) |
 
 The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise grade intervals, assumptions and revisions for all 640 series in the extension.
@@ -41,6 +41,7 @@ For X5, X6 and X8 the `cell` column records the calculation used. The [rank and 
 | `G` | [Two generated sections in rank two](code/python/fixed_msw/CALCULATION.md#rank-two-with-two-generated-sections-flag-g), [marked residual lines](code/python/fixed_msw/CALCULATION.md#rank-two-residual-lines-with-two-marks-flag-g), [the marked X5 cubic](code/python/fixed_msw/CALCULATION.md#the-marked-rank-two-cubic-on-x5-flag-g), [first complementary graph matrices](code/python/fixed_msw/CALCULATION.md#first-complementary-graph-matrices-flag-g), [elliptic matrices on X6](code/python/fixed_msw/CALCULATION.md#elliptic-matrices-on-x6-flag-g), [rank-three pencils](code/python/fixed_msw/CALCULATION.md#complementary-pencils-in-rank-three-flag-g), [degree-twelve complements](code/python/fixed_msw/CALCULATION.md#degree-twelve-as-the-complement-on-x5-flag-g), [marked graph matrices](code/python/fixed_msw/CALCULATION.md#marked-matrices-on-x5-and-x6-flag-g), [even complements on X8](code/python/fixed_msw/CALCULATION.md#even-complements-on-the-double-octic-flag-g) as well as the octic cubics in [degree one](code/python/fixed_msw/CALCULATION.md#marked-cubic-on-the-double-octic-flag-g) and [degree three](code/python/fixed_msw/CALCULATION.md#the-first-middle-cubic-on-x8-flag-g) and the [rank-five middle sector](code/python/fixed_msw/CALCULATION.md#the-middle-quintic-on-x8-flag-g) |
 | `Y` | [First pair of nonzero curve degrees](code/python/fixed_msw/CALCULATION.md#first-pair-of-nonzero-curve-degrees-flag-y), including the [neutral terms at grade r + 3](code/python/fixed_msw/NEUTRAL.md), [one more mark on X5](code/python/fixed_msw/CALCULATION.md#one-more-mark-on-a-pair-of-curve-ideals-flag-y), [moving X5 quartics](code/python/fixed_msw/CALCULATION.md#a-marked-line-and-a-moving-quartic-on-x5-flag-y), [moving pencils on X6 and X8](code/python/fixed_msw/RESIDUAL.md) and [the four elliptic contacts on X6](code/python/fixed_msw/CALCULATION.md#a-marked-line-and-an-elliptic-residual-on-x6-flag-y) |
 | `S2` | [Two marks on the rank-two middle square](code/python/fixed_msw/CALCULATION.md#marked-square-flag-s2) and the extension count at one polynomial |
+| `S3` | [Three marks on the rank-two middle square and the isolated primitive residual](code/python/fixed_msw/THREE.md) |
 | `S4` | [Equal-slope quartic and two extension orders](code/python/fixed_msw/CALCULATION.md#weights-of-the-middle-quartic-on-x8-flag-s4) |
 | `V` | [Two marks in degree three on X8](code/python/fixed_msw/OCTIC.md), including two independent counts and the local signs at ranks 3 and 4 |
 
@@ -70,7 +71,7 @@ The revision tables list previous and updated values for [sixteen X5 coefficient
 
 Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows include the rank-one polar entries already in the main tables. The [independent worldsheet trace check](code/python/fixed_msw/free_field.py) reproduces all 7,007 entries directly from the chosen lattice actions and oscillators.
 
-The target counts nonzero rational coefficients `bar_Omega` in each independent series. A short series would have `three_terms=short`. All three coverage tables now have empty `qualified_grades` and every sector passes `three_without_extra_assumptions`. The higher-rank tables remain partial. Their 19,215 open polar grades are omitted.
+The target counts nonzero rational coefficients `bar_Omega` in each independent series. A short series would have `three_terms=short`. All three coverage tables now have empty `qualified_grades` and every sector passes `three_without_extra_assumptions`. The higher-rank tables remain partial. Their 19,212 open polar grades are omitted.
 
 The [calculation notes](code/python/fixed_msw/CALCULATION.md) give the geometric inputs, rank-one modular basis and boundary assumptions. The [Python generator](code/python/fixed_msw/build.py) reads no reference tables. The [verifier](code/python/fixed_msw/verify.py) checks lattice and multicover sums, tests tangent signs for 100,022 pairs of [fixed ideals](code/python/fixed_msw/line_ideals.py), recovers curve factors from the coefficients, compares them across ranks and rebuilds the files in a temporary directory. Run from the repository root with Python 3.10 or newer.
 

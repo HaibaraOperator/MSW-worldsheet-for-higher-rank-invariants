@@ -15,6 +15,7 @@ X8,2,1,3,1,4,33/8,-5/24,5/24,3,5,6162707008,0,6162707008,marked two-column kerne
 X8,2,2,2,2,0,1/2,-23/6,23/6,2,8,-16,-1,-17,linear square,S,full coefficient in stated window
 X8,2,2,2,2,1,3/2,-17/6,17/6,2,7,6216,0,6216,one point on a linear square,S,full coefficient in stated window
 X8,2,2,2,2,2,5/2,-11/6,11/6,2,6,-1041672,222,-1041450,fixed square with two marks,S2,full coefficient in stated window
+X8,2,2,2,2,3,7/2,-5/6,5/6,2,5,748974840,0,748974840,three marks on the middle square and the primitive residual,S3,full coefficient in stated window
 X8,3,0,0,0,0,0,-31/4,31/4,9,20,-20,0,-20,surface with points,D,full coefficient in stated window
 X8,3,0,0,0,1,1,-27/4,27/4,9,19,5624,0,5624,surface with points,D,full coefficient in stated window
 X8,3,0,0,0,2,2,-23/4,23/4,9,18,-775368,-4/9,-6978316/9,surface incidence and extra presentation,L,full coefficient in stated window
