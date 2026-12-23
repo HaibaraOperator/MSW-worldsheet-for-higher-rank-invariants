@@ -526,14 +526,19 @@ def first_open_test(k, r, d, i, stop):
         label = {2: "two pencil curves", 3: "two elliptic curves", 5: "two conics"}[k]
         return reason("two curve ideals", f"{label} enter the degree-two pair test at this grade")
     if k == 5 and (extent := charged_window(r, d)) is not None and i == extent[1] + 1:
-        if (d == 1 and r == 5) or (d == 2 and r <= 7) or (d == 3 and r == 6):
+        if (
+            (d == 0 and r == 5)
+            or (d == 1 and r <= 6)
+            or (d == 2 and r <= 7)
+            or (d == 3 and r == 6)
+        ):
             return reason(
                 "two curve ideals", "further positive degree pairs enter the support test"
             )
-        if d == 1:
+        if d <= 1:
             return reason(
                 "two curve ideals",
-                "a conic quotient and degree-three ideals with two units of loss",
+                "a third loss on a degree-two pole, including a point on a ribbon",
             )
         if d == 2:
             return reason("two curve ideals", "a third unit of loss on a conic and a quartic")
@@ -688,6 +693,8 @@ def extension(k, r, d, i):
         value = next_charged(
             r, d, i, small_conics(k), twisted_cubics(), short_curves(k, 4), short_curves(k, 2)
         )
+        if d <= 1 and i == 2 * (r - d) + 4:
+            return (value, "two skew lines or a conic in the quintic pair calculation", "Y"), ""
         return (
             value,
             "fixed quintic incidences with marked curves of degree at most four",

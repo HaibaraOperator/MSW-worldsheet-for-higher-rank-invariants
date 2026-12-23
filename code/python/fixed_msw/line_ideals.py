@@ -249,7 +249,7 @@ def line_integral(e, n):
 
 
 def term(edge, n):
-    if edge == ONE and DEPTH[ONE] < n <= 21:
+    if edge == ONE and DEPTH[ONE] < n <= 22:
         return line_integral(0, n)
     return 0 if n < 0 else local_series(edge)[n]
 

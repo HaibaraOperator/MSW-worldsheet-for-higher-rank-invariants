@@ -640,7 +640,9 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
                 if d == 1 and j > i + 1:
                     require(
                         r >= {5: 5, 3: 7, 2: 9}[k]
-                        and j <= 2 * r - {5: -1, 3: 4 if r == 7 else 2, 2: 7 - int(r == 10)}[k],
+                        and j
+                        <= 2 * r
+                        - {5: -1 if r == 5 else -2, 3: 4 if r == 7 else 2, 2: 7 - int(r == 10)}[k],
                         "line range",
                         rows[j],
                     )
@@ -649,7 +651,7 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
                 if d == 0 and j >= 2 * r + {5: 2, 3: 0, 2: -4}[k] and j >= r + 4:
                     require(
                         r >= {5: 5, 3: 7, 2: 8}[k]
-                        and j <= 2 * r + {5: 3, 3: 2 if r == 7 else 3, 2: -3 if r == 8 else -2}[k],
+                        and j <= 2 * r + {5: 4, 3: 2 if r == 7 else 3, 2: -3 if r == 8 else -2}[k],
                         "neutral two-curve range",
                         rows[j],
                     )
@@ -1201,7 +1203,7 @@ def audit_quintic_charges(h, rows, tally):
     from quintic_pairs import next_charged
 
     e = -200
-    p = inverse_points(-e, 22)
+    p = inverse_points(-e, 23)
     inv = inverse_points(e, 3)
     N = abs(h[1][1]) // 3
 
@@ -1230,7 +1232,7 @@ def audit_quintic_charges(h, rows, tally):
         for d in range(1, 4 if r >= 6 else 3):
             V = int(rows[r, d, 0]["chi"])
             lo, hi = {
-                1: (2 * r, 2 * r + 1),
+                1: (2 * r, 2 * r + 2 - int(r == 5)),
                 2: (2 * r - 2, min(2 * r, 3 * r - 7)),
                 3: (r - 1, r + 1),
             }[d]
@@ -1421,7 +1423,7 @@ def audit_neutral_twos(k, c, h, rows, tally):
     N = abs(h[1][1]) // ((2 * k + c) // 12 - 2)
     for r in range(5 if k == 5 else 7, 11):
         low = 2 * r + {5: 2, 3: 0, 2: -4}[k]
-        high = low + int(k == 5 or (k == 3 and r >= 8))
+        high = low + (2 if k == 5 else int(k == 3 and r >= 8))
         p = inverse_points(-e, high + 1)
         V = int(rows[r, 0, 0]["chi"])
         W = int(rows[r, 2, 0]["chi"])
@@ -1439,8 +1441,15 @@ def audit_neutral_twos(k, c, h, rows, tally):
             # The second ideal excludes free points. Remove one point
             # product from the square of the first ideal series.
             two = ideal[0] ** 2
-            if j > low:
+            if j == low + 1:
                 two = 2 * ideal[0] * ideal[1] - e * two
+            if j == low + 2:
+                two = (
+                    2 * ideal[0] * ideal[2]
+                    + ideal[1] ** 2
+                    - 2 * e * ideal[0] * ideal[1]
+                    + (e * e - p[2]) * two
+                )
             one = N**2 * sum(comb(u + 3, 3) * p[b - u] for u in range(b + 1))
             expect = (-1) ** (V - 1) * (q * p[j] + (q - r) * one + (q - 2 * r) * two)
             require(
@@ -1728,7 +1737,7 @@ def main():
     print(checked, "fixed curve ideal signs checked.")
     from charged_pairs import verify_leg
 
-    print(verify_leg(21), "one-leg partitions at length 21 by nested layers.")
+    print(verify_leg(22), "one-leg partitions at length 22 by nested layers.")
     print(neutral_normal_checks(), "neutral divisor and direction tests.")
     print(octic_pencil_checks(), "octic pencil specializations and the skew determinant checked.")
     print(split_contact_checks(), "polynomial commutator entries at split contacts.")

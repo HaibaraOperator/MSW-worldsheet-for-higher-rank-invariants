@@ -1,4 +1,4 @@
-"""The next charged quintic terms. See QUINTIC_PAIRS.md."""
+"""Quintic neutral and charged terms. See QUINTIC_PAIRS.md and SKEW_PAIRS.md."""
 
 from bounds import costs
 from charged_pairs import ribbon_bound
@@ -7,11 +7,13 @@ from line_ideals import curve_factor, line_integral
 
 
 def window(r, d):
-    """Inclusive losses in the additional three quintic intervals."""
+    """Inclusive losses covered in the two notes."""
     if not 5 <= r <= 10:
         return None
+    if d == 0:
+        return 2 * r + 4, 2 * r + 4
     if d == 1:
-        return 2 * r, 2 * r + 1
+        return 2 * r, 2 * r + 2 - int(r == 5)
     if d == 2:
         return 2 * r - 2, 2 * r - 2 + min(2, r - 5)
     if d == 3 and r >= 6:
@@ -50,6 +52,43 @@ def cubic_test(r, i):
                 raise ArithmeticError("Triple line regularity")
 
 
+def skew_tests(r, d, i, b, c):
+    """The boundary length 2a+4 in SKEW_PAIRS.md."""
+    a = r - d
+    if a < 5 or i != 2 * a + 4 or c != 2 or b != r + 2 - d:
+        raise ArithmeticError("Not the last two-loss pair")
+    # A cut through three values leaves a line or conic in degree a-1.
+    # A conic through five has the same property in degree a-2 for a>=6.
+    circuit(a - 1, i - 3)
+    if a == 5:
+        if i - 6 > 2 * (a - 2) + 2 or i - 9 > 2 * (a - 3) + 1 or i >= 3 * a:
+            raise ArithmeticError("Plane cubic at fourteen values")
+    elif i - 5 > 2 * (a - 2) + 3:
+        raise ArithmeticError("Conic residual")
+    if (
+        i - (a + 1) > 2 * (a - 1) + 1
+        or i // 2 > a + 2
+        or a - 5 < -1
+        or i - 2 * a >= a
+        or i - (2 * a - 2) > 2 * (a - 2) + 1
+    ):
+        raise ArithmeticError("Long line or residual to the second conic")
+    if d == 0:
+        if b > 2 * (r - 2) + 1 or b >= 2 * r or r - 4 < c - 1:
+            raise ArithmeticError("Marked line or degree-two tensor")
+        return
+    if 2 - i <= -2 * r - 4 or r - 5 < 1 or r - 5 < c - 1:
+        raise ArithmeticError("Line quotient or cubic against conic")
+    if b > 2 * (r - 2) + 1 or b >= 3 * (r - 3) or b - r > 3 * (r - 4) - 1:
+        raise ArithmeticError("Conic against graph")
+    if b - 1 > 2 * (r - 3) + 1 or b - 1 >= 2 * (r - 1):
+        raise ArithmeticError("Skew lines against graph")
+    for chi in range(3, b + 2):
+        marks = b + 1 - chi
+        if marks > r - 1 or (marks == r - 1 and chi != 3) or r + 3 - chi < marks - 1:
+            raise ArithmeticError("Ribbon against graph")
+
+
 def tests(r, d, i):
     """Bound the generators, proper supports and allowed pair signatures."""
     interval = window(r, d)
@@ -67,7 +106,9 @@ def tests(r, d, i):
         raise ArithmeticError("Slope or extra unit")
     b = i - entries[1][3]
     c = i - entries[-1][3]
-    if d == 1:
+    if d <= 1 and c == 2:
+        skew_tests(r, d, i, b, c)
+    elif d == 1:
         circuit(r - 1, i)
         if b > r or r - 1 < 4 or c > 1 or (c and r < 3 + 2):
             raise ArithmeticError("Line plus a cubic and conic")
@@ -118,7 +159,9 @@ def next_charged(r, d, i, conic, cubic, quartic, dual):
             raise ArithmeticError("Projective width")
         for t, second in enumerate(poles):
             a = b - t
-            if y == 1:
+            if y == 0:
+                mass = points(e, a)
+            elif y == 1:
                 mass = N * line_integral(e, a)
             else:
                 mass = sum(
