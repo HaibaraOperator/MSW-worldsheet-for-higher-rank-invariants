@@ -99,6 +99,8 @@ def correction(k, r, d, i, degree):
 
 def marked_loss(k, r, d):
     """One further coefficient with positive degrees on both curves."""
+    if d == 0 and {5: 4, 3: 6, 2: 8}[k] <= r <= 10:
+        return r + 3
     if k == 5 and ((d == 1 and 4 <= r <= 10) or (d == 2 and 5 <= r <= 10)):
         return loss(k, r, d) + 1
     if k == 3 and d == 1 and 7 <= r <= 10:
@@ -107,9 +109,7 @@ def marked_loss(k, r, d):
 
 
 def marked_correction(k, r, d, i, C, T):
-    """A marked line with a conic, plane cubic or elliptic residual, at the same polynomial
-    as the pair whose second curve has one unit less genus.
-    """
+    """One finite modification or one unit of intrinsic loss for a pair."""
     from math import comb
 
     if i != marked_loss(k, r, d) or not middle(k, r, d, i):
@@ -126,6 +126,8 @@ def marked_correction(k, r, d, i, C, T):
     M = m(k, r) - (d + 2) * r + P(k, 1) + P(k, d + 1)
     if M - 1 != V - i - r or M <= 1 or r < 4:
         raise ArithmeticError("Tensor restriction rank")
+    if d == 0:
+        return neutral_marked(k, r, i, M, N, e)
     # One mark off both curves, or on one curve with one more
     # generator exactly over the two normal conditions.
     curve = 2 - 2 * (P(k, d + 1) + 1)
@@ -187,3 +189,33 @@ def marked_correction(k, r, d, i, C, T):
     if answer != sign(M - 1) * N * new_rank * ((e + on) * C - second):
         raise ArithmeticError("Marked graph correction")
     return answer
+
+
+def neutral_marked(k, r, n, M, N, e):
+    """Sum the two sizes of evaluation jump and all types of ordered pairs."""
+    w = MODELS[k][3]
+    if n != r + 3 or n - 1 <= k * w or r < 2 * w or M - n <= 3:
+        raise ArithmeticError("Neutral length or normal coefficients")
+    if k != 5 and any(w * j + n // (j + 1) - 1 > n - 3 for j in range(1, k)):
+        raise ArithmeticError("Neutral sheet monomial")
+    # Per rigid line, an (n-1)-divisor and one point off the line,
+    # or a point of the divisor with a nontrivial normal direction.
+    one = n * (e - 2) + 2 * (n - 1) * (3 - 1)
+    two = n + 1
+    ordinary = one + 2 * two
+    # Tensor support space loses its n-dimensional determinant kernel.
+    h = M - n
+    away = h - 1
+    on = (M + 2 * (M - 2)) - (n + 2 * (n - 1))
+    diagonal = (e - 2) * away + 2 * on
+    # The repeated-line CM chart integrates to zero.
+    disjoint = (e - 4) * (M - 1) + 4 * (2 * M - 2)
+    if diagonal + ordinary != disjoint:
+        raise ArithmeticError("Diagonal restoration for the repeated graph")
+    # Conjugate graph lines on X8 meet at four points.
+    contact = (e - 4 + 4) * (M - 1) + (4 - 8) * (2 * M - 2) + 4 * (M + 2 * (M - 2)) + 4
+    conjugate = N if k == 2 else 0
+    if conjugate and contact != disjoint:
+        raise ArithmeticError("Conjugate contact correction")
+    result = N * (diagonal + ordinary) + (N * (N - 1) - conjugate) * disjoint + conjugate * contact
+    return sign(M - 1) * result

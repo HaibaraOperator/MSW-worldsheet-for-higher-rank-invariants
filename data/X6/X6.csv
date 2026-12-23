@@ -174,6 +174,7 @@ X6,6,0,0,0,5,5,-65/2,65/2,54,124,-280575972048,0,-280575972048,surface with poin
 X6,6,0,0,0,6,6,-63/2,63/2,54,123,8223131308086,0,8223131308086,surface with points,F,full coefficient in stated window
 X6,6,0,0,0,7,7,-61/2,61/2,54,122,-199574492657424,0,-199574492657424,surface with points,F,full coefficient in stated window
 X6,6,0,0,0,8,8,-59/2,59/2,54,121,4081953589781409,0,4081953589781409,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,6,0,0,0,9,9,-57/2,57/2,54,120,-71206624705369920,0,-71206624705369920,one mark on two graphs and both sizes of point evaluation jump,Y,full coefficient in stated window
 X6,6,1,17,1,0,1/36,-1349/36,1349/36,53,126,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,6,1,17,1,1,37/36,-1313/36,1313/36,53,125,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,6,1,17,1,2,73/36,-1277/36,1277/36,53,124,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -298,6 +299,7 @@ X6,7,0,0,0,6,6,-393/8,393/8,147/2,190,-12702397955580,0,-12702397955580,surface 
 X6,7,0,0,0,7,7,-385/8,385/8,147/2,189,309176877969288,0,309176877969288,surface with points,F,full coefficient in stated window
 X6,7,0,0,0,8,8,-377/8,377/8,147/2,188,-6342197777146332,0,-6342197777146332,surface with points,F,full coefficient in stated window
 X6,7,0,0,0,9,9,-369/8,369/8,147/2,187,110961437189781032,0,110961437189781032,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,7,0,0,0,10,10,-361/8,361/8,147/2,186,-1668439756858674564,0,-1668439756858674564,one mark on two graphs and both sizes of point evaluation jump,Y,full coefficient in stated window
 X6,7,1,20,1,0,11/21,-9173/168,9173/168,145/2,192,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,1,20,1,1,32/21,-9005/168,9005/168,145/2,191,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,1,20,1,2,53/21,-8837/168,8837/168,145/2,190,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -468,6 +470,7 @@ X6,8,0,0,0,7,7,-71,71,96,277,453132249722184,0,453132249722184,surface with poin
 X6,8,0,0,0,8,8,-70,70,96,276,-9310886098363764,0,-9310886098363764,surface with points,F,full coefficient in stated window
 X6,8,0,0,0,9,9,-69,69,96,275,163178600556063400,0,163178600556063400,surface with points,F,full coefficient in stated window
 X6,8,0,0,0,10,10,-68,68,96,274,-2457812398760733972,0,-2457812398760733972,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,8,0,0,0,11,11,-67,67,96,273,31936127891133624408,0,31936127891133624408,one mark on two graphs and both sizes of point evaluation jump,Y,full coefficient in stated window
 X6,8,1,23,1,0,1/48,-3743/48,3743/48,95,280,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,1,23,1,1,49/48,-3695/48,3695/48,95,279,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,1,23,1,2,97/48,-3647/48,3647/48,95,278,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -719,6 +722,7 @@ X6,9,0,0,0,8,8,-791/8,791/8,243/2,388,-13089216689004132,0,-13089216689004132,su
 X6,9,0,0,0,9,9,-783/8,783/8,243/2,387,229636794237078312,0,229636794237078312,surface with points,F,full coefficient in stated window
 X6,9,0,0,0,10,10,-775/8,775/8,243/2,386,-3462465618757534164,0,-3462465618757534164,surface with points,F,full coefficient in stated window
 X6,9,0,0,0,11,11,-767/8,767/8,243/2,385,45038124407997132504,0,45038124407997132504,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,9,0,0,0,12,12,-759/8,759/8,243/2,384,-505242247288147195008,0,-505242247288147195008,one mark on two graphs and both sizes of point evaluation jump,Y,full coefficient in stated window
 X6,9,1,26,1,0,14/27,-22973/216,22973/216,241/2,391,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,1,26,1,1,41/27,-22757/216,22757/216,241/2,390,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,1,26,1,2,68/27,-22541/216,22541/216,241/2,389,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1041,6 +1045,7 @@ X6,10,0,0,0,9,9,-267/2,267/2,150,526,-312116159609052176,0,-312116159609052176,s
 X6,10,0,0,0,10,10,-265/2,265/2,150,525,4709312046237578850,0,4709312046237578850,surface with points,F,full coefficient in stated window
 X6,10,0,0,0,11,11,-263/2,263/2,150,524,-61298642083213007904,0,-61298642083213007904,surface with points,F,full coefficient in stated window
 X6,10,0,0,0,12,12,-261/2,261/2,150,523,688129421307478427504,0,688129421307478427504,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,10,0,0,0,13,13,-259/2,259/2,150,522,-6625708515830214829944,0,-6625708515830214829944,one mark on two graphs and both sizes of point evaluation jump,Y,full coefficient in stated window
 X6,10,1,29,1,0,1/60,-8549/60,8549/60,149,530,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,1,29,1,1,61/60,-8489/60,8489/60,149,529,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,1,29,1,2,121/60,-8429/60,8429/60,149,528,0,0,0,below first allowed level,Z,full coefficient in stated window

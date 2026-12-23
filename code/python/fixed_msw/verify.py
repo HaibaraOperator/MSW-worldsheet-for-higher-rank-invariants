@@ -146,6 +146,52 @@ def ideal_curve_factor(k, d, i, h, e):
     return value
 
 
+def neutral_normal_checks():
+    """Residue pairings for a length n divisor and each possible root multiplicity."""
+    tested = 0
+    for n in range(7, 14):
+        for mult in range(n + 1):
+            # Monic polynomial t^mult (t-1)^(n-mult), coefficients low to high.
+            poly = [0] * mult + [
+                comb(n - mult, j) * (-1) ** (n - mult - j) for j in range(n - mult + 1)
+            ]
+            for p in (0, 1, 2, -1):
+                # Kernel u=(D(t)-D(p))/(t-p), by synthetic division.
+                u = [1]
+                for a in reversed(poly[1:-1]):
+                    u.insert(0, a + p * u[0])
+                remainder = poly[0] + p * u[0]
+                require(remainder == p**mult * (p - 1) ** (n - mult), "root", n, mult, p)
+
+                # The residue is the highest coefficient after reduction
+                # by D. Check against every basis vector t^j, allowing
+                # repeated roots, and test the two normal directions alike.
+                def shift(v, poly=poly):
+                    return [a - v[-1] * b for a, b in zip([0] + v[:-1], poly)]
+
+                def multiply(v, w, shift=shift):
+                    z = [0] * len(v)
+                    for a in reversed(w):
+                        z = [b + a * c for b, c in zip(shift(z), v)]
+                    return z
+
+                first = [a - p * b for a, b in zip(shift(u), u)]
+                second = multiply(first, u)
+                for j in range(n):
+                    require(
+                        first[-1] == (-remainder if j == n - 1 else 0),
+                        "neutral conormal",
+                        n,
+                        mult,
+                        p,
+                        j,
+                    )
+                    require(second[-1] == -remainder * p**j, "neutral quadratic", n, mult, p, j)
+                    first, second = shift(first), shift(second)
+                tested += 1
+    return tested
+
+
 def audit_first_pair(k, c, r, d, i, V, h, e, row):
     """Check from primitive coefficients, point products and the recorded chi."""
     N = abs(h[1][1]) // ((2 * k + c) // 12 - 2)
@@ -173,13 +219,18 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
         (3, 2): -2,
     }
     if i == r + shift[k, d] + 1:
-        allowed = (k == 5 and ((d == 1 and r >= 4) or (d == 2 and r >= 5))) or (
-            k == 3 and d == 1 and r >= 7
+        allowed = (
+            (d == 0 and r >= {5: 4, 3: 6, 2: 8}[k])
+            or (k == 5 and ((d == 1 and r >= 4) or (d == 2 and r >= 5)))
+            or (k == 3 and d == 1 and r >= 7)
         )
         require(allowed, "marked pair", row)
         n = int(row["chi"])
         p = inverse_points(-e, i + 1)
-        if d == 1:
+        if d == 0:
+            ordinary = p[i]
+            coefficient = (e + 4) * N
+        elif d == 1:
             ordinary = N * sum((a + 1) * p[i - a] for a in range(i + 1))
             coefficient = (e + 4) * C - comb(N, 2) if k == 5 else -h[1][2]
         else:
@@ -709,6 +760,7 @@ def main():
     require(check_fibre_relations(), "rank-two projection relations")
     checked = sum(edge_check(edge) for edge in DEPTH)
     print(checked, "fixed curve ideal signs checked.")
+    print(neutral_normal_checks(), "neutral divisor and direction tests.")
     from line_marks import tangent_cones
 
     print(tangent_cones(), "graded dimension checks for repeated and split marks.")

@@ -380,6 +380,13 @@ def extension(k, r, d, i):
     if i > cutoff(k, r, d):
         return None, "outside the tested window"
     if i == marked_loss(k, r, d):
+        if d == 0:
+            value = assemble(k, r, d, i, [1] + [0] * i) + marked_correction(k, r, d, i, 0, 0)
+            return (
+                value,
+                "one mark on two graphs and both sizes of point evaluation jump",
+                "Y",
+            ), ""
         C = small_conics(k)
         T = twisted_cubics() if d == 2 else 0
         B = short_curves(k, d) if d == 1 else [curve_factor(k, d, j, C) for j in range(i + 1)]
