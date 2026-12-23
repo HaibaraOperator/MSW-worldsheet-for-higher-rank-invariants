@@ -725,6 +725,18 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             expected = ordinary + (-1) ** (s + width) * N * extra
             require(b == expected, "two marks on graph quadric", row, b, expected)
             tally["graph quadric"] += 1
+        elif k == 5 and (d, i) in ((11, 3), (16, 4), (21, 5)):
+            a = i - 1
+            width = comb(a + 3, 3)
+            q = width - 1
+            N = h[1][1] // 3
+            p2 = (e * e + 5 * e) // 2
+            two = (3 * q - 8) * p2 + e * e + (8 * q - 3) * e + 15 * q
+            ordinary = (-1) ** (width + a - 3) * (width - 3) * h[1][1 + i]
+            require(
+                b == ordinary + (-1) ** (width + a + 5) * N * two, "two points on graph", row, b
+            )
+            tally["two points on graph"] += 1
         elif (k, d, i) == (2, 7, 3):
             N = -h[1][1] // 2
             contact = 3 * 2
@@ -1304,6 +1316,24 @@ def main():
     print(split_contact_checks(), "polynomial commutator entries at split contacts.")
     from itertools import product
 
+    from graph_two import check_potential, point_actions
+
+    require(check_potential() == 192, "line-sheaf trace derivatives")
+    local = 0
+    for p in (2, 3, 5):
+        counts = point_actions(p)
+        # Nonzero commuting nilpotents select one common kernel line.
+        # There are p choices for Z, p^2-1 normal action pairs on that
+        # line and p^3 pairs of images with one linear constraint.
+        unit = (p + 1) * (p * p - 1) * p**3
+        require(
+            counts == (p**4, (p * p - 1) * p**4, (p - 1) * unit, unit),
+            "two-point actions",
+            p,
+            counts,
+        )
+        local += sum(counts)
+    print(local, "two-point actions and 192 trace derivatives checked.")
     from quintic_flags import miss_checks, net_rank, plane_pairings
 
     require(plane_pairings() == 156, "plane residual pairings and local signs")

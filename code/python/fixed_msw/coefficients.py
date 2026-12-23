@@ -366,6 +366,8 @@ def cutoff(k, r, d):
         return 3
     if d >= 3 * k and d % k == 0:
         return 5 if r == 10 and d == 5 * k else 4
+    if k == 5 and d in (11, 16, 21) and r > 2 * (d // k):
+        return d // k + 1
     if k == 2 and r >= 8 and d == 7:
         return 3
     if k in (5, 3) and d in (3 * k + 1, 4 * k + 1):
@@ -868,6 +870,12 @@ def extension(k, r, d, i):
             if B[2] - planar(k, d, 2)[2] != check:
                 raise ArithmeticError("Pencil residual comparison")
             method, cell = "generated pencil quotient and its marked limits", "J"
+    elif k == 5 and (d, i) in ((11, 3), (16, 4), (21, 5)):
+        from graph_two import add_two
+
+        B = planar(k, d, i)
+        add_two(k, r, d, i, all_twists, point_degree, B)
+        method, cell = "two points on a graph column and the two coprime presentations", "J"
     elif (k in (5, 3) and (d, i) in ((3 * k + 1, 3), (4 * k + 1, 4))) or (k, d, i) == (2, 7, 3):
         if (
             not all_twists(k, k * r - d, i)
