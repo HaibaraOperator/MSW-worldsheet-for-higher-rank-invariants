@@ -967,6 +967,7 @@ X5,7,13,22,13,25,907/35,-50507/840,50507/840,219/2,246,0,0,0,below first allowed
 X5,7,13,22,13,26,942/35,-49667/840,49667/840,219/2,245,-3880922500,0,-3880922500,maximum-genus flags,F,full coefficient in stated window
 X5,7,13,22,13,27,977/35,-48827/840,48827/840,219/2,244,2067102364000,0,2067102364000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,7,13,22,13,28,1012/35,-47987/840,47987/840,219/2,243,2216456866721250,0,2216456866721250,primitive series on a hyperplane,H,full coefficient in stated window
+X5,7,13,22,13,29,1047/35,-47147/840,47147/840,219/2,242,48532618465072500,0,48532618465072500,conic flag with a line and the residual plane cubic or quartic on a quadric,J,full coefficient in stated window
 X5,7,14,21,14,0,4/5,-10229/120,10229/120,217/2,268,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,14,21,14,1,9/5,-10109/120,10109/120,217/2,267,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,14,21,14,2,14/5,-9989/120,9989/120,217/2,266,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1429,6 +1430,7 @@ X5,8,13,27,13,32,2569/80,-21893/240,21893/240,147,378,0,0,0,below first allowed 
 X5,8,13,27,13,33,2649/80,-21653/240,21653/240,147,377,-5971868500,0,-5971868500,maximum-genus flags,F,full coefficient in stated window
 X5,8,13,27,13,34,2729/80,-21413/240,21413/240,147,376,3185370856000,0,3185370856000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,8,13,27,13,35,2809/80,-21173/240,21173/240,147,375,3420458127656250,0,3420458127656250,primitive series on a hyperplane,H,full coefficient in stated window
+X5,8,13,27,13,36,2889/80,-20933/240,20933/240,147,374,75004955809657500,0,75004955809657500,conic flag with a line and the residual plane cubic or quartic on a quadric,J,full coefficient in stated window
 X5,8,14,26,14,0,9/20,-7373/60,7373/60,146,406,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,14,26,14,1,29/20,-7313/60,7313/60,146,405,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,14,26,14,2,49/20,-7253/60,7253/60,146,404,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2090,6 +2092,7 @@ X5,9,13,32,13,38,1727/45,-47609/360,47609/360,379/2,550,0,0,0,below first allowe
 X5,9,13,32,13,39,1772/45,-47249/360,47249/360,379/2,549,-8696434500,0,-8696434500,maximum-genus flags,F,full coefficient in stated window
 X5,9,13,32,13,40,1817/45,-46889/360,46889/360,379/2,548,4642508588000,0,4642508588000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,9,13,32,13,41,1862/45,-46529/360,46529/360,379/2,547,4989308255541250,0,4989308255541250,primitive series on a hyperplane,H,full coefficient in stated window
+X5,9,13,32,13,42,1907/45,-46169/360,46169/360,379/2,546,109499213561692500,0,109499213561692500,conic flag with a line and the residual plane cubic or quartic on a quadric,J,full coefficient in stated window
 X5,9,14,31,14,0,8/45,-61361/360,61361/360,377/2,584,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,14,31,14,1,53/45,-61001/360,61001/360,377/2,583,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,14,31,14,2,98/45,-60641/360,60641/360,377/2,582,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2134,6 +2137,7 @@ X5,9,14,31,14,40,1808/45,-46961/360,46961/360,377/2,544,75072000,0,75072000,maxi
 X5,9,14,31,14,41,1853/45,-46601/360,46601/360,377/2,543,-24259882500,0,-24259882500,primitive series on a hyperplane,H,full coefficient in stated window
 X5,9,14,31,14,42,1898/45,-46241/360,46241/360,377/2,542,31973195712000,0,31973195712000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,9,14,31,14,43,1943/45,-45881/360,45881/360,377/2,541,15827238749969125,0,15827238749969125,primitive series on a hyperplane,H,full coefficient in stated window
+X5,9,14,31,14,44,1988/45,-45521/360,45521/360,377/2,540,-40114927458000000,0,-40114927458000000,conic flag with a line and the residual plane cubic or quartic on a quadric,J,full coefficient in stated window
 X5,9,15,30,15,0,0,-1365/8,1365/8,375/2,580,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,15,30,15,1,1,-1357/8,1357/8,375/2,579,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,15,30,15,2,2,-1349/8,1349/8,375/2,578,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2961,6 +2965,7 @@ X5,10,13,37,13,44,4469/100,-55343/300,55343/300,237,767,0,0,0,below first allowe
 X5,10,13,37,13,45,4569/100,-55043/300,55043/300,237,766,12133823000,0,12133823000,maximum-genus flags,F,full coefficient in stated window
 X5,10,13,37,13,46,4669/100,-54743/300,54743/300,237,765,-6480874215000,0,-6480874215000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,13,37,13,47,4769/100,-54443/300,54443/300,237,764,-6968613358745000,0,-6968613358745000,primitive series on a hyperplane,H,full coefficient in stated window
+X5,10,13,37,13,48,4869/100,-54143/300,54143/300,237,763,-153018131772108750,0,-153018131772108750,conic flag with a line and the residual plane cubic or quartic on a quadric,J,full coefficient in stated window
 X5,10,14,36,14,0,24/25,-34231/150,34231/150,236,806,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,14,36,14,1,49/25,-34081/150,34081/150,236,805,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,14,36,14,2,74/25,-33931/150,33931/150,236,804,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -3011,6 +3016,7 @@ X5,10,14,36,14,46,1174/25,-27331/150,27331/150,236,760,104880000,0,104880000,max
 X5,10,14,36,14,47,1199/25,-27181/150,27181/150,236,759,-33910222500,0,-33910222500,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,14,36,14,48,1224/25,-27031/150,27031/150,236,758,44715281088000,0,44715281088000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,14,36,14,49,1249/25,-26881/150,26881/150,236,757,22146432040160125,0,22146432040160125,primitive series on a hyperplane,H,full coefficient in stated window
+X5,10,14,36,14,50,1274/25,-26731/150,26731/150,236,756,-56160898441200000,0,-56160898441200000,conic flag with a line and the residual plane cubic or quartic on a quadric,J,full coefficient in stated window
 X5,10,15,35,15,0,1/4,-2747/12,2747/12,235,802,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,15,35,15,1,5/4,-2735/12,2735/12,235,801,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,15,35,15,2,9/4,-2723/12,2723/12,235,800,0,0,0,below first allowed level,Z,full coefficient in stated window

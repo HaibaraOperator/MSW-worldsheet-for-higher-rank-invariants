@@ -321,6 +321,8 @@ def cutoff(k, r, d):
         return 6
     if k in (3, 5) and d == 4 * k and r >= 8:
         return 5
+    if k == 5 and d in (13, 14) and r >= 2 * (d - 10) + 1:
+        return d - 10
     if k == 5 and d == 17 and r >= 7:
         return 3
     if k == 5 and r >= 9 and d == 22:
@@ -906,6 +908,17 @@ def extension(k, r, d, i):
             method, cell = "neutral quadric with three marks", "H"
         else:
             method, cell = "vertical triple and its projected curve limits", "J"
+    elif k == 5 and (d, i) in ((13, 3), (14, 4)) and r >= 2 * i + 1:
+        from quintic_flags import plane_boundary
+
+        if not all_twists(k, k * r - d, i) or not all_twists(k, d, i - 1):
+            return None, "plane cubic or quartic evaluation"
+        B = planar(k, d, i)
+        B[i] += plane_boundary(r, i)
+        method, cell = (
+            "conic flag with a line and the residual plane cubic or quartic on a quadric",
+            "J",
+        )
     elif k == 5 and (d, i) in ((17, 3), (22, 4)) and 2 * d < k * r:
         from quintic_flags import two_lines
 

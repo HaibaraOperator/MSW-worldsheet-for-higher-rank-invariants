@@ -4,7 +4,7 @@ Use only fixed-polynomial tests. See QUINTIC_FLAGS.md for the geometry.
 """
 
 from fractions import Fraction as Q
-from math import ceil
+from math import ceil, comb
 
 from bounds import check_maps, lift_bound, one_mark_test, section_gap, tail
 from geometry import P, conics, curve_family, lines, m, sign, start, support
@@ -260,3 +260,106 @@ def miss_checks():
                             raise ArithmeticError("Restored multiplicity")
                         count += 1
     return count
+
+
+def plane_splits(i):
+    """Exhaust the primitive and support tests on a quadric, including ties."""
+    k = 5
+    if i not in (3, 4):
+        raise ValueError(i)
+    d = 10 + i
+    t = d - k
+    target = P(k, d) - i
+    if 2 * d - m(k, 2) + tail(k, d, 3, d) >= target:
+        raise ArithmeticError("No quadric")
+    E = start(k, 2, i)
+    if E != d + Q(d * d, 20) - target or E != start(k, 1, i) + i + Q(5, 4) - Q(t * t, 20):
+        raise ArithmeticError("Quadric equality")
+    if profiles(k, 2, i, E) or Q(i, 2) >= Q(k, 2):
+        raise ArithmeticError("Full section on the quadric")
+    residual = []
+    primitive = []
+    for x in range(1, 1 + t // 2):
+        u = P(k, x) + x + P(k, d - x)
+        if u >= target:
+            residual.append((x, u))
+        c = start(k, 1, x % k) + start(k, 1, (t - x) % k) + Q(x * (t - x), k) - start(k, 1, i)
+        if c <= i:
+            primitive.append((x, c))
+    if residual != [(1, target), (i, target)] or primitive != [(1, i), (i, i)]:
+        raise ArithmeticError("Quadric and primitive splits")
+    if 2 * i >= t or target != P(k, d - 1) or target != P(k, 10) + P(k, i) + i:
+        raise ArithmeticError("Residual degrees")
+
+
+def plane_boundary(r, i):
+    """A line on a conic flag, or a residual plane cubic or quartic."""
+    k = 5
+    d = 10 + i
+    plane_splits(i)
+    # check_maps tests the complement only if a twisted signature occurs.
+    if r not in range(2 * i + 1, 11) or check_maps(k, r, d, i):
+        raise ArithmeticError("Complement at the quadric boundary")
+    if not one_mark_test(k, r, d, i, low_evaluation=True):
+        raise ArithmeticError("High evaluation at the preceding cost")
+    N, C = lines(k), conics()
+    low = m(k, 1) + P(k, d) - d - i
+    if low not in (10, 12):
+        raise ArithmeticError("Low primitive dimension")
+    base, dim = curve_family(k, d - 1)
+    if (base, dim) != (2 * C * (low + 1), low + 1):
+        raise ArithmeticError("Maximal conic flag")
+    residual_line = sign(dim - 1) * 2 * low * N * C
+    curves, moving = curve_family(k, i)
+    if (curves, moving) != ((C, 0) if i == 3 else (3 * N, 2)):
+        raise ArithmeticError("Primitive plane curve")
+    span = 3
+    q = m(k, 2) - comb(span + 1, 2)
+    width = q - (m(k, 1) - span)
+    # The quartic has one additional deformation of the target bundle.
+    ambient = (m(k, 1) - 1) + (width - 1) + moving + int(i == 4)
+    deleted_value = 2 * span
+    split = sign(ambient) * curves * (m(k, 1) * width - deleted_value)
+    # Check the dimension sign of the smooth auxiliary presentation.
+    restored_value = sign(low - 1) * sign(low + 1 - ambient) * curves * deleted_value
+    if restored_value != sign(ambient) * curves * deleted_value:
+        raise ArithmeticError("Divisor weight")
+    extra = 0
+    if i == 4:
+
+        def section(t):
+            return 3 * m(k, t) - (m(k, t + 1) - (t + 2))
+
+        if (section(0), section(1), section(2)) != (0, 3, 14) or section(2) - 1 != ambient:
+            raise ArithmeticError("Quartic kernel sections")
+        extra = sign(ambient) * N * (section(2) - m(k, 1) * section(1))
+    return residual_line + split + restored_value + extra
+
+
+def plane_pairings():
+    """Check the missing functional, parity and unit cancellation."""
+    from itertools import product
+
+    checks = 0
+    for i in (3, 4):
+        for roots in product((-1, 0, 1), repeat=i):
+            if residue_pairing(roots) != sign(i * (i - 1) // 2):
+                raise ArithmeticError("Plane divisor pairing")
+            checks += 1
+        for r in range(2 * i + 1, 11):
+            V = support(5, r, 10 + i)
+            low = 5 + P(5, 10 + i) - (10 + i) - i
+            dim = 10 if i == 3 else 13
+            for z, primitive, unit in product(range(2), repeat=3):
+                auxiliary = sign(z + low + 1 - dim)
+                ordinary = (V - i) * low * primitive + low * unit
+                signed = (
+                    sign(z) * ((V - i) * (low * sign(z) * primitive + auxiliary))
+                    + (low + 1) * unit
+                )
+                if sign(V + low - i) * (signed - ordinary - unit) != sign(V - i - 1 + dim) * (
+                    V - i
+                ):
+                    raise ArithmeticError("Plane presentation sign")
+                checks += 1
+    return checks

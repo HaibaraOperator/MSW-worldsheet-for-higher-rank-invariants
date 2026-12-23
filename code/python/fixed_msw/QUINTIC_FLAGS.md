@@ -196,3 +196,100 @@ With nonzero unit image, the low section first needs to vanish on the proper quo
 These exhaust the possibilities since the repeated-line cokernel has length at most $a-2$. When $n=0$ the boxed calculation already gives the whole change. In all cases the change in the signed integral is $(-1)^{l+U}U$ for each exceptional parameter. This is the same as the open CM contribution per point of the projective bundle, since $(-1)^{l+1}(-1)^{U-1}=(-1)^{l+U}$. Adding back the omitted fibres therefore gives the full Euler number $3l$ with that sign.
 
 The generator checks the residual equations, dimensions and restored multiplicities. The verifier tests the perfect pairing on 39 divisors, including repeated roots, and 544 sign and multiplicity identities with independent local weights. It recovers the correction in all six rows from the primitive trace and the inverse point series. These are numerical checks of the argument. The analytic charts and their identification with the sheaf germs remain mathematical inputs.
+
+## A residual plane cubic or quartic in degrees 13 and 14
+
+This section uses $d=10+i$ at $i=3,4$ and the [local weight calculation](#local-weight-at-the-missed-value) above. Here $L=5+P(d)-d$, $l=L-i$ and $U=V_d-i$. For clarity, the ordered-line calculation had auxiliary dimension $l+1$. In the present problem the dimension must be computed again. This affects the sign.
+
+| $r$ | $d$ | $j$ | Power of $q$ | $\Omega=\overline\Omega$ |
+|---:|---:|---:|---:|---:|
+| 7 | 13 | 29 | $-47147/840$ | 48,532,618,465,072,500 |
+| 8 | 13 | 36 | $-20933/240$ | 75,004,955,809,657,500 |
+| 9 | 13 | 42 | $-46169/360$ | 109,499,213,561,692,500 |
+| 10 | 13 | 48 | $-54143/300$ | −153,018,131,772,108,750 |
+| 9 | 14 | 44 | $-45521/360$ | −40,114,927,458,000,000 |
+| 10 | 14 | 50 | $-26731/150$ | −56,160,898,441,200,000 |
+
+### Quadric and primitive tests
+
+The [fixed-charge](CALCULATION.md#fixed-charge-map-test) and complementary evaluation tests pass. The no-quadric bounds on genus minus one are 16 and 20, below the targets 18 and 21. The residual bounds on a minimal quadric are as follows. The entries include the possible equal-slope split.
+
+| $d$ | $x=1$ | $x=2$ | $x=3$ | $x=4$ |
+|---:|---:|---:|---:|---:|
+| 13 | 18 | 17 | 18 | 17 |
+| 14 | 21 | 19 | 19 | 21 |
+
+Thus an unstable ideal gives a line and the maximal degree-$(d-1)$ flag, or a maximal degree-$i$ plane curve $R$ and a complete intersection of type $(1,2)$. In the latter case $R$ is integral. For $i=3$ it is the cubic residual to a smooth conic in its plane. For $i=4$ it is residual to a line $M$ in a plane through $M$. A reducible or multiple quartic would require another line or a conic in this plane, or double containment of $M$. The first possibilities are excluded by genericity. Double containment would require a constant relation among the three general first normal quartics along $M$. The residual curve families are smooth of dimension zero and two respectively. The linear span lifts by linear restriction, and the plane factorization recovers the rigid residual conic or line.
+
+In the semistable case the energy ceiling on the quadric is exactly the rank-two minimum, $69/20$ or $14/5$. The [projection test](CALCULATION.md#filtered-projection-for-small-ranks) with neither section is empty there. The negative orientation has no section and in the positive orientation the degree $i$ is less than five, excluding a proper section by slope. A full section forces the maximal genus curve of degree $i$. Thus $I_{Y/Q}(1)=I_{R/Q}$ on the quadric $Q$. A map from this ideal to $\mathcal O_Q(1)$ can have a nonzero component in $H^0(\omega_R(-1))$ for a quartic. This case is included below.
+
+The [primitive extension](CALCULATION.md#evaluation-of-primitive-quotients) at degree $A=d-5$ has the same semistable ceiling. A semistable equality is impossible. The normalized object is annihilated by one hyperplane equation, whereas a full rank-two section requires the unit on the whole quadric support. In a strict split only $x=1,i$ are possible, with equality. The former would require the line and conic on one hyperplane, excluded as in [degree 18](#degree-18-at-loss-four). The latter has factors $\mathcal O_S(1)$ and $D_R$. Consequently every miss occurs at the last loss and has
+$$
+ 0\longrightarrow\mathcal O_S(2)\longrightarrow J\longrightarrow\omega_R\longrightarrow0 .
+$$
+In particular $h^1(J)=1$. The maps dual to these extensions are nonzero $v:\mathcal O_S(-1)\to\mathcal O_R$ up to scale. They cut the length-$i$ plane line sections $Z$ of $R$. These are curvilinear, even when a line passes through a singularity of the plane quartic. The hull of $J$ is $D_R(2)$. It is $I_{C/S}(3)$ for the residual conic $C$ or $I_{M/S}(3)$ for the residual line $M$. The presentation of $J$ is unique by the slope filtration and its one-dimensional first cohomology. For the quartic the section of $D_R$ selected by the unit determines the particular plane through $M$ in $S$.
+
+All shorter primitive evaluations pass. Use the [three-mark calculation](CALCULATION.md#charged-hyperplane-terms-with-three-modifications) for the conic and the [four-mark calculation](CALCULATION.md#four-marks-at-degree-nineteen) for the line. In each application the high evaluations in the relevant degree and the single-mark dimensions are checked in the generator.
+
+### The residual line contribution
+
+The first split works as in [degree 18](#the-only-additional-curves). A hyperplane $H$ through the conic, a maximal flag on it containing its cut with the line, and the line itself determine the union. For $d=13$ the flag uses $D_C(2)$ and for $d=14$ it uses $I_{C/S}(3)$. It has 11 or 13 section coordinates. The cut point is off the plane of the conic, so it gives one independent condition in both cases.
+
+There is one addition to the [tangent test](#checking-infinitesimal-deformations). The two hyperplane ideals are $I_{C/S}(-2)$ and $D_C(-3)$. After twist two they still have vanishing zeroth and first cohomology, by restriction to the conic and duality. At twist three each has a single section. Thus in the proof with the three quadrics the expressions $\ell_i v_j-\ell_j v_i$ on $H$ are constant multiples of a single cubic. The alternating relation on these three expressions forces those constants to vanish, since the $\ell_i$ on $H$ are independent. This gives exactly the same lifting result. At high degree the required vanishing follows from conic restriction and the sequence for $D_C$. The family dimension is $l=10,12$, and its signed contribution to $B_i$ is $2lN C_2$.
+
+### Plane curve presentations
+
+The split with $x=i$ gives $I_Y=H I_R+(Q)$ for a quadric through $R$ not divisible by $H$. Indeed the linear generator of the complete intersection must map nontrivially to $\mathcal O_R(-1)$ or the whole curve would be in a hyperplane. Subtract a linear multiple of $H$ using linear restriction onto $R$. This gives a presentation
+$$
+ 0\longrightarrow\mathcal O_X(-2)\longrightarrow W
+ \longrightarrow B\longrightarrow0,\qquad
+ 0\longrightarrow\mathcal O_X(-1)\longrightarrow W
+ \longrightarrow I_R\longrightarrow0
+$$
+with $W=\mathcal O_X(-1)\oplus I_R$, column $(H,Q)$ and $B=I_Y(1)$. In the semistable case pull back $0\to\mathcal O_X(-1)\to I_Y(1)\to I_{R/Q}\to0$ along $I_R\to I_{R/Q}$. This gives the same presentation, now allowing the second extension to be nonsplit.
+
+All these presentations have $H^{1,2,3}(W(2))=0$ by plane restriction and duality on $R$. Hence the first extension lifts uniquely up to scalar as above. In particular the high evaluation is onto, using $W(r-1)$ in the sequence. The two kinds of residual split cannot coincide. At a line split the entire net of quadrics has the common factor $H$. In the split plane presentation the net contains the two multiples of $H$ by the plane equations and a quadric outside that subspace which is not a multiple of $H$. In the nonsplit presentation below, the recovered $W$ is a vector bundle. At a line split the corresponding pullback using the common linear factor can also be distinguished directly by the net as explained below.
+
+In the split presentation the only changes of the column apart from the two scales are $Q\mapsto Q+H\ell$ for $\ell$ through the plane. There are nine independent quadrics through the plane and two shifts. Per $R$ the total Euler number of projective choices is $5\cdot7=35$, of dimension $4+6=10$ before moving $R$. The cases $Q=Hv$ with $H$ containing $R$ and $v$ nonzero on $R$ in the sense of a nonzero section are omitted. The deleted Euler number is $2\cdot3=6$. The sheaf $B$ there is precisely the kernel of $(1,-v):\mathcal O_X\oplus\mathcal O_S(-1)\to\mathcal O_R$ from the [missed evaluation](#local-weight-at-the-missed-value).
+
+To see the deformation dimension, the submodule $\mathcal O_X(-1)$ lifts since $H^1(I_R(1))=0$. This choice adds two parameters, the dimension of $H^0(I_R(1))$. With a chosen submodule, the quotient moves on the smooth plane-curve family. The extension space is dual to $H^1(\mathcal O_R(1))$ and has dimension zero or one. It is a vector bundle of constant rank over that family. The column has $h^0(W(2))=14$ coordinates. Removing the two relative scalars for the filtered presentation and the two choices of lift of the submodule gives the smooth dimension
+$$
+ m'= \dim\{R\}+\dim H^1(\mathcal O_R(1))+14-2-2
+      =10\quad\text{or}\quad13 .
+$$
+Here the fixed-filtration automorphisms inducing identity on both factors are zero since $\operatorname{Hom}(I_R,\mathcal O_X(-1))=0$. There is only a common scalar stabilizer after taking the column. For the curve locus use simplicity of the ideal. For the omitted parameters in the split chart an automorphism of $W$ has scalar diagonal and an upper shift by a linear equation through $R$. It can preserve the column up to scale only with equal diagonal entries and zero shift because $Q$ is nonzero modulo $H I_R(1)$, including at each omitted parameter. The recovery of the first presentation then gives the assertion for $B$. In particular the passing of the quartic family through a split column contributes one more tangent dimension and reverses its sign.
+
+### The nonsplit quartic term
+
+Let $u_1,u_2,u_3$ be the three equations of $M$. There is just one nonsplit middle term for this fixed line, namely
+$$
+ W_M=\ker\big(\mathcal O_X^3\xrightarrow{(u_1,u_2,u_3)} I_M(1)\big).
+$$
+It is locally free by the two local generators of the line ideal. For the plane $u_1=u_2=0$ take the third component. Its image is $((u_1,u_2):u_3)=I_R$, since in the plane the quintic is the product of the line and residual quartic. The kernel is the Koszul copy of $\mathcal O_X(-1)$. This extension cannot split by local freeness. A basis change treats every plane through $M$. The same calculation shows that the sections of $W_M(1)$ are the three linear Koszul vectors. Their pairwise wedges recover the linear equations of $M$.
+
+For completeness $W_M$ is simple. Dualizing its kernel description gives three independent maps to the unit and no others. In fact $\operatorname{Ext}^1(I_M(1),\mathcal O_X)=0$ by duality and $H^1(\mathcal O_M(1))=0$. An endomorphism therefore induces a constant three-by-three matrix on the target $\mathcal O_X^3$, preserving the kernel of the row $u$ at all ordinary points off the line. The image of the projection from $M$ is dense in the plane, so only scalar matrices do this.
+
+There are fourteen sections of $W_M(2)$. A nonzero section with no divisorial factor gives the required twisted ideal by the rank-two Koszul sequence. Its net of quadrics is exactly the three entries of the section up to a change of basis, by wedging with the three linear Koszul vectors. Thus these nets have no common linear equation as a factor. The omitted sections are exactly products of a linear form with a nonzero section of $W_M(1)$, with factors unique up to scale. Indeed $H^0(W_M)=0$ and the Picard group is generated by the hyperplane. The nonempty locus of admissible sections has Euler number $14-5\cdot3=-1$. Its contribution after the sign in dimension 13 is $+N$. Conversely every such presentation gives the correct Hilbert polynomial by the two sequences, with no plane equation since $H^0(W_M)=0$.
+
+### Restoring the plane divisors
+
+At a miss the same cyclic calculation applies, with $\Phi_\lambda$ now satisfying
+$$
+ (-1)^z\Phi_\lambda=(-1)^{l+1-m'} .
+$$
+The perfect pairing is on a divisor on a plane line, including at a tangent or singular intersection. The required normal motions at the auxiliary $\beta$ directions can be checked on the smooth residual **conic or line** in the primitive chart. In fact the quotient of $I_{C/S}(3)$ or $I_{M/S}(3)$ is cyclic on the length-$i$ divisor. At zero high vector the quotient relations are the ordinary primitive relations. Their differentials are onto by the [three-point](CALCULATION.md#three-marks-on-the-ground-primitive-chart) and [four-point](CALCULATION.md#four-marks-at-degree-nineteen) tests. At a nonzero unit vector they need only be solved modulo the unit image. The high entries vary onto that image, and for the low column the evaluation on the proper quotient is onto. Thus the unit-image calculation uses the regular sign throughout. In particular it does not require a smooth residual quartic.
+
+To spell out the subtraction, if the primitive image has full length, normalize the primitive quotient, then fix the unit direction $[u]$ in its length-$i$ space. The affine high lift exists for every low section vanishing modulo $uQ$ in the notation of the [unit calculation](#cancellation-of-the-auxiliary-integral). Its forbidden origin occurs precisely at full low vanishing. This projective subspace gains one in Euler number with the auxiliary sign, and hence cancels the additional copy of $D_\beta$. With a shorter primitive image the changed evaluation is absent. If the primitive relation matrix has two generators at a point this normalization means fixing the whole surjection to $Q$ up to target automorphism. The stabilizer of a surjection is trivial, so the same argument applies. Thus the change per exceptional parameter, including the common sign, is
+$$
+ (-1)^{l+U}U(-1)^{l+1-m'}=(-1)^{U-1+m'}U .
+$$
+It restores the six omitted choices per $R$ with the sign of the full deformation space.
+
+Combining the three counts gives the following final factors after removing the high support and ordinary point series.
+$$
+ \begin{aligned}
+ d=13:\quad B_3&=10h_{1,2}[5]+(20N+35)C_2,\\
+ d=14:\quad B_4&=-12h_{1,1}[5]+(24C_2-3\cdot35+1)N .
+ \end{aligned}
+$$
+The corrections are $35\,053\,198\,750$ and $42\,037\,951\,000$. The arithmetic check `plane_pairings` tests the pairing at 108 divisors and 48 choices of dimensions and formal weights. The export is checked again by inverting the point convolution across ranks.
