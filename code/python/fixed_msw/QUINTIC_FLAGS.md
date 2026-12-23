@@ -293,3 +293,122 @@ $$
  \end{aligned}
 $$
 The corrections are $35\,053\,198\,750$ and $42\,037\,951\,000$. The arithmetic check `plane_pairings` tests the pairing at 108 divisors and 48 choices of dimensions and formal weights. The export is checked again by inverting the point convolution across ranks.
+
+## Complementary ordered lines in ranks six and eight
+
+Consider the same ordered pairs on the complementary side. Set $r=2a$, $d=5a-2$, $D=5a+2$, $i=a$ for $a=3,4$. In this section $W$ denotes a subscheme of $X$, and $A$ denotes the rank-two extension called $W$ in [the one-column construction](#a-projective-bundle-of-extensions). Write $u=V_d-i$. There are two additional rows. The sign at a missed support is computed by a local projection on the **support section**, without assuming smoothness of its incidence. As elsewhere the geometric argument requires independent review.
+
+| $r$ | $d$ | $j$ | Power of $q$ | $u$ | Ordinary term | Matrix correction | $\Omega=\overline\Omega$ |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 13 | 23 | $-2021/60$ | 145 | −29,079,461,477,006,250 | −55,148,250,000 | −29,079,516,625,256,250 |
+| 8 | 18 | 41 | $-4937/60$ | 351 | 28,163,269,526,282,250,750 | −255,159,843,750 | 28,163,269,271,122,407,000 |
+
+Use the hull $F$ in the degree-$d$ orientation and set $G=F^\vee(1)$ on its determinant surface $P$. We compute the ordinary term in the conjugate ideal chart. The [fixed-charge tests](CALCULATION.md#fixed-charge-map-test) force a section of $F$ or $G$ and force one of $F$ at all smaller losses. A section of $F$ must have full support by slope. With a section, the conjugate sheaf is $I_{W/P}$ with the chosen Euler characteristic. These ideals are strictly slope stable since $d/r<5/2$. For both indicated degrees $2P(x)<rx$ through $x=D$. Thus the embedding is unique up to scale by the [subcurve test](CALCULATION.md#finite-modifications). The complementary matrices below also have strict slopes, so no equal-slope correction is needed.
+
+### The ordinary contribution
+
+First assign every ideal $I_W$ the signed support factor $(-1)^{u-1}u$ times its intrinsic weight. This gives the ordinary term in the table. Indeed at rank ten the support choices for these very same ideals are independent and the positive and negative descriptions agree by conjugation. The fibre factor there can be divided out. The generator uses instead the low factors in [degree 13](#a-residual-plane-cubic-or-quartic-in-degrees-13-and-14) and [degree 18](#degree-18-at-loss-four), including their nonplanar additions. The two numerical constructions are compared in [verify.py](verify.py).
+
+To find the remaining weight, consider $H^1(I_W(r))$. A nonplanar CM curve already needs the full loss, and its ideal has zero first cohomology at $r$. For a line and a conic flag, use the residual sequence from the hyperplane containing the large part. The residual line is evaluated in degree $r-1$, and the ideal of the large part on the hyperplane at this twist is the positive twist of the conic ideal, with exponent $r-2$ or $r-3$ respectively. Both restrictions are onto. For the plane cubic family in degree 13 the two factors after twisting are the cubic ideal in degree $r-1$ and the unit on a hyperplane in degree $r-2$. In particular the plane cubic has surjective restriction.
+
+For the other curves let $H$ be the hyperplane containing the CM part. It is unique by degree. If $H$ has image of length $z$ in the finite quotient, the kernel of reduction modulo $H$ in $I_W(r)$ is $I_Z(r-1)$ with $Z$ of length $z$, and the image is a primitive module $J$ on $S$ of degree $D$ and cost $i-z$. All sections through $Z$ evaluate since $r-1\ge z-1$. By [the primitive classification above](#why-the-same-parameters-occur-at-a-missed-evaluation), a miss requires $z=0$ and
+$$
+ 0\longrightarrow D_M(a)\longrightarrow J\longrightarrow\omega_R\longrightarrow0,\qquad
+ 0\longrightarrow\mathcal O_X(r-1)\xrightarrow{H}I_W(r)\longrightarrow J\longrightarrow0 .
+$$
+Here $M,R$ are the ordered lines and the first sequence is specified by a nonzero $v:K\to\mathcal O_R$ up to scale, $K=I_{M/S}(1-a)$. Then $h^1(I_W(r))=1$. In all cases $H^2(I_W(r))=0$ by the subcurve test. Also $H^3(I_W(r))=0$.
+
+### The two columns
+
+Choose $H$ through $M$ and take
+$$
+ 0\longrightarrow I_R\longrightarrow A\longrightarrow I_M(1-a)\longrightarrow0,\qquad
+ E=\mathcal O_X(-a)\oplus\mathcal O_X(1-r)\xrightarrow{L} A .
+$$
+The lower entries of $L$ are $H,f$, with $f$ of degree $a$ through $M$ and nonzero modulo $H$. Write $B$ for the cokernel of just the first column. Thus $B$ is an extension of $K$ by $I_R$. The extension defining $B$ **can be split**. If it is split, require a nonzero upper entry in the second column after the first has been put in split form. This just excludes the zero vector of the final projective space. We first describe the matrices with nonzero determinant.
+
+When the pushout of $B$ to the unit is nonzero, $B=I_Y(1)$ with $Y$ a nonplanar complementary curve. A section of $G$ with full support and $H^0(F)=0$ gives exactly these presentations by the [curve classification](#a-projective-bundle-of-extensions). The first column gives $B$ and the second gives the equation of $P$. It lifts because $H^1(\mathcal O_X(a-1))=0$. Conversely the cokernels with this pushout and nonzero determinant are $I_{Y/P}(1)$. None of our nonzero determinants gives a section of $F$, since $H^0(A)=H^1(E)=0$.
+
+If $F$ has no section and a section of $G$ is proper, the only possible image degree is $r-1$. The [saturation test](CALCULATION.md#sheaves-without-an-ordinary-section) gives gain $x\le(r-1)(D/r-5/2)=2-1/a$. The differences between required and maximal characteristics at $x=0,1$ are $-a,0$. At gain one, equality forces the line and primitive factors. Dualizing gives an extension of $I_{R/T}$ by $K$, with $T$ the support of degree $r-1$. It splits on pullback to $I_R$ because
+$$
+ \operatorname{Ext}^1(I_R,I_M(1-a))=\operatorname{Ext}^2(I_R,\mathcal O_X(-a))=0 .
+$$
+These vanishings follow by the negative twist on the line and by surjective restriction at degree $a$. This is precisely the split $B$ with second column projecting to the equation of $T$ in $I_R$. The lower entry is the class in $H^0(K(r-1))$.
+
+At zero gain the sequence is
+$$
+ 0\longrightarrow\mathcal O_T(r-1)\longrightarrow G(r-1)\longrightarrow J\longrightarrow0
+$$
+where the primitive quotient $J$ has degree $D$. The boundary of this class in $\operatorname{Ext}^2(J,\mathcal O_X)=H^1(J)^*$ must be nonzero. Otherwise it would come from an extension by $\mathcal O_X(r-1)$. Multiplication by $H$ annihilates the class since $HJ=0$. Pushing out along $\mathcal O_T(r-1)\to\mathcal O_P(r)$ would therefore split and give a section of $F$. Thus the same $J,v$ as above are required. This also shows that the full loss is consumed. There is no further finite modification in any presentation without an ordinary section.
+
+
+### The zero-gain and zero-determinant loci
+
+We spell out the relation between these loci. Define $\mathbb D=R\mathcal Hom_X(-,\mathcal O_X)[1]$. For the nonzero $v$ above take
+$$
+ B=\ker(\mathcal O_X\oplus K\xrightarrow{(1,-v)}\mathcal O_R).
+$$
+The sequence defining $B$ gives
+$$
+ \mathcal O_X[1]\longrightarrow\mathbb D B\longrightarrow J
+   \xrightarrow{\lambda}\mathcal O_X[2].
+$$
+Indeed the term from $K$ is $D_M(a)$, and the term from $\mathcal O_R$ gives the extension by $\omega_R$ classified by $v$. The last arrow is the quotient onto $\omega_R$ followed by the class dual to restriction to $R$. It is nonzero on first cohomology.
+
+A second column is equivalently a section $(t,f)$ of $B(r-1)$ with $t|_R=v(f)$ after this twist. It gives a map $\mathbb D B\to\mathcal O_X(r-1)[1]$ restricting to multiplication by $t$ on $\mathcal O_X[1]$. Its fibre is $\mathbb D C$ for $C=[E\xrightarrow{L}A]$, with $A$ in degree zero. If $t\ne0$, the fibre is the extension of $J$ by $\mathcal O_T(r-1)$ with boundary $\lambda$ and $T=(t)$. Every such extension is obtained this way. In fact the boundary condition says $t\lambda=0$, so the map on $\mathcal O_X[1]$ extends to $\mathbb D B$. Choices differ by $\operatorname{Ext}^1(J,\mathcal O_X(r-1))$, acting on the extensions by the natural map. Its kernel is zero since $\operatorname{Ext}^1(J,\mathcal O_X)=H^0(J^\vee(1))=0$. This recovers all zero-gain presentations, including those with a nontrivial point quotient on the primitive module.
+
+If $t=0$, take $f\ne0$ with $v(f)=0$. By the same triangle the map from $\mathbb D B$ factors through a unique class
+$$
+ J\longrightarrow\mathcal O_X(r-1)[1].
+$$
+In surface notation it is an injection $J\to\mathcal O_S(r)$. Indeed the map has nonzero restriction on $D_M(a)$ specified by $f$, and $J$ is torsion free of rank one. Conversely such injections are exactly the nonzero $f$ in the kernel of $v$, by applying $\mathbb D$ to the triangle. Pulling back the hyperplane sequence gives $I_W(r)$ as in the ordinary calculation. The fibre of the factored map yields a triangle
+$$
+ \mathcal O_X[1]\longrightarrow\mathbb D C\longrightarrow I_W(r)
+   \xrightarrow{\lambda_W}\mathcal O_X[2].
+$$
+The class $\lambda_W$ generates $H^1(I_W(r))^*$ since restriction identifies $H^1(I_W(r))$ with $H^1(J)$. Thus the zero determinants and the projective auxiliary classes at the missed supports correspond in both directions. This argument includes coincident lines, multiple roots and $J$ already CM.
+
+### Stability and dimension
+
+If the lower entry in the first column vanishes, the ideal of a line on a degree-$a$ surface destabilizes the sheaf. If $f=0$ modulo $H$, column reduction instead puts $I_{R/T}$ inside it. The excess slope in the latter case is $1/a-1/(r-1)>0$, also at zero gain. We have imposed both nonvanishings.
+
+For the full complementary presentation, the only potentially destabilizing proper support has degree $r-1$. Removing a hyperplane other than $H$ leaves at least $5(a-1)$ degrees of the hyperplane part of $Y$. Indeed that part has degree $5a+1$ on the integral $S$ and a different linear equation can remove at most five degrees, counting multiplicities. The hyperplane $H$ itself is excluded as a component of the determinant by the nonzero pushout and $f$. The bound is greater than $2-1/a$.
+
+For a proper presentation, the primitive kernel lies in $K$ and has slope at most $5(1/2-a)-1<\mu=-5r/2+d/r$. The quotient is an ideal in the unit of $T$. A smaller proper support in $T$ has slope at most $-5r/2$. For a competing ideal on the whole of $T$ disjoint from the kernel, push the kernel into $\mathcal O_S(1-a)$. As in [the intersection calculation](CALCULATION.md#stability-and-the-matrix-germ), the competing ideal must annihilate $f$ modulo $t$ on $S$. Concretely the two components of a lift to $\mathcal O_X\oplus\mathcal O_S(1-a)$ must multiply by $t$ into the column $(t,f)$. So if $H$ divides $t$, a generic splitting is impossible. Otherwise $f$ can remove at most $5a$ degrees from $5(r-1)$ on $S$. This again leaves at least $5(a-1)$ degrees of loss. These comparisons give strict stability in all the allowed cases. The presentations with nonzero determinant are CM by the depth of $A$ and the free kernel.
+
+The same dimension test works on the complex $C$ even at determinant zero. We have $\operatorname{Ext}^{0,1,2}(A,E)=0$ and $\operatorname{Ext}^1(E,A)=0$, since both positive twists of $A$ have cohomology only in degree zero. The smaller twist uses ordinary linear restriction to $M$. Thus $\operatorname{Hom}(C,E[1])=\operatorname{End}(E)$ and $\operatorname{Hom}(C,E[2])=0$. The map recovering $E[1]$ lifts over small extensions uniquely up to frame, and its fibre deforms $A$. The filtration of $A$ lifts uniquely by [the one-column argument](#a-projective-bundle-of-extensions), and both columns lift. These recoveries also identify the ordered pair intrinsically. After fixing $H$ and the projective $f$ modulo $H$, the remaining changes of source frame are fixed. The target shears act freely on the lift of the first column. The two target scales leave only the common scalar after a nonzero remaining vector is fixed. This proves smoothness of the germ after frame changes.
+
+Put $b=m_a-m_{a-1}$, $q=b-a-1$, $\ell=b+a-3$ and $M_0=m_{r-1}-r$. Before projectivization, $H$ and $f$ have vector dimensions $3$ and $q$, respectively. The remaining upper entries together with the extension defining $A$ have dimension $\ell+M_0$ by [the two line dimensions](#a-projective-bundle-of-extensions). The dimension is
+$$
+ n=2+(q-1)+(\ell+M_0-1).
+$$
+It is 155 or 373. The calculation is of the whole germ at each point. In particular there is no smoothness assumption on the locus of zero determinants inside this space.
+
+### The sign of the extra support choice
+
+Here only a local computation on the prescribed support incidence is needed. At a fixed $I_W(r)$ consider its cyclic potential with $\mathcal O_X[1]$. The only degree-zero endomorphisms of the two summands are scalars and the two cross groups in degree zero vanish, using $H^2(I_W(r))=0$. In the missing case there are $u+1$ arrows giving the section and one in reverse, representing $\lambda_W$. All cycles use equal numbers of the two types of arrows. The positive projective choices give exactly the desired sheaves $I_{W/P}(r)$. Use the [local blowup identity](TWO.md#a-local-identity-for-auxiliary-variables) on these two blocks. With $z'$ loops on $I_W(r)$, the ambient dimension after removing the relative scalar is $z'+u+1$. The difference of the two projective integrals of $1-\chi(\mathrm{MF})$ is $u$ times its value on the ideal alone. Therefore the weighted support integral is
+$$
+ (-1)^{u-1}u\,\nu_{I_W(r)}+\nu_{\mathbb D C}.
+$$
+The second term is $(-1)^n$ by the preceding smoothness calculation and derived duality. No invariant in a different stability condition enters this local identity. When the reverse space is zero, the same computation has just the first term. The argument treats the supports with jumps even when the incidence at a particular support is singular.
+
+### Numerical comparisons
+
+Every omitted zero determinant is now restored at its own sign. The extra term is therefore
+$$
+ (-1)^n\,3q(\ell+M_0)N^2 .
+$$
+One can also count separately at each type of section. In the next table the columns are Euler numbers per ordered pair before applying the dimension sign. The first two rows check just the line part of the [degree-twelve calculation](CALCULATION.md#revision-of-x5-rank-four-degree-eight).
+
+| $a$ | Lines | Full | Gain one | Gain zero | Missed supports | Sum |
+|---:|---|---:|---:|---:|---:|---:|
+| 2 | Distinct | 175 | 651 | 6 | 8 | 840 |
+| 2 | Same | 168 | 651 | 12 | 9 | 840 |
+| 3 | Distinct | 912 | 5,712 | 12 | 36 | 6,672 |
+| 3 | Same | 928 | 5,712 | 6 | 26 | 6,672 |
+| 4 | Distinct | 3,120 | 27,630 | 20 | 100 | 30,870 |
+| 4 | Same | 3,090 | 27,630 | 30 | 120 | 30,870 |
+
+For $e_v$ exceptional projective classes counted in Euler number, the first two columns are $(3\ell-e_v)q$ and $3qM_0$. For each $v$, the gain-zero integral is the rank of $f\mapsto v(f)$, since the origin in the affine space of upper entries must be deleted when $v(f)=0$. For skew lines the rank is $a+1$ by ordinary restriction. For coincident lines let $c$ be the degree of the common factor of the conormal pair, and put $h=a-4+c\ge0$. After removing the factor of degree $h$ of the syzygy, the two remaining linear normals map to a coprime pair of forms of degree $4-c$ on the line. Coprimality follows since the three normals generate the conormal bundle and $H$ maps to zero. Multiplication by the two degree-$(a-1)$ coefficient polynomials gives rank $2a-h$ by the single relation on a coprime pair.
+
+Finally the missed supports use the dual primitive section count $5+P(d)-d-i+h$, where for distinct lines $h=a-1$. Indeed dualizing the surface module ignores its finite defect of length $h$, and first cohomology of the resulting CM low module vanishes by the low classification. This is exactly $q$ minus the rank above. The generator checks this separately on every conormal stratum. The verifier compares the sum over the four columns with the exported coefficient after removing the ordinary term recovered from rank ten.

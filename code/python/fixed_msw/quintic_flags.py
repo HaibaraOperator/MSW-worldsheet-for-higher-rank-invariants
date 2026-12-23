@@ -363,3 +363,87 @@ def plane_pairings():
                     raise ArithmeticError("Plane presentation sign")
                 checks += 1
     return checks
+
+
+def ordered_complement(a):
+    """Additional matrix term for D=5a+2 at r=2a, including coincidences.
+
+    At a=2 this is only the ordered-line term. The complementary conic
+    in degree twelve is accounted for separately in graph_matrices.py.
+    """
+    from bounds import both_orientations, primitive_bound
+
+    if a not in (2, 3, 4):
+        raise ValueError(a)
+    k, r, d, D = 5, 2 * a, 5 * a - 2, 5 * a + 2
+    if a > 2:
+        tests(D, a)
+    if (
+        any(both_orientations(k, r, d, t) for t in range(a + 1))
+        or any(check_maps(k, r, d, t) for t in range(a))
+        or any(2 * P(k, t) >= r * t for t in range(1, D + 1))
+    ):
+        raise ArithmeticError("Section and uniqueness checks")
+    if section_gap(k, D) != a or section_gap(k, d) != a:
+        raise ArithmeticError("Nonplanar thresholds")
+    delta = Q(D, r) - Q(k, 2)
+    mu = -Q(k * r, 2) + Q(d, r)
+    if not (
+        1 < (r - 1) * delta < 2 < k * (a - 1)
+        and 0 < delta < Q(k, 2)
+        and k * (Q(1, 2) - a) - 1 < mu < -Q(k * (r + 1), 2) + k - Q(1, r - 1)
+        and -Q(k * a, 2) - Q(1, a) > mu
+    ):
+        raise ArithmeticError("Pivots on complementary lines")
+    high = support(k, r, D) - a
+    gain = [
+        high - m(k, r - 1) + (r - 1) * x - P(k, x) - primitive_bound(k, D - k * (r - 1) - x)
+        for x in range(2)
+    ]
+    if gain != [-a, 0]:
+        raise ArithmeticError("Saturation on complementary lines")
+    s = m(k, 1)
+    z = s - 2
+    q = m(k, a) - (a + 1) - m(k, a - 1)
+    M = m(k, r - 1) - r
+    low = s + P(k, d) - d - a
+    ell = s + P(k, D) - D - a
+    if high != M + q or min(ell, q, low) < 1:
+        raise ArithmeticError("Rank of the second column")
+    N = lines(k)
+    value = 0
+    for repeated in (False, True):
+        weight = N if repeated else N * (N - 1)
+        if pair_dimensions(a, repeated) != ell:
+            raise ArithmeticError("Pair width")
+        # Parameter dimension from the four entries, extension and frames.
+        hom = 2 * (m(k, a) - a - 1) + M + z
+        ext = 2 * (a - 1) if repeated else a - 2
+        aut_target = 2 + m(k, a - 1) - (0 if repeated else a)
+        aut_source = 2 + m(k, a - 1)
+        dim = hom + ext - aut_target - aut_source + 1
+        if dim != (z - 1) + (q - 1) + (ell + M - 1):
+            raise ArithmeticError("Ordered-line presentation dimension")
+        # An exceptional class v and a nonzero lower entry f. Delete the
+        # zero determinants via v(f), restore them via the dual section.
+        omit = restore = 0
+        if repeated:
+            for c, hyperplanes in enumerate((4, -4, 3)):
+                n = a - 4 + c
+                if n < 0:
+                    continue
+                count = hyperplanes * (n + 1)
+                rank = 2 * a - max(0, a - (4 - c))
+                if q - rank != low + n:
+                    raise ArithmeticError("Conormal syzygy and dual section")
+                omit += count * (q - rank)
+                restore += count * (low + n)
+        else:
+            if q - (a + 1) != low + a - 1:
+                raise ArithmeticError("Skew restriction and dual section")
+            omit = a * (q - (a + 1))
+            restore = a * (low + a - 1)
+        if omit != restore or deleted(a, repeated) < 1:
+            raise ArithmeticError("Missing determinants")
+        value += weight * sign(dim) * (z * q * (M + ell) - omit + restore)
+    return value

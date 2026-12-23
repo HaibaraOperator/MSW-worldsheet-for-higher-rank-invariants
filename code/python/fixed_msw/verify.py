@@ -897,6 +897,39 @@ def audit_matrices(k, c, h, rows, tally):
             require(total == Q(row["bar_Omega"]), "marked graph and rank ten", row, total)
             tally["marked graph matrices"] += 1
             continue
+        if k == 5 and (r, d, i) in ((6, 13, 3), (8, 18, 4)):
+            other = rows[10, d, i]
+            x, y = int(row["chi"]), int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+            # Integrate through full sections, then the two possible
+            # saturation gains. The deleted determinants are restored
+            # here by the dual primitive section counts.
+            M = (2 * k * (r - 1) ** 3 + c * (r - 1)) // 12 - r
+            q = width(i) - i - 1
+            low = width(i) - 3 * i - 1
+            total = ordinary
+            for equal in (True, False):
+                if equal:
+                    strata = [
+                        (i - 4 + j, weight)
+                        for j, weight in enumerate((4, -4, 3))
+                        if i - 4 + j >= 0
+                    ]
+                else:
+                    strata = [(i - 1, 1)]
+                exc = sum((n + 1) * w for n, w in strata)
+                missed = sum((n + 1) * w * (low + n) for n, w in strata)
+                full = (3 * (width(i) + i - 3) - exc) * q
+                one = 3 * M * q
+                zero = exc * (2 * i if equal else i + 1)
+                if equal:
+                    zero -= sum(n * (n + 1) * w for n, w in strata)
+                require(zero + missed == exc * q, "paired zero-gain subtraction", row)
+                count = N if equal else N * (N - 1)
+                total -= count * (full + one + zero + missed)
+            require(Q(row["bar_Omega"]) == total, "complementary ordered lines", row, total)
+            tally["complementary ordered lines"] += 1
+            continue
         if (k, r, d, i) in ((5, 3, 3, 2), (5, 4, 8, 2)):
             other = rows[10, d, i]
             x, y = int(row["chi"]), int(other["chi"])

@@ -310,6 +310,8 @@ def low_two(k, d, i):
 
 def cutoff(k, r, d):
     """Numerical ceiling to test. These are upper limits, not promises."""
+    if k == 5 and (r, d) in ((6, 13), (8, 18)):
+        return r // 2
     if (k, r, d) in FURTHER_GRAPHS:
         return FURTHER_GRAPHS[k, r, d]
     if d == 0 and r == 3:
@@ -754,6 +756,25 @@ def extension(k, r, d, i):
         if correction != marked_middle_five() or high[2] - regular[2] != octic_five(10):
             raise ArithmeticError("Middle degree-five comparison")
         return (value, "two graph orientations and mixed point quotients", "G"), ""
+    if k == 5 and (r, d, i) in ((6, 13, 3), (8, 18, 4)):
+        from quintic_flags import conic_and_line, ordered_complement, plane_boundary
+
+        if (
+            point_degree(k, i) > r - 1
+            or not all_twists(k, d, i - 1)
+            or not all_twists(k, k * r - d, i - 1)
+        ):
+            raise ArithmeticError("Shorter evaluations on the ordered complement")
+        B = planar(k, d, i)
+        B[i] += plane_boundary(10, i) if d == 13 else conic_and_line(10)
+        value = assemble(k, r, d, i, B) + ordered_complement(i)
+        if ordered_complement(2) + 40 * 38 * conics() != degree_twelve(4, conics()):
+            raise ArithmeticError("Rank-four ordered-line matrix comparison")
+        return (
+            value,
+            "complementary ordered lines with a residual conic flag and singular supports",
+            "G",
+        ), ""
     if i == FURTHER_GRAPHS.get((k, r, d)):
         further_checks(k, r, d, i, point_degree, all_twists)
         B = short_curves(k, d) if d == 1 else planar(k, d, i)
