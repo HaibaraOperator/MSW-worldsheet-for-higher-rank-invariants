@@ -634,6 +634,7 @@ X8,10,1,19,1,16,641/40,-10277/120,10277/120,99,349,5715155653482984761421952,0,5
 X8,10,1,19,1,17,681/40,-10157/120,10157/120,99,348,-123044169293201172791576576,0,-123044169293201172791576576,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
 X8,10,1,19,1,18,721/40,-10037/120,10037/120,99,347,2359269562394090994617789056,0,2359269562394090994617789056,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
 X8,10,1,19,1,19,761/40,-9917/120,9917/120,99,346,-40476132591596498146080391680,0,-40476132591596498146080391680,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
+X8,10,1,19,1,20,801/40,-9797/120,9797/120,99,345,623290697699973846327106537600,0,623290697699973846327106537600,octic pencil and ribbon quotients with one graph pole,Y,full coefficient in stated window
 X8,10,2,18,2,0,1/10,-3047/30,3047/30,98,360,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,2,18,2,1,11/10,-3017/30,3017/30,98,359,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,2,18,2,2,21/10,-2987/30,2987/30,98,358,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -653,6 +654,8 @@ X8,10,2,18,2,15,151/10,-2597/30,2597/30,98,345,13542945135675173040,0,1354294513
 X8,10,2,18,2,16,161/10,-2567/30,2567/30,98,344,-739237093735031905520,0,-739237093735031905520,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
 X8,10,2,18,2,17,171/10,-2537/30,2537/30,98,343,33074775397437060821352,0,33074775397437060821352,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
 X8,10,2,18,2,18,181/10,-2507/30,2507/30,98,342,-1244399703690398492897640,0,-1244399703690398492897640,octic pencil ideals with arbitrary collision types,I,full coefficient in stated window
+X8,10,2,18,2,19,191/10,-2477/30,2477/30,98,341,40114355546918633226303704,0,40114355546918633226303704,octic pencil and ribbon quotients with one graph pole,Y,full coefficient in stated window
+X8,10,2,18,2,20,201/10,-2447/30,2447/30,98,340,-1123638999849252923203241960,0,-1123638999849252923203241960,octic pencil and ribbon quotients with one graph pole,Y,full coefficient in stated window
 X8,10,3,17,3,0,9/40,-12173/120,12173/120,97,355,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,3,17,3,1,49/40,-12053/120,12053/120,97,354,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,3,17,3,2,89/40,-11933/120,11933/120,97,353,0,0,0,below first allowed level,Z,full coefficient in stated window

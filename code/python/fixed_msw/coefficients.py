@@ -90,6 +90,7 @@ from middle_octic import (
 from middle_octic import correction as octic_middle_second
 from octic_five import excess as octic_five
 from octic_five import marked_cubic, marked_middle_five
+from octic_pairs import pair as octic_pair
 from pair_projection import double_limit, double_neutral, last_neutral
 from pair_projection import neutral as projected_neutral
 from pairs import correction as pair_correction
@@ -320,6 +321,8 @@ def low_two(k, d, i):
 
 def cutoff(k, r, d):
     """Numerical ceiling to test. These are upper limits, not promises."""
+    if (k, r) == (2, 10) and d in (1, 2):
+        return 14 if d == 1 else 12
     if k == 5 and (r, d) in ((6, 13), (8, 18)):
         return r // 2
     if (k, r, d) in FURTHER_GRAPHS:
@@ -475,6 +478,10 @@ def first_open_test(k, r, d, i, stop):
             word = "profile" if count == 1 else "profiles"
             desc += f" with {count} unresolved projection {word} (slack {widths})"
         return reason("low rank", desc)
+    if (k, r, d, i) == (2, 10, 1, 15):
+        return reason("two curve ideals", "a full pencil and a cubic enter the pair test together")
+    if (k, r, d, i) == (2, 10, 2, 13):
+        return reason("support", "additional signatures and a two-mark cubic against a graph")
     if k == 3 and (extent := sextic_window(r, d)) is not None and i == extent[1] + 1:
         if d:
             if r == 7:
@@ -640,6 +647,11 @@ def extension(k, r, d, i):
             "two pencils, point incidence and any graph pairs at this grade",
             "J",
         ), ""
+    if (k, r) == (2, 10) and ((d == 1 and i == 14) or (d == 2 and i in (11, 12))):
+        cubic_factors = planar(k, 3, 1)
+        cubic_factors[1] += first_graph(k, r, 3)
+        value = octic_pair(d, i, point_degree, cubic_factors)
+        return (value, "octic pencil and ribbon quotients with one graph pole", "Y"), ""
     if k == 3 and (extent := sextic_window(r, d)) is not None and i >= extent[0]:
         value = sextic_projected(r, d, i, point_degree, small_conics(k), intersection(k, k))
         return (

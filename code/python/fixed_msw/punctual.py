@@ -211,7 +211,7 @@ def check_flags(limit):
 
 
 if __name__ == "__main__":
-    print(check_flags(10))
+    print(check_flags(12))
 
 
 def convolution(x, y, limit):
@@ -228,7 +228,7 @@ def double_series(limit):
     from line_ideals import ONE as simple
     from line_ideals import TWO, product, term
 
-    if not 0 <= limit <= 10:
+    if not 0 <= limit <= 12:
         raise ValueError(limit)
     series = check_flags(limit)
     inv = tuple(points(-1, n) for n in range(limit + 1))

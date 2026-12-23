@@ -614,6 +614,14 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
         return
     for i, row in enumerate(rows):
         if row["cell"] == "Y":
+            if (k, r, d) == (2, 10, 2):
+                require(
+                    i == 11 and len(rows) == 13 and rows[-1]["cell"] == "Y",
+                    "octic graph pair",
+                    row,
+                )
+                # Check both after loading the cubic sector.
+                break
             audit_first_pair(k, c, r, d, i, V, h, e, row)
             tally["first pair"] += 1
             for j in range(i + 1, len(rows)):
@@ -632,7 +640,7 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
                 if d == 1 and j > i + 1:
                     require(
                         r >= {5: 5, 3: 7, 2: 9}[k]
-                        and j <= 2 * r - {5: -1, 3: 4 if r == 7 else 2, 2: 7}[k],
+                        and j <= 2 * r - {5: -1, 3: 4 if r == 7 else 2, 2: 7 - int(r == 10)}[k],
                         "line range",
                         rows[j],
                     )
@@ -1258,6 +1266,38 @@ def audit_quintic_charges(h, rows, tally):
                 tally["quintic cross-sector checks"] += 1
 
 
+def audit_octic_twos(h, rows, tally):
+    """Recover the graph pole from the adjacent marked degree-three rows."""
+    from branch_lines import graph_conics, incidence_series
+
+    N = abs(h[1][1]) // 2
+    C = graph_conics()[2]
+    U = comb(N, 2) - N // 2
+    p = inverse_points(296, 13)
+    pencil = incidence_series(12)
+    B = []
+    for j in range(13):
+        doubled = sum((s + 1) * (j - 4 - 2 * s) for s in range((j - 5) // 2 + 1))
+        B.append(pencil[j] - max(0, j - 2) * C + U * comb(max(0, j - 1), 3) + 2 * N * doubled)
+    V = int(rows[10, 2, 0]["chi"])
+    for i in (11, 12):
+        row = rows[10, 2, i]
+        ordinary = sum(B[u] * p[i - u] for u in range(i + 1))
+        higher = 0
+        for j in range(i - 10):
+            other = rows[10, 3, j]
+            require(other["cell"] in ("F", "J"), "degree-three source", other)
+            higher += Q(other["bar_Omega"]) * (i - 10 - j) / int(other["chi"])
+        expect = (-1) ** (V - 1) * (V - i) * ordinary - N * (V - i - 10) * higher
+        require(
+            higher.denominator == 1 and Q(row["bar_Omega"]) == expect,
+            "octic ribbon and cubic comparison",
+            row,
+            expect,
+        )
+        tally["octic degree-two checks"] += 1
+
+
 def audit_sextic_charges(h, rows, tally):
     """Use independent degree-one, degree-two and degree-three entries."""
     from coefficients import intersection, point_degree, small_conics
@@ -1376,7 +1416,7 @@ def audit_long_lines(k, c, h, rows, tally):
         V = int(rows[r, 1, 0]["chi"])
         W = int(rows[r, 2, 0]["chi"])
         low = r + {5: 1, 3: 0, 2: -2}[k]
-        high = 2 * r - {5: 1, 3: 5, 2: 7}[k]
+        high = 2 * r - {5: 1, 3: 5, 2: 7 - int(r == 10)}[k]
         ordinary = inverse_points(-e, high + 1)
         for _ in range(2):
             for j in range(1, high + 1):
@@ -1601,6 +1641,8 @@ def check_model(root, name, k, c, grade):
         audit_quintic_charges(h, supported, tally)
     if k == 3:
         audit_sextic_charges(h, supported, tally)
+    if k == 2:
+        audit_octic_twos(h, supported, tally)
     audit_neutral_twos(k, c, h, supported, tally)
     audit_long_lines(k, c, h, supported, tally)
     audit_long_twos(k, c, h, supported, tally)
