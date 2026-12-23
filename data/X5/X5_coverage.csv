@@ -2,7 +2,7 @@ X,r,d,mu,first_E,last_E,last_j,computed,zeros,all_polar,uncomputed,first_uncompu
 X5,1,0,0,0,2,2,3,0,3,0,,0,3,1000,1001,yes,0,1001,yes,,,primitive,primitive expansion
 X5,1,1,4,8/5,8/5,1,2,1,2,0,,1,1,1000,1000,yes,0,1000,yes,,,primitive,primitive expansion
 X5,1,2,3,12/5,7/5,1,2,2,2,0,,2,0,1000,999,yes,0,999,yes,,,primitive,primitive expansion
-X5,2,0,0,0,3,3,4,0,6,2,4,0,4,3,4,yes,0,4,yes,,,original window / fixed presentation,low-rank incidence or stack weight
+X5,2,0,0,0,4,4,5,0,6,1,5,0,5,4,5,yes,0,5,yes,,4,original window / fixed presentation,low-rank incidence or stack weight
 X5,2,1,9,41/20,81/20,4,5,2,6,1,5,2,3,4,3,yes,0,3,yes,,,original window / fixed presentation,low-rank incidence or stack weight
 X5,2,2,8,16/5,26/5,5,6,3,6,0,,3,3,5,3,yes,0,3,yes,,5,original window / fixed presentation,end of polar window
 X5,2,3,7,69/20,109/20,5,6,3,6,0,,3,3,5,3,yes,0,3,yes,,4 5,original window / fixed presentation,end of polar window

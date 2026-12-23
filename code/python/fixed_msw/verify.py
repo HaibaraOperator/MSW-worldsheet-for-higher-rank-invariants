@@ -368,6 +368,13 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             require(Q(row["bar_Omega"]) == N * (6 * e + 22), "octic graph plane", row)
             tally["octic graph plane"] += 1
             break
+        if (k, r, d, i) == (5, 2, 0, 4):
+            target = (V - i) * inverse_points(-e, i + 1)[i] + 5 * h[0][1] + h[1][1] ** 2
+            require(
+                Q(row["bar_Omega"]) == target and row["cell"] == "J", "quintic neutral four", row
+            )
+            tally["quintic neutral four"] += 1
+            break
         if r == 2 and d == 0 and i == 3 and k in (2, 3):
             excess = 20 if k == 3 else 30 * e
             target = (-1) ** (V - 1) * ((V - i) * inverse_points(-e, i + 1)[i] + excess)

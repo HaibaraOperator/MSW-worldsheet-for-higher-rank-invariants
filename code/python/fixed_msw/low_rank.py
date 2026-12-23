@@ -436,3 +436,41 @@ def marked_cubic_targets(C):
         + sign(new[1]) * (distinct + 2 * 2) * comb(N, 2)
         + sign(new[2]) * (repeated + 2 * 2) * N
     )
+
+
+def quintic_neutral_four():
+    """Rank two, four neutral points on X5. Include both base-locus types."""
+    k = 5
+    e = MODELS[k][2]
+    N = lines(k)
+    if any(profiles(k, 2, 0, i) for i in range(4)):
+        raise ArithmeticError("Earlier quintic no-section lists")
+    expected = ((3, -3), (2, -4), (2, -6), (3, -12))
+    if profiles(k, 2, 0, 4) != [(0, expected)]:
+        raise ArithmeticError("Quintic no-section list at four")
+    chi = m(k, 2) - 4
+    h = expected[-1][0]
+    if h != 3 or h * m(k, 1) - chi != 4:
+        raise ArithmeticError("Linear relations for the envelope")
+    # Four collinear points, or a full line in the quintic.
+    flags = 4 * e - 2 * N + 5 * N
+    singular = 6 + comb(4, 2) - 1
+    if singular + 1 != 3 + h * (6 - h):
+        raise ArithmeticError("Quadratic smoothing")
+    # Three alternating forms on a four-space. Exclude one ruling.
+    axes = tuple(combinations(range(4), 2))
+    valid = sum(len(set().union(*u)) == 4 for u in combinations(axes, 3))
+    if valid != comb(6, 3) - 4:
+        raise ArithmeticError("Net strata")
+    # Distinct and repeated graph pairs, after deleting zero determinants.
+    graph_forms = m(k, 1) - 2
+    off = h * graph_forms
+    same = off - comb(graph_forms, 2)
+    point = 3 + h * (6 - h)
+    frames = 4**2 - 2
+    shear = 5 - graph_forms
+    distinct = frames + off - (4**2 - 1)
+    repeated = distinct + 2 * shear
+    if repeated != point or distinct != off - 1 or same != comb(graph_forms + 1, 2):
+        raise ArithmeticError("Framed dimensions")
+    return chi * points(e, 4) + flags + e * valid + N * (N - 1) * off + N * same

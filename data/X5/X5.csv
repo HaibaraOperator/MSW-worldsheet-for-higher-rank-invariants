@@ -10,6 +10,7 @@ X5,2,0,0,0,0,0,-35/6,35/6,10,15,15,0,15,surface with points,D,full coefficient i
 X5,2,0,0,0,1,1,-29/6,29/6,10,14,-2800,0,-2800,surface with points,D,full coefficient in stated window
 X5,2,0,0,0,2,2,-23/6,23/6,10,13,253500,0,253500,surface with points,D,full coefficient in stated window
 X5,2,0,0,0,3,3,-17/6,17/6,10,12,-14808000,0,-14808000,quadric with three points,D,full coefficient in stated window
+X5,2,0,0,0,4,4,-11/6,11/6,10,11,700550075,0,700550075,"four collinear points, nets at a point and both line kernels",J,full coefficient in stated window
 X5,2,1,9,1,0,1/20,-347/60,347/60,9,14,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,2,1,9,1,1,21/20,-287/60,287/60,9,13,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,2,1,9,1,2,41/20,-227/60,227/60,9,12,-34500,0,-34500,degree-one graph,D,full coefficient in stated window

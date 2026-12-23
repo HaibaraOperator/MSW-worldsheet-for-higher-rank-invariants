@@ -56,6 +56,7 @@ from low_rank import (
     marked_line_column,
     neutral_check,
     octic_graph_check,
+    quintic_neutral_four,
     quintic_two_columns,
     sextic_two_columns,
 )
@@ -233,6 +234,12 @@ def low_two(k, d, i):
     if d == k and i == 2:
         square_tests(k)
         return marked_square(k), "fixed square with two marks", "S2"
+    if k == 5 and d == 0 and i == 4:
+        return (
+            quintic_neutral_four(),
+            "four collinear points, nets at a point and both line kernels",
+            "J",
+        )
     if k == 5 and d == 0 and i == 3:
         return sign(m(k, 2) - 1) * (m(k, 2) - 3) * points(e, 3), "quadric with three points", "D"
     if k == 5 and (d, i) in ((1, 2), (2, 1)):
@@ -292,7 +299,7 @@ def cutoff(k, r, d):
     if (last := pair_loss(k, r, d)) is not None:
         return last
     if r == 2:
-        return 3 if d == 0 else 2
+        return (4 if k == 5 else 3) if d == 0 else 2
     if d == 0:
         return {
             5: r + 1,

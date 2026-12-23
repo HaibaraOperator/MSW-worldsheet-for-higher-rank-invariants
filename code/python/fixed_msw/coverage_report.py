@@ -39,7 +39,7 @@ def report(root):
         "",
         (
             "These are research calculations. The [geometric arguments](CALCULATION.md), including the "
-            "[two degree-three sectors on X8](OCTIC.md), [the neutral terms at grade r + 3](NEUTRAL.md) and [the moving pencils on X6 and X8](RESIDUAL.md), still require independent mathematical review."
+            "[rank-two quintic term](QUADRIC.md), [two degree-three sectors on X8](OCTIC.md), [the neutral terms at grade r + 3](NEUTRAL.md) and [the moving pencils on X6 and X8](RESIDUAL.md), still require independent mathematical review."
         ),
         "",
         "| Model | Total sectors | At least three | Without extra assumptions | Still short | Further terms for three | Conditional polar rows |",
