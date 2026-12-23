@@ -8,7 +8,7 @@ X8,3,0,0,0,3,3,4,0,8,4,4,0,4,3,4,yes,0,4,yes,,3,original window / plane projecti
 X8,3,1,5,31/12,55/12,4,5,2,8,3,5,2,3,4,3,yes,0,3,yes,,3 4,original window / plane projection,i=3 / support / plane profiles do not force the required section
 X8,3,2,4,4/3,10/3,3,4,1,8,4,4,1,3,3,3,yes,0,3,yes,,2 3,original window / plane projection,i=3 / support / degree 4 complementary curve not excluded
 X8,3,3,3,13/4,21/4,5,6,3,8,2,6,3,3,5,3,yes,0,3,yes,,4 5,original window / plane projection,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks
-X8,4,0,0,0,3,3,4,0,13,9,4,0,4,3,4,yes,0,4,yes,,,original window / plane projection,i=4 / support / degree 8 complementary curve not excluded
+X8,4,0,0,0,4,4,5,0,13,8,5,0,5,4,5,yes,0,5,yes,,4,original window / plane projection / plane projection and quadratic presentation,i=5 / low rank / quadratic matrices and marked pencil pairs with 1 unresolved projection profile (slack 1)
 X8,4,1,7,49/16,81/16,5,6,3,13,7,6,3,3,5,3,yes,0,3,yes,,5,original window / plane projection,i=3 / support / degree 7 complementary curve not excluded
 X8,4,2,6,9/4,17/4,4,5,2,13,8,5,2,3,4,3,yes,0,3,yes,,4,original window / plane projection,i=3 / support / degree 6 complementary curve not excluded
 X8,4,3,5,73/16,105/16,6,7,4,13,6,7,4,3,6,3,yes,0,3,yes,,5 6,original window / plane projection,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks

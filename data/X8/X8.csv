@@ -39,6 +39,7 @@ X8,4,0,0,0,0,0,-38/3,38/3,16,36,-36,0,-36,surface with points,D,full coefficient
 X8,4,0,0,0,1,1,-35/3,35/3,16,35,10360,0,10360,surface with points,D,full coefficient in stated window
 X8,4,0,0,0,2,2,-32/3,32/3,16,34,-1464312,0,-1464312,surface with points,D,full coefficient in stated window
 X8,4,0,0,0,3,3,-29/3,29/3,16,33,135443088,0,135443088,surface with points,F,full coefficient in stated window
+X8,4,0,0,0,4,4,-26/3,26/3,16,32,-9216103344,-5/2,-18432206693/2,"quadratic matrices, ordered curve pairs and point incidence",J,full coefficient in stated window
 X8,4,1,7,1,0,1/16,-605/48,605/48,15,34,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,1,7,1,1,17/16,-557/48,557/48,15,33,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,4,1,7,1,2,33/16,-509/48,509/48,15,32,0,0,0,below first allowed level,Z,full coefficient in stated window

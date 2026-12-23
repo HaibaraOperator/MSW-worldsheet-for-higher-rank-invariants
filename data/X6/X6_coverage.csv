@@ -10,7 +10,7 @@ X6,3,1,8,23/9,41/9,4,5,2,9,4,5,2,3,4,3,yes,0,3,yes,,4,original window / plane pr
 X6,3,2,7,29/9,47/9,5,6,3,9,3,6,3,3,5,3,yes,0,3,yes,,4 5,original window / plane projection,i=3 / support / plane profiles do not force the required section
 X6,3,3,6,2,4,4,5,2,9,4,5,2,3,4,3,yes,0,3,yes,,3 4,original window / plane projection,i=3 / support / degree 6 complementary curve not excluded
 X6,3,4,5,35/9,53/9,5,6,3,8,2,6,3,3,5,3,yes,0,3,yes,,4 5,original window / plane projection,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks
-X6,4,0,0,0,5,5,6,0,15,9,6,0,6,5,6,yes,0,6,yes,,,original window / plane projection,i=6 / support / degree 12 complementary curve not excluded
+X6,4,0,0,0,6,6,7,0,15,8,7,0,7,6,7,yes,0,7,yes,,6,original window / plane projection / plane projection and quadratic presentation,"i=7 / low rank / quadratic matrices and marked pencil pairs with 10 unresolved projection profiles (slack 0,1)"
 X6,4,1,11,73/24,121/24,5,6,3,15,9,6,3,3,5,3,yes,0,3,yes,,,original window / plane projection,i=3 / support / plane profiles do not force the required section
 X6,4,2,10,25/6,37/6,6,7,4,15,8,7,4,3,6,3,yes,0,3,yes,,5 6,original window / plane projection,i=3 / support / plane profiles do not force the required section
 X6,4,3,9,27/8,43/8,5,6,3,15,9,6,3,3,5,3,yes,0,3,yes,,4 5,original window / plane projection,i=3 / support / plane profiles do not force the required section

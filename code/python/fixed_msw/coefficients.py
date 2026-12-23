@@ -57,6 +57,7 @@ from low_rank import (
     marked_line_column,
     neutral_check,
     neutral_cubic,
+    neutral_quartic,
     octic_graph_check,
     quintic_neutral_four,
     quintic_two_columns,
@@ -301,7 +302,7 @@ def cutoff(k, r, d):
     if d == 0 and r == 3:
         return k + int(k != 5)
     if d == 0 and (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6)):
-        return {(3, 4): 5, (2, 4): 3, (2, 5): 5, (2, 6): 7}[k, r]
+        return {(3, 4): 6, (2, 4): 4, (2, 5): 5, (2, 6): 7}[k, r]
     if (k, r, d) in ((5, 3, 1), (2, 5, 2)):
         return 3
     if k in (3, 5) and r == 10 and d == 5 * k:
@@ -388,6 +389,8 @@ def section_test(k, r, d, i):
         return "fixed presentation"
     if r == 3 and d == 0 and i >= k:
         return "plane projection and cubic presentation"
+    if r == 4 and not d and k in (2, 3) and i == 2 * k:
+        return "plane projection and quadratic presentation"
     if (k, r, d, i) == (3, 5, 7, 2):
         return "evaluation at two successive twists"
     if (k, r, d, i) in ((5, 3, 6, 2), (5, 3, 7, 1), (5, 3, 7, 2), (3, 4, 4, 2)):
@@ -402,7 +405,7 @@ def first_open_test(k, r, d, i, stop):
     def reason(kind, note):
         return f"i={i} / {kind} / {note}"
 
-    if r == 2 or (r == 3 and d == 0):
+    if r == 2 or (r == 3 and d == 0) or (r == 4 and d == 0 and k != 5):
         shapes = profiles(k, r, d, start(k, r, d) + i)
         count = len(shapes)
         widths = ",".join(str(a) for a in sorted({w for w, _ in shapes}))
@@ -410,6 +413,8 @@ def first_open_test(k, r, d, i, stop):
             "rank-two incidence and stack weights"
             if r == 2
             else "cubic matrices and finite modifications"
+            if r == 3
+            else "quadratic matrices and marked pencil pairs"
         )
         if count:
             word = "profile" if count == 1 else "profiles"
@@ -494,6 +499,12 @@ def extension(k, r, d, i):
         return (
             marked_cubic_neutral(k),
             "marked cubic matrix and a full fibre with one point",
+            "J",
+        ), ""
+    if r == 4 and not d and k in (2, 3) and i == 2 * k:
+        return (
+            neutral_quartic(k),
+            "quadratic matrices, ordered curve pairs and point incidence",
             "J",
         ), ""
     if i == marked_loss(k, r, d):

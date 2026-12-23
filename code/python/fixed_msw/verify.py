@@ -496,6 +496,20 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             require(Q(row["bar_Omega"]) == N * (6 * e + 22), "octic graph plane", row)
             tally["octic graph plane"] += 1
             break
+        if r == 4 and d == 0 and k != 5 and i == 2 * k:
+            s = (16 * k + 2 * c) // 12
+            graph = h[1][1] ** 2 if k == 3 else 0
+            matrix = Q(s, 4) - Q(s * (s - 1) ** 2, 2)
+            target = (
+                matrix
+                - (V - i) * inverse_points(-e, i + 1)[i]
+                - 36 * (V - 6 * k)
+                - Q((V - 10) * graph, 4)
+            )
+            require(Q(row["bar_Omega"]) == target, "neutral quartic", row)
+            require(Q(row["multicover"]) == Q((-1) ** (s - 1) * s, 4), "quartic cover", row)
+            tally["neutral quartic"] += 1
+            break
         if r == 3 and d == 0 and i == k:
             from low_rank import neutral_cubic
 
@@ -985,7 +999,7 @@ def check_model(root, name, k, c, grade):
             require(n > k, "neutral cubic missing", cov)
         if d == 0 and (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6)):
             require(
-                n >= {(3, 4): 6, (2, 4): 4, (2, 5): 6, (2, 6): 8}[k, r],
+                n >= {(3, 4): 7, (2, 4): 5, (2, 5): 6, (2, 6): 8}[k, r],
                 "neutral interval missing",
                 cov,
             )

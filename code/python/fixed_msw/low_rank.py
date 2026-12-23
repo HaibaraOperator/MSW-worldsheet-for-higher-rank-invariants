@@ -1,4 +1,4 @@
-"""Rank-two and rank-three incidence calculations, flags G and J.
+"""Incidence calculations in ranks two through four, flags G and J.
 
 Euler counts at the prescribed polynomial. Restrict all matrix families to
 nonzero determinant. No enumeration in a second stability condition.
@@ -542,3 +542,54 @@ def marked_cubic_neutral(k):
     jump = (4 - 1 + 3) * e  # Replace the graph of the projection by a plane bundle.
     koszul = 3 + 3  # One marked direction off the vertex, a plane at the vertex.
     return sign(V - 1) * ((V - n) * points(e, n) + jump) + sign(dim) * e * (cubic_point() - koszul)
+
+
+def neutral_quartic(k):
+    """Neutral rank four at the first quadratic matrix term. See QUARTIC.md."""
+    from geometry import P
+
+    if k not in (2, 3):
+        raise ValueError(k)
+    n = 2 * k
+    e = MODELS[k][2]
+    w = MODELS[k][3]
+    shape = tuple((2, -2 * (1 + i * w + j)) for i in range(k) for j in (0, 1))
+    if profiles(k, 4, 0, n - 1) or profiles(k, 4, 0, n) != [(0, shape)]:
+        raise ArithmeticError("Neutral quartic projection")
+    s = m(k, 2)
+    V = m(k, 4)
+    b0 = 4 * (s - 2) + 1
+    # Independent columns or a linear relation leading to a pair.
+    if any(
+        sum(a * comb(l + p // a + 2, 2) for a, p in shape if l + p // a >= 0) != h
+        for l, h in ((1, 2), (2, 8), (3, 2 * s - 2))
+    ):
+        raise ArithmeticError("Three section dimensions")
+    if any(a * (4 - a) <= 2 for a in (1, 2, 3)):
+        raise ArithmeticError("Proper pencil image or subsupport")
+    pairs = [(x, 4 * x - 2 * P(k, x)) for x in range(1, k + 1) if 4 * x - 2 * P(k, x) <= n]
+    if pairs != ([(1, n), (3, n)] if k == 3 else [(2, n)]):
+        raise ArithmeticError("Line or pencil")
+    # Pencil incidence and tensor kernel on the diagonal.
+    g = comb(4, 2)
+    b = s - 2 * m(k, 1) + 1
+    y = V - 6 * k
+    tensor = 2 * (2 * s - m(k, 1)) - (2 * m(k, 1) - 1)
+    if tensor != y + 1 or 8 + tensor != b0:
+        raise ArithmeticError("Pencil pair dimension")
+    pencil = g * g * tensor - g * b
+    # Length 2k complete intersection, possibly on a sextic graph.
+    N = lines(k) if k == 3 else 0
+    jump = g * b + n * N
+    base = 4 + b - 1
+    transverse = 3 * n - base
+    if V - n + base - transverse + 1 != b0 or (V - 1 - b0) % 2:
+        raise ArithmeticError("Quadratic presentation smoothing")
+    # On X6 the same line has one extra tensor and a seven-dimensional kernel.
+    line = 0
+    if N:
+        if V - 10 + 1 != b0 or V - 5 - 2 * 4 - 3 != b0 - 7:
+            raise ArithmeticError("Repeated sextic graph")
+        line = N * (N - 1) * (V - 10) + N * (b0 - 7)
+    matrix = quiver(s, 2)[2][0] - sign(b0) * g * g
+    return sign(V - 1) * ((V - n) * points(e, n) + jump) + matrix + sign(b0) * (pencil + line)
