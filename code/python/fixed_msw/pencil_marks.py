@@ -154,3 +154,37 @@ def octic_low(limit):
         if i == 5:
             ans[i] += 2 * N
     return ans
+
+
+def quintic_four_marks(r, h):
+    """Fourth pencil factor. Use the full primitive index, the collinear
+    incidence and the passage from intersecting to disjoint line and quartic.
+    """
+    k = 5
+    if not 4 <= r <= 10:
+        raise ValueError(r)
+    N = lines(k)
+    e = MODELS[k][2]
+    s = m(k, 1)
+    pairs = N * (N - 1)
+    if h[3] - primitive_unit(k) != pairs:
+        raise ArithmeticError("Primitive skew lines")
+    # Pull back the rank of the hyperplane incidence to the pencil.
+    collinear = (s - 1) * e - 2 * N + 5 * N
+    base = pencil_euler(k, 4)
+    if base != pencil_euler(k, 4, (3, 19, 307, 4919, 91841)):
+        raise ArithmeticError("Four-point pencil integral")
+    hyperplane = base + points(e, 4) - collinear
+    surface = MODELS[k][1] + k
+    intrinsic = h[4] - hyperplane - surface * pairs
+    # The moving line-pencil mark has one meeting point over every
+    # plane in P^1. Separating the two curves gives the affine plane.
+    marked = 2 * 2 + surface - 2
+    disjoint = 3 - 2
+    direct = base + intrinsic + (marked + disjoint) * pairs
+    if direct != h[4] - points(e, 4) + 4 * e + 3 * N * N:
+        raise ArithmeticError("Pencil, marked meeting and disjoint strata")
+    V = m(k, r) - k * r + k
+    if r - 1 < 3 or r - 4 < 0 or (1 + V - 3 - 1) + 3 - 4 + 1 != 2 + V - 4 - 1:
+        raise ArithmeticError("Fourth pencil smoothing dimension")
+    return direct

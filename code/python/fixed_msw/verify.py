@@ -172,6 +172,20 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
         (2, 1): -2,
         (3, 2): -2,
     }
+    if i == r + shift[k, d] + 1:
+        require(k == 5 and ((d == 1 and r >= 4) or (d == 2 and r >= 5)), "marked pair", row)
+        n = int(row["chi"])
+        p = inverse_points(-e, i + 1)
+        if d == 1:
+            ordinary = N * sum((a + 1) * p[i - a] for a in range(i + 1))
+            coefficient = (e + 4) * C - comb(N, 2)
+        else:
+            ordinary = sum(ideal_curve_factor(k, d, a, h, e) * p[i - a] for a in range(i + 1))
+            coefficient = comb(N, 2) - h[2][3]
+        require(n == V - i, "degree and characteristic", row)
+        result = (-1) ** (V - 1) * n * ordinary + (-1) ** (n - r) * (n - r) * N * coefficient
+        require(Q(row["bar_Omega"]) == result, "one mark on a pair", row, result)
+        return
     require(i == r + shift[k, d], "first pair loss", row)
     n = int(row["chi"])
     p = inverse_points(-e, i + 1)
@@ -215,6 +229,12 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
         if row["cell"] == "Y":
             audit_first_pair(k, c, r, d, i, V, h, e, row)
             tally["first pair"] += 1
+            if i + 1 < len(rows):
+                require(
+                    i + 2 == len(rows) and rows[i + 1]["cell"] == "Y", "unverified pair tail", row
+                )
+                audit_first_pair(k, c, r, d, i + 1, V, h, e, rows[i + 1])
+                tally["marked pair"] += 1
             break
         if (k, r, d, i) == (2, 2, 1, 1):
             N = abs(h[1][1]) // 2
@@ -279,6 +299,11 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             expected = (s - 3) * (-1) ** (s - 1) * h[0][3] - comb(s - 2, 2) * p3 + 4 * int(k == 3)
             require(expected == b, "pencil third term", row, b, expected)
             tally["pencil"] += 1
+        elif (k, d, i) == (5, 5, 4):
+            N = abs(h[1][1]) // 3
+            expected = h[0][4] - inverse_points(-e, 5)[4] + 4 * e + 3 * N * N
+            require(expected == b, "pencil fourth term", row, b, expected)
+            tally["quintic fourth pencil"] += 1
         elif k == 3 and d in (6, 9) and i == 3:
             from pencil_marks import primitive_unit
 

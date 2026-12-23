@@ -76,6 +76,7 @@ X8,5,2,8,2,2,11/5,-1043/60,1043/60,23,53,0,0,0,below first allowed level,Z,full 
 X8,5,2,8,2,3,16/5,-983/60,983/60,23,52,-312,0,-312,maximum-genus flags,D,full coefficient in stated window
 X8,5,2,8,2,4,21/5,-923/60,923/60,23,51,135864,0,135864,one point on a flag hull,D,full coefficient in stated window
 X8,5,2,8,2,5,26/5,-863/60,863/60,23,50,-28216600,0,-28216600,marked complete intersection,Q,full coefficient in stated window
+X8,5,2,8,2,6,31/5,-803/60,803/60,23,49,10018378104,0,10018378104,marked pencil with isolated residual curves,Q,full coefficient in stated window
 X8,5,3,7,3,0,19/20,-559/30,559/30,22,52,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,3,7,3,1,39/20,-529/30,529/30,22,51,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,5,3,7,3,2,59/20,-499/30,499/30,22,50,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -113,6 +114,7 @@ X8,6,1,11,1,3,73/24,-623/24,623/24,35,88,0,0,0,below first allowed level,Z,full 
 X8,6,1,11,1,4,97/24,-599/24,599/24,35,87,2566848,0,2566848,degree-one graph,D,full coefficient in stated window
 X8,6,1,11,1,5,121/24,-575/24,575/24,35,86,-745979136,0,-745979136,one point on a graph hull,D,full coefficient in stated window
 X8,6,1,11,1,6,145/24,-551/24,551/24,35,85,106530535360,0,106530535360,rigid graph with points,F,full coefficient in stated window
+X8,6,1,11,1,7,169/24,-527/24,527/24,35,84,-9960640564224,0,-9960640564224,rigid graph with points,F,full coefficient in stated window
 X8,6,2,10,2,0,1/6,-173/6,173/6,34,88,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,2,10,2,1,7/6,-167/6,167/6,34,87,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,2,10,2,2,13/6,-161/6,161/6,34,86,0,0,0,below first allowed level,Z,full coefficient in stated window

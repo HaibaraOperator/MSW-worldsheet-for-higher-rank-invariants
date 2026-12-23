@@ -73,6 +73,7 @@ from octic_five import excess as octic_five
 from octic_five import marked_cubic, marked_middle_five
 from pairs import correction as pair_correction
 from pairs import loss as pair_loss
+from pairs import marked_correction, marked_loss
 from pencil import (
     complementary_pencil,
     correct,
@@ -80,7 +81,7 @@ from pencil import (
     quintic_seven,
     seven_boundary,
 )
-from pencil_marks import octic_low, three_marks, three_marks_check
+from pencil_marks import octic_low, quintic_four_marks, three_marks, three_marks_check
 from primitive import expand
 from projection import projection_test
 from punctual import double_series, octic_high
@@ -191,7 +192,7 @@ def short_curves(k, d):
     N = lines(k)
     e = MODELS[k][2]
     if d == 1:
-        return [N * (i + 1) for i in range(12)]
+        return [N * (i + 1) for i in range(13)]
     if k == 5 and d == 2:
         C = conics()
         return [C, 2 * C - comb(N, 2), 3 * C - 4 * comb(N, 2) - 2 * N]
@@ -282,6 +283,12 @@ def low_two(k, d, i):
 
 def cutoff(k, r, d):
     """Numerical ceiling to test. These are upper limits, not promises."""
+    if (k, r, d) in ((5, 3, 1), (2, 5, 2), (2, 6, 1)):
+        return 3
+    if k == d == 5 and 4 <= r <= 10:
+        return 4
+    if (last := marked_loss(k, r, d)) is not None:
+        return last
     if (last := pair_loss(k, r, d)) is not None:
         return last
     if r == 2:
@@ -372,6 +379,12 @@ def extension(k, r, d, i):
         return None, "low-rank incidence or stack weight"
     if i > cutoff(k, r, d):
         return None, "outside the tested window"
+    if i == marked_loss(k, r, d):
+        C = conics()
+        T = twisted_cubics() if d == 2 else 0
+        B = short_curves(k, d) if d == 1 else [curve_factor(k, d, j, C) for j in range(i + 1)]
+        value = assemble(k, r, d, i, B) + marked_correction(k, r, d, i, C, T)
+        return (value, "one mark on the pair of curves and the next CM targets", "Y"), ""
     if i == pair_loss(k, r, d):
         if d == 0:
             B = [1] + [0] * i
@@ -655,7 +668,7 @@ def extension(k, r, d, i):
     elif d == k and i >= 3:
         if point_degree(k, i) > r - 1 or not all_twists(k, k * r - d, i):
             return None, "pencil high evaluation"
-        if section_gap(k, d) <= 3 or i > 3 and k != 2:
+        if section_gap(k, d) <= 3 or i > 3 and k != 2 and (k, i) != (5, 4):
             return None, "additional pencil competitor"
         if i == 5 and not point_five():
             raise ArithmeticError("Pencil point sign")
@@ -664,6 +677,8 @@ def extension(k, r, d, i):
         if b3 != three_marks_check(k, neutral):
             raise ArithmeticError("Three marks in the pencil")
         B = intersection(k, k) + [b3]
+        if (k, i) == (5, 4):
+            B.append(quintic_four_marks(r, prim(5)[0]))
         if k == 2:
             marks = octic_low(i)
             if marks[:4] != B:

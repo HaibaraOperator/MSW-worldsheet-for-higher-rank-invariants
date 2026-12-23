@@ -95,3 +95,70 @@ def correction(k, r, d, i, degree):
         V = m(k, r) - r * d + P(k, d)
         value += sign(V - 1) * N * (i + 1)
     return value
+
+
+def marked_loss(k, r, d):
+    """One further coefficient with positive degrees on both curves."""
+    if k == 5 and ((d == 1 and 4 <= r <= 10) or (d == 2 and 5 <= r <= 10)):
+        return loss(k, r, d) + 1
+    return None
+
+
+def marked_correction(k, r, d, i, C, T):
+    """A marked line with a conic or plane cubic, at the same polynomial
+    as the pair whose second curve has one unit less genus.
+    """
+    from math import comb
+
+    if i != marked_loss(k, r, d) or not middle(k, r, d, i):
+        raise ValueError((k, r, d, i))
+    if costs(k, r, d, i) != (("full", 0, d, 0, 0), ("full", 1, d + 1, i - 1, 0)):
+        raise ArithmeticError("New competing map for marked pair")
+    if any(2 * (r * (d + 1) - a * d) >= k * a * r * (r - a) for a in range(1, r)):
+        raise ArithmeticError("Proper subsupport for marked pair")
+    if any(2 * P(k, x) >= r * x for x in range(1, d + 2)):
+        raise ArithmeticError("Extra section on the second curve")
+    N = lines(k)
+    e = MODELS[k][2]
+    V = m(k, r) - r * d + P(k, d)
+    M = m(k, r) - (d + 2) * r + P(k, 1) + P(k, d + 1)
+    if M - 1 != V - i - r or M <= 1 or r < 4:
+        raise ArithmeticError("Tensor restriction rank")
+    # One mark off both curves, or on one curve with one more
+    # generator exactly over the two normal conditions.
+    curve = 2 - 2 * (P(k, d + 1) + 1)
+    on = 2 + curve
+    marked = (e - on) * (M - 1) + on * (M + M - 2)
+    if marked != (e + on) * (M - 1):
+        raise ArithmeticError("Marked tensor dimension")
+    if curve_family(k, d + 1) != (C, 0):
+        raise ArithmeticError("First target")
+    second = comb(N, 2) if d == 1 else T
+    new_rank = M - 1
+    deleted = jump = 0
+    if d == 1:
+        if i != r + 2 or i <= 5 or r - 5 < -1:
+            raise ArithmeticError("Line separation")
+        # A determinant vanishes when U contains the first line.
+        # The complementary marked divisor contributes an extra value.
+        deleted = N * (N - 1) * (r + 3)
+        jump = N * (N - 1) * (i + 1)
+        if V - 1 - 2 * i + 2 != new_rank - 1:
+            raise ArithmeticError("Divisor smoothing dimension")
+    else:
+        n = i - P(k, d) - 1
+        if n != r + 1 or n <= 5 or n >= 3 * (r - 2):
+            raise ArithmeticError("Conic or residual cubic")
+        # For a ribbon use I_L^2, then the line quotient O(4-chi).
+        for chi in range(3, i - P(k, d) + 1):
+            n = i - P(k, d) - chi
+            if r - 2 < n - 1 or r + 4 - chi < n - 1:
+                raise ArithmeticError("Ribbon evaluation")
+    answer = (
+        sign(M - 1) * N * C * marked
+        + sign(new_rank - 1) * (N * second * new_rank - deleted)
+        + sign(V - 1) * jump
+    )
+    if answer != sign(M - 1) * N * new_rank * ((e + on) * C - second):
+        raise ArithmeticError("Marked graph correction")
+    return answer
