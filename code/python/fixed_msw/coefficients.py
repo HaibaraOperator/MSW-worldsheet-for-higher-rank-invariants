@@ -387,6 +387,18 @@ def extension(k, r, d, i):
                 "one mark on two graphs and both sizes of point evaluation jump",
                 "Y",
             ), ""
+        if k in (3, 2) and d == k - 1:
+            B = (
+                short_curves(k, d)
+                if k == 2
+                else [curve_factor(k, d, j, small_conics(k)) for j in range(i + 1)]
+            )
+            value = assemble(k, r, d, i, B) + marked_correction(k, r, d, i, 0, 0)
+            return (
+                value,
+                "one mark on a graph and a moving pencil with both evaluation jumps",
+                "Y",
+            ), ""
         C = small_conics(k)
         T = twisted_cubics() if d in (2, 3) else 0
         B = short_curves(k, d) if d == 1 else [curve_factor(k, d, j, C, T) for j in range(i + 1)]

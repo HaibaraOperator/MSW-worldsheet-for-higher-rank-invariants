@@ -192,6 +192,72 @@ def neutral_normal_checks():
     return tested
 
 
+def split_contact_checks():
+    """Exact commutators over the parametrized rank-one matrix at a split contact.
+
+    A monomial is a sorted tuple of indices. The first six variables
+    parametrize the rank-one matrix, the others the free divisor entries.
+    """
+
+    def multiply(left, right):
+        return tuple(sorted(left + right))
+
+    def matrix(a):
+        return [[[] for _ in range(a + 1)] for _ in range(a + 1)]
+
+    def product_row(A, B, i, j):
+        return Counter(multiply(u, v) for f, g in zip(A[i], B) for u in f for v in g[j])
+
+    # U(T)=(D(T)-D(0))/T and D(T)u=Cv. Subtract the free terms
+    # of D from T^a u; keep signed polynomials in the matrices.
+    def terms(a):
+        coeff = [(j + 6,) for j in range(a - 1)] + [()]
+        (C, B, d), (b, k, l), (w, j, m) = [
+            [(row, col + 3) for col in range(3)] for row in range(3)
+        ]
+        X, Y, Z = [matrix(a) for _ in range(3)]
+        for col in range(a - 1):
+            X[col + 1][col].append(())
+        X[0][a - 1].append(d)
+        for col, t in enumerate(coeff[:-1], 1):
+            X[col][a - 1].append(t)
+        X[a][a - 1].append(C)
+        X[0][a].append(B)
+        for op, (value, top, last) in zip((Y, Z), ((b, k, l), (w, j, m))):
+            op[a][0].append(value)
+            for col in range(1, a):
+                op[col - 1][col].append(multiply(value, B))
+            for row, t in enumerate(coeff):
+                op[row][a].append(multiply(top, t))
+            op[a][a].append(last)
+        # Signs from the last column of the companion block are
+        # carried by a separate negative part for exact cancellation.
+        minus = matrix(a)
+        for row in range(a):
+            minus[row][a - 1], X[row][a - 1] = X[row][a - 1], []
+        zero = matrix(a)
+        return (X, minus), (Y, zero), (Z, zero)
+
+    def entry(A, B, i, j):
+        ap, am = A
+        bp, bm = B
+        v = product_row(ap, bp, i, j)
+        v.update(product_row(am, bm, i, j))
+        v.subtract(product_row(ap, bm, i, j))
+        v.subtract(product_row(am, bp, i, j))
+        return {key: x for key, x in v.items() if x}
+
+    checked = 0
+    for a in range(1, 9):
+        X, Y, Z = terms(a)
+        for A, B in ((X, Y), (X, Z), (Y, Z)):
+            for i in range(a + 1):
+                for j in range(a + 1):
+                    require(entry(A, B, i, j) == entry(B, A, i, j), "split contact", a, i, j)
+                    checked += 1
+    return checked
+
+
 def audit_first_pair(k, c, r, d, i, V, h, e, row):
     """Check from primitive coefficients, point products and the recorded chi."""
     N = abs(h[1][1]) // ((2 * k + c) // 12 - 2)
@@ -219,7 +285,8 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
         (3, 2): -2,
     }
     if i == r + shift[k, d] + 1:
-        allowed = (
+        pencil = (k == 3 and d == 2 and r >= 7) or (k == 2 and d == 1 and r >= 8)
+        allowed = pencil or (
             (d == 0 and r >= {5: 4, 3: 6, 2: 8}[k])
             or (k == 5 and ((d == 1 and r >= 4) or (d in (2, 3) and r >= 5)))
             or (k == 3 and d == 1 and r >= 7)
@@ -232,10 +299,16 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
             coefficient = (e + 4) * N
         elif d == 1:
             ordinary = N * sum((a + 1) * p[i - a] for a in range(i + 1))
-            coefficient = (e + 4) * C - comb(N, 2) if k == 5 else -h[1][2]
+            if k == 5:
+                coefficient = (e + 4) * C - comb(N, 2)
+            elif k == 3:
+                coefficient = -h[1][2]
         else:
             ordinary = sum(ideal_curve_factor(k, d, a, h, e) * p[i - a] for a in range(i + 1))
-            coefficient = comb(N, 2) - h[2][3] if d == 2 else N * (h[0][1] + 8)
+            if k == 5:
+                coefficient = comb(N, 2) - h[2][3] if d == 2 else N * (h[0][1] + 8)
+        if pencil:
+            coefficient = 12 - 3 * h[0][1]
         require(n == V - i, "degree and characteristic", row)
         result = (-1) ** (V - 1) * n * ordinary + (-1) ** (n - r) * (n - r) * N * coefficient
         require(Q(row["bar_Omega"]) == result, "one mark on a pair", row, result)
@@ -761,6 +834,7 @@ def main():
     checked = sum(edge_check(edge) for edge in DEPTH)
     print(checked, "fixed curve ideal signs checked.")
     print(neutral_normal_checks(), "neutral divisor and direction tests.")
+    print(split_contact_checks(), "polynomial commutator entries at split contacts.")
     from line_marks import tangent_cones
 
     print(tangent_cones(), "graded dimension checks for repeated and split marks.")

@@ -326,6 +326,7 @@ X6,7,2,19,2,9,191/21,-7733/168,7733/168,143/2,180,-253593273960,0,-253593273960,
 X6,7,2,19,2,10,212/21,-7565/168,7565/168,143/2,179,24429824292996,0,24429824292996,small curve families,Q,full coefficient in stated window
 X6,7,2,19,2,11,233/21,-7397/168,7397/168,143/2,178,-1559072316089880,0,-1559072316089880,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X6,7,2,19,2,12,254/21,-7229/168,7229/168,143/2,177,73162916163275112,0,73162916163275112,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,7,2,19,2,13,275/21,-7061/168,7061/168,143/2,176,-2676912663339297216,0,-2676912663339297216,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
 X6,7,3,18,3,0,5/7,-3047/56,3047/56,141/2,185,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,3,18,3,1,12/7,-2991/56,2991/56,141/2,184,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,3,18,3,2,19/7,-2935/56,2935/56,141/2,183,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -501,6 +502,7 @@ X6,8,2,22,2,11,133/12,-803/12,803/12,94,265,36167058310860,0,36167058310860,smal
 X6,8,2,22,2,12,145/12,-791/12,791/12,94,264,-2312331974425440,0,-2312331974425440,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X6,8,2,22,2,13,157/12,-779/12,779/12,94,263,108710999734781448,0,108710999734781448,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X6,8,2,22,2,14,169/12,-767/12,767/12,94,262,-3984949536555378456,0,-3984949536555378456,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,8,2,22,2,15,181/12,-755/12,755/12,94,261,118169540868914029872,0,118169540868914029872,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
 X6,8,3,21,3,0,3/16,-1245/16,1245/16,93,272,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,3,21,3,1,19/16,-1229/16,1229/16,93,271,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,3,21,3,2,35/16,-1213/16,1213/16,93,270,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -756,6 +758,7 @@ X6,9,2,25,2,13,353/27,-20261/216,20261/216,239/2,374,-3275803630436040,0,-327580
 X6,9,2,25,2,14,380/27,-20045/216,20045/216,239/2,373,154179478711306008,0,154179478711306008,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X6,9,2,25,2,15,407/27,-19829/216,19829/216,239/2,372,-5658019952649355440,0,-5658019952649355440,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X6,9,2,25,2,16,434/27,-19613/216,19613/216,239/2,371,167972795636064546816,0,167972795636064546816,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,9,2,25,2,17,461/27,-19397/216,19397/216,239/2,370,-4135003391621773463904,0,-4135003391621773463904,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
 X6,9,3,24,3,0,2/3,-2549/24,2549/24,237/2,382,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,3,24,3,1,5/3,-2525/24,2525/24,237/2,381,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,3,24,3,2,8/3,-2501/24,2501/24,237/2,380,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1083,6 +1086,7 @@ X6,10,2,28,2,15,226/15,-3823/30,3823/30,148,510,-210808402527522960,0,-210808402
 X6,10,2,28,2,16,241/15,-3793/30,3793/30,148,509,7741753107254091180,0,7741753107254091180,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X6,10,2,28,2,17,256/15,-3763/30,3763/30,148,508,-230000485668812638272,0,-230000485668812638272,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X6,10,2,28,2,18,271/15,-3733/30,3733/30,148,507,5666072215013188781976,0,5666072215013188781976,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,10,2,28,2,19,286/15,-3703/30,3703/30,148,506,-117731315277849048652872,0,-117731315277849048652872,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
 X6,10,3,27,3,0,3/20,-2847/20,2847/20,147,520,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,3,27,3,1,23/20,-2827/20,2827/20,147,519,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,3,27,3,2,43/20,-2807/20,2807/20,147,518,0,0,0,below first allowed level,Z,full coefficient in stated window

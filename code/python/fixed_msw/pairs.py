@@ -105,6 +105,8 @@ def marked_loss(k, r, d):
         return loss(k, r, d) + 1
     if k == 5 and d == 3 and 5 <= r <= 10:
         return r
+    if k in (3, 2) and d == k - 1 and MIN_RANK[k, d] <= r <= 10:
+        return r - 1
     if k == 3 and d == 1 and 7 <= r <= 10:
         return r + 1
     return None
@@ -130,6 +132,8 @@ def marked_correction(k, r, d, i, C, T):
         raise ArithmeticError("Tensor restriction rank")
     if d == 0:
         return neutral_marked(k, r, i, M, N, e)
+    if k in (3, 2) and d == k - 1:
+        return residual_marked(k, r, i, M, V, N, e)
     if k == 5 and d == 3:
         if i != r or r > 2 * (r - 3) + 1 or curve_family(k, 4) != (3 * N, 2):
             raise ArithmeticError("Plane quartic or cubic points")
@@ -245,3 +249,50 @@ def neutral_marked(k, r, n, M, N, e):
         raise ArithmeticError("Conjugate contact correction")
     result = N * (diagonal + ordinary) + (N * (N - 1) - conjugate) * disjoint + conjugate * contact
     return sign(M - 1) * result
+
+
+def residual_marked(k, r, n, M, V, N, e):
+    """One more coefficient when the second curve is a moving pencil."""
+    from bounds import gap
+
+    w = MODELS[k][3]
+
+    def point(a):
+        return max((w * j + a // (j + 1) - 1 for j in range(min(a, k))), default=-1)
+
+    if (
+        r < k * w - 1
+        or n != r - 1
+        or r - 1 < point(n)
+        or M != V - 2 * n
+        or curve_family(k, k) != (6, 4)
+        or gap(k, k) <= 1
+    ):
+        raise ArithmeticError("Moving pencil or linear restriction")
+    if k == 3:
+        # A graph conic, a skew pair, or a ribbon.
+        if r - 2 < max(point(n - 1), point(n - 2)):
+            raise ArithmeticError("Quadrics on the sextic")
+        for chi in range(3, n + 1):
+            t = n - chi
+            if r - 3 < point(t) or t >= 2 * (r - 4) or r + 4 - chi < t - 1:
+                raise ArithmeticError("Graph square or line quotient")
+    # Smooth dimension after splitting 2(n-1) pairs.
+    if V - 1 + 2 * n + 4 - 4 * (n - 1) != M + 7:
+        raise ArithmeticError("Two missed values")
+    if V - 1 + 2 * n + 2 - 4 * (n - 1) != M + 5:
+        raise ArithmeticError("One missed value")
+    # The residual curve E has Euler number u and four contacts with L.
+    u = 0 if k == 3 else 2
+    jump1 = n * (e - 2 + u - 4) + 4 + 4 * (n - 1)
+    jump2 = n + 1
+    # Six pencils in Euler number, universal curve of Euler number 3e,
+    # incidence on L of Euler number six, one extra CM chart per contact.
+    off = 6 * e - 12 - 3 * e + 6
+    single = 12 + 3 * e - 2 * 6
+    total = off * (M - 1) + single * (2 * M - 2) + 6 * (M + 2 * (M - 2) + 1)
+    # Delete the determinant kernel on the one pencil containing L.
+    deleted = (e - u + 2) * n + (u - 4) * 2 * n + (2 - 4) * (3 * n - 2) + 4 * (3 * n - 1) + 2
+    if deleted != jump1 + 2 * jump2:
+        raise ArithmeticError("Pencil diagonal restoration")
+    return sign(M - 1) * N * (total - deleted) + sign(V - 1) * N * (jump1 + 2 * jump2)

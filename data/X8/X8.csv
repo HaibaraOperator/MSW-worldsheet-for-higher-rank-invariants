@@ -286,6 +286,7 @@ X8,8,1,15,1,8,257/32,-4733/96,4733/96,63,188,-22292862215168,0,-22292862215168,r
 X8,8,1,15,1,9,289/32,-4637/96,4637/96,63,187,1544402090521664,0,1544402090521664,rigid graph with points,F,full coefficient in stated window
 X8,8,1,15,1,10,321/32,-4541/96,4541/96,63,186,-83941470792856320,0,-83941470792856320,rigid graph with points,F,full coefficient in stated window
 X8,8,1,15,1,11,353/32,-4445/96,4445/96,63,185,3725226509916442048,0,3725226509916442048,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X8,8,1,15,1,12,385/32,-4349/96,4349/96,63,184,-138703752976599379968,0,-138703752976599379968,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
 X8,8,2,14,2,0,1/8,-1373/24,1373/24,62,192,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,2,14,2,1,9/8,-1349/24,1349/24,62,191,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,8,2,14,2,2,17/8,-1325/24,1325/24,62,190,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -421,6 +422,7 @@ X8,9,1,17,1,9,343/36,-1219/18,1219/18,80,262,-2163814693672064,0,-21638146936720
 X8,9,1,17,1,10,379/36,-1201/18,1201/18,80,261,117788838048040320,0,117788838048040320,rigid graph with points,F,full coefficient in stated window
 X8,9,1,17,1,11,415/36,-1183/18,1183/18,80,260,-5235453473352044800,0,-5235453473352044800,rigid graph with points,F,full coefficient in stated window
 X8,9,1,17,1,12,451/36,-1165/18,1165/18,80,259,195240608790023880960,0,195240608790023880960,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X8,9,1,17,1,13,487/36,-1147/18,1147/18,80,258,-6229005235935942995712,0,-6229005235935942995712,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
 X8,9,2,16,2,0,1/9,-2777/36,2777/36,79,267,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,2,16,2,1,10/9,-2741/36,2741/36,79,266,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,9,2,16,2,2,19/9,-2705/36,2705/36,79,265,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -598,6 +600,7 @@ X8,10,1,19,1,11,441/40,-10877/120,10877/120,99,354,-159759573444468480,0,-159759
 X8,10,1,19,1,12,481/40,-10757/120,10757/120,99,353,7108134908051045440,0,7108134908051045440,rigid graph with points,F,full coefficient in stated window
 X8,10,1,19,1,13,521/40,-10637/120,10637/120,99,352,-265346310015845498880,0,-265346310015845498880,rigid graph with points,F,full coefficient in stated window
 X8,10,1,19,1,14,561/40,-10517/120,10517/120,99,351,8474344332637093279872,0,8474344332637093279872,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X8,10,1,19,1,15,601/40,-10397/120,10397/120,99,350,-234921422415213656401920,0,-234921422415213656401920,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
 X8,10,2,18,2,0,1/10,-3047/30,3047/30,98,360,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,2,18,2,1,11/10,-3017/30,3017/30,98,359,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,10,2,18,2,2,21/10,-2987/30,2987/30,98,358,0,0,0,below first allowed level,Z,full coefficient in stated window
