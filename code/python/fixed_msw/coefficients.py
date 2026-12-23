@@ -487,12 +487,11 @@ def first_open_test(k, r, d, i, stop):
     if (k, r, d, i) == (2, 10, 2, 13):
         return reason("support", "additional signatures and a two-mark cubic against a graph")
     if not d and (extent := pencil_interval(k, r)) is not None and i == extent[1] + 1:
-        if (k, r) in ((2, 8), (3, 7)):
+        if (k, r) in ((2, 8), (2, 9), (3, 7)):
             return reason("support", "additional signatures at the next marked pencil pair")
         if k == 2:
             return reason(
-                "two curve ideals",
-                "the third loss allows graph conics and longer divisors on pencils",
+                "two curve ideals", "the sixth loss allows a conic pair and a marked ribbon pole"
             )
         return reason(
             "two curve ideals",
@@ -504,7 +503,7 @@ def first_open_test(k, r, d, i, stop):
                 return reason("support", "other signatures at the marked elliptic and pencil pair")
             return reason(
                 "two curve ideals",
-                "a third loss on the elliptic and pencil pair, including a ribbon",
+                "a fourth loss on the cubic intersection and on the degree-two pole",
             )
         if r <= 8:
             return reason("two curve ideals", "marks on the two cubic pencils")
@@ -674,16 +673,30 @@ def extension(k, r, d, i):
         value = octic_pair(d, i, point_degree, cubic_factors)
         return (value, "octic pencil and ribbon quotients with one graph pole", "Y"), ""
     if not d and (extent := pencil_interval(k, r)) is not None and i >= extent[0]:
-        value = pencil_poles(
-            k, r, i, point_degree, small_conics(k) if k == 3 else 0, intersection(k, k)
-        )
+        pencil = octic_low(i - 2 * r + 4) if k == 2 and i >= 2 * r - 1 else intersection(k, k)
+        value = pencil_poles(k, r, i, point_degree, small_conics(k) if k == 3 else 0, pencil)
+        if k == 2 and i >= 2 * r - 1:
+            return (
+                value,
+                "octic pencil normal derivatives and partial images on graph components",
+                "Y",
+            ), ""
         return (
             value,
             "marked pencils and the induced maps on their individual components",
             "Y",
         ), ""
     if k == 3 and (extent := sextic_window(r, d)) is not None and i >= extent[0]:
-        value = sextic_projected(r, d, i, point_degree, small_conics(k), intersection(k, k))
+        pencil = intersection(k, k)
+        if d and i == 2 * r - 1:
+            pencil.append(three_marks(k, prim(k)[0][3]))
+        value = sextic_projected(r, d, i, point_degree, small_conics(k), pencil)
+        if len(pencil) == 4:
+            return (
+                value,
+                "a sextic ribbon pole and three losses at the cubic intersection",
+                "Y",
+            ), ""
         return (
             value,
             "elliptic residuals, their pencils and the partial images at split curves",

@@ -1,4 +1,4 @@
-"""Further sextic incidences at d=0 and 1. See SEXTIC_PAIRS.md."""
+"""Further sextic incidences at d=0 and 1. See SEXTIC_PAIRS.md and SEXTIC_RIBBON.md."""
 
 from bounds import costs, section_gap
 from geometry import MODELS, P, lines, points, sign, support
@@ -10,7 +10,7 @@ def window(r, d):
     if not 7 <= r <= 10:
         return None
     if d == 1:
-        return 2 * r - 4, 2 * r - 4 + (2 if r > 7 else 0)
+        return 2 * r - 4, 2 * r - 4 + (3 if r > 7 else 0)
     if d == 0:
         return (15, 15) if r == 7 else (2 * r + 2, 2 * r + 2)
     return None
@@ -92,12 +92,59 @@ def line_pair_test(r, i, point_degree):
             raise ArithmeticError("Partial image on two disjoint lines")
 
 
+def third_loss(r, i, point_degree):
+    """Degree one at the first ribbon pole. See SEXTIC_RIBBON.md."""
+    point_test(r - 1, i)
+    b = i - r
+    c = i - 2 * (r - 2)
+    if not (8 <= r <= 10 and c == 3 and b == r - 1):
+        raise ArithmeticError("Third loss on the sextic pair")
+    # The full pencil length can occur only at rank eight. There
+    # the evaluation on the entire length uses the residual twist 3.
+    if (
+        i > 3 * (r - 3)
+        or (i == 3 * (r - 3) and 2 * (r - 3) <= 4)
+        or i >= 2 * r
+        or i - r - 1 >= 2 * (r - 4)
+        or i - 2 * (r - 1) >= 2 * (r - 6)
+    ):
+        raise ArithmeticError("Linear generator on the marked graph")
+    # Opposite the elliptic curve we can have a three-mark pencil.
+    if (
+        section_gap(3, 3) <= c
+        or r - 2 < point_degree(3, c)
+        or r - 5 < c - 1
+        or r - 3 < point_degree(3, c)
+        or r - 6 < 1
+    ):
+        raise ArithmeticError("Cubic against a degree-two pole")
+    if r - 3 < point_degree(3, b - 1) or max(b - 1 + 2, b - 2 + 4) >= 2 * (r - 2):
+        raise ArithmeticError("Conic or skew pair on the complementary elliptic")
+    for s in range(3, b + 1):
+        marks = b - s
+        if r - 4 < point_degree(3, marks) or marks >= 2 * (r - 5) or r + 3 - s < marks - 1:
+            raise ArithmeticError("Ribbon evaluation")
+        # At the minimum ribbon the two quadratic entries cannot
+        # vanish simultaneously at all four elliptic contacts.
+        cap = 7 if s == 3 else 8
+        if cap + marks >= 2 * (r - 2):
+            raise ArithmeticError("Ribbon against its elliptic residual")
+    line_test(3, r - 3, b)
+    for v in range(r - 4, b + 1):
+        if b - v > 3 or 2 + v - r > 1 or (2 + v - r == 1 and v != b):
+            raise ArithmeticError("Skew or repeated graph on the split pencil")
+
+
 def projected(r, d, i, point_degree, conics, pencil):
     """Compute each projective contribution for pole degrees zero through three."""
     limits = window(r, d)
     if limits is None or not (limits[0] <= i <= limits[1] or (not d and i == 2 * r)):
         raise ValueError((r, d, i))
-    if d:
+    if d and i == 2 * r - 1:
+        third_loss(r, i, point_degree)
+        if len(pencil) != 4:
+            raise ArithmeticError("Third mark missing")
+    elif d:
         line_pair_test(r, i, point_degree)
     else:
         neutral_test(r, i, point_degree)

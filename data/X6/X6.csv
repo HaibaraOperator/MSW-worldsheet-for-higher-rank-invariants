@@ -526,6 +526,7 @@ X6,8,1,23,1,16,769/48,-2975/48,2975/48,95,264,-209584193715986293922688,0,-20958
 X6,8,1,23,1,17,817/48,-2927/48,2927/48,95,263,2294267348019681414876636,0,2294267348019681414876636,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
 X6,8,1,23,1,18,865/48,-2879/48,2879/48,95,262,-21440357511357615455655936,0,-21440357511357615455655936,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
 X6,8,1,23,1,19,913/48,-2831/48,2831/48,95,261,168208142123976905243999880,0,168208142123976905243999880,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
+X6,8,1,23,1,20,961/48,-2783/48,2783/48,95,260,-1067297261579033283968442336,0,-1067297261579033283968442336,a sextic ribbon pole and three losses at the cubic intersection,Y,full coefficient in stated window
 X6,8,2,22,2,0,1/12,-935/12,935/12,94,276,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,2,22,2,1,13/12,-923/12,923/12,94,275,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,2,22,2,2,25/12,-911/12,911/12,94,274,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -801,6 +802,7 @@ X6,9,1,26,1,18,500/27,-19085/216,19085/216,241/2,373,30522713745636353323711800,
 X6,9,1,26,1,19,527/27,-18869/216,18869/216,241/2,372,-239702840772422841200510496,0,-239702840772422841200510496,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
 X6,9,1,26,1,20,554/27,-18653/216,18653/216,241/2,371,1521709239866083358711720328,0,1521709239866083358711720328,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
 X6,9,1,26,1,21,581/27,-18437/216,18437/216,241/2,370,-7066284996805562760239447640,0,-7066284996805562760239447640,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
+X6,9,1,26,1,22,608/27,-18221/216,18221/216,241/2,369,14826728487493023608996168544,0,14826728487493023608996168544,a sextic ribbon pole and three losses at the cubic intersection,Y,full coefficient in stated window
 X6,9,2,25,2,0,2/27,-23069/216,23069/216,239/2,387,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,2,25,2,1,29/27,-22853/216,22853/216,239/2,386,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,2,25,2,2,56/27,-22637/216,22637/216,239/2,385,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1151,6 +1153,7 @@ X6,10,1,29,1,21,1261/60,-7289/60,7289/60,149,509,2087793835300691175962899440,0,
 X6,10,1,29,1,22,1321/60,-7229/60,7229/60,149,508,-9703529950817637762849287424,0,-9703529950817637762849287424,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
 X6,10,1,29,1,23,1381/60,-7169/60,7169/60,149,507,20413565647071880223144217168,0,20413565647071880223144217168,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
 X6,10,1,29,1,24,1441/60,-7109/60,7109/60,149,506,150646506861091521850156122336,0,150646506861091521850156122336,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
+X6,10,1,29,1,25,1501/60,-7049/60,7049/60,149,505,-2048876373223042096784194726200,0,-2048876373223042096784194726200,a sextic ribbon pole and three losses at the cubic intersection,Y,full coefficient in stated window
 X6,10,2,28,2,0,1/15,-4273/30,4273/30,148,525,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,2,28,2,1,16/15,-4243/30,4243/30,148,524,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,2,28,2,2,31/15,-4213/30,4213/30,148,523,0,0,0,below first allowed level,Z,full coefficient in stated window

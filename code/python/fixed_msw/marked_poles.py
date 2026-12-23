@@ -1,4 +1,4 @@
-"""Pencil poles with points, at the same surface polynomial. See MARKED_POLES.md."""
+"""Pencil poles at fixed charge. See MARKED_POLES.md and OCTIC_POLES.md."""
 
 from bounds import costs, section_gap
 from geometry import MODELS, P, lines, m, points, sign
@@ -8,7 +8,7 @@ from pair_projection import line_test, marked_ideal
 
 def interval(k, r):
     if k == 2 and 8 <= r <= 10:
-        return 2 * r - 3, 2 * r - 2 - int(r == 8)
+        return 2 * r - 3, 2 * r - 4 + {8: 1, 9: 3, 10: 5}[r]
     if k == 3 and 7 <= r <= 10:
         n = 2 * r + 3 - int(r == 7)
         return n, n
@@ -20,7 +20,7 @@ def point_support(k, r, n):
     if r + 2 <= k * MODELS[k][3] or r + 2 + 2 * (r - 3) <= n:
         raise ArithmeticError("Projection to an ordinary line")
     if k == 2:
-        if n > 2 * r - 2 or n // 2 > 2 * (r - 4) + 1:
+        if n > 2 * r + 1 or n // 2 > 2 * (r - 4) + 1:
             raise ArithmeticError("Octic pencil projection")
         return
     if n > 2 * r + 3 or n // 2 > r + 1 or n // 3 > r - 2 or r - 3 <= 1:
@@ -36,8 +36,38 @@ def point_support(k, r, n):
         line_test(k, r - 1, r + 2)
 
 
+def octic_tensor(r, n, point_degree):
+    """The pencil and graph tests through the first ribbon pole."""
+    c = n - 2 * (r - 2)
+    b = n - r - 2
+    if not (9 <= r <= 10 and 3 <= c <= 5 and b <= r - 1 and b <= DEPTH[ONE]):
+        raise ArithmeticError("Octic component test")
+    if r - 2 < max(point_degree(2, b), point_degree(2, c)):
+        raise ArithmeticError("Pencil products")
+    if r - 5 < point_degree(2, c - 3) or (c == 5 and r - 8 < 1):
+        raise ArithmeticError("Graph conic, skew pair or minimal ribbon")
+    for v in range(r - 3, b + 1):
+        if b - v > 2 or r - 5 < point_degree(2, b - v):
+            raise ArithmeticError("Graph opposite a marked pencil")
+        if 2 + v - r > 1 or (v == r - 1 and b != v):
+            raise ArithmeticError("New ribbon quotient")
+    # A section of End(F)(1) can leave the pencil only if the trace-free
+    # sheet vanishes along a divisor of degree at least three. A split
+    # cover has the largest possible such divisor, of degree four.
+    for a in range(3, min(c, 4) + 1):
+        unknowns = 2 * (a - 2)
+        allowed = 4 - a
+        if 7 < a - 1 or a - unknowns + 1 <= allowed:
+            raise ArithmeticError("Normal derivatives may lose rank")
+    if c - 1 > 4:
+        raise ArithmeticError("Sheet translations on the marked divisor")
+
+
 def projection_test(k, r, n, point_degree):
     marks = n - k * (r - 2)
+    if k == 2 and marks >= 3:
+        octic_tensor(r, n, point_degree)
+        return
     # Without a linear equation use section_gap. With one the
     # primitive non-unit class is possible already at loss three.
     if marks > (2 if k == 2 else 1) or min(section_gap(k, k), 3) <= marks:
@@ -106,6 +136,8 @@ def projected(k, r, n, point_degree, conics, pencil):
                 )
         else:
             factor = pencil if x == k else [curve_factor(k, x, j, conics) for j in range(b + 1)]
+            if b >= len(factor):
+                raise ArithmeticError("Incomplete pole factors")
             for j in range(b + 1):
                 t = b - j
                 ideal = sign(j) * sum(points(e, j - u) * factor[u] for u in range(j + 1))

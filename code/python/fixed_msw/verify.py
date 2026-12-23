@@ -642,7 +642,7 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
                         r >= {5: 5, 3: 7, 2: 9}[k]
                         and j
                         <= 2 * r
-                        - {5: -1 if r == 5 else -2, 3: 4 if r == 7 else 2, 2: 7 - int(r == 10)}[k],
+                        - {5: -1 if r == 5 else -2, 3: 4 if r == 7 else 1, 2: 7 - int(r == 10)}[k],
                         "line range",
                         rows[j],
                     )
@@ -651,7 +651,7 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
                 if d == 0 and j >= 2 * r + {5: 2, 3: 0, 2: -4}[k] and j >= r + 4:
                     require(
                         r >= {5: 5, 3: 7, 2: 8}[k]
-                        and j <= 2 * r + {5: 4, 3: 2 if r == 7 else 3, 2: -3 if r == 8 else -2}[k],
+                        and j <= 2 * r + {5: 4, 3: 2 if r == 7 else 3, 2: 2 * r - 19}[k],
                         "neutral two-curve range",
                         rows[j],
                     )
@@ -1276,10 +1276,10 @@ def audit_pencil_poles(k, h, rows, tally):
     e = -296 if k == 2 else -204
     N = abs(h[1][1]) // 2
     p = inverse_points(-e, 24)
-    inv = inverse_points(e, 4)
+    inv = inverse_points(e, 6)
     for r in range(8 if k == 2 else 7, 11):
         first = 2 * r - 4 if k == 2 else 2 * r + 2 - int(r == 7)
-        last = first + (1 if k == 3 or r == 8 else 2)
+        last = first + (1 if k == 3 else 2 * r - 15)
         V = int(rows[r, 0, 0]["chi"])
         for i in range(first, last + 1):
             q = V - i
@@ -1358,7 +1358,7 @@ def audit_sextic_charges(h, rows, tally):
 
     e = -204
     p = inverse_points(-e, 23)
-    inv = inverse_points(e, 3)
+    inv = inverse_points(e, 4)
     N = abs(h[1][1]) // 2
 
     def plain(r, d, i):
@@ -1371,20 +1371,23 @@ def audit_sextic_charges(h, rows, tally):
 
     for r in range(7, 11):
         two = [plain(r, 2, i) for i in range(r - 2)]
-        cubic = [plain(r, 3, i) for i in range(3)]
-        dual = [sum(two[l] * inv[i - l] for l in range(i + 1)) for i in range(3)]
-        # At i=r-2 the first graph and pencil contribute to the
-        # degree-two CSV itself. Subtract them before using the row.
+        count = 3 + int(r >= 8)
+        cubic = [plain(r, 3, i) for i in range(count)]
+        dual = [sum(two[l] * inv[i - l] for l in range(i + 1)) for i in range(count)]
+        # Subtract the graph and pencil at i=r-2 and, when needed,
+        # the incidence with one extra mark at i=r-1.
         W = int(rows[r, 2, 0]["chi"])
-        f = r - 2
-        term = rows[r, 2, f]
-        value = (-1) ** (W - 1) * Q(term["bar_Omega"]) - (W - f - r) * N * cubic[0]
-        two.append(value / (W - f))
-        require(two[-1].denominator == 1, "first pencil subtraction", term)
+        for a in range(1 + int(r >= 8)):
+            f = r - 2 + a
+            term = rows[r, 2, f]
+            line = N * sum((j + 1) * cubic[a - j] for j in range(a + 1))
+            value = (-1) ** (W - 1) * Q(term["bar_Omega"]) - (W - f - r) * line
+            two.append(value / (W - f))
+            require(two[-1].denominator == 1, "pencil subtraction", term)
         for d in (0, 1):
             V = int(rows[r, d, 0]["chi"])
             lo = 2 * r - 4 * d
-            hi = lo + ({0: 1, 1: 0}[d] if r == 7 else 2)
+            hi = lo + ({0: 1, 1: 0}[d] if r == 7 else 2 + d)
             for i in range(lo, hi + 1):
                 row = rows[r, d, i]
                 q = int(row["chi"])
