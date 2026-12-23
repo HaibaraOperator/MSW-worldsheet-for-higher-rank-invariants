@@ -631,7 +631,8 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
                     continue
                 if d == 1 and j > i + 1:
                     require(
-                        r >= {5: 5, 3: 7, 2: 9}[k] and j <= 2 * r - {5: -1, 3: 5, 2: 7}[k],
+                        r >= {5: 5, 3: 7, 2: 9}[k]
+                        and j <= 2 * r - {5: -1, 3: 4 if r == 7 else 2, 2: 7}[k],
                         "line range",
                         rows[j],
                     )
@@ -640,7 +641,7 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
                 if d == 0 and j >= 2 * r + {5: 2, 3: 0, 2: -4}[k] and j >= r + 4:
                     require(
                         r >= {5: 5, 3: 7, 2: 8}[k]
-                        and j <= 2 * r + {5: 3, 3: int(r > 7), 2: -4}[k],
+                        and j <= 2 * r + {5: 3, 3: 1 if r == 7 else 2, 2: -4}[k],
                         "neutral two-curve range",
                         rows[j],
                     )
@@ -1257,6 +1258,69 @@ def audit_quintic_charges(h, rows, tally):
                 tally["quintic cross-sector checks"] += 1
 
 
+def audit_sextic_charges(h, rows, tally):
+    """Use independent degree-one, degree-two and degree-three entries."""
+    from coefficients import intersection, point_degree, small_conics
+    from sextic_pairs import projected
+
+    e = -204
+    p = inverse_points(-e, 23)
+    inv = inverse_points(e, 3)
+    N = abs(h[1][1]) // 2
+
+    def plain(r, d, i):
+        V = int(rows[r, d, 0]["chi"])
+        row = rows[r, d, i]
+        require(row["cell"] not in ("G", "Y"), "ordinary source", row)
+        mass = (-1) ** (V - 1) * Q(row["bar_Omega"]) / (V - i)
+        require(mass.denominator == 1, "ordinary sextic integral", row)
+        return mass
+
+    for r in range(7, 11):
+        two = [plain(r, 2, i) for i in range(r - 2)]
+        cubic = [plain(r, 3, i) for i in range(3)]
+        dual = [sum(two[l] * inv[i - l] for l in range(i + 1)) for i in range(3)]
+        # At i=r-2 the first graph and pencil contribute to the
+        # degree-two CSV itself. Subtract them before using the row.
+        W = int(rows[r, 2, 0]["chi"])
+        f = r - 2
+        term = rows[r, 2, f]
+        value = (-1) ** (W - 1) * Q(term["bar_Omega"]) - (W - f - r) * N * cubic[0]
+        two.append(value / (W - f))
+        require(two[-1].denominator == 1, "first pencil subtraction", term)
+        for d in (0, 1):
+            V = int(rows[r, d, 0]["chi"])
+            lo = 2 * r - 4 * d
+            hi = lo + ({0: 1, 1: 0}[d] if r == 7 else 2)
+            for i in range(lo, hi + 1):
+                row = rows[r, d, i]
+                q = int(row["chi"])
+                t = i - lo
+                b = i - r - 2 + 2 * d
+                if d:
+                    a = N * sum((j + 1) * p[i - j] for j in range(i + 1))
+                    y = N * sum((j + 1) * two[b - j] for j in range(b + 1))
+                    z = sum(dual[j] * cubic[t - j] for j in range(t + 1))
+                else:
+                    a = p[i]
+                    y = N * N * sum(comb(j + 3, 3) * p[b - j] for j in range(b + 1))
+                    z = sum(dual[j] * two[t - j] for j in range(t + 1))
+                pencils = cubic[0] ** 2 if not d and i == 3 * r - 6 else 0
+                expect = (-1) ** (V - 1) * (
+                    q * a + (q - r) * y + (q - 2 * r) * z + (q - 3 * r) * pencils
+                )
+                require(
+                    q == V - i and Q(row["bar_Omega"]) == expect,
+                    "sextic reconstruction",
+                    row,
+                    expect,
+                )
+                if not d and i == 2 * r:
+                    old = projected(r, d, i, point_degree, small_conics(3), intersection(3, 3))
+                    require(old == expect, "neutral overlap", row, old)
+                tally["sextic degree checks"] += 1
+
+
 def audit_neutral_twos(k, c, h, rows, tally):
     """Recover both degree-two factors from independent ordinary-sector rows."""
     from coefficients import point_degree
@@ -1535,6 +1599,8 @@ def check_model(root, name, k, c, grade):
     audit_matrices(k, c, h, supported, tally)
     if k == 5:
         audit_quintic_charges(h, supported, tally)
+    if k == 3:
+        audit_sextic_charges(h, supported, tally)
     audit_neutral_twos(k, c, h, supported, tally)
     audit_long_lines(k, c, h, supported, tally)
     audit_long_twos(k, c, h, supported, tally)

@@ -35,8 +35,8 @@ X6,6,6,12,10,13,13,14,10,38,24,14,10,4,13,4,yes,0,4,yes,,11 12 13,original windo
 X6,6,7,11,445/36,517/36,14,15,12,38,23,15,12,3,14,3,yes,0,3,yes,,13 14,original window / Chern inequality,i=3 / genus / hyperplane test guarantees loss at least 1 off a hyperplane in degree 7
 X6,6,8,10,115/9,133/9,14,15,12,37,22,15,12,3,14,3,yes,0,3,yes,,13 14,original window / Chern inequality,i=3 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X6,6,9,9,45/4,53/4,13,14,11,38,24,14,11,3,13,3,yes,0,3,yes,,12 13,original window / Chern inequality,i=3 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
-X6,7,0,0,0,14,14,15,0,56,41,15,0,15,14,15,yes,0,15,yes,,9 10 11 12 13 14,Chern inequality,i=15 / support / additional signatures at the next marked degree-two pair
-X6,7,1,20,95/21,284/21,13,14,4,55,41,14,4,10,13,10,yes,0,10,yes,,11 12 13,Chern inequality,i=10 / two curve ideals / a curve pair of degrees two and three is no longer excluded
+X6,7,0,0,0,15,15,16,0,56,40,16,0,16,15,16,yes,0,16,yes,,9 10 11 12 13 14 15,Chern inequality,i=16 / two curve ideals / marks on the two cubic pencils
+X6,7,1,20,95/21,305/21,14,15,4,55,40,15,4,11,14,11,yes,0,11,yes,,11 12 13 14,Chern inequality,i=11 / support / other signatures at the marked elliptic and pencil pair
 X6,7,2,19,149/21,296/21,14,15,7,56,41,15,7,8,14,8,yes,0,8,yes,,8 9 10 12 13 14,Chern inequality,i=8 / support / additional image and kernel tests at the marked pair
 X6,7,3,18,54/7,75/7,10,11,7,55,44,11,7,4,10,4,yes,0,4,yes,,8 9 10,Chern inequality,i=4 / pencil / additional curve families or point incidences at loss 4
 X6,7,4,17,239/21,281/21,13,14,11,55,41,14,11,3,13,3,yes,0,3,yes,,12 13,Chern inequality,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks
@@ -46,8 +46,8 @@ X6,7,7,14,47/3,53/3,17,18,15,55,37,18,15,3,17,3,yes,0,3,yes,,16 17,Chern inequal
 X6,7,8,13,347/21,389/21,18,19,16,55,36,19,16,3,18,3,yes,0,3,yes,,17 18,Chern inequality,i=3 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X6,7,9,12,108/7,129/7,18,19,15,55,36,19,15,4,18,4,yes,0,4,yes,,16 17 18,Chern inequality,i=4 / genus / hyperplane test guarantees loss at least 3 off a hyperplane in degree 9
 X6,7,10,11,365/21,428/21,20,21,17,55,34,21,17,4,20,4,yes,0,4,yes,,18 19 20,Chern inequality,i=4 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
-X6,8,0,0,0,17,17,18,0,78,60,18,0,18,17,18,yes,0,18,yes,,10 11 12 13 14 15 16 17,Chern inequality,i=18 / support / additional signatures at the next marked degree-two pair
-X6,8,1,23,241/48,769/48,16,17,5,78,61,17,5,12,16,12,yes,0,12,yes,,13 14 15 16,Chern inequality,i=12 / two curve ideals / a curve pair of degrees two and three is no longer excluded
+X6,8,0,0,0,18,18,19,0,78,59,19,0,19,18,19,yes,0,19,yes,,10 11 12 13 14 15 16 17 18,Chern inequality,i=19 / two curve ideals / marks on the two cubic pencils
+X6,8,1,23,241/48,913/48,19,20,5,78,58,20,5,15,19,15,yes,0,15,yes,,13 14 15 16 17 18 19,Chern inequality,"i=15 / two curve ideals / a third loss on the elliptic and pencil pair, including a ribbon"
 X6,8,2,22,97/12,205/12,17,18,8,78,60,18,8,10,17,10,yes,0,10,yes,,9 10 11 14 15 16 17,Chern inequality,i=10 / pencil / degree-three sextic ideals require the fourth marked coefficient
 X6,8,3,21,147/16,195/16,12,13,9,78,65,13,9,4,12,4,yes,0,4,yes,,10 11 12,Chern inequality,i=4 / pencil / additional curve families or point incidences at loss 4
 X6,8,4,20,40/3,46/3,15,16,13,78,62,16,13,3,15,3,yes,0,3,yes,,14 15,Chern inequality,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks
@@ -59,8 +59,8 @@ X6,8,9,15,315/16,363/16,22,23,19,78,55,23,19,4,22,4,yes,0,4,yes,,20 21 22,Chern 
 X6,8,10,14,265/12,301/12,25,26,22,78,52,26,22,4,25,4,yes,0,4,yes,,23 24 25,Chern inequality,i=4 / genus / hyperplane test guarantees loss at least 2 off a hyperplane in degree 10
 X6,8,11,13,1081/48,1225/48,25,26,22,78,52,26,22,4,25,4,yes,0,4,yes,,23 24 25,Chern inequality,i=4 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X6,8,12,12,21,26,26,27,21,78,51,27,21,6,26,6,yes,0,6,yes,,22 23 24 25 26,Chern inequality,i=6 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
-X6,9,0,0,0,19,19,20,0,107,87,20,0,20,19,20,yes,0,20,yes,,11 12 13 14 15 16 17 18 19,Chern inequality,i=20 / two curve ideals / two units of loss distributed over the degree-two pair
-X6,9,1,26,149/27,500/27,18,19,5,107,88,19,5,14,18,14,yes,0,14,yes,,14 15 16 17 18,Chern inequality,i=14 / two curve ideals / a curve pair of degrees two and three is no longer excluded
+X6,9,0,0,0,20,20,21,0,107,86,21,0,21,20,21,yes,0,21,yes,,11 12 13 14 15 16 17 18 19 20,Chern inequality,i=21 / two curve ideals / a cubic pencil pair with three units also available on elliptic pairs
+X6,9,1,26,149/27,581/27,21,22,5,107,85,22,5,17,21,17,yes,0,17,yes,,14 15 16 17 18 19 20 21,Chern inequality,"i=17 / two curve ideals / a third loss on the elliptic and pencil pair, including a ribbon"
 X6,9,2,25,245/27,515/27,19,20,9,107,87,20,9,11,19,11,yes,0,11,yes,,10 11 12 16 17 18 19,Chern inequality,i=11 / pencil / degree-three sextic ideals require the fourth marked coefficient
 X6,9,3,24,32/3,41/3,13,14,10,107,93,14,10,4,13,4,yes,0,4,yes,,11 12 13,Chern inequality,i=4 / pencil / additional curve families or point incidences at loss 4
 X6,9,4,23,413/27,467/27,17,18,15,107,89,18,15,3,17,3,yes,0,3,yes,,16 17,Chern inequality,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks
@@ -73,8 +73,8 @@ X6,9,10,17,725/27,806/27,29,30,26,107,77,30,26,4,29,4,yes,0,4,yes,,27 28 29,Cher
 X6,9,11,16,749/27,857/27,31,32,27,107,75,32,27,5,31,5,yes,0,5,yes,,28 29 30 31,Chern inequality,i=5 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X6,9,12,15,80/3,95/3,31,32,26,107,75,32,26,6,31,6,yes,0,6,yes,,27 28 29 30 31,Chern inequality,i=6 / genus / hyperplane test guarantees loss at least 6 off a hyperplane in degree 12
 X6,9,13,14,773/27,881/27,32,33,28,107,74,33,28,5,32,5,yes,0,5,yes,,29 30 31 32,Chern inequality,i=5 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
-X6,10,0,0,0,21,21,22,0,143,121,22,0,22,21,22,yes,0,22,yes,,12 13 14 15 16 17 18 19 20 21,Chern inequality,i=22 / two curve ideals / two units of loss distributed over the degree-two pair
-X6,10,1,29,361/60,1261/60,21,22,6,143,121,22,6,16,21,16,yes,0,16,yes,,16 17 18 19 20 21,Chern inequality,i=16 / two curve ideals / a curve pair of degrees two and three is no longer excluded
+X6,10,0,0,0,22,22,23,0,143,120,23,0,23,22,23,yes,0,23,yes,,12 13 14 15 16 17 18 19 20 21 22,Chern inequality,"i=23 / two curve ideals / a third loss on the elliptic pair, including a ribbon"
+X6,10,1,29,361/60,1441/60,24,25,6,143,118,25,6,19,24,19,yes,0,19,yes,,16 17 18 19 20 21 22 23 24,Chern inequality,"i=19 / two curve ideals / a third loss on the elliptic and pencil pair, including a ribbon"
 X6,10,2,28,151/15,316/15,21,22,10,143,121,22,10,12,21,12,yes,0,12,yes,,11 12 13 18 19 20 21,Chern inequality,i=12 / pencil / degree-three sextic ideals require the fourth marked coefficient
 X6,10,3,27,243/20,303/20,15,16,12,143,127,16,12,4,15,4,yes,0,4,yes,,13 14 15,Chern inequality,i=4 / pencil / additional curve families or point incidences at loss 4
 X6,10,4,26,259/15,289/15,19,20,17,143,123,20,17,3,19,3,yes,0,3,yes,,18 19,Chern inequality,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks

@@ -111,6 +111,8 @@ from quadric import graph as residual_graph
 from quadric import quintic_twelve
 from quintic_pairs import next_charged
 from quintic_pairs import window as charged_window
+from sextic_pairs import projected as sextic_projected
+from sextic_pairs import window as sextic_window
 from two_end import quintic as quintic_sections
 from two_end import sextic_five, sextic_four
 
@@ -346,6 +348,8 @@ def cutoff(k, r, d):
         return 4
     if k == d == 5 and 4 <= r <= 10:
         return 4
+    if k == 3 and (extent := sextic_window(r, d)) is not None:
+        return extent[1]
     if k == 5 and (extent := charged_window(r, d)) is not None:
         return extent[1]
     if d == 2 and (last := last_two(k, r)) is not None:
@@ -471,6 +475,22 @@ def first_open_test(k, r, d, i, stop):
             word = "profile" if count == 1 else "profiles"
             desc += f" with {count} unresolved projection {word} (slack {widths})"
         return reason("low rank", desc)
+    if k == 3 and (extent := sextic_window(r, d)) is not None and i == extent[1] + 1:
+        if d:
+            if r == 7:
+                return reason("support", "other signatures at the marked elliptic and pencil pair")
+            return reason(
+                "two curve ideals",
+                "a third loss on the elliptic and pencil pair, including a ribbon",
+            )
+        if r <= 8:
+            return reason("two curve ideals", "marks on the two cubic pencils")
+        if r == 9:
+            return reason(
+                "two curve ideals",
+                "a cubic pencil pair with three units also available on elliptic pairs",
+            )
+        return reason("two curve ideals", "a third loss on the elliptic pair, including a ribbon")
     if not d and double_limit(k, r) is not None and i == double_limit(k, r) + 1:
         if k == 2:
             return reason(
@@ -619,6 +639,13 @@ def extension(k, r, d, i):
             octic_pencil_neutral(r),
             "two pencils, point incidence and any graph pairs at this grade",
             "J",
+        ), ""
+    if k == 3 and (extent := sextic_window(r, d)) is not None and i >= extent[0]:
+        value = sextic_projected(r, d, i, point_degree, small_conics(k), intersection(k, k))
+        return (
+            value,
+            "elliptic residuals, their pencils and the partial images at split curves",
+            "Y",
         ), ""
     if k == 5 and (extent := charged_window(r, d)) is not None and i >= extent[0]:
         value = next_charged(
