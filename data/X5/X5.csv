@@ -996,6 +996,7 @@ X5,7,14,21,14,25,129/5,-7229/120,7229/120,217/2,243,0,0,0,below first allowed le
 X5,7,14,21,14,26,134/5,-7109/120,7109/120,217/2,242,33396000,0,33396000,maximum-genus flags,F,full coefficient in stated window
 X5,7,14,21,14,27,139/5,-6989/120,6989/120,217/2,241,-10767277500,0,-10767277500,primitive series on a hyperplane,H,full coefficient in stated window
 X5,7,14,21,14,28,144/5,-6869/120,6869/120,217/2,240,14157872640000,0,14157872640000,primitive series on a hyperplane,H,full coefficient in stated window
+X5,7,14,21,14,29,149/5,-6749/120,6749/120,217/2,239,6992070420198375,0,6992070420198375,complementary graph matrix and a deficient divisor of length three or four,G,full coefficient in stated window
 X5,7,15,20,15,0,5/7,-14335/168,14335/168,215/2,265,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,15,20,15,1,12/7,-14167/168,14167/168,215/2,264,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,15,20,15,2,19/7,-13999/168,13999/168,215/2,263,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1660,6 +1661,7 @@ X5,8,19,21,19,35,2841/80,-21077/240,21077/240,141,353,0,0,0,below first allowed 
 X5,8,19,21,19,36,2921/80,-20837/240,20837/240,141,352,91080000,0,91080000,maximum-genus flags,F,full coefficient in stated window
 X5,8,19,21,19,37,3001/80,-20597/240,20597/240,141,351,-29753041500,0,-29753041500,primitive series on a hyperplane,H,full coefficient in stated window
 X5,8,19,21,19,38,3081/80,-20357/240,20357/240,141,350,41096368950000,0,41096368950000,primitive series on a hyperplane,H,full coefficient in stated window
+X5,8,19,21,19,39,3161/80,-20117/240,20117/240,141,349,21518393195220375,0,21518393195220375,complementary graph matrix and a deficient divisor of length three or four,G,full coefficient in stated window
 X5,8,20,20,20,0,0,-370/3,370/3,140,385,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,20,20,20,1,1,-367/3,367/3,140,384,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,20,20,20,2,2,-364/3,364/3,140,383,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2369,6 +2371,7 @@ X5,9,19,26,19,45,2048/45,-45041/360,45041/360,367/2,518,134032500,0,134032500,ma
 X5,9,19,26,19,46,2093/45,-44681/360,44681/360,367/2,517,-43824280500,0,-43824280500,primitive series on a hyperplane,H,full coefficient in stated window
 X5,9,19,26,19,47,2138/45,-44321/360,44321/360,367/2,516,60587789652000,0,60587789652000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,9,19,26,19,48,2183/45,-43961/360,43961/360,367/2,515,31753502605888125,0,31753502605888125,primitive series on a hyperplane,H,full coefficient in stated window
+X5,9,19,26,19,49,2228/45,-43601/360,43601/360,367/2,514,197390277933025125,0,197390277933025125,complementary graph matrix and a deficient divisor of length three or four,G,full coefficient in stated window
 X5,9,20,25,20,0,4/9,-12253/72,12253/72,365/2,559,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,20,25,20,1,13/9,-12181/72,12181/72,365/2,558,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,20,25,20,2,22/9,-12109/72,12109/72,365/2,557,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -3593,6 +3596,7 @@ X5,10,24,26,24,57,1444/25,-25711/150,25711/150,226,703,297105375,0,297105375,max
 X5,10,24,26,24,58,1469/25,-25561/150,25561/150,226,702,-97699446000,0,-97699446000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,24,26,24,59,1494/25,-25411/150,25411/150,226,701,137895157915500,0,137895157915500,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,24,26,24,60,1519/25,-25261/150,25261/150,226,700,73941774645025000,0,73941774645025000,primitive series on a hyperplane,H,full coefficient in stated window
+X5,10,24,26,24,61,1544/25,-25111/150,25111/150,226,699,703172485842483750,0,703172485842483750,complementary graph matrix and a deficient divisor of length three or four,G,full coefficient in stated window
 X5,10,25,25,25,0,1/4,-2747/12,2747/12,225,756,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,25,25,25,1,5/4,-2735/12,2735/12,225,755,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,25,25,25,2,9/4,-2723/12,2723/12,225,754,0,0,0,below first allowed level,Z,full coefficient in stated window

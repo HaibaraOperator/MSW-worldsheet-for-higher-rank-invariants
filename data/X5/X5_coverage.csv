@@ -70,7 +70,7 @@ X5,7,10,25,150/7,171/7,24,25,21,86,61,25,21,4,24,4,yes,0,4,yes,,22 23 24,Chern i
 X5,7,11,24,848/35,918/35,26,27,24,86,59,27,24,3,26,3,yes,0,3,yes,,25 26,Chern inequality,i=3 / genus / hyperplane test guarantees loss at least 1 off a hyperplane in degree 11
 X5,7,12,23,912/35,982/35,28,29,26,86,57,29,26,3,28,3,yes,0,3,yes,,27 28,Chern inequality,i=3 / genus / hyperplane test guarantees loss at least 2 off a hyperplane in degree 12
 X5,7,13,22,942/35,1012/35,28,29,26,86,57,29,26,3,28,3,yes,0,3,yes,,27 28,Chern inequality,i=3 / genus / hyperplane test guarantees loss at least 3 off a hyperplane in degree 13
-X5,7,14,21,134/5,144/5,28,29,26,86,57,29,26,3,28,3,yes,0,3,yes,,27 28,Chern inequality,i=3 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
+X5,7,14,21,134/5,149/5,29,30,26,86,56,30,26,4,29,4,yes,0,4,yes,,27 28 29,Chern inequality,i=4 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X5,7,15,20,180/7,208/7,29,30,25,86,56,30,25,5,29,5,yes,0,5,yes,,26 27 28 29,Chern inequality,i=5 / genus / hyperplane test guarantees loss at least 5 off a hyperplane in degree 15
 X5,7,16,19,968/35,1038/35,29,30,27,86,56,30,27,3,29,3,yes,0,3,yes,,28 29,Chern inequality,i=3 / genus / hyperplane test guarantees loss at least 2 off a hyperplane in degree 16
 X5,7,17,18,1002/35,1107/35,31,32,28,86,54,32,28,4,31,4,yes,0,4,yes,,29 30 31,Chern inequality,i=4 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
@@ -93,7 +93,7 @@ X5,8,15,25,525/16,589/16,36,37,32,123,86,37,32,5,36,5,yes,0,5,yes,,33 34 35 36,C
 X5,8,16,24,176/5,186/5,37,38,35,124,86,38,35,3,37,3,yes,0,3,yes,,36 37,Chern inequality,i=3 / genus / hyperplane test guarantees loss at least 2 off a hyperplane in degree 16
 X5,8,17,23,2929/80,3169/80,39,40,36,123,83,40,36,4,39,4,yes,0,4,yes,,37 38 39,Chern inequality,i=4 / genus / hyperplane test guarantees loss at least 3 off a hyperplane in degree 17
 X5,8,18,22,741/20,801/20,40,41,37,124,83,41,37,4,40,4,yes,0,4,yes,,38 39 40,Chern inequality,i=4 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
-X5,8,19,21,2921/80,3081/80,38,39,36,123,84,39,36,3,38,3,yes,0,3,yes,,37 38,Chern inequality,i=3 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
+X5,8,19,21,2921/80,3161/80,39,40,36,123,83,40,36,4,39,4,yes,0,4,yes,,37 38 39,Chern inequality,i=4 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X5,8,20,20,35,40,40,41,35,124,83,41,35,6,40,6,yes,0,6,yes,,36 37 38 39 40,Chern inequality,i=6 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X5,9,0,0,0,12,12,13,0,171,158,13,0,13,12,13,yes,0,13,yes,,11 12,Chern inequality,"i=13 / two curve ideals / first pair at i=11, no full signed calculation at excess 2"
 X5,9,1,44,248/45,743/45,16,17,5,171,154,17,5,12,16,12,yes,0,12,yes,,15 16,Chern inequality,"i=12 / two curve ideals / first pair at i=10, no full signed calculation at excess 2"
@@ -114,7 +114,7 @@ X5,9,15,30,40,44,44,45,40,171,126,45,40,5,44,5,yes,0,5,yes,,41 42 43 44,Chern in
 X5,9,16,29,1928/45,2018/45,44,45,42,170,125,45,42,3,44,3,yes,0,3,yes,,43 44,Chern inequality,i=3 / genus / hyperplane test guarantees loss at least 2 off a hyperplane in degree 16
 X5,9,17,28,2012/45,2147/45,47,48,44,170,122,48,44,4,47,4,yes,0,4,yes,,45 46 47,Chern inequality,i=4 / genus / hyperplane test guarantees loss at least 3 off a hyperplane in degree 17
 X5,9,18,27,228/5,248/5,49,50,45,171,121,50,45,5,49,5,yes,0,5,yes,,46 47 48 49,Chern inequality,i=5 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
-X5,9,19,26,2048/45,2183/45,48,49,45,171,122,49,45,4,48,4,yes,0,4,yes,,46 47 48,Chern inequality,i=4 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
+X5,9,19,26,2048/45,2228/45,49,50,45,171,121,50,45,5,49,5,yes,0,5,yes,,46 47 48 49,Chern inequality,i=5 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X5,9,20,25,400/9,445/9,49,50,44,171,121,50,44,6,49,6,yes,0,6,yes,,45 46 47 48 49,Chern inequality,i=6 / genus / hyperplane test guarantees loss at least 6 off a hyperplane in degree 20
 X5,9,21,24,232/5,247/5,49,50,46,171,121,50,46,4,49,4,yes,0,4,yes,,47 48 49,Chern inequality,i=4 / genus / hyperplane test guarantees loss at least 3 off a hyperplane in degree 21
 X5,9,22,23,2132/45,2312/45,51,52,47,171,119,52,47,5,51,5,yes,0,5,yes,,48 49 50 51,Chern inequality,i=5 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
@@ -142,5 +142,5 @@ X5,10,20,30,54,59,59,60,54,230,170,60,54,6,59,6,yes,0,6,yes,,55 56 57 58 59,Cher
 X5,10,21,29,5641/100,5941/100,59,60,56,229,169,60,56,4,59,4,yes,0,4,yes,,57 58 59,Chern inequality,i=4 / genus / hyperplane test guarantees loss at least 3 off a hyperplane in degree 21
 X5,10,22,28,1446/25,1546/25,61,62,57,229,167,62,57,5,61,5,yes,0,5,yes,,58 59 60 61,Chern inequality,i=5 / support / degree 28 complementary curve not excluded
 X5,10,23,27,5829/100,6229/100,62,63,58,229,166,63,58,5,62,5,yes,0,5,yes,,59 60 61 62,Chern inequality,i=5 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
-X5,10,24,26,1444/25,1519/25,60,61,57,229,168,61,57,4,60,4,yes,0,4,yes,,58 59 60,Chern inequality,i=4 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
+X5,10,24,26,1444/25,1544/25,61,62,57,229,167,62,57,5,61,5,yes,0,5,yes,,58 59 60 61,Chern inequality,i=5 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X5,10,25,25,225/4,249/4,62,63,56,229,166,63,56,7,62,7,yes,0,7,yes,,57 58 59 60 61 62,Chern inequality,i=7 / support / competing two-curve hull / complementary curve / primitive kernel / proper image

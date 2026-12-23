@@ -13,7 +13,7 @@ def graph_term(k, r, d, i):
     """
     a, ell = divmod(k * r - d, k)
     b = r - a
-    if ell != 1 or a not in (2, 3) or i != a - 1 or d != k * b - 1:
+    if ell != 1 or a not in (2, 3, 4, 5) or i != a - 1 or d != k * b - 1:
         raise ValueError((k, r, d, i))
     s = m(k, 1)
     A, B = m(k, a) - m(k, a - 1), m(k, b) - m(k, b - 1)

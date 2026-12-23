@@ -47,7 +47,15 @@ from graph_incidence import (
     larger_graph,
     neutral_three,
 )
-from graph_matrices import check_matrix, degree_twelve, elliptic_matrix, marked_matrix
+from graph_matrices import (
+    FURTHER_GRAPHS,
+    PAIR_CHECKS,
+    check_matrix,
+    degree_twelve,
+    elliptic_matrix,
+    further_checks,
+    marked_matrix,
+)
 from line_ideals import curve_factor, separates
 from line_marks import joined, quadric_joined
 from low_rank import (
@@ -301,6 +309,8 @@ def low_two(k, d, i):
 
 def cutoff(k, r, d):
     """Numerical ceiling to test. These are upper limits, not promises."""
+    if (k, r, d) in FURTHER_GRAPHS:
+        return FURTHER_GRAPHS[k, r, d]
     if d == 0 and r == 3:
         return k + int(k != 5)
     if d == 0 and (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6)):
@@ -577,6 +587,10 @@ def extension(k, r, d, i):
             T = twisted_cubics() if d == 3 else 0
             B = [curve_factor(k, d, j, small_conics(k), T) for j in range(i + 1)]
         value = assemble(k, r, d, i, B) + pair_correction(k, r, d, i, point_degree)
+        if PAIR_CHECKS.get((k, r, d)) == i:
+            further_checks(k, r, d, i, point_degree, all_twists)
+            if value != assemble(k, r, d, i, B) + graph_term(k, r, d, i):
+                raise ArithmeticError("Graph pair and complementary matrix")
         return (value, "first pair of nonzero curve degrees at fixed support rank", "Y"), ""
     by_plane = use_plane(k, r, d)
     a, ell = divmod(k * r - d, k)
@@ -735,6 +749,17 @@ def extension(k, r, d, i):
         if correction != marked_middle_five() or high[2] - regular[2] != octic_five(10):
             raise ArithmeticError("Middle degree-five comparison")
         return (value, "two graph orientations and mixed point quotients", "G"), ""
+    if i == FURTHER_GRAPHS.get((k, r, d)):
+        further_checks(k, r, d, i, point_degree, all_twists)
+        B = short_curves(k, d) if d == 1 else planar(k, d, i)
+        if k == 2 and d == 9:
+            B[i] += larger_graph(k, 10, d)
+        value = assemble(k, r, d, i, B) + graph_term(k, r, d, i)
+        return (
+            value,
+            "complementary graph matrix and a deficient divisor of length three or four",
+            "G",
+        ), ""
     if ell == 1 and a in (2, 3) and i == a - 1:
         blockers = (
             projection_test(k, r, d, i, either=True) if by_plane else both_orientations(k, r, d, i)

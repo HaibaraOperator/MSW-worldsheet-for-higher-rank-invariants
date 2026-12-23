@@ -787,6 +787,10 @@ def audit_two_sides(k, c, h, genus, seen, paired, tally):
             continue
         if k == 2 and i == 2 and (r, d) in ((3, 3), (4, 3), (4, 4)):
             continue
+        if r == 10 and d == 5 * k - 1 and i == 4:
+            # The complementary degree exceeds the representative range.
+            # Use the primitive series and support dimensions in audit_matrices.
+            continue
         p = inverse_points(-e, i + 1)
         value = 0
         for excess, x in enumerate((d, k * r - d)):
@@ -998,10 +1002,20 @@ def audit_matrices(k, c, h, rows, tally):
         b = r - a
         h0 = 2 if elliptic else 1
         require(d == k * b - h0, "matrix charge", row)
-        other = rows[10, d, i]
         x = int(row["chi"])
-        y = int(other["chi"])
-        ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
+        if r == 10:
+            require(k in (3, 5) and i == 4 and a == b == 5, "primitive matrix charge", row)
+            low = width(b) - b - 1
+            pts = inverse_points({5: 200, 3: 204}[k], i + 1)
+            ordinary = (
+                (-1) ** (x + i + low)
+                * x
+                * sum((low - j) * h[1][j + 1] * pts[i - j] for j in range(i + 1))
+            )
+        else:
+            other = rows[10, d, i]
+            y = int(other["chi"])
+            ordinary = (-1) ** ((x - y) % 2) * Q(x, y) * Q(other["bar_Omega"])
         ground = 2 * (s - 4) if b == 1 else s + width(b) - b - 5
         if elliptic and b > 1:
             ground = width(b) - 2 * b
@@ -1012,7 +1026,9 @@ def audit_matrices(k, c, h, rows, tally):
             t = width(b) if b < a else width(a) - h0
             base, degree = s * t, s + t - 2
         total = ordinary + (-1) ** dim * N * base * (dim - degree + 1)
-        require(Q(row["bar_Omega"]) == total, "matrix dimension and rank ten", row, total)
+        require(
+            Q(row["bar_Omega"]) == total, "matrix dimension and ordinary coefficient", row, total
+        )
         tally["elliptic matrices" if elliptic else "graph matrices"] += 1
 
 

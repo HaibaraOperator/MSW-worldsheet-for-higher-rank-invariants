@@ -15,7 +15,14 @@ from graph_incidence import first_graph, graph_lift, larger_graph
 def check_matrix(k, r, d, i, degree):
     a, j = divmod(k * r - d, k)
     b = r - a
-    if j != 1 or a not in (2, 3) or i != a - 1 or b < 1 or 2 * d > k * r or not middle(k, r, d, i):
+    if (
+        j != 1
+        or a not in (2, 3, 4, 5)
+        or i != a - 1
+        or b < 1
+        or 2 * d > k * r
+        or not middle(k, r, d, i)
+    ):
         raise ValueError((k, r, d, i))
     D = k * r - d
     # The low ideal must have a unique embedding in the support.
@@ -23,19 +30,24 @@ def check_matrix(k, r, d, i, degree):
         raise ArithmeticError("Extra low embedding")
     if section_gap(k, D) != i:
         raise ArithmeticError("First complementary loss")
-    # These are curve and primitive tests. Rank ten supplies enough
-    # independent high sections to make the nonplanar test by itself.
+    # These are curve and primitive tests, independent of the support rank.
+    # The quintic equation in the last case is already excluded by the cut.
     if a == 2:
         first_graph(k, 10, D)
         if not all(lift_bound(k, D - k, c) for c in range(i + 1)):
             raise ArithmeticError("Low cohomology on the complementary curve")
     else:
-        larger_graph(k, 10, D)
+        if a == 5:
+            first_fifth(k)
+        else:
+            larger_graph(k, 10, D)
         if not graph_lift(k, a):
             raise ArithmeticError("Charged canonical quotient")
     for c in range(i + 1):
         for n in range(i - c + 1):
-            if (c, n) != (0, i) and not primitive_eval(k, D, c, n):
+            # At the final loss the primitive extension test above classifies
+            # the only failure, even if the numerical test alone is inconclusive.
+            if (c + n < i or a < 4) and (c, n) != (0, i) and not primitive_eval(k, D, c, n):
                 raise ArithmeticError("Unexpected high obstruction")
     if degree(k, i) > r - 1 and (k, r, d) != (2, 4, 1):
         raise ArithmeticError("Ordinary high multiples")
@@ -350,3 +362,106 @@ def marked_matrix(k, r):
     # include the contribution of the unrestricted second point.
     restored = 2 * ground
     return sign(dim) * lines(k) * (marked + new + restored)
+
+
+def first_fifth(k):
+    """Degree 5k+1. A maximal curve outside the plane must lie on a quadric."""
+    from math import ceil
+
+    from bounds import tail
+    from geometry import GAMMA
+
+    d = 5 * k + 1
+    target = P(k, d) - 4
+    if target != P(k, d - 1):
+        raise ArithmeticError("Residual graph target")
+    residual = []
+    for a in range(2, 5):
+        if (a - 1) * d - m(k, a - 1) + tail(k, d, a, d) < target:
+            continue
+        if Q(a * d, 2) + Q(d * d, 2 * k * a) + k * a * GAMMA[k] >= target:
+            raise ArithmeticError("Minimal equation with semistable ideal")
+        for b in range(1, a):
+            v = a - b
+            for x in range(1, ceil(Q(b * d, a) - Q(k * b * v, 2))):
+                top = P(k, x) + v * x + P(k, d - x)
+                if b > 1:
+                    top -= section_gap(k, x)
+                if v > 1:
+                    top -= section_gap(k, d - x)
+                if top >= target:
+                    residual.append((a, b, x, top))
+    if residual != [(2, 1, 1, target)] or 4 * d - m(k, 4) + tail(k, d, 5, d) >= target:
+        raise ArithmeticError("Minimal equation with residual split")
+
+
+def sextic_cost_two():
+    """Count weight-two endomorphisms of O(-1) + 2 O(-2) on the plane."""
+
+    def f(t):
+        return comb(t + 2, 2) if t >= 0 else 0
+
+    t = (-1, -2, -2)
+    hom = sum(f(y - x + 2) for x in t for y in t)
+    frame = sum(f(y - x) for x in t for y in t)
+    coefficient = sum(f(x) for x in (2, 4, 6))
+    if (hom, frame, coefficient) != (56, 11, 49) or hom - frame + 1 + 3 != coefficient:
+        raise ArithmeticError("Sextic spectral incidence")
+    for j in range(10):
+        if sum(f(j + x) for x in t) != Q(3 * j * j - j, 2) or sum(f(j - 3 - x) for x in t) != Q(
+            3 * j * j + j, 2
+        ):
+            raise ArithmeticError("Sextic primitive projection")
+    return hom - frame + 1
+
+
+# Three cross-checks at ranks five and six use existing pair coefficients.
+FURTHER_GRAPHS = {
+    (5, 7, 14): 3,
+    (5, 8, 19): 3,
+    (5, 9, 19): 4,
+    (5, 10, 24): 4,
+    (3, 8, 11): 3,
+    (3, 10, 14): 4,
+    (2, 5, 1): 3,
+    (2, 9, 9): 3,
+}
+PAIR_CHECKS = {(3, 5, 2): 3, (3, 6, 2): 4, (2, 6, 1): 4}
+
+
+def further_checks(k, r, d, i, degree, all_twists):
+    from bounds import both_orientations, one_mark_test
+    from projection import projection_test
+
+    blockers = (
+        projection_test(k, r, d, i, either=True)
+        if (k, r, d) == (2, 5, 1)
+        else both_orientations(k, r, d, i)
+    )
+    if (FURTHER_GRAPHS | PAIR_CHECKS).get((k, r, d)) != i or blockers:
+        raise ArithmeticError("Section in one orientation")
+    check_matrix(k, r, d, i, degree)
+    if (k, r, d) in PAIR_CHECKS:
+        return
+    if k == 2:
+        if d == 9:
+            # The only non-Gorenstein local scheme of length three
+            # has two-dimensional socle. Its dual cannot be cyclic.
+            if not graph_lift(k, 4) or degree(k, i) > 4:
+                raise ArithmeticError("Middle residual evaluation")
+        elif d != 1 or r != 5 or degree(k, i) > 4:
+            raise ArithmeticError("Octic graph ideal")
+        return
+    # Compare the ordinary signed flag count one twist higher, with both
+    # evaluations generated. This uses no coefficient from that rank.
+    D = k * (r + 1) - d
+    if (
+        section_gap(k, d) <= i
+        or not all_twists(k, d, i)
+        or not all_twists(k, D, i)
+        or not one_mark_test(k, r + 1, d, i)
+        or degree(k, i) > r
+    ):
+        raise ArithmeticError("Regular primitive incidence in the next twist")
+    if i == 4 and k == 3 and (degree(k, 4) > 4 or sextic_cost_two() != 46):
+        raise ArithmeticError("Sextic length-four test")
