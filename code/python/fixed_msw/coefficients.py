@@ -15,6 +15,8 @@ from bounds import (
     primitive_eval,
     section_gap,
 )
+from charged_pairs import last_line
+from charged_pairs import line as projected_line
 from complement import (
     complementary_excess,
     degree_two_residual,
@@ -341,6 +343,8 @@ def cutoff(k, r, d):
         return 4
     if k == d == 5 and 4 <= r <= 10:
         return 4
+    if d == 1 and (last := last_line(k, r)) is not None:
+        return last
     if d == 0 and (last := last_neutral(k, r)) is not None:
         return last
     if (last := marked_loss(k, r, d)) is not None:
@@ -461,6 +465,15 @@ def first_open_test(k, r, d, i, stop):
     if not d and i >= r + 4 and i == 2 * r + {2: -4, 3: 0, 5: 2}[k]:
         label = {2: "two pencil curves", 3: "two elliptic curves", 5: "two conics"}[k]
         return reason("two curve ideals", f"{label} enter the degree-two pair test at this grade")
+    if d == 1 and last_line(k, r) is not None and i == last_line(k, r) + 1:
+        if k == 2:
+            return reason(
+                "two curve ideals",
+                "the missed functional on the linear generators may now use a full pencil",
+            )
+        return reason(
+            "two curve ideals", "a curve pair of degrees two and three is no longer excluded"
+        )
     if (k, r, d, i) == (3, 6, 0, 11):
         return reason(
             "support", "the primitive kernel and complementary curve remain possible at this loss"
@@ -569,6 +582,9 @@ def extension(k, r, d, i):
             "two pencils, point incidence and any graph pairs at this grade",
             "J",
         ), ""
+    if d == 1 and last_line(k, r) is not None and i >= r - P(k, 2) + 2:
+        value = projected_line(k, r, i, point_degree, small_conics(k) if k != 2 else 0)
+        return (value, "line quotients of degree-one ideals and marked degree-two ideals", "Y"), ""
     if d == 0 and i >= r + 4 and last_neutral(k, r) is not None:
         value = projected_neutral(k, r, i, point_degree)
         return (value, "marked graph ideals with cancellation of the zero determinants", "Y"), ""

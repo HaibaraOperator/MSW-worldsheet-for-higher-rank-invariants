@@ -332,6 +332,7 @@ X6,7,1,20,1,9,200/21,-7661/168,7661/168,145/2,183,3091757237802000,0,30917572378
 X6,7,1,20,1,10,221/21,-7493/168,7493/168,145/2,182,-89694295592926752,0,-89694295592926752,rigid graph with points,F,full coefficient in stated window
 X6,7,1,20,1,11,242/21,-7325/168,7325/168,145/2,181,2152912846976430192,0,2152912846976430192,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X6,7,1,20,1,12,263/21,-7157/168,7157/168,145/2,180,-43503391729199786400,0,-43503391729199786400,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
+X6,7,1,20,1,13,284/21,-6989/168,6989/168,145/2,179,748740155274144892584,0,748740155274144892584,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
 X6,7,2,19,2,0,2/21,-9245/168,9245/168,143/2,189,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,2,19,2,1,23/21,-9077/168,9077/168,143/2,188,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,2,19,2,2,44/21,-8909/168,8909/168,143/2,187,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -511,6 +512,8 @@ X6,8,1,23,1,11,529/48,-3215/48,3215/48,95,269,132570140189545584,0,1325701401895
 X6,8,1,23,1,12,577/48,-3167/48,3167/48,95,268,-3187738375072982208,0,-3187738375072982208,rigid graph with points,F,full coefficient in stated window
 X6,8,1,23,1,13,625/48,-3119/48,3119/48,95,267,64530046499665489380,0,64530046499665489380,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X6,8,1,23,1,14,673/48,-3071/48,3071/48,95,266,-1112655791966720370192,0,-1112655791966720370192,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
+X6,8,1,23,1,15,721/48,-3023/48,3023/48,95,265,16459919543987263860084,0,16459919543987263860084,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
+X6,8,1,23,1,16,769/48,-2975/48,2975/48,95,264,-209584193715986293922688,0,-209584193715986293922688,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
 X6,8,2,22,2,0,1/12,-935/12,935/12,94,276,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,2,22,2,1,13/12,-923/12,923/12,94,275,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,2,22,2,2,25/12,-911/12,911/12,94,274,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -774,6 +777,9 @@ X6,9,1,26,1,12,338/27,-20381/216,20381/216,241/2,379,4508033000569627824,0,45080
 X6,9,1,26,1,13,365/27,-20165/216,20165/216,241/2,378,-91357144459880957784,0,-91357144459880957784,rigid graph with points,F,full coefficient in stated window
 X6,9,1,26,1,14,392/27,-19949/216,19949/216,241/2,377,1576959502711379440536,0,1576959502711379440536,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X6,9,1,26,1,15,419/27,-19733/216,19733/216,241/2,376,-23354447852773464639984,0,-23354447852773464639984,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
+X6,9,1,26,1,16,446/27,-19517/216,19517/216,241/2,375,297704433336287076014688,0,297704433336287076014688,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
+X6,9,1,26,1,17,473/27,-19301/216,19301/216,241/2,374,-3262545640016849188910664,0,-3262545640016849188910664,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
+X6,9,1,26,1,18,500/27,-19085/216,19085/216,241/2,373,30522713745636353323711800,0,30522713745636353323711800,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
 X6,9,2,25,2,0,2/27,-23069/216,23069/216,239/2,387,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,2,25,2,1,29/27,-22853/216,22853/216,239/2,386,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,2,25,2,2,56/27,-22637/216,22637/216,239/2,385,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1111,6 +1117,10 @@ X6,10,1,29,1,14,841/60,-7709/60,7709/60,149,516,-124709752754758132848,0,-124709
 X6,10,1,29,1,15,901/60,-7649/60,7649/60,149,515,2154201973231141891080,0,2154201973231141891080,rigid graph with points,F,full coefficient in stated window
 X6,10,1,29,1,16,961/60,-7589/60,7589/60,149,514,-31926027148062469300440,0,-31926027148062469300440,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X6,10,1,29,1,17,1021/60,-7529/60,7529/60,149,513,407259670335399695148192,0,407259670335399695148192,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
+X6,10,1,29,1,18,1081/60,-7469/60,7469/60,149,512,-4466373173040916199997936,0,-4466373173040916199997936,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
+X6,10,1,29,1,19,1141/60,-7409/60,7409/60,149,511,41815333435092031970605944,0,41815333435092031970605944,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
+X6,10,1,29,1,20,1201/60,-7349/60,7349/60,149,510,-328626450473441342735829960,0,-328626450473441342735829960,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
+X6,10,1,29,1,21,1261/60,-7289/60,7289/60,149,509,2087793835300691175962899440,0,2087793835300691175962899440,line quotients of degree-one ideals and marked degree-two ideals,Y,full coefficient in stated window
 X6,10,2,28,2,0,1/15,-4273/30,4273/30,148,525,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,2,28,2,1,16/15,-4243/30,4243/30,148,524,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,2,28,2,2,31/15,-4213/30,4213/30,148,523,0,0,0,below first allowed level,Z,full coefficient in stated window

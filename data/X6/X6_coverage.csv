@@ -36,7 +36,7 @@ X6,6,7,11,445/36,517/36,14,15,12,38,23,15,12,3,14,3,yes,0,3,yes,,13 14,original 
 X6,6,8,10,115/9,133/9,14,15,12,37,22,15,12,3,14,3,yes,0,3,yes,,13 14,original window / Chern inequality,i=3 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X6,6,9,9,45/4,53/4,13,14,11,38,24,14,11,3,13,3,yes,0,3,yes,,12 13,original window / Chern inequality,i=3 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X6,7,0,0,0,13,13,14,0,56,42,14,0,14,13,14,yes,0,14,yes,,9 10 11 12 13,Chern inequality,i=14 / two curve ideals / two elliptic curves enter the degree-two pair test at this grade
-X6,7,1,20,95/21,263/21,12,13,4,55,42,13,4,9,12,9,yes,0,9,yes,,11 12,Chern inequality,"i=9 / two curve ideals / first pair at i=7, no full signed calculation at excess 2"
+X6,7,1,20,95/21,284/21,13,14,4,55,41,14,4,10,13,10,yes,0,10,yes,,11 12 13,Chern inequality,i=10 / two curve ideals / a curve pair of degrees two and three is no longer excluded
 X6,7,2,19,149/21,275/21,13,14,7,56,42,14,7,7,13,7,yes,0,7,yes,,8 9 10 12 13,Chern inequality,"i=7 / two curve ideals / first pair at i=5, no full signed calculation at excess 2"
 X6,7,3,18,54/7,75/7,10,11,7,55,44,11,7,4,10,4,yes,0,4,yes,,8 9 10,Chern inequality,i=4 / pencil / additional curve families or point incidences at loss 4
 X6,7,4,17,239/21,281/21,13,14,11,55,41,14,11,3,13,3,yes,0,3,yes,,12 13,Chern inequality,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks
@@ -47,7 +47,7 @@ X6,7,8,13,347/21,389/21,18,19,16,55,36,19,16,3,18,3,yes,0,3,yes,,17 18,Chern ine
 X6,7,9,12,108/7,129/7,18,19,15,55,36,19,15,4,18,4,yes,0,4,yes,,16 17 18,Chern inequality,i=4 / genus / hyperplane test guarantees loss at least 3 off a hyperplane in degree 9
 X6,7,10,11,365/21,428/21,20,21,17,55,34,21,17,4,20,4,yes,0,4,yes,,18 19 20,Chern inequality,i=4 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X6,8,0,0,0,15,15,16,0,78,62,16,0,16,15,16,yes,0,16,yes,,10 11 12 13 14 15,Chern inequality,i=16 / two curve ideals / two elliptic curves enter the degree-two pair test at this grade
-X6,8,1,23,241/48,673/48,14,15,5,78,63,15,5,10,14,10,yes,0,10,yes,,13 14,Chern inequality,"i=10 / two curve ideals / first pair at i=8, no full signed calculation at excess 2"
+X6,8,1,23,241/48,769/48,16,17,5,78,61,17,5,12,16,12,yes,0,12,yes,,13 14 15 16,Chern inequality,i=12 / two curve ideals / a curve pair of degrees two and three is no longer excluded
 X6,8,2,22,97/12,181/12,15,16,8,78,62,16,8,8,15,8,yes,0,8,yes,,9 10 11 14 15,Chern inequality,"i=8 / two curve ideals / first pair at i=6, no full signed calculation at excess 2"
 X6,8,3,21,147/16,195/16,12,13,9,78,65,13,9,4,12,4,yes,0,4,yes,,10 11 12,Chern inequality,i=4 / pencil / additional curve families or point incidences at loss 4
 X6,8,4,20,40/3,46/3,15,16,13,78,62,16,13,3,15,3,yes,0,3,yes,,14 15,Chern inequality,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks
@@ -60,7 +60,7 @@ X6,8,10,14,265/12,301/12,25,26,22,78,52,26,22,4,25,4,yes,0,4,yes,,23 24 25,Chern
 X6,8,11,13,1081/48,1225/48,25,26,22,78,52,26,22,4,25,4,yes,0,4,yes,,23 24 25,Chern inequality,i=4 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X6,8,12,12,21,26,26,27,21,78,51,27,21,6,26,6,yes,0,6,yes,,22 23 24 25 26,Chern inequality,i=6 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X6,9,0,0,0,17,17,18,0,107,89,18,0,18,17,18,yes,0,18,yes,,11 12 13 14 15 16 17,Chern inequality,i=18 / two curve ideals / two elliptic curves enter the degree-two pair test at this grade
-X6,9,1,26,149/27,419/27,15,16,5,107,91,16,5,11,15,11,yes,0,11,yes,,14 15,Chern inequality,"i=11 / two curve ideals / first pair at i=9, no full signed calculation at excess 2"
+X6,9,1,26,149/27,500/27,18,19,5,107,88,19,5,14,18,14,yes,0,14,yes,,14 15 16 17 18,Chern inequality,i=14 / two curve ideals / a curve pair of degrees two and three is no longer excluded
 X6,9,2,25,245/27,461/27,17,18,9,107,89,18,9,9,17,9,yes,0,9,yes,,10 11 12 16 17,Chern inequality,"i=9 / two curve ideals / first pair at i=7, no full signed calculation at excess 2"
 X6,9,3,24,32/3,41/3,13,14,10,107,93,14,10,4,13,4,yes,0,4,yes,,11 12 13,Chern inequality,i=4 / pencil / additional curve families or point incidences at loss 4
 X6,9,4,23,413/27,467/27,17,18,15,107,89,18,15,3,17,3,yes,0,3,yes,,16 17,Chern inequality,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks
@@ -74,7 +74,7 @@ X6,9,11,16,749/27,857/27,31,32,27,107,75,32,27,5,31,5,yes,0,5,yes,,28 29 30 31,C
 X6,9,12,15,80/3,95/3,31,32,26,107,75,32,26,6,31,6,yes,0,6,yes,,27 28 29 30 31,Chern inequality,i=6 / genus / hyperplane test guarantees loss at least 6 off a hyperplane in degree 12
 X6,9,13,14,773/27,881/27,32,33,28,107,74,33,28,5,32,5,yes,0,5,yes,,29 30 31 32,Chern inequality,i=5 / support / competing two-curve hull / complementary curve / primitive kernel / proper image
 X6,10,0,0,0,19,19,20,0,143,123,20,0,20,19,20,yes,0,20,yes,,12 13 14 15 16 17 18 19,Chern inequality,i=20 / two curve ideals / two elliptic curves enter the degree-two pair test at this grade
-X6,10,1,29,361/60,1021/60,17,18,6,143,125,18,6,12,17,12,yes,0,12,yes,,16 17,Chern inequality,"i=12 / two curve ideals / first pair at i=10, no full signed calculation at excess 2"
+X6,10,1,29,361/60,1261/60,21,22,6,143,121,22,6,16,21,16,yes,0,16,yes,,16 17 18 19 20 21,Chern inequality,i=16 / two curve ideals / a curve pair of degrees two and three is no longer excluded
 X6,10,2,28,151/15,286/15,19,20,10,143,123,20,10,10,19,10,yes,0,10,yes,,11 12 13 18 19,Chern inequality,"i=10 / two curve ideals / first pair at i=8, no full signed calculation at excess 2"
 X6,10,3,27,243/20,303/20,15,16,12,143,127,16,12,4,15,4,yes,0,4,yes,,13 14 15,Chern inequality,i=4 / pencil / additional curve families or point incidences at loss 4
 X6,10,4,26,259/15,289/15,19,20,17,143,123,20,17,3,19,3,yes,0,3,yes,,18 19,Chern inequality,i=3 / graph and pencil / unresolved marked quotients and nonplanar terms after two marks

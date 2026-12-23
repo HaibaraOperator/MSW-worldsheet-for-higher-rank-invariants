@@ -618,6 +618,14 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             tally["first pair"] += 1
             for j in range(i + 1, len(rows)):
                 require(rows[j]["cell"] == "Y", "unverified pair tail", row)
+                if d == 1 and j > i + 1:
+                    require(
+                        r >= {5: 5, 3: 7, 2: 9}[k] and j <= 2 * r - {5: 1, 3: 5, 2: 7}[k],
+                        "line range",
+                        rows[j],
+                    )
+                    # Checked after loading the adjacent degree-two sector.
+                    continue
                 audit_first_pair(k, c, r, d, j, V, h, e, rows[j])
                 tally["marked pair" if j == i + 1 else "longer graph pairs"] += 1
             break
@@ -1158,6 +1166,40 @@ def audit_matrices(k, c, h, rows, tally):
         tally["elliptic matrices" if elliptic else "graph matrices"] += 1
 
 
+def audit_long_lines(k, c, h, rows, tally):
+    """Get the complete degree-two contribution from a different charge."""
+    from charged_pairs import line as projected_line
+    from coefficients import point_degree, small_conics
+
+    e = {5: -200, 3: -204, 2: -296}[k]
+    N = abs(h[1][1]) // ((2 * k + c) // 12 - 2)
+    for r in range({5: 5, 3: 7, 2: 9}[k], 11):
+        V = int(rows[r, 1, 0]["chi"])
+        W = int(rows[r, 2, 0]["chi"])
+        low = r + {5: 1, 3: 0, 2: -2}[k]
+        high = 2 * r - {5: 1, 3: 5, 2: 7}[k]
+        ordinary = inverse_points(-e, high + 1)
+        for _ in range(2):
+            for j in range(1, high + 1):
+                ordinary[j] += ordinary[j - 1]
+        for i in range(low, high + 1):
+            row = rows[r, 1, i]
+            x = int(row["chi"])
+            b = i - low
+            target = 0
+            for a in range(b + 1):
+                other = rows[r, 2, a]
+                require(other["cell"] not in ("Y", "G"), "missing ordinary degree two", other)
+                target += Q(other["bar_Omega"]) * (b - a + 1) / (W - a)
+            require(target.denominator == 1 and x == V - i, "degree-two integral", row)
+            expect = N * ((-1) ** (V - 1) * x * ordinary[i] + (-1) ** (r + 1) * (x - r) * target)
+            require(Q(row["bar_Omega"]) == expect, "degree-one from degree-two", row, expect)
+            if b < 2:
+                value = projected_line(k, r, i, point_degree, small_conics(k) if k != 2 else 0)
+                require(value == expect, "degree-one overlap", row)
+            tally["charged projection checks"] += 1
+
+
 def check_model(root, name, k, c, grade):
     path = root / name
     h = check_primitive(read(path / f"{name}_primitive_j{grade}.csv"), name, k, c, grade)
@@ -1312,6 +1354,7 @@ def check_model(root, name, k, c, grade):
     )
     audit_two_sides(k, c, h, genus, seen, paired, tally)
     audit_matrices(k, c, h, supported, tally)
+    audit_long_lines(k, c, h, supported, tally)
     print(name, dict(tally))
     print(
         name,
@@ -1339,6 +1382,9 @@ def main():
     require(check_fibre_relations(), "rank-two projection relations")
     checked = sum(edge_check(edge) for edge in DEPTH)
     print(checked, "fixed curve ideal signs checked.")
+    from charged_pairs import verify_leg
+
+    print(verify_leg(19), "one-leg partitions at length 19 by nested layers.")
     print(neutral_normal_checks(), "neutral divisor and direction tests.")
     print(octic_pencil_checks(), "octic pencil specializations and the skew determinant checked.")
     print(split_contact_checks(), "polynomial commutator entries at split contacts.")
