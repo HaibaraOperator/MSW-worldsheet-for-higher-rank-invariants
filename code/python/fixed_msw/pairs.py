@@ -101,11 +101,13 @@ def marked_loss(k, r, d):
     """One further coefficient with positive degrees on both curves."""
     if k == 5 and ((d == 1 and 4 <= r <= 10) or (d == 2 and 5 <= r <= 10)):
         return loss(k, r, d) + 1
+    if k == 3 and d == 1 and 7 <= r <= 10:
+        return r + 1
     return None
 
 
 def marked_correction(k, r, d, i, C, T):
-    """A marked line with a conic or plane cubic, at the same polynomial
+    """A marked line with a conic, plane cubic or elliptic residual, at the same polynomial
     as the pair whose second curve has one unit less genus.
     """
     from math import comb
@@ -131,6 +133,29 @@ def marked_correction(k, r, d, i, C, T):
     marked = (e - on) * (M - 1) + on * (M + M - 2)
     if marked != (e + on) * (M - 1):
         raise ArithmeticError("Marked tensor dimension")
+    if k == 3:
+        if (
+            d != 1
+            or i != r + 1
+            or i <= 6
+            or i >= 2 * (r - 2)
+            or any(2 * j + i // (j + 1) - 1 > i - 2 for j in (1, 2))
+        ):
+            raise ArithmeticError("Sextic graph restriction")
+        if curve_family(k, 2) != (N, 0) or on != 2 or M < 4:
+            raise ArithmeticError("Elliptic residual and transverse contacts")
+        # At a contact the two noncanonical values have projective
+        # direction in P1. Independently there is the canonical quotient.
+        hits = 4
+        contact = M + 2 * (M - 2)
+        same = (e - on + hits) * (M - 1) + (on - 2 * hits) * (2 * M - 2) + hits * contact
+        # The extra CM chart has a hyperplane of the marked sign.
+        # Its complement has Euler number zero.
+        restored = same + hits
+        if restored != marked:
+            raise ArithmeticError("Contact correction")
+        total = N * (N - 1) * marked + N * restored
+        return sign(M - 1) * (total - N * C * (M - 1))
     if curve_family(k, d + 1) != (C, 0):
         raise ArithmeticError("First target")
     second = comb(N, 2) if d == 1 else T

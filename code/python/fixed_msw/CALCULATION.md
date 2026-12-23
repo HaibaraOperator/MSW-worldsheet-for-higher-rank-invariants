@@ -3393,3 +3393,98 @@ Let $c$ be the characteristic of the CM curve and $n=r+2-c$ the number of points
 * Otherwise the curve is a ribbon on $L$, with $c\ge3$. The ideal contains $I_L^2$ and the quotient by that square is $\mathcal O_L(4-c)$, the kernel of $\mathcal O_L(1)^2\to\mathcal O_L(c-2)$. The squares give their full submodule since $r-2\ge n-1$. Their first cohomology in twist $r$ vanishes by the conormal sequence. The remaining line term evaluates since $r+4-c\ge n-1$.
 
 Thus no additional jump occurs here. The ordinary fixed-ideal computation extends to eleven added boxes on a single edge and nine on a double edge. [line_ideals.py](line_ideals.py) now checks 75,095 and 23,508 pairs of charts respectively, in addition to the 73 and 396 pairs on the degree-three profiles. The independent product check in [verify.py](verify.py) uses the geometric series for each edge.
+
+## A marked line and an elliptic residual on X6, flag Y
+
+Here $d=1$, $7\le r\le 10$ and $i=r+1$. Use $N=7884$ for the number of graph lines, $e=-204$ and $C=6028452$ for the number of smooth graph conics. As in the [small-curve calculation](#small-curve-ideals-flag-i), $C=h_{1,1}[2]+(e+2)N$. The full-signature and proper-support tests in [pairs.py](pairs.py) are the ones for [one more mark on a pair](#one-more-mark-on-a-pair-of-curve-ideals-flag-y). In rank six the first test fails at this loss.
+
+With $V=m_r-r-1$, $M=m_r-3r-1$, the addition to the ordinary signed point product is
+$$
+ (-1)^{M-1}N(M-1)\big((e+2)N-C\big).
+$$
+[verify.py](verify.py) reconstructs the answer using $-h_{1,1}[2]$ and $M-1=\chi-r$. The calculation below is at the one fixed Hilbert polynomial. In particular the complex describing a marked elliptic curve in the local weight calculation contributes no input invariant.
+
+### Ordinary degree one on the sextic
+
+Test a length-$n$ quotient of $I_{R_0}$ for a graph line $R_0$, where $n=r+1$. As in the quintic proof, a missed functional gives a quotient $\mathcal O_Z^*$ of length at most $n$. Dehomogenize on a common affine chart. If both linear generators map to zero, the map factors through the residual elliptic curve in twist $-2$. Its sections in degree $r-2$ are ambient and separate the full quotient since $n<2(r-2)$.
+
+Otherwise a nonzero generator image annihilates all polynomials through weight $n-2$. In a standard monomial basis ordered by weight, a monomial using the sheet variable to degree $j=1,2$ has weight at most
+$$
+ 2j+\lfloor n/(j+1)\rfloor-1\le n-2
+$$
+by counting its divisors. We use the monic sextic relation, breaking ties in favour of eliminating the sheet cube. A missing monomial must be a pure ordinary power of degree $n-1$. Hence the basis is $1,t,\ldots,t^{n-1}$. Ordinary coordinates have degree at most one in it and the sheet coordinate degree at most two, by multiplying up to the last power. This places $Z$ on a graph line on $X$ since $n>6$. For a different graph the projections are skew, so the two linear entries already give all sections of $\mathcal O(r)$ there. On $R_0$ itself the restriction is $\mathcal O(r+1)^2$, generated on global sections by the ambient normal sequence with relation of twist $r-6$. Both separate $Z$. There is no jump in the ordinary part.
+
+### The two positive degrees
+
+The line $L$ in the second signature is rigid. At intrinsic loss one the other curve is a smooth graph conic, by the degree-two classification. It is disjoint from $L$. For a meeting over a plane not containing the projected line, count seven line parameters, a point, two plane parameters, four conic parameters and four lift parameters. The 18 parameters face 19 independent sextic conditions. For a plane containing the projected line there are at most $7+1+5+5-s$ parameters if the common length is $s=1,2$. Matching the lift imposes $s$ conditions also at a tangent. There are $20-s$ sextic conditions. Indeed on the graph line the linear and two quadratic equations of the conic generate the ideal of their common divisor in degree six. Restriction to the conic is onto. The tensor dimension is $M-1$ with no zero determinant, by the [two-ideal argument](#the-family-with-two-curve-ideals). This gives $(-1)^{M-2}NC(M-1)$.
+
+At intrinsic loss zero the second curve is the smooth elliptic residual $E$ of a graph $R$. Write $D_E$ for the dual of its surface ideal. For $L\ne R$ the curves are disjoint by skew projection and one mark gives $(e+2)(M-1)$ before the sign, as in the quintic proof. When $L=R$ there are four transverse contacts $\Sigma$. On the pencil the line is cut by the graph equation of weight two and the residual by the weight-four factor. The four simple roots and smooth residual hold for a general sextic containing the graph, since this factor varies freely. They hold simultaneously for the finitely many graphs on a general threefold by the same incidence dimension count. The tensor space still has dimension $M$. Its determinant is injective since $L$ is not contained in $E$. Locally at a contact it gives the product ideal of the branches. Sections in degree $r$ generate the product since the ideals have generators through degree two and four respectively.
+
+Two cases now use the last unit of loss. One is a mark on the ordinary CM pair $F_0$. The other is a CM sheaf $F$ for which $F+\mathcal O_{P_r}$ has colength one in $D_E$. This can occur only at a contact. The two cases have different local weights and both must be included.
+
+### A mark at the contact
+
+Use local coordinates with $L=(y,z)$ and $E=(x,z)$. Write the determinant as
+$$
+ P=x(ay+bz)-z(cy+dz).
+$$
+All four initial coefficients vary independently. With generators $u=y$, $v=z$ and the adjoined generator $w$ of the dual ideal, the three relations for $F_0$ are
+$$
+ zu-yv=0,\qquad xw=cu+dv,\qquad zw=au+bv .
+$$
+They also follow from the square presentation, whose determinant is $P$ up to sign. Use the same letters for the projective values of a quotient at the mark. When $(u,v)\ne0$, one point motion and two coefficients give independent equations. At the fixed contact the integral over supports is $2(M-2)$ for these values, using a projective direction and a free affine coordinate. The single remaining value $[0:0:1]$ is allowed on every support and contributes $M$. For its sign take $w=1$ and eliminate $x,z$. The last equation has form
+$$
+ vY+a u^2=0,\qquad Y=-y+bu
+$$
+with coefficients evaluated after substitution. At $a(0)=0$ its coefficient varies freely in the support parameters. At other points of the two curves the regular one-mark test applies. Thus if the canonical mark has the regular sign, the integral per coincident pair before that sign is
+$$
+ (e-2+4)(M-1)+(2-8)2(M-1)+4\big(M+2(M-2)\big)
+ =(e+2)(M-1)-4 .
+$$
+
+### The extra CM sheaves and the limit
+
+Put $W=H^0(I_L\otimes I_E(r))$. The colength-one defect at $p\in\Sigma$ gives a quotient $D_E\to\mathcal O_L(p)$ with the unit mapping to the canonical section. Indeed $D_E/F$ contains $\mathcal O_L$ with length-one quotient. It has depth at least one since $F,D_E$ are CM. Therefore it is annihilated by $I_L$ and is a line bundle on $L$. Conversely this quotient gives precisely the required intersection and sum. There is no ambiguity in extending the prescribed unit map since $E$ does not contain $L$.
+
+The supporting sections form a space $W_p$ obtained by allowing the full intersection ideal at $p$, retaining the product ideal at the other contacts. Locally the difference is the class of $z$. Thus $\dim W_p=M+1$ by the higher vanishing for the product. Write $P=xA-zB$ with $A\in(y,z)$ and $B(p)=t$, the extra coordinate up to sign. The quotient on the adjoined generator is $B|_L$ in a frame where the unit has value $x$. This follows from $xw=B$, $zw=A$. It is onto exactly when $t\ne0$, and the surface is then smooth at $p$. At $t=0$ the limit of the kernels is the marked pair with quotient $[0:0:1]$ at $p$. Indeed the image is locally $(x,t)$ on $L$ times the parameter space, flat over that space, and the extra special-fibre class is generated by the image of $w$ after subtracting its unit multiple. This constructs a smooth parameter family through every such mark, with parameters the $M-1$ projective support variables and $t$. Its $t$ tangent changes the linear term in $z$ of the determinant, whereas all marked deformations in the preceding incidence have determinant in the product ideal. The slope and section exclusions are unchanged since the new kernels are contained in $D_E$ and the unit survives in the quotient.
+
+### Weights on the contact and its extra family
+
+First use the cyclic chart of $F_0$ and the shifted point, as in the [single missed evaluation](#a-single-missed-evaluation-on-a-graph-flag-j). The unhindered equations eliminate two pairs. The remaining reverse variable $s$ multiplies a function reducing to $vY+a u^2$ at $s=0$, up to a unit. The number of smooth ambient coordinates is $M-1+3+1=M+3$. The Morse lemma with parameters applied **inside** this factor separates $vY$. The extra family just constructed projects isomorphically as a germ to $s$ and the $M-1$ support parameters. Indeed at $s=0$ it is the full canonical-mark locus, and its transverse tangent is nonzero modulo the incidence tangent, detected by the linear determinant term.
+
+For $s\ne0$ this critical family has $v=Y=0$. The residual factor and its $u$ derivative vanish on it, using constancy of the critical value. These identities extend to $s=0$. Translate $u$ by the critical graph and divide twice by $u$. This gives the potential
+$$
+ s(vY+\alpha u^2).
+$$
+The coefficient $\alpha$ is a unit if $a(0)\ne0$, and otherwise a coordinate since its support differential there is a nonzero multiple of that of $a(0)$. Absorb a unit by a square root. The circle action of weights $-2,1,1,1$ on $s,v,Y,u$ preserves the potential with no fixed point on a nonzero Milnor fibre. Thus the sign at the marked limit is $(-1)^{M+3}=(-1)^{M-1}$, as used above.
+
+To integrate over the **entire** extra family one must also check where the rank of the quadratic part changes away from the limit. Use
+$$
+ A_0=I_L,\quad T_p=[\mathcal O_X\to\mathcal O_E(p)],\quad
+ B_p=R\mathcal Hom_X(T_p,\mathcal O_X)(-r)
+$$
+with the unit in degree zero. The same sheaves, including the marked limit, are the cones of the nonzero maps $B_p\to A_0$. To see this, duality gives a triangle
+$$
+ \mathcal O_E(-r-p)[-2]\longrightarrow\mathcal O_X(-r)\longrightarrow B_p .
+$$
+A map to $I_L$ gives a determinant in $H^0(I_L(r))$ whose restriction in $I_L\otimes\mathcal O_E(r+p)$ vanishes. Restriction here includes multiplication by the point section. The kernel is $W_p$ by the calculation below. The cone extends $\mathcal O_E(-r-p)$ by $I_{L/P_r}$. Concretely its local generators at the contact are $y,z$ and the extra generator $yw$ modulo a unit multiple, with $y$ a uniformizer on $E$. Indeed $y w$ has zero image on $L$, its class generates the point-twisted canonical quotient, and its products by $x,z$ are $yB,yA$. This is the pullback of the dual-ideal extension to $\mathcal O_E(-r-p)$ with the indicated lift to $I_{L/P_r}$. One can check the lift directly with the Koszul resolution of $(x,z)$, where the null homotopy uses $yA,yB\in I_L$. These formulas hold also at $t=0$ and cut out the marked kernel there. Off $p$ use the original two-ideal presentation.
+
+Here are the deformation spaces needed for an analytic cyclic chart at $A_0\oplus B_p[1]$.
+
+* The diagonal for $A_0$ is rigid. The one for $B_p$ is the smooth motion of $p$ on $E$. In fact $T_p\to\mathcal O_X$ is unique up to scale and lifts, since $\operatorname{Ext}^1(T_p,\mathcal O_X)=H^1(\mathcal O_E(p))^*=0$. The cone recovers the flat deformation of the line bundle with its section. A flat deformation of this locally cyclic sheaf recovers its flat support by the annihilator, with a line bundle on it. The curve is rigid and the section cuts out a simple point. Negative diagonal groups vanish and the only endomorphisms are scalars by the triangle and the injection $\operatorname{Hom}(\mathcal O_E(p),\mathcal O_E(p))\to H^0(\mathcal O_E(p))$.
+* The complex computing the forward maps and obstructions is
+$$
+ H^0(I_L(r))\longrightarrow H^0(I_L\otimes\mathcal O_E(r+p)).
+$$
+Indeed the higher tensor with $\mathcal O_E$ vanishes for $I_L$ by the transverse branch equations. Its ordinary restriction is an extension of $\mathcal O_E(-\Sigma)$ by a length-one torsion summand at each contact. Both terms have the required higher vanishing after twisting. Untwisted by $p$ the map is onto by the tensor vanishing. Multiplication by the point section kills the torsion at $p$ and misses one free value and one torsion value. The kernel and cokernel dimensions are $M+1,2$. By CY duality this gives $M+1$ forward and two reverse degree-one variables, with no cross maps in degree zero or below. In particular the arrow $A_0\to F$ is unique up to scalar. For a different graph the same higher vanishing reduces its Hom to $F$ to its Hom to $I_L$, which is zero.
+* With $b_0$ the displacement of the point along $E$, the obstruction linear in $b_0$ is, in a suitable basis, $(b_0t,0)$. On the torsion summand at $p$ the varying point section vanishes to first order. The free component of the restriction of any element of $W_p$ was already zero before multiplication, so there is no second component.
+
+Use the analytic cyclic potential and the strictly triangular slice as in the earlier [local calculation](https://arxiv.org/abs/2306.00771). Denote the forward vector by $X\in W_p$ and the reverse variables by $Y_1,Y_2$. The potential has equal degrees in $X,Y$ by vertex rescaling. There is no diagonal potential. The term linear in the reverse variables starts with $b_0 tY_1$ and the remaining linear terms are divisible by $b_0^2$. At $b_0=0$ the quadratic part in $Y$ is $Y^{\mathsf T}H(X)Y$ for a symmetric matrix of homogeneous quadratic forms. This computation applies at every nonzero $X$, since one can rescale into the convergence neighbourhood and remove the free projective scaling.
+
+At $t=0$ the tangent dimension at the canonical mark is $M+3$, exactly the ambient dimension in this second chart. Its Hessian is zero there. Therefore $H=tK$ with $K$ a matrix of linear forms. Moreover $K_{22}$ cannot vanish identically on $t=0$. Otherwise at a general such point the initial cubic would be a product of three independent linear forms
+$$
+ tY_1\big(b_0+K_{11}(X_0)Y_1+2K_{12}(X_0)Y_2\big).
+$$
+The possible terms $b_0^2Y_j$ have a forward coefficient vanishing on $W$ since every section in $W$ lifts for every moving point. More explicitly, choose the forward coordinates over the point disc by splitting off the constant subspace $W$ of the kernel of restriction. In the two-term complex, after eliminating the invertible block, the residual map vanishes on that subspace for the entire disc. This analytic linear choice, with identity at the centre, does not change $H$ there. The zero set of the quadratic equations of a triple product is a union of linear spaces. In the first chart the cubic at general $a(0)\ne0$ is $s(vY+\alpha(0)u^2)$. The zero set of the quadratic equations has an irreducible nonlinear component $s=0$, $vY+\alpha(0)u^2=0$. The two spaces of quadratic equations must be equivalent under the linear tangent isomorphism of the two minimal germs, a contradiction.
+
+Finally set $t=1$ on the affine space of extra CM supports. The $b_0,Y_1$ pair is nondegenerate. Splitting it off leaves $Y_2^2(K_{22}(X)+O(Y_2))$ since the entire zero-reverse locus at $b_0=0$ is critical. Off the affine hyperplane $K_{22}=0$ the sign is $(-1)^M$ and that locus has Euler number zero. On the hyperplane the model is $Y_2^2 Z$ with $Z$ a coordinate. Its Milnor fibre has Euler number zero, so the sign is $(-1)^{M+1}=(-1)^{M-1}$. The hyperplane contributes one in that sign. This restores exactly the one missing unit per contact. Summing over the four contacts and all graph pairs gives the stated correction.
