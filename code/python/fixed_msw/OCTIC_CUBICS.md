@@ -1,0 +1,124 @@
+# Space cubics in degree seven on X8
+
+[Calculation](CALCULATION.md) · [One point on the graph](GRAPH_POINT.md) · [Arithmetic](graph_incidence.py) · [Verification](verify.py)
+
+These are the fourth terms at degree seven in ranks eight through ten. We use the [hyperplane integral](GRAPH_POINT.md#integrating-the-hyperplane-choices) at $a=3$ with additional contributions from the ordinary projection. The labels for the two graphs $R,R'$ over a line $\ell$ refer to one choice and its conjugate. We sum over the $N=29\,504$ choices of $R$, including both choices over each projected line. This calculation, in particular the classification of the exceptional limits and their local weights, is a research argument for independent review. It uses no GV or PT input and no variation of stability.
+
+| $r$ | $d$ | $j$ | Power of $q$ | $\chi$ | Complementary term | $\Omega=\overline\Omega$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 7 | 18 | $-3725/96$ | 155 | 261,995,520 | 3,227,027,738,472,640 |
+| 9 | 7 | 21 | $-997/18$ | 224 | 0 | −4,663,575,191,812,096 |
+| 10 | 7 | 25 | $-9173/120$ | 311 | 0 | 6,474,874,485,060,544 |
+
+The [map test](CALCULATION.md#fixed-charge-map-test) forces a section in ranks nine and ten and one in either orientation at rank eight. The embedding of the ordinary ideal is unique by $2P(x)<rx$ for $1\le x\le7$. The support coefficient for independent evaluations is the one in [the ordinary incidence](GRAPH_POINT.md#the-ordinary-incidence). At rank eight we will separately restore the missed complementary values. In this calculation $s=4$, $b=m_3-m_2=10$ and $L=11$.
+
+## Nonplanar CM curves
+
+Use the [ordinary projection filtration](CALCULATION.md#classification-by-the-ordinary-projection) for the finite double cover of $\mathbb P^3$, with degrees $7-j',j'$ for $0\le j'\le3$. The second term in the genus-minus-one bound has the extra shift $4j'$. At the required minimum of 11, the first three possibilities force a hyperplane equation on the first piece, hence on the whole CM curve. Indeed a nonplanar space curve of degree $n$ with only constant functions has a noncollinear general plane cut. The Hilbert function of that cut is at least $\min(t+2,n)$ in degrees $t\ge1$ by strict growth to saturation. Thus $p_a-1\le\binom{n-2}2-1$. With nonconstant functions use the split on an eigenvalue with the plane bound $n(n-3)/2$ on each part. For $n=7,6,5$ both tests fall short after adding the shifted plane bound on the other piece. Finite defects can only decrease the upper bound. The ordinary ideal of the first piece acts by zero on the whole curve, and an equation vanishing generically suffices by purity.
+
+For $j'=3$ let $Z$ be the pure part of the second piece. Then $Y=\pi^{-1}Z$ is contained in the curve $C$. As in the degree-five proof, both coefficients of a relation vanish on $Z$ by multiplying the relation by the covering coordinate. The quotient $I_Y/I_C$ is pure of degree one, hence $\mathcal O_R(t)$ for a rigid graph $R$. If $g=p_a(Z)$, comparison of characteristics gives
+$$
+ t=2(g-1)+12-(p_a(C)-1)-1 .
+$$
+At the final loss this is $2g-2$. For a plane cubic the two nonplanar possibilities are exactly the [first column and the coprime pair](GRAPH_POINT.md#joining-the-nonplanar-curves) of degrees one and three. Their necessary modifications are discussed below.
+
+### The other cubic
+
+We justify the small-degree classification, including nonreduced ordinary curves. For a nonplanar CM cubic, $g\le0$. Indeed if the general plane cut is noncollinear the preceding Hilbert bound gives this when there are only constant functions, and otherwise the split gives it. A collinear general cut requires nonconstant functions since $H^1(I_Z)=0$ would lift the line. For a noncollinear cut the ordinary forms of degree at least one evaluate on it, and for a collinear cut the same holds from degree two. It follows by descending the plane restriction sequence that $H^1(\mathcal O_Z(1))=0$. Thus $h^1(I_Z(1))=-g$.
+
+For $j\ge2$, $h^1(I_Z(j))$ cannot increase and strictly decreases from a positive value when $j\ge3$. In fact equality would lift all the plane-cut equations at $j$. Since the ideal of the cut is generated through degree three, all higher equations would lift too, contradicting eventual vanishing. With noncollinear cut this already works at $j=2$. With collinear cut equality at $j=2$ would lift three independent quadrics all vanishing on the cut line. Then the space quadrics must have a common factor. Otherwise a general pair has finite intersection on a general plane. The common factor must be linear and the three remaining linear forms have only a point in common, forcing the plane equation on $Z$ by purity. Hence in all cases $I_Z$ is $(2-g)$-regular by the plane sequence, the vanishing just shown and the cohomology of projective space. For $g<0$ this degree is less than $2-2g$, ruling out the quotient onto $\mathcal O_R(t)$.
+
+At $g=0$ the cut is noncollinear, $H^1(I_Z(j))=0$ for all $j$ and the ideal is generated by three quadrics. For negative twists the vanishing follows as well from $h^0(\mathcal O_Z)=1$, by multiplication by a general form. A nonzero such product from a negative twist could not be a nonzero constant since it vanishes on a hyperplane cut. The Hilbert polynomial and the Hilbert–Burch resolution give two linear relations. The required quotient has twist $-2$ and is given by constants on the quadrics. No smaller loss allows this cubic. After a change of frame, the third generator has value one and the first two have value zero. The last row of the relation matrix must vanish on $\ell$. This accounts for the ordinary members of the quadratic presentation below.
+
+## Primitive modules and the projection of three points
+
+Use $S$ for the supporting hyperplane above an ordinary plane $\Pi$. In the notation of [the point calculation](GRAPH_POINT.md#the-remaining-point-and-graph-data), write $T_0$ for the CM hull on the negative side and $J_0=T_0^\vee(1)$ for its primitive dual. We first show that a module $J$ of degree seven and cost at most three with $H^1(J)\ne0$ must have hull $D_R(3)$.
+
+The [extension test](CALCULATION.md#evaluation-of-primitive-quotients) uses degree five. The semistable ceiling is $17/8$, the rank-two minimum at residue one. The projection list with neither section is empty. An ideal of this minimum must have a full section after normalization and choice of orientation. A negative-degree or proper section is excluded by slope. A module annihilated by one hyperplane, as in the surface extension test, cannot contain the unit on its double. Thus only the two positive splits of costs two and three remain.
+
+* At smaller degree one the [first split](GRAPH_POINT.md#two-bounds) gives the asserted hull. The larger factor has neutral residue and at most one loss.
+* At smaller degree two both factors are minimal. The smaller factor is $\mathcal O_S(1)$, and the unit cuts a full pencil $E$ over an ordinary line $L'\subset\Pi$. The larger factor is $D_M(1)$ for a graph $M$. Dividing out the unit and twisting gives
+  $$
+  0\longrightarrow D_M(2)\longrightarrow J\longrightarrow\omega_E\longrightarrow0.
+  $$
+  By surface duality the class gives $v:I_{M/S}(-1)\to\mathcal O_E$. It must be generically onto along $E$ by torsion freeness, since in codimension one the dual first Ext of the torsion-free middle term vanishes.
+
+For the latter map write the equations on $S$ as $zz'=xA$, with $x$ the line of $M$ in $\Pi$, $z=w-\rho$ and $z'=w+\rho$ for the covering coordinate $w$ and a quartic lift of its value on $M$. The two images $v(x),v(z)$ have weights two and five on $E$. The first is ordinary and the second is an ordinary quintic plus $w$ times a linear form. The relation $xv(z)=zv(x)$ shows, by comparing coefficients, that $v$ is multiplication by an ordinary linear form on the two generators if $x$ is nonzero on $L'$. If $x$ vanishes there, the first value is zero and $z'v(z)=A v(x)$ forces the second to be a multiple of $z$. This contradicts generic surjectivity on $M$. In the former case the map is multiplication by a linear form on the restriction of the ideal of $M$. Its kernel on $S$ is $I_{M/S}(-2)$, since the cut is a nonzerodivisor on $M$. The cokernel has length three, one from the intersection with $M$ and two from the linear multiplier. Hence again $J^{**}=D_M(3)$. This also shows that no CM module alone has the failure.
+
+### The extra auxiliary classes
+
+The only remaining reverse directions of the [local hyperplane calculation](GRAPH_POINT.md#integrating-the-hyperplane-choices) are therefore tested on $T_0=I_{R/S}(-2)$. As there, their dual test uses the evaluation on the finite scheme with algebra $A_0=\mathcal O_{Z_0\cap S}$ where $Z_0$ is the finite image of the hyperplane equation. Its length is at most three. Denote the projected algebra by $B_0\subset A_0$. If $A_0=B_0$ the ordinary cubic multiples already evaluate, and the graph description of the auxiliary classes applies.
+
+Use $D_R(3)=I_{R'/S}(4)$. Its projected generators are $e=x$ and $f=z'$, giving $\mathcal O_\Pi(3)\oplus\mathcal O_\Pi$. In particular every length-two fibre is evaluated. The only new case has dimensions three and two for $A_0,B_0$. It has $Z_0\subset S$ of length three and no further mark on $T_0$. The algebra $A_0$ is obtained from $B_0+B_0w$ by a one-dimensional ideal with generator $\lambda+\beta w$, $\beta\ne0$. On the projected algebra the available sections are $B_0 e+\mathbb C f$. The products of the ideal generator with $e,f$ have second components
+$$
+ \beta x,\qquad \lambda+\rho\beta
+$$
+by $we=-\rho e+xf$ and $wf=Ae+\rho f$. A nonzero ideal in a two-dimensional unital algebra together with the constants spans the algebra. Thus a missed value is equivalent to the vanishing of both expressions, and the cokernel has dimension one.
+
+If $x=0$ in $B_0$, the functional already vanishes on the full unit span $A_0e$. It is one of the graph classes given by a map to $\mathcal O_R(-2)$ in the earlier argument. Indeed the map to $\operatorname{Ext}^1(I_{Z_0},\mathcal O_S(-2))$ is dual to this unit evaluation, so vanishing there suffices even if the ambient cubic itself misses a value. This also covers the case in which the intersection with $S$ is shorter.
+
+Otherwise the projected length-two scheme consists of its intersection $p$ with $\ell$ and a residual point $q$, possibly coincident. It spans a line $L'\ne\ell$ in $\Pi$. Write $H=V=0$ for $L'$ with $H$ cutting out $\Pi$. Let $U$ be a linear form cutting $q$ on $L'$. Then $\beta$ is its value on the projected scheme up to scale. The ideal on $X$ is precisely
+$$
+ I_{Z_0}=(V,H,U I_R).
+$$
+Indeed the projected quadratic is $Ux$ on $L'$ and the additional relation is $U z$. This proves the claim also for the double point. The data give $2\cdot2\cdot2=8$ in Euler number per graph, by the choice of $\Pi$ through $\ell$, $L'$ different from $\ell$, and $q$ on $L'$.
+
+
+## Quadratic presentations
+
+The ordinary space cubics have presentations
+$$
+ \mathcal O_X(-2)^2\xrightarrow{M}
+ \mathcal O_X(-1)^2\oplus I_R(-1),\qquad
+ M=\begin{pmatrix} A&B\\ C&D\\ u&v\end{pmatrix}.
+$$
+Here $u,v$ vanish on $\ell$. When the three minors have no common factor, the pullback of the ordinary Hilbert–Burch sequence followed by the selected quotient gives the twisted ideal $I_C(1)$. Conversely all such matrices give those curves. Their high restriction in degree $r$ is onto by the two free twists and restriction to $R$.
+
+For the eight auxiliary configurations take
+$$
+ M=\begin{pmatrix}0&H\\-U&-V\\H&0\end{pmatrix}.
+$$
+The row $(V,H,U)$ maps the cokernel onto $I_{Z_0}$. Its kernel is $I_{R/S}(-2)$. In fact the three linear forms are independent, so the remaining Koszul generator has entries $(U,0,-V)$ with multiplier in $I_R$, since $V$ does not vanish identically on $R$. Its relation modulo the two given columns is multiplication by $H$. The extension is nonsplit. The displayed cokernel has depth at least two at points, whereas $I_{Z_0}$ has depth one there. This realizes the unique auxiliary projective direction.
+
+In both cases the germ is smooth of dimension ten. The target is rigid by graph rigidity, $H^1(I_R)=0$ and $H^0(\omega_R)=0$. Twisting it by two leaves no higher cohomology. Thus the presentation lifts uniquely up to frame by the [column argument](QUINTIC_FLAGS.md#stability-and-dimension). The target frame has dimension seven, the source frame four, and there are $2(4+4+2)=20$ entries. The ordinary ideals are simple, and the auxiliary extensions are simple by the cross Hom vanishings and the nonzero class. Subtracting both frame dimensions and restoring the common scalar gives ten.
+
+We count precisely these two types of presentations, distinguishing the rank of the last row.
+
+* **Rank two.** Normalize $(u,v)$ to fixed equations of $\ell$. Each upper row modulo multiples of the last one specifies a quadric through $\ell$. The two rows give a two-plane in a seven-space. If the quadrics share a linear factor through $\ell$, subtracting multiples of the last row makes one column of the upper block zero. If that factor misses $\ell$ as a component, the quotients span the two equations of $\ell$, and the upper block can be put in scalar diagonal form with that common factor. In both cases the third minor has the same factor. The excluded Euler numbers are $2\binom42$ and $2$. A dependent pair of quadrics would also be degenerate. This leaves $\binom72-2\binom42-2=7$.
+* **Rank one.** Normalize $(u,v)=(H,0)$. The second column of the upper block must span a two-plane $W_0=\langle B,D\rangle$ of linear forms. The first column modulo $H$ and the second column gives a projective space of vector dimension five. When $H\notin W_0$ every choice has coprime minors. Indeed a determinant vanishing modulo $H$ would give a constant multiple of $(B,D)$ there. When $H\in W_0$, set $B=H,D=V$. The degenerate choices have $A=0$ modulo $H$, leaving $C$ modulo $H,V$ up to scale. These are exactly the displayed auxiliary choices if $W_0$ does not cut out $\ell$. For the single $W_0$ cutting out $\ell$ the degenerate choices are absent from both families and must be excluded. The total is $2(\binom42\cdot5-2)=56$.
+
+The two ranks therefore give 63 per graph, of which 55 are ordinary and eight are the auxiliary representatives. [verify.py](verify.py) checks these numbers by enumerating coordinate quadrics and coordinate directions of the quotient columns. These are the torus-fixed subspaces of the ordinary parameter spaces. The check does not require a torus action on the octic.
+
+## The contact at a marked point
+
+The [marked graph presentation](GRAPH_POINT.md#the-one-point-weight) at the preceding loss has ideal $(Q)+H I_R$ when ordinary, and also includes the auxiliary multiples. Its cubic $Q$ through $R$ is an ordinary form. Its ordinary base now contains $R'$ as well. The high system is independent on one mark since the generators have weight at most five. Off $R$ the count of the one further generator gains $(2-4)(s-1)$ from $R'$ minus the four contacts. At each contact only one of the two normal values of $Q$ varies, giving $4(s-1)$ more. The net increment is six.
+
+We verify the weight on these loci. The [two point equations for the graph](CALCULATION.md#one-mark-on-the-moved-curve) apply with a cubic. The four-variable pairing at the point of $R$ still uses the smoothing by the coprime linear and cubic entries. The other possible singularity lies over $R'$. In the ordinary line frame $x,y$, write $Q=xP_1+yP_2$. The singular incidence requires $H=P_1=P_2=0$ at the point and the pure conjugate quotient. The transverse rank is six. Indeed at a contact put $zz'=a_0x+b_0y$ with $a_0$ a unit. In the chart using the $z$ generator, one relation eliminates $y=z\beta$ and the other becomes
+$$
+ H\alpha=\beta(P_2-b_0P_1/a_0)+z'P_1/a_0 .
+$$
+The three pairs are independent. The linear value of $H$ and both quadratic coefficients can be varied freely there, also modulo $H I_R(2)$. The simple contact supplies the $z'$ coordinate. The other generator chart has a free coefficient. Off the contacts on $R'$ use ordinary normals for the two gradients. The singular family is irreducible of dimension $1+2+6=9$ for each graph, allowing the point, $H$ through it and the two conditions on the cubic.
+
+Here is the required smoothing, which is different from the one for a quadric. At a general such point $H|_\ell$ has one simple root. Since $P_1,P_2$ both vanish there, we can subtract a multiple of $H$ in $H I_R(2)$ and write
+$$
+ Q=(A-D)xy-Bx^2+Cy^2
+$$
+for linear $A,B,C,D$. This follows by first killing the two restrictions of the coefficients along $\ell$. In the quadratic matrix use
+$$
+ M_\epsilon=
+ \begin{pmatrix}
+ H+\epsilon A&\epsilon B\\ \epsilon C&H+\epsilon D\\ x&y
+ \end{pmatrix}.
+$$
+The two minors with the last row specialize to $Hy,-Hx$ and their linear combination with $x,y$ gives $\epsilon Q$. The remaining minor is multiplied by $I_R$ and specializes to $H^2 I_R$. Thus the limit contains $(Hx,Hy,Q,H^2 I_R)$. It has colength one in $(Q)+H I_R$ at the conjugate lift: modulo $x,y$, the image of $I_R$ is the ideal of one graph in the full double line, generated on the other graph. The last factor of $H$ removes exactly the one value on that other graph. At a general root the point is off the contacts, and at the first lift $x,y$ already generate the graph ideal. The Hilbert polynomial proves equality. General choices away from zero give the regular space cubic by the minor test.
+
+Thus the ten-dimensional family meets the marked locus along the nine-dimensional singular family. The [single reverse coordinate argument](GRAPH_POINT.md#the-one-point-weight) applies with three transverse pairs instead of two. Its remaining function is constant by dimension, including at the four contacts by closure. The point sign is regular and agrees with the even dimension of the quadratic presentations.
+
+## Coefficient and checks
+
+Add $6+63$ to the point and coprime contributions in the [graph computation](GRAPH_POINT.md#removing-the-free-point-exactly-once) before converting to the low factor. In degree seven the result is
+$$
+ B_3=8h_{1,1}[4]-N(24e+72+6+63),\qquad
+ B_3-B_3^{\rm reg}=205\,436\,352.
+$$
+The preceding graph correction is retained. At ranks nine and ten the complementary evaluations pass, giving the last two entries of the table directly. At rank eight the ordinary term is $3\,227\,027\,476\,477\,120$. The complementary degree nine is at its first lost divisor of length three. Use the [graph matrix](LONGER_GRAPHS.md#the-two-presentations) with $a=b=4$ in that notation. The only high miss is on the canonical divisor on the complementary graph, since all new nonplanar restrictions are onto. The [same support projection](GRAPH_POINT.md#the-quintic-on-the-high-side) applies with a cubic cutting the divisor and a quartic through the graph as the remaining lower entry. The smooth matrix dimension is 164. Each zero determinant is restored with positive sign, giving the addition $4\cdot15\cdot148N=261\,995\,520$. The verifier also recovers the ordinary term at this rank from the rank-ten result with the signed support factor removed.

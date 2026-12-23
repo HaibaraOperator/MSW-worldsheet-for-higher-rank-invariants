@@ -428,6 +428,7 @@ FURTHER_GRAPHS = {
     (5, 8, 14): 4,
     (3, 9, 11): 4,
     (2, 10, 9): 4,
+    (2, 8, 7): 3,
 }
 PAIR_CHECKS = {(3, 5, 2): 3, (3, 6, 2): 4, (2, 6, 1): 4}
 
@@ -453,7 +454,10 @@ def further_checks(k, r, d, i, degree, all_twists):
             raise ArithmeticError("Residual flag tests")
         return
     if k == 2:
-        if d == 9 and i == 4:
+        if d == 7:
+            if r != 8 or i != 3 or degree(k, 3) > r - 1 or not all_twists(k, 2 * (r + 1) - d, i):
+                raise ArithmeticError("Space cubic and opposite orientation")
+        elif d == 9 and i == 4:
             # At length four the only possible failure of the ambient
             # quartics has projection length two. The graph module has
             # projected generators in degrees 0 and 3 in its basic twist.

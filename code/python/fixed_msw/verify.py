@@ -530,6 +530,33 @@ def cubic_log(s):
     return Q((-1) ** (s + 1) * expansion[5], 36)
 
 
+def cubic_chord_fixed_points():
+    """Coordinate planes of quadrics and of residual columns on X8."""
+    from itertools import combinations, combinations_with_replacement, product
+
+    variables = range(4)
+    normals = (0, 1)
+    quadrics = [q for q in combinations_with_replacement(variables, 2) if q[0] < 2]
+    independent = sum(not set(p).intersection(q) for p, q in combinations(quadrics, 2))
+    regular = aux = 0
+    for H in normals:
+        for W in combinations(variables, 2):
+            # Quotient the first column by H in each entry and by
+            # the residual shear of the second column.
+            B, D = (H, next(x for x in W if x != H)) if H in W else W
+            omit = (1, D) if B == H else (0, B)
+            for j, t in product(range(2), variables):
+                if t == H or (j, t) == omit:
+                    continue
+                if H in W and j == 1:
+                    if W != normals:
+                        aux += 1
+                else:
+                    regular += 1
+    require((independent, regular, aux) == (7, 48, 8), "chord fixed points")
+    return independent + regular + aux
+
+
 def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
     """Invert the point contribution after reading the exported coefficients.
 
@@ -698,6 +725,12 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             expected = ordinary + (-1) ** (s + width) * N * extra
             require(b == expected, "two marks on graph quadric", row, b, expected)
             tally["graph quadric"] += 1
+        elif (k, d, i) == (2, 7, 3):
+            N = -h[1][1] // 2
+            contact = 3 * 2
+            expected = 8 * h[1][4] - N * (24 * e + 72 + contact + cubic_chord_fixed_points())
+            require(b == expected, "octic space cubics", row, b, expected)
+            tally["octic space cubics"] += 1
         elif k in (5, 3) and (d, i) in ((3 * k + 1, 3), (4 * k + 1, 4)):
             s = (2 * k + c) // 12
             N = abs(h[1][1]) // (s - 2)

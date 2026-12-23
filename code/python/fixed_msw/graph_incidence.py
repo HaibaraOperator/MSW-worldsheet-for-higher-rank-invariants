@@ -296,9 +296,10 @@ def next_graph(k, a):
     """
     from geometry import MODELS
 
-    if not (k in (3, 5) and a in (2, 3, 4) or (k, a) == (2, 4)):
+    if not (k in (3, 5) and a in (2, 3, 4) or k == 2 and a in (3, 4)):
         raise ValueError((k, a))
-    if a != 2:
+    extra = octic_third_loss() if (k, a) == (2, 3) else 0
+    if a != 2 and not extra:
         next_graph_test(k, a)
     s, e = m(k, 1), MODELS[k][2]
     b = m(k, a) - m(k, a - 1)
@@ -320,4 +321,55 @@ def next_graph(k, a):
     coprime = 2 + 2 * (s - 2)
     at_grade = sign(dim + 3) * marked + sign(dim_pair) * coprime
     remove = sign(dim - 1) * columns * e
-    return sign(a) * lines(k) * (at_grade - remove)
+    return sign(a) * lines(k) * (at_grade + extra - remove)
+
+
+def octic_third_loss():
+    """Special terms at (k,d,i)=(2,7,3). See OCTIC_CUBICS.md."""
+    from math import comb
+
+    k, a, d = 2, 3, 7
+    s = m(k, 1)
+
+    # First ordinary piece of the projected curve. At degrees 7, 6, 5
+    # its nonplanar bound falls strictly short of the required genus.
+    def plane(n):
+        return n * (n - 3) // 2
+
+    for q in range(3):
+        n = d - q
+        top = max(comb(n - 2, 2) - 1, max(plane(x) + plane(n - x) for x in range(1, n)))
+        if top + 4 * q + (plane(q) if q else 0) >= P(k, d) - a:
+            raise ArithmeticError("Ordinary projection of degree seven")
+    # A plane cubic and a space cubic need twists 0 and -2 at this loss.
+    if [2 * (g - 1) + 12 - (P(k, d) - a) - 1 for g in (1, 0)] != [0, -2]:
+        raise ArithmeticError("Residual twist")
+    eta = start(k, 1, 1)
+    t = d - k
+    ceiling = eta + a + Q(k, 4) - Q(t * t, 4 * k)
+    if ceiling != start(k, 2, 1) or profiles(k, 2, 1, ceiling):
+        raise ArithmeticError("Cubic residual on a double hyperplane")
+    split = [
+        start(k, 1, x % k) + start(k, 1, (t - x) % k) + Q(x * (t - x), k) - eta for x in (1, 2)
+    ]
+    if split != [2, 3]:
+        raise ArithmeticError("Line or double pencil")
+    # Dimension of the sheaf with a quadratic presentation. The two
+    # ordinary columns and the row containing a graph have 20 entries.
+    dim = 2 * (2 * s + s - 2) - (4 + 2 + 1) - 4 + 1
+    smooth = s + m(k, 3) - m(k, 2) - 3
+    singular = 1 + (s - 2) + (m(k, 3) - m(k, 2) - 4)
+    if dim != singular + 1 or smooth + 3 != singular + 6 - 1:
+        raise ArithmeticError("Rank-six point smoothing")
+    # Rank two in the last row. Remove pairs with a common factor.
+    square = comb(m(k, 2) - 3, 2) - (s - 2) * comb(s, 2) - 2
+    # Rank one in the last row. The forbidden plane of linear forms
+    # is fixed by the graph and then two parameters are excluded.
+    pencil = (s - 2) * (comb(s, 2) * (2 * (s - 1) - 1) - (s - 2))
+    vertical = (s - 2) * (s - 2) * 2
+    if (square, pencil, vertical) != (7, 56, 8):
+        raise ArithmeticError("Ordinary and vertical cubics")
+    # Off R the point count changes on R' minus its four contacts.
+    # On R two conormal conditions become one at the contacts.
+    change = (2 - 4) * (s - 1) + 4 * (s - 1)
+    return change + sign(dim) * (square + pencil)

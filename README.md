@@ -14,7 +14,7 @@ Each coverage file lists the computed interval and first open grade for every ch
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,676 | 2,972 | 704 | 12,135 | [CSV](data/X5/X5_coverage.csv) |
 | [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,518 | 1,084 | 434 | 4,631 | [CSV](data/X6/X6_coverage.csv) |
-| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 821 | 510 | 311 | 2,361 | [CSV](data/X8/X8_coverage.csv) |
+| [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 824 | 510 | 314 | 2,358 | [CSV](data/X8/X8_coverage.csv) |
 | [X10 · decantic](data/X10/X10.csv) | 1 | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](data/X10/X10_coverage.csv) |
 
 The [X10 report for ranks 11–50](data/X10/X10-coverage.md) gives the precise grade intervals, assumptions and revisions for all 640 series in the extension.
@@ -72,7 +72,7 @@ The revision tables list previous and updated values for [sixteen X5 coefficient
 
 Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows include the rank-one polar entries already in the main tables. The [independent worldsheet trace check](code/python/fixed_msw/free_field.py) reproduces all 7,007 entries directly from the chosen lattice actions and oscillators.
 
-The target counts nonzero rational coefficients `bar_Omega` in each independent series. A short series would have `three_terms=short`. All three coverage tables now have empty `qualified_grades` and every sector passes `three_without_extra_assumptions`. The higher-rank tables remain partial. Their 19,127 open polar grades are omitted.
+The target counts nonzero rational coefficients `bar_Omega` in each independent series. A short series would have `three_terms=short`. All three coverage tables now have empty `qualified_grades` and every sector passes `three_without_extra_assumptions`. The higher-rank tables remain partial. Their 19,124 open polar grades are omitted.
 
 **A separate [rank-two modular test](code/python/fixed_msw/RANK_TWO.md)** uses the MSW modular anomaly as an additional assumption. It predicts the last neutral polar coefficient on [X6](data/X6/X6_rank2_constraint.csv) and [X8](data/X8/X8_rank2_constraint.csv) and gives one relation among the four open [X5](data/X5/X5_rank2_constraint.csv) entries. These conditional results are excluded from the direct coverage totals. No GV, PT or wall-crossing calculation enters this test.
 
