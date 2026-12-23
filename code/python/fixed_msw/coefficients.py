@@ -427,7 +427,7 @@ def first_open_test(k, r, d, i, stop):
     if k == 2 and not d and r in (5, 6, 7) and i >= 2 * r - 4:
         return reason(
             "two curve ideals",
-            "pencil pairs and graph pairs at the same grade, including evaluation jumps",
+            "remaining modifications and evaluation jumps for graph and pencil pairs",
         )
     j = pair_loss(k, r, d)
     if j is not None and i > j:
@@ -531,6 +531,12 @@ def extension(k, r, d, i):
     if i == marked_loss(k, r, d):
         if d == 0:
             value = assemble(k, r, d, i, [1] + [0] * i) + marked_correction(k, r, d, i, 0, 0)
+            if (k, r) == (2, 7):
+                return (
+                    value,
+                    "marked graph pairs, pencil pairs and four branch contacts",
+                    "Y",
+                ), ""
             return (
                 value,
                 "one mark on two graphs and both sizes of point evaluation jump",

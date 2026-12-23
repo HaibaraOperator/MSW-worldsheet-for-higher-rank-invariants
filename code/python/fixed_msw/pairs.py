@@ -213,7 +213,7 @@ def correction(k, r, d, i, degree):
 
 def marked_loss(k, r, d):
     """One further coefficient with positive degrees on both curves."""
-    if d == 0 and {5: 4, 3: 5, 2: 8}[k] <= r <= 10:
+    if d == 0 and {5: 4, 3: 5, 2: 7}[k] <= r <= 10:
         return r + 3
     if k == 5 and d in (1, 2) and 4 <= r <= 10:
         return loss(k, r, d) + 1
@@ -232,7 +232,7 @@ def marked_correction(k, r, d, i, C, T):
 
     if i != marked_loss(k, r, d) or not middle(k, r, d, i):
         raise ValueError((k, r, d, i))
-    if not pair_test(k, r, d, i):
+    if (k, r, d) != (2, 7, 0) and not pair_test(k, r, d, i):
         raise ArithmeticError("New competing map for marked pair")
     if any(2 * (r * (d + 1) - a * d) >= k * a * r * (r - a) for a in range(1, r)):
         raise ArithmeticError("Proper subsupport for marked pair")
@@ -244,6 +244,10 @@ def marked_correction(k, r, d, i, C, T):
     M = m(k, r) - (d + 2) * r + P(k, 1) + P(k, d + 1)
     if M - 1 != V - i - r or M <= 1 or r < 4:
         raise ArithmeticError("Tensor restriction rank")
+    if (k, r, d) == (2, 7, 0):
+        from octic_seven import correction as seven
+
+        return seven(i, M, N, e)
     if d == 0:
         return neutral_marked(k, r, i, M, N, e)
     if k in (3, 2) and d == k - 1:

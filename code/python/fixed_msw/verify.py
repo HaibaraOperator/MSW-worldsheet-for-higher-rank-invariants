@@ -193,6 +193,70 @@ def neutral_normal_checks():
     return tested
 
 
+def octic_pencil_checks():
+    """Test the skew degeneration and two rank calculations from OCTIC_SEVEN."""
+    from itertools import permutations
+
+    from five_points import rank
+
+    # Work in Z[x0,x1,x2,M00,...,M22]. M22 is forbidden by weight.
+    coef = Counter()
+    for perm in permutations(range(3)):
+        parity = sum(x > y for i, x in enumerate(perm) for y in perm[i + 1 :])
+        for q in range(3):
+            if q == perm[q] == 2:
+                continue
+            val = (-1) ** parity
+            term = [3 + 3 * q + perm[q]]
+            for i, j in enumerate(perm):
+                if i == q:
+                    continue
+                if i == j:
+                    val = 0
+                    break
+                term.append(3 - i - j)
+                val *= 1 if (j - i) % 3 == 1 else -1
+            coef[tuple(sorted(term))] += val
+    require(
+        {a: b for a, b in coef.items() if b}
+        == {
+            (min(i, j), max(i, j), 3 + 3 * i + j): 1
+            for i in range(3)
+            for j in range(3)
+            if i != 2 or j != 2
+        },
+        "linear skew determinant",
+    )
+
+    # A quartic F with four simple roots and complementary normals 1,t^2
+    # give the four independent values 1,t,t^2,t^3 on the branch locus.
+    def times(a, b):
+        out = [0] * (len(a) + len(b) - 1)
+        for i, x in enumerate(a):
+            for j, y in enumerate(b):
+                out[i + j] += x * y
+        return out
+
+    def shifts(f, count):
+        return [[0] * i + f + [0] * (10 - i - len(f)) for i in range(count)]
+
+    cases = 0
+    for roots in ((-3, -1, 1, 2), (-2, 0, 3, 5), (0, 1, 2, 3)):
+        F = [1]
+        for t in roots:
+            F = times(F, [-t, 1])
+        for t in range(-5, 7):
+            ell = [-t, 1]
+            # Residual octic derivative times ell plus F times all quintics.
+            norm = shifts(ell, 9) + shifts(F, 6)
+            # Kernel on the graph at the limit of a marked tensor.
+            skew = shifts(F, 6) + shifts(ell, 3) + shifts([0, 0] + ell, 3)
+            expect = 10 - int(t in roots)
+            require(rank(norm) == rank(skew) == expect, "rank at branch specialization", roots, t)
+            cases += 1
+    return cases
+
+
 def split_contact_checks():
     """Exact commutators over the parametrized rank-one matrix at a split contact.
 
@@ -288,7 +352,7 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
     if i == r + shift[k, d] + 1:
         pencil = (k == 3 and d == 2 and r >= 5) or (k == 2 and d == 1 and r >= 6)
         allowed = pencil or (
-            (d == 0 and r >= {5: 4, 3: 5, 2: 8}[k])
+            (d == 0 and r >= {5: 4, 3: 5, 2: 7}[k])
             or (k == 5 and ((d in (1, 2) and r >= 4) or (d == 3 and r >= 5)))
             or (k == 3 and d == 1 and r >= 6)
         )
@@ -312,6 +376,8 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
             coefficient = 12 - 3 * h[0][1]
         require(n == V - i, "degree and characteristic", row)
         result = (-1) ** (V - 1) * n * ordinary + (-1) ** (n - r) * (n - r) * N * coefficient
+        if (k, r, d) == (2, 7, 0):
+            result -= 36 * (V - 4 * r + 4)
         require(Q(row["bar_Omega"]) == result, "one mark on a pair", row, result)
         return
     require(i == r + shift[k, d], "first pair loss", row)
@@ -1044,6 +1110,8 @@ def check_model(root, name, k, c, grade):
         require(good >= 3, "fewer than three nonzero terms without extra hypotheses", cov)
         if d == 0 and r == 3:
             require(n > k, "neutral cubic missing", cov)
+        if (k, r, d) == (2, 7, 0):
+            require(n >= 11, "octic graph and pencil grade", cov)
         if d == 0 and (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6)):
             require(
                 n >= {(3, 4): 7, (2, 4): 6, (2, 5): 7, (2, 6): 9}[k, r],
@@ -1102,6 +1170,7 @@ def main():
     checked = sum(edge_check(edge) for edge in DEPTH)
     print(checked, "fixed curve ideal signs checked.")
     print(neutral_normal_checks(), "neutral divisor and direction tests.")
+    print(octic_pencil_checks(), "octic pencil specializations and the skew determinant checked.")
     print(split_contact_checks(), "polynomial commutator entries at split contacts.")
     from itertools import product
 

@@ -2,7 +2,7 @@
 
 [Repository guide](../../../README.md) · [Coverage](COVERAGE.md) · [General assumptions](CALCULATION.md) · [Generator](pairs.py) · [Numerical checks](verify.py)
 
-This note treats 16 further entries of the $d=0$ series. The geometric arguments are research calculations for independent review. The calculation uses one Hilbert polynomial throughout. It has no curve-invariant inputs and uses no change of stability.
+This note treats 16 further entries of the $d=0$ series. The [rank-seven boundary on X8](OCTIC_SEVEN.md) also involves pencil pairs and is treated separately. The geometric arguments are research calculations for independent review. The calculation uses one Hilbert polynomial throughout. It has no curve-invariant inputs and uses no change of stability.
 
 | Threefold | Ranks | Absolute Fourier grades $j=r+3$ |
 |---|---:|---:|

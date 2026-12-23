@@ -189,6 +189,7 @@ X8,7,0,0,0,6,6,-425/12,425/12,49,134,-95591336233632,0,-95591336233632,surface w
 X8,7,0,0,0,7,7,-413/12,413/12,49,133,3581717234793040,0,3581717234793040,surface with points,F,full coefficient in stated window
 X8,7,0,0,0,8,8,-401/12,401/12,49,132,-114852245234091684,0,-114852245234091684,surface with points,F,full coefficient in stated window
 X8,7,0,0,0,9,9,-389/12,389/12,49,131,3197941269220110848,0,3197941269220110848,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X8,7,0,0,0,10,10,-377/12,377/12,49,130,-78176020935675907160,0,-78176020935675907160,"marked graph pairs, pencil pairs and four branch contacts",Y,full coefficient in stated window
 X8,7,1,13,1,0,15/28,-1717/42,1717/42,48,136,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,1,13,1,1,43/28,-1675/42,1675/42,48,135,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,7,1,13,1,2,71/28,-1633/42,1633/42,48,134,0,0,0,below first allowed level,Z,full coefficient in stated window
