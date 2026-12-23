@@ -388,8 +388,11 @@ def extension(k, r, d, i):
                 "Y",
             ), ""
         C = small_conics(k)
-        T = twisted_cubics() if d == 2 else 0
-        B = short_curves(k, d) if d == 1 else [curve_factor(k, d, j, C) for j in range(i + 1)]
+        T = twisted_cubics() if d in (2, 3) else 0
+        B = short_curves(k, d) if d == 1 else [curve_factor(k, d, j, C, T) for j in range(i + 1)]
+        if d == 3:
+            value = assemble(k, r, d, i, B) + marked_correction(k, r, d, i, C, T)
+            return (value, "one mark on a line and a residual plane quartic", "Y"), ""
         value = assemble(k, r, d, i, B) + marked_correction(k, r, d, i, C, T)
         return (value, "one mark on the pair of curves and the next CM targets", "Y"), ""
     if i == pair_loss(k, r, d):

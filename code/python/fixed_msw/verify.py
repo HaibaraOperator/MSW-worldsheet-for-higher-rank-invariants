@@ -221,7 +221,7 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
     if i == r + shift[k, d] + 1:
         allowed = (
             (d == 0 and r >= {5: 4, 3: 6, 2: 8}[k])
-            or (k == 5 and ((d == 1 and r >= 4) or (d == 2 and r >= 5)))
+            or (k == 5 and ((d == 1 and r >= 4) or (d in (2, 3) and r >= 5)))
             or (k == 3 and d == 1 and r >= 7)
         )
         require(allowed, "marked pair", row)
@@ -235,7 +235,7 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
             coefficient = (e + 4) * C - comb(N, 2) if k == 5 else -h[1][2]
         else:
             ordinary = sum(ideal_curve_factor(k, d, a, h, e) * p[i - a] for a in range(i + 1))
-            coefficient = comb(N, 2) - h[2][3]
+            coefficient = comb(N, 2) - h[2][3] if d == 2 else N * (h[0][1] + 8)
         require(n == V - i, "degree and characteristic", row)
         result = (-1) ** (V - 1) * n * ordinary + (-1) ** (n - r) * (n - r) * N * coefficient
         require(Q(row["bar_Omega"]) == result, "one mark on a pair", row, result)

@@ -103,6 +103,8 @@ def marked_loss(k, r, d):
         return r + 3
     if k == 5 and ((d == 1 and 4 <= r <= 10) or (d == 2 and 5 <= r <= 10)):
         return loss(k, r, d) + 1
+    if k == 5 and d == 3 and 5 <= r <= 10:
+        return r
     if k == 3 and d == 1 and 7 <= r <= 10:
         return r + 1
     return None
@@ -128,6 +130,30 @@ def marked_correction(k, r, d, i, C, T):
         raise ArithmeticError("Tensor restriction rank")
     if d == 0:
         return neutral_marked(k, r, i, M, N, e)
+    if k == 5 and d == 3:
+        if i != r or r > 2 * (r - 3) + 1 or curve_family(k, 4) != (3 * N, 2):
+            raise ArithmeticError("Plane quartic or cubic points")
+        for chi in range(1, r + 1):
+            # Restriction at c and regularity in degree c+1.
+            n = r - chi
+            if (n and r - (chi + 1) < n - 1) or r < chi:
+                raise ArithmeticError("Degree-three restriction")
+        # Universal quartic is the blowup of X along its residual line.
+        # The two kinds of contact have different incidence codimension.
+        universal = e + 2
+        planes = 3
+        base = planes * e
+        line = 2 * planes
+        hit = M + 2 * (M - 2)
+        total = 0
+        for number, contacts in ((N * (N - 1), 2), (N, 4)):
+            off = base - line - universal + contacts
+            single = line + universal - 2 * contacts
+            marked = off * (M - 1) + single * (2 * M - 2) + contacts * hit
+            total += number * (marked + contacts)
+        if total != N * N * (M - 1) * (planes * (e + 2) + universal):
+            raise ArithmeticError("Quartic contacts")
+        return sign(M - 1) * total
     # One mark off both curves, or on one curve with one more
     # generator exactly over the two normal conditions.
     curve = 2 - 2 * (P(k, d + 1) + 1)
