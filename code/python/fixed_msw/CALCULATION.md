@@ -3555,10 +3555,11 @@ This uses the Euler characteristic of the universal incidence for the canonical 
 
 ## Stronger bounds for a minimal equation
 
-These six further H entries use the same fixed-polynomial argument. At $r=8$ on X6 the middle degree is its own conjugate and is counted once.
+These seven further H entries use the same fixed-polynomial argument. At $r=8$ on X5 and X6 the middle degree is its own conjugate and is counted once.
 
 | Model | $r$ | $d$ | $i$ | $j$ | Power of $q$ | $\overline\Omega=\Omega$ |
 |---|---:|---:|---:|---:|---:|---:|
+| X5 | 8 | 20 | 5 | 40 | $-250/3$ | −129,134,806,206,449,250 |
 | X5 | 9 | 20 | 5 | 49 | $-8725/72$ | 190,894,930,913,881,500 |
 | X5 | 10 | 19 | 4 | 58 | $-51167/300$ | −278,420,138,749,487,500 |
 | X5 | 10 | 20 | 5 | 59 | $-1021/6$ | 269,498,725,996,068,000 |
@@ -3589,11 +3590,11 @@ For $(3,12)$ the same list remains empty at the stronger ceiling $E=1$. The tabl
 | 5 | 31 | 110 | 105 | 99 | 96 | 96 | 60 | 5 |
 | 3 | 12 | 30 | 24 | 24 | 19 | 5 | −19 | 6 |
 
-At degree 19 the complementary degree is 31, so both improvements matter. The degrees 20 and 12 use complementary degrees 25 or 30 and 12, 15 or 18. The section, primitive evaluation and opposite evaluation tests in [coefficients.py](coefficients.py) are still required.
+At degree 19 the complementary degree is 31, so both improvements matter. The degrees 20 and 12 use complementary degrees 20, 25 or 30 and 12, 15 or 18. The section, primitive evaluation and opposite evaluation tests in [coefficients.py](coefficients.py) are still required.
 
 ### The two neutral reductions
 
-At degree 20 the low equation on the quintic has degree four. That suffices to separate every length-five scheme, since its largest possible standard monomial has degree four. The complementary equation has degree at least five. Thus the [length-five argument](#length-five-in-the-middle-sector-of-rank-ten) applies, including the one-mark calculation on CM cost four. At degree 12 on X6 the degrees of both equations are at least four, the weighted bound through length four. Use [the neutral primitive calculation](#neutral-primitive-reduction), including the isolated cost-three charts with one mark. At rank eight the middle stability inequality is strict.
+At degree 20 the low equation on the quintic has degree four. That suffices to separate every length-five scheme, since its largest possible standard monomial has degree four. The complementary equation has degree at least four. At rank eight the two tests coincide, the middle stability gap is $5/4-5/56>0$ and the characteristic $345$ rules out multicover subtraction. Thus the [length-five argument](#length-five-in-the-middle-sector-of-rank-ten) applies, including the one-mark calculation on CM cost four. At degree 12 on X6 the degrees of both equations are at least four, the weighted bound through length four. Use [the neutral primitive calculation](#neutral-primitive-reduction), including the isolated cost-three charts with one mark. At rank eight the middle stability inequality is strict.
 
 ### Four marks at degree nineteen
 

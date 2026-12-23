@@ -306,7 +306,7 @@ def cutoff(k, r, d):
         return 3
     if k in (3, 5) and r == 10 and d == 5 * k:
         return 6
-    if (k == 5 and d == 20 and r >= 9) or (k == 3 and d == 12 and r >= 8):
+    if k in (3, 5) and d == 4 * k and r >= 8:
         return 5
     if (k, r) == (5, 10) and d in (19, 23):
         return 4
@@ -393,6 +393,82 @@ def section_test(k, r, d, i):
     if (k, r, d, i) in ((5, 3, 6, 2), (5, 3, 7, 1), (5, 3, 7, 2), (3, 4, 4, 2)):
         return "dual evaluation kernels"
     return "plane projection" if use_plane(k, r, d) else "Chern inequality"
+
+
+def first_open_test(k, r, d, i, stop):
+    """Describe the first missing grade without extrapolating a local weight."""
+    from projection import profiles
+
+    def reason(kind, note):
+        return f"i={i} / {kind} / {note}"
+
+    if r == 2 or (r == 3 and d == 0):
+        shapes = profiles(k, r, d, start(k, r, d) + i)
+        count = len(shapes)
+        widths = ",".join(str(a) for a in sorted({w for w, _ in shapes}))
+        desc = (
+            "rank-two incidence and stack weights"
+            if r == 2
+            else "cubic matrices and finite modifications"
+        )
+        if count:
+            word = "profile" if count == 1 else "profiles"
+            desc += f" with {count} unresolved projection {word} (slack {widths})"
+        return reason("low rank", desc)
+    j = pair_loss(k, r, d)
+    if j is not None and i > j:
+        slack = i - j
+        return reason(
+            "two curve ideals",
+            f"first pair at i={j}, no full signed calculation at excess {slack}",
+        )
+    if i > 2 and d == k + 1:
+        return reason(
+            "graph and pencil", "unresolved marked quotients and nonplanar terms after two marks"
+        )
+    if (k, d) == (5, 7) and i > 2:
+        return reason(
+            "degree seven", "generated sections and repeated lines beyond the second loss"
+        )
+    if (k, d) == (5, 4) and i > 2:
+        return reason("degree four", "quartic families beyond the two-mark calculation")
+    if d == k and i > 3:
+        return reason("pencil", f"additional curve families or point incidences at loss {i}")
+    if stop == "outside the tested window":
+        if use_plane(k, r, d):
+            trouble = projection_test(k, r, d, i)
+        else:
+            try:
+                trouble = check_maps(k, r, d, i)
+            except ValueError as ex:
+                if str(ex) != "No numerical map test at this ceiling":
+                    raise
+                return reason("support", "Chern inequality does not force a map at this grade")
+        stop = " / ".join(trouble)
+    if stop == "equal-slope stability":
+        return reason("stability", "middle-sector strict inequality unavailable")
+    if stop and stop not in (
+        "additional curves outside a hyperplane",
+        "nonplanar complete-intersection competitor",
+    ):
+        if stop == "complementary curve":
+            return reason("support", f"degree {k * r - d} complementary curve not excluded")
+        if stop == "surviving filtered projections":
+            return reason("support", "plane profiles do not force the required section")
+        return reason("support", stop)
+    if d >= k:
+        gap = section_gap(k, d)
+        if gap <= i:
+            return reason(
+                "genus",
+                f"hyperplane test guarantees loss at least {gap} off a hyperplane in degree {d}",
+            )
+        for D in (d, k * r - d):
+            if not all_twists(k, D, i):
+                return reason(
+                    "evaluation", f"primitive lifting or point evaluation incomplete in degree {D}"
+                )
+    raise ArithmeticError(("Document the next open case", k, r, d, i, stop))
 
 
 def extension(k, r, d, i):
@@ -637,6 +713,8 @@ def extension(k, r, d, i):
     if i == 0:
         kind = "degree-one graph" if d == 1 else "maximum-genus flags"
         return (ground(k, r, d), kind, "F"), ""
+    if i > 2 and (d == k + 1 or (k, d) == (5, 7)):
+        return None, "unresolved marks on graph or generated pencil"
     special = first_boundary(k, d, i)
     if i == 2 and (d == 2 * k + 1 or (k, d) == (5, 12)):
         if r < 5 or not all_twists(k, k * r - d, i):
@@ -833,6 +911,8 @@ def twisted_cubic_fixed():
 
 def line_join(k, i):
     """Degree k+1. The second-mark calculation is checked in line_marks."""
+    if i not in (1, 2):
+        raise ValueError("Only the first two losses on the graph and pencil are evaluated")
     N, s, e = lines(k), m(k, 1), MODELS[k][2]
     z = s - 2
     B = planar(k, k + 1, i)

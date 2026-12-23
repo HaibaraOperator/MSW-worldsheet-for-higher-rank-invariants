@@ -12,7 +12,7 @@ from math import ceil, floor
 from pathlib import Path
 
 from bounds import check_ground
-from coefficients import extension, section_test
+from coefficients import extension, first_open_test, section_test
 from geometry import MODELS, delta, direct_primitive, exact, limit, start
 from primitive import expand
 
@@ -125,6 +125,7 @@ def calculate(k, grade=1000):
                 else:
                     v, reason = extension(k, r, d, j - idx)
                     if v is None:
+                        reason = first_open_test(k, r, d, j - idx, reason)
                         break
                 n, kind, flag = v
                 row = charges(k, r, d, j)

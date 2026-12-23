@@ -46,11 +46,15 @@ def report(root):
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     sums = [0] * 6
+    pending = []
     for name in ("X5", "X6", "X8"):
         folder = root / name
         cov = read(folder / f"{name}_coverage.csv")
         data = read(folder / f"{name}.csv")
         tally = Counter(row["cell"] for row in data)
+        pending.append(
+            Counter(x["reason"].split(" / ", 2)[1] for x in cov if x["first_uncomputed_j"])
+        )
         yes = sum(x["three_terms"] == "yes" for x in cov)
         clean = sum(x["three_without_extra_assumptions"] == "yes" for x in cov)
         qual = sum(len(x["qualified_grades"].split()) for x in cov)
@@ -125,6 +129,56 @@ def report(root):
             ]
         )
     guide.append("| **All** | " + " | ".join(f"**{n}**" for n in sums) + " |")
+    guide.extend(
+        [
+            "",
+            "## First open polar grade",
+            "",
+            (
+                "Each unfinished sector appears once, grouped by one unresolved step for its next coefficient. "
+                "These are sufficient tests. A failed test does not establish that the missing configurations exist or that the coefficient vanishes. "
+                "Where several tests are inconclusive, the table prioritizes the specialized calculation already used in that sector."
+            ),
+            "",
+            "| Calculation needed next | X5 | X6 | X8 | Total sectors |",
+            "|---|---:|---:|---:|---:|",
+        ]
+    )
+    labels = {
+        "genus": "Sharpen the genus bound or count curves off a hyperplane",
+        "support": "Determine the supporting surface or resolve competing maps",
+        "two curve ideals": "Count the next modifications of two curve ideals",
+        "graph and pencil": "Extend the graph and pencil calculation beyond two marks",
+        "pencil": "Resolve the next curve or point strata on the pencil",
+        "low rank": "Classify the remaining low-rank presentations and local weights",
+        "degree four": "Count the next quintic quartic families and their marks",
+        "degree seven": "Extend the quintic degree-seven calculation beyond two marks",
+        "stability": "Check stability at the middle degree",
+        "evaluation": "Establish evaluation for the modified primitive kernels",
+    }
+
+    def issue_row(label, vals):
+        guide.append(f"| {label} | " + " | ".join(map(str, vals + [sum(vals)])) + " |")
+
+    for key, label in labels.items():
+        vals = [issues.get(key, 0) for issues in pending]
+        if sum(vals):
+            issue_row(label, vals)
+    if any(set(x) - labels.keys() for x in pending):
+        raise ArithmeticError("Unknown first-open category")
+    issue_row("**Total unfinished**", [sum(x.values()) for x in pending])
+    guide.extend(
+        [
+            "",
+            (
+                "For each series the coverage CSV gives @first_uncomputed_j@. Its @reason@ records the loss "
+                "@i = first_uncomputed_j - first_supported_j@, the category and the specific test. "
+                "At low rank, slack measures the unused Euler allowance in a surviving plane projection profile. "
+                "Each such profile is only a numerical possibility. "
+                "Additional unresolved tests can occur at the same grade."
+            ),
+        ]
+    )
     sections.extend(
         [
             "",

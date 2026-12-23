@@ -966,6 +966,20 @@ def check_model(root, name, k, c, grade):
             marked_incidence_grades=" ".join(marked),
         )
         require(cov["reason"] and cov["section_test"], "missing reason", cov)
+        if n < polar:
+            info = cov["reason"].split(" / ", 2)
+            require(
+                len(info) == 3 and all(info) and info[0] == f"i={n - floor(first)}",
+                "first open loss",
+                cov,
+            )
+            require("outside the tested window" not in info[2], "missing test", cov)
+        else:
+            require(
+                cov["reason"] == ("primitive expansion" if r == 1 else "end of polar window"),
+                "complete sector",
+                cov,
+            )
         require(good >= 3, "fewer than three nonzero terms without extra hypotheses", cov)
         if d == 0 and r == 3:
             require(n > k, "neutral cubic missing", cov)
@@ -978,7 +992,7 @@ def check_model(root, name, k, c, grade):
         # Regression floors for the refined minimal-equation test.
         if k in (3, 5) and r == 10 and d == 5 * k:
             require(n > floor(first) + 6, "sixth loss at rank ten", cov)
-        if ((k, d) == (5, 20) and r >= 9) or ((k, d) == (3, 12) and r >= 8):
+        if k in (3, 5) and d == 4 * k and r >= 8:
             require(n > floor(first) + 5, "fifth loss in degree four times k", cov)
         if (k, r) == (5, 10) and d in (19, 23):
             require(n > floor(first) + 4, "fourth loss from minimality", cov)

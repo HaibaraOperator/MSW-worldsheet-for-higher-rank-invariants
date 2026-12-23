@@ -15,11 +15,30 @@ These are research calculations. The [geometric arguments](CALCULATION.md), incl
 | [X8](#x8) | 65 | 65 | 65 | 0 | 0 | 0 |
 | **All** | **300** | **300** | **300** | **0** | **0** | **0** |
 
+## First open polar grade
+
+Each unfinished sector appears once, grouped by one unresolved step for its next coefficient. These are sufficient tests. A failed test does not establish that the missing configurations exist or that the coefficient vanishes. Where several tests are inconclusive, the table prioritizes the specialized calculation already used in that sector.
+
+| Calculation needed next | X5 | X6 | X8 | Total sectors |
+|---|---:|---:|---:|---:|
+| Sharpen the genus bound or count curves off a hyperplane | 52 | 29 | 16 | 97 |
+| Determine the supporting surface or resolve competing maps | 24 | 21 | 19 | 64 |
+| Count the next modifications of two curve ideals | 28 | 18 | 9 | 55 |
+| Extend the graph and pencil calculation beyond two marks | 8 | 8 | 8 | 24 |
+| Resolve the next curve or point strata on the pencil | 7 | 6 | 6 | 19 |
+| Classify the remaining low-rank presentations and local weights | 5 | 2 | 2 | 9 |
+| Count the next quintic quartic families and their marks | 8 | 0 | 0 | 8 |
+| Extend the quintic degree-seven calculation beyond two marks | 8 | 0 | 0 | 8 |
+| Check stability at the middle degree | 0 | 1 | 1 | 2 |
+| **Total unfinished** | 140 | 85 | 61 | 286 |
+
+For each series the coverage CSV gives `first_uncomputed_j`. Its `reason` records the loss `i = first_uncomputed_j - first_supported_j`, the category and the specific test. At low rank, slack measures the unused Euler allowance in a surviving plane projection profile. Each such profile is only a numerical possibility. Additional unresolved tests can occur at the same grade.
+
 ## X5
 
 [Polar data](../../../data/X5/X5.csv) · [Exact grades and first obstruction](../../../data/X5/X5_coverage.csv) · [Primitive series through grade 1,000](../../../data/X5/X5_primitive_j1000.csv)
 
-Of the 3,648 polar rows, 2,972 are below the support threshold, 676 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,163.
+Of the 3,649 polar rows, 2,972 are below the support threshold, 677 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,162.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
@@ -30,7 +49,7 @@ Of the 3,648 polar rows, 2,972 are below the support threshold, 676 use the dire
 | 5 | 0–12 | 13/13 | 3–9 | — | — | 296 |
 | 6 | 0–15 | 16/16 | 3–10 | — | — | 633 |
 | 7 | 0–17 | 18/18 | 3–11 | — | — | 1,139 |
-| 8 | 0–20 | 21/21 | 3–12 | — | — | 1,984 |
+| 8 | 0–20 | 21/21 | 3–12 | — | — | 1,983 |
 | 9 | 0–22 | 23/23 | 3–13 | — | — | 3,111 |
 | 10 | 0–25 | 26/26 | 3–14 | — | — | 4,829 |
 
@@ -58,7 +77,7 @@ Of the 3,648 polar rows, 2,972 are below the support threshold, 676 use the dire
 | 17 |  |  |  |  |  |  | 28–30 | 36–38 | 44–46 | 52–54 |
 | 18 |  |  |  |  |  |  |  | 37–40 | 45–48 | 54–57 |
 | 19 |  |  |  |  |  |  |  | 36–38 | 45–48 | 54–58 |
-| 20 |  |  |  |  |  |  |  | 35–39 | 44–49 | 54–59 |
+| 20 |  |  |  |  |  |  |  | 35–40 | 44–49 | 54–59 |
 | 21 |  |  |  |  |  |  |  |  | 46–49 | 56–59 |
 | 22 |  |  |  |  |  |  |  |  | 47–50 | 57–60 |
 | 23 |  |  |  |  |  |  |  |  |  | 58–62 |
@@ -67,7 +86,7 @@ Of the 3,648 polar rows, 2,972 are below the support threshold, 676 use the dire
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 76 | 187 | 14 | 121 | 38 | 63 | 1 | 117 | 2 | 1 | 1 | 55 | 2972 |
+| Polar rows | 76 | 187 | 14 | 122 | 38 | 63 | 1 | 117 | 2 | 1 | 1 | 55 | 2972 |
 
 ## X6
 

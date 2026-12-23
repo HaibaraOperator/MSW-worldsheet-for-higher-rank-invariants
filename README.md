@@ -12,7 +12,7 @@ Each coverage file lists the computed interval and first open grade for every ch
 
 | Hypersurface (CSV) | κ | Ranks | Series | Computed | Zeros | Nonzero | Open | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,648 | 2,972 | 676 | 12,163 | [CSV](data/X5/X5_coverage.csv) |
+| [X5 · quintic](data/X5/X5.csv) | 5 | 1–10 | 145 | 3,649 | 2,972 | 677 | 12,162 | [CSV](data/X5/X5_coverage.csv) |
 | [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,507 | 1,084 | 423 | 4,642 | [CSV](data/X6/X6_coverage.csv) |
 | [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 813 | 510 | 303 | 2,369 | [CSV](data/X8/X8_coverage.csv) |
 | [X10 · decantic](data/X10/X10.csv) | 1 | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](data/X10/X10_coverage.csv) |
@@ -60,7 +60,7 @@ For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Her
 
 ### X5, X6 and X8 through rank 10
 
-**All 300 sectors have at least three nonzero coefficients.** The extension retains all 866 original polar rows. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) gives the grade intervals and the first gaps. The new local calculations are research arguments that still need independent mathematical review.
+**All 300 sectors have at least three nonzero coefficients.** The extension retains all 866 original polar rows. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) gives the grade intervals and summarizes the [first open calculation](code/python/fixed_msw/COVERAGE.md#first-open-polar-grade) in each unfinished sector. The new local calculations are research arguments that still need independent mathematical review.
 
 | Model | Primitive coefficients through grade 1,000 | Sectors with at least three terms | Short sectors | Fourier grades |
 |---|---|---:|---:|---|
@@ -72,7 +72,7 @@ The revision tables list previous and updated values for [sixteen X5 coefficient
 
 Only the rank-one series are expanded through grade 1,000 here. Their 7,007 rows include the rank-one polar entries already in the main tables. The [independent worldsheet trace check](code/python/fixed_msw/free_field.py) reproduces all 7,007 entries directly from the chosen lattice actions and oscillators.
 
-The target counts nonzero rational coefficients `bar_Omega` in each independent series. A short series would have `three_terms=short`. All three coverage tables now have empty `qualified_grades` and every sector passes `three_without_extra_assumptions`. The higher-rank tables remain partial. Their 19,174 open polar grades are omitted.
+The target counts nonzero rational coefficients `bar_Omega` in each independent series. A short series would have `three_terms=short`. All three coverage tables now have empty `qualified_grades` and every sector passes `three_without_extra_assumptions`. The higher-rank tables remain partial. Their 19,173 open polar grades are omitted.
 
 The [calculation notes](code/python/fixed_msw/CALCULATION.md) give the geometric inputs, rank-one modular basis and boundary assumptions. The [Python generator](code/python/fixed_msw/build.py) reads no reference tables. The [verifier](code/python/fixed_msw/verify.py) checks lattice and multicover sums, tests tangent signs for 100,022 pairs of [fixed ideals](code/python/fixed_msw/line_ideals.py), recovers curve factors from the coefficients, compares them across ranks and rebuilds the files in a temporary directory. Run from the repository root with Python 3.10 or newer.
 
