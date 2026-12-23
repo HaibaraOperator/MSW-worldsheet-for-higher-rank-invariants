@@ -475,6 +475,7 @@ X6,7,10,11,10,16,344/21,-6509/168,6509/168,127/2,147,0,0,0,below first allowed l
 X6,7,10,11,10,17,365/21,-6341/168,6341/168,127/2,146,-32229792,0,-32229792,maximum-genus flags,F,full coefficient in stated window
 X6,7,10,11,10,18,386/21,-6173/168,6173/168,127/2,145,20895466860,0,20895466860,primitive series on a hyperplane,H,full coefficient in stated window
 X6,7,10,11,10,19,407/21,-6005/168,6005/168,127/2,144,15001806445056,0,15001806445056,first deficient divisor on the graph,J,full coefficient in stated window
+X6,7,10,11,10,20,428/21,-5837/168,5837/168,127/2,143,-607924645109496,0,-607924645109496,one point on a graph and the coprime linear and higher-degree relations,J,full coefficient in stated window
 X6,8,0,0,0,0,0,-78,78,96,284,-284,0,-284,surface with points,F,full coefficient in stated window
 X6,8,0,0,0,1,1,-77,77,96,283,57732,0,57732,surface with points,F,full coefficient in stated window
 X6,8,0,0,0,2,2,-76,76,96,282,-5724036,0,-5724036,surface with points,F,full coefficient in stated window
@@ -677,6 +678,7 @@ X6,8,10,14,10,21,253/12,-683/12,683/12,86,225,0,0,0,below first allowed level,Z,
 X6,8,10,14,10,22,265/12,-671/12,671/12,86,224,-49448448,0,-49448448,maximum-genus flags,F,full coefficient in stated window
 X6,8,10,14,10,23,277/12,-659/12,659/12,86,223,32135786964,0,32135786964,primitive series on a hyperplane,H,full coefficient in stated window
 X6,8,10,14,10,24,289/12,-647/12,647/12,86,222,23127784936128,0,23127784936128,first deficient divisor on the graph,J,full coefficient in stated window
+X6,8,10,14,10,25,301/12,-635/12,635/12,86,221,-939519906078312,0,-939519906078312,one point on a graph and the coprime linear and higher-degree relations,J,full coefficient in stated window
 X6,8,11,13,11,0,25/48,-3719/48,3719/48,85,242,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,11,13,11,1,73/48,-3671/48,3671/48,85,241,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,11,13,11,2,121/48,-3623/48,3623/48,85,240,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -960,6 +962,7 @@ X6,9,10,17,10,25,698/27,-17501/216,17501/216,223/2,327,0,0,0,below first allowed
 X6,9,10,17,10,26,725/27,-17285/216,17285/216,223/2,326,-71965152,0,-71965152,maximum-genus flags,F,full coefficient in stated window
 X6,9,10,17,10,27,752/27,-17069/216,17069/216,223/2,325,46834667100,0,46834667100,primitive series on a hyperplane,H,full coefficient in stated window
 X6,9,10,17,10,28,779/27,-16853/216,16853/216,223/2,324,33754064501376,0,33754064501376,first deficient divisor on the graph,J,full coefficient in stated window
+X6,9,10,17,10,29,806/27,-16637/216,16637/216,223/2,323,-1373144478114456,0,-1373144478114456,one point on a graph and the coprime linear and higher-degree relations,J,full coefficient in stated window
 X6,9,11,16,11,0,20/27,-22925/216,22925/216,221/2,348,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,11,16,11,1,47/27,-22709/216,22709/216,221/2,347,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,11,16,11,2,74/27,-22493/216,22493/216,221/2,346,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1056,6 +1059,7 @@ X6,9,13,14,13,28,773/27,-16901/216,16901/216,217/2,312,-118070784,0,-118070784,m
 X6,9,13,14,13,29,800/27,-16685/216,16685/216,217/2,311,78522395868,0,78522395868,primitive series on a hyperplane,H,full coefficient in stated window
 X6,9,13,14,13,30,827/27,-16469/216,16469/216,217/2,310,59775725068560,0,59775725068560,primitive series on a hyperplane,H,full coefficient in stated window
 X6,9,13,14,13,31,854/27,-16253/216,16253/216,217/2,309,-1996828348064760,0,-1996828348064760,first deficient divisor on the graph,J,full coefficient in stated window
+X6,9,13,14,13,32,881/27,-16037/216,16037/216,217/2,308,-139262583717202176,0,-139262583717202176,one point on a graph and the coprime linear and higher-degree relations,J,full coefficient in stated window
 X6,10,0,0,0,0,0,-285/2,285/2,150,535,535,0,535,surface with points,F,full coefficient in stated window
 X6,10,0,0,0,1,1,-283/2,283/2,150,534,-108936,0,-108936,surface with points,F,full coefficient in stated window
 X6,10,0,0,0,2,2,-281/2,281/2,150,533,10818834,0,10818834,surface with points,F,full coefficient in stated window
@@ -1317,6 +1321,7 @@ X6,10,10,20,10,30,92/3,-671/6,671/6,140,456,0,0,0,below first allowed level,Z,fu
 X6,10,10,20,10,31,95/3,-665/6,665/6,140,455,100442160,0,100442160,maximum-genus flags,F,full coefficient in stated window
 X6,10,10,20,10,32,98/3,-659/6,659/6,140,454,-65424427272,0,-65424427272,primitive series on a hyperplane,H,full coefficient in stated window
 X6,10,10,20,10,33,101/3,-653/6,653/6,140,453,-47193182775072,0,-47193182775072,first deficient divisor on the graph,J,full coefficient in stated window
+X6,10,10,20,10,34,104/3,-647/6,647/6,140,452,1921552025101344,0,1921552025101344,one point on a graph and the coprime linear and higher-degree relations,J,full coefficient in stated window
 X6,10,11,19,11,0,1/60,-8549/60,8549/60,139,482,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,11,19,11,1,61/60,-8489/60,8489/60,139,481,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,11,19,11,2,121/60,-8429/60,8429/60,139,480,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1431,6 +1436,7 @@ X6,10,13,17,13,34,2089/60,-6461/60,6461/60,137,438,-165753216,0,-165753216,maxim
 X6,10,13,17,13,35,2149/60,-6401/60,6401/60,137,437,110335327956,0,110335327956,primitive series on a hyperplane,H,full coefficient in stated window
 X6,10,13,17,13,36,2209/60,-6341/60,6341/60,137,436,84071664935136,0,84071664935136,primitive series on a hyperplane,H,full coefficient in stated window
 X6,10,13,17,13,37,2269/60,-6281/60,6281/60,137,435,-2811069033683400,0,-2811069033683400,first deficient divisor on the graph,J,full coefficient in stated window
+X6,10,13,17,13,38,2329/60,-6221/60,6221/60,137,434,-196233640692421248,0,-196233640692421248,one point on a graph and the coprime linear and higher-degree relations,J,full coefficient in stated window
 X6,10,14,16,14,0,4/15,-4267/30,4267/30,136,468,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,14,16,14,1,19/15,-4237/30,4237/30,136,467,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,14,16,14,2,34/15,-4207/30,4207/30,136,466,0,0,0,below first allowed level,Z,full coefficient in stated window

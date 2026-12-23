@@ -232,3 +232,92 @@ def neutral_three(k, r, d, nets):
     # A missed condition retains the sign of the marked ground
     # family, including its three-dimensional hyperplane parameter.
     return sign(m(k, 1) + width - 2) * 4 * 3 + sign(4 * a - 3) * other
+
+
+def next_graph_test(k, a):
+    """Curve and primitive bounds one loss after the first missed divisor."""
+    from bounds import section_gap
+    from geometry import GAMMA
+
+    if k not in (3, 5) or a not in (3, 4):
+        raise ValueError((k, a))
+    d = a * k + 1
+    target = P(k, d) - a
+    if (
+        target != P(k, d - 1) - 1
+        or section_gap(k, d - 1) <= 1
+        or [x for x in range(1, d) if P(k, x) + P(k, d - x) >= target] != [1, d - 1]
+    ):
+        raise ArithmeticError("Disjoint graph test")
+    # First equation of degree two or three. Include ties explicitly.
+    if 3 * d - m(k, 3) + tail(k, d, 4, d) >= target:
+        raise ArithmeticError("No cubic equation")
+    splits = []
+    for j in (2, 3):
+        if (j - 1) * d - m(k, j - 1) + tail(k, d, j, d) < target:
+            continue
+        u = min(d % (j * k), -d % (j * k))
+        bound = Q(j * d, 2) + Q(d * d, 2 * k * j) - target
+        minimum = start(k, j, u) if j == 2 else -k * j * GAMMA[k]
+        if bound >= minimum and (j != 3 or profiles(k, j, u, bound, no_section=False)):
+            raise ArithmeticError("Semistable least equation")
+        for b in range(1, j):
+            v = j - b
+            for x in range(1, int(Q(b * d, j) - Q(k * b * v, 2)) + 1):
+                p = P(k, x) + v * x + P(k, d - x)
+                if b > 1:
+                    p -= section_gap(k, x)
+                if v > 1:
+                    p -= section_gap(k, d - x)
+                if p >= target:
+                    splits.append((j, b, x, p - target))
+    if splits != [(2, 1, 1, 1)]:
+        raise ArithmeticError("Nonplanar splits")
+    t = d - k
+
+    def eta(x):
+        return start(k, 1, x % k)
+
+    u = min(d % (2 * k), -d % (2 * k))
+    if eta(t) + a + Q(k, 4) - Q(t * t, 4 * k) >= start(k, 2, u):
+        raise ArithmeticError("Primitive semistable alternative")
+    costs = [
+        (x, eta(x) + eta(t - x) + Q(x * (t - x), k) - eta(t)) for x in range(1, ceil(Q(t, 2)))
+    ]
+    if [(x, c) for x, c in costs if c <= a] != [(1, a - 1)]:
+        raise ArithmeticError("Primitive residual split")
+
+
+def next_graph(k, a):
+    """One point on I_R plus O(1-a), and the coprime relation.
+
+    This returns the low factor after subtracting the free point already
+    present in the convolution. At a=2 use the earlier classification.
+    """
+    from geometry import MODELS
+
+    if k not in (3, 5) or a not in (2, 3, 4):
+        raise ValueError((k, a))
+    if a != 2:
+        next_graph_test(k, a)
+    s, e = m(k, 1), MODELS[k][2]
+    b = m(k, a) - m(k, a - 1)
+    # First column, including the limit on the hyperplane.
+    columns = s * (b - 1)
+    dim = s + b - 3
+    # One point, with its extra generator on the line. At a point
+    # off/on the line the second column loses one/two further values.
+    marked = columns * (e + 2) + (e - 2) * (s - 1) * (b - 2) + 2 * (s - 1) * (b - 3)
+    # Coprime generators of degrees one and a give a kernel A in
+    # O + O(1-a). Sections of A(a) lose a+2 values to O_R(a+1).
+    pairs = 2 + (a + 1)
+    sections = m(k, a) + s - (a + 2)
+    frames = 2 + m(k, a - 1)
+    dim_pair = pairs - 1 + sections - frames
+    singular = 1 + (s - 2) + (b - 2)
+    if dim_pair != singular + 1 or singular != dim:
+        raise ArithmeticError("Single-point smoothing")
+    coprime = 2 + 2 * (s - 2)
+    at_grade = sign(dim + 3) * marked + sign(dim_pair) * coprime
+    remove = sign(dim - 1) * columns * e
+    return sign(a) * lines(k) * (at_grade - remove)

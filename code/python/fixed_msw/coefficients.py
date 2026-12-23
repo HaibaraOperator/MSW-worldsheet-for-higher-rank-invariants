@@ -46,6 +46,7 @@ from graph_incidence import (
     first_graph,
     larger_graph,
     neutral_three,
+    next_graph,
 )
 from graph_matrices import (
     FURTHER_GRAPHS,
@@ -365,6 +366,8 @@ def cutoff(k, r, d):
         return 3
     if d >= 3 * k and d % k == 0:
         return 5 if r == 10 and d == 5 * k else 4
+    if k in (5, 3) and d in (3 * k + 1, 4 * k + 1):
+        return d // k
     if d == 4 * k + 1:
         return 3
     if k in (5, 3) and r >= 8 and d >= 2 * k + 1 and d % k:
@@ -831,6 +834,8 @@ def extension(k, r, d, i):
                 raise ArithmeticError("Vertical graph and skew residual")
             method, cell = "graph quadric, vertical pair and projected line pair", "J"
         if k in (3, 5) and d == 2 * k + 1:
+            if quadric_joined(k, r) != next_graph(k, 2):
+                raise ArithmeticError("Second graph loss and quadric marks")
             if B[2] - planar(k, d, 2)[2] != quadric_joined(k, r):
                 raise ArithmeticError("Two-mark quadric comparison")
             method, cell = "quadric through the graph and its two marked limits", "J"
@@ -856,6 +861,22 @@ def extension(k, r, d, i):
             if B[2] - planar(k, d, 2)[2] != check:
                 raise ArithmeticError("Pencil residual comparison")
             method, cell = "generated pencil quotient and its marked limits", "J"
+    elif k in (5, 3) and (d, i) in ((3 * k + 1, 3), (4 * k + 1, 4)):
+        if (
+            not all_twists(k, k * r - d, i)
+            or point_degree(k, i) > r - 1
+            or section_gap(k, k * r - d) <= i
+            or r <= 2 * i
+            or any(2 * P(k, t) >= r * t for t in range(1, d + 1))
+        ):
+            return None, "high support and nonplanar graph evaluations"
+        B = planar(k, d, i)
+        B[i - 1] += larger_graph(k, r, d)
+        B[i] += next_graph(k, i)
+        method, cell = (
+            "one point on a graph and the coprime linear and higher-degree relations",
+            "J",
+        )
     elif (d, i) in ((3 * k + 1, 2), (4 * k + 1, 3)):
         if not all_twists(k, k * r - d, i) or point_degree(k, i) > r - 1:
             return None, "complementary graph evaluation"

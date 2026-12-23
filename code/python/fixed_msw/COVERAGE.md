@@ -23,8 +23,8 @@ Each unfinished sector appears once, grouped by one unresolved step for its next
 
 | Calculation needed next | X5 | X6 | X8 | Total sectors |
 |---|---:|---:|---:|---:|
-| Sharpen the genus bound or count curves off a hyperplane | 45 | 29 | 16 | 90 |
-| Determine the supporting surface or resolve competing maps | 31 | 20 | 16 | 67 |
+| Sharpen the genus bound or count curves off a hyperplane | 44 | 26 | 16 | 86 |
+| Determine the supporting surface or resolve competing maps | 32 | 23 | 16 | 71 |
 | Count the next modifications of two curve ideals | 28 | 18 | 11 | 57 |
 | Extend the graph and pencil calculation beyond two marks | 8 | 8 | 8 | 24 |
 | Resolve the next curve or point strata on the pencil | 7 | 6 | 6 | 19 |
@@ -40,7 +40,7 @@ For each series the coverage CSV gives `first_uncomputed_j`. Its `reason` record
 
 [Polar data](../../../data/X5/X5.csv) · [Exact grades and first obstruction](../../../data/X5/X5_coverage.csv) · [Primitive series through grade 1,000](../../../data/X5/X5_primitive_j1000.csv) · [Separate rank-two constraint](../../../data/X5/X5_rank2_constraint.csv)
 
-Of the 3,670 polar rows, 2,972 are below the support threshold, 698 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,141.
+Of the 3,676 polar rows, 2,972 are below the support threshold, 704 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,135.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
@@ -50,10 +50,10 @@ Of the 3,670 polar rows, 2,972 are below the support threshold, 698 use the dire
 | 4 | 0–10 | 11/11 | 3–8 | — | — | 127 |
 | 5 | 0–12 | 13/13 | 3–9 | — | — | 296 |
 | 6 | 0–15 | 16/16 | 3–10 | — | — | 632 |
-| 7 | 0–17 | 18/18 | 3–11 | — | — | 1,136 |
-| 8 | 0–20 | 21/21 | 3–12 | — | — | 1,978 |
-| 9 | 0–22 | 23/23 | 3–13 | — | — | 3,105 |
-| 10 | 0–25 | 26/26 | 3–14 | — | — | 4,823 |
+| 7 | 0–17 | 18/18 | 3–11 | — | — | 1,135 |
+| 8 | 0–20 | 21/21 | 3–12 | — | — | 1,977 |
+| 9 | 0–22 | 23/23 | 3–13 | — | — | 3,103 |
+| 10 | 0–25 | 26/26 | 3–14 | — | — | 4,821 |
 
 ### X5 Fourier grades by rank and degree
 
@@ -75,12 +75,12 @@ Of the 3,670 polar rows, 2,972 are below the support threshold, 698 use the dire
 | 13 |  |  |  |  |  | 20–23 | 26–29 | 33–36 | 39–42 | 45–48 |
 | 14 |  |  |  |  |  | 20–22 | 26–29 | 33–37 | 40–44 | 46–50 |
 | 15 |  |  |  |  |  | 18–22 | 25–29 | 32–36 | 40–44 | 47–51 |
-| 16 |  |  |  |  |  |  | 27–29 | 35–37 | 42–44 | 50–52 |
+| 16 |  |  |  |  |  |  | 27–30 | 35–38 | 42–45 | 50–53 |
 | 17 |  |  |  |  |  |  | 28–31 | 36–39 | 44–47 | 52–55 |
 | 18 |  |  |  |  |  |  |  | 37–41 | 45–49 | 54–58 |
 | 19 |  |  |  |  |  |  |  | 36–39 | 45–49 | 54–58 |
 | 20 |  |  |  |  |  |  |  | 35–40 | 44–49 | 54–59 |
-| 21 |  |  |  |  |  |  |  |  | 46–49 | 56–59 |
+| 21 |  |  |  |  |  |  |  |  | 46–50 | 56–60 |
 | 22 |  |  |  |  |  |  |  |  | 47–51 | 57–61 |
 | 23 |  |  |  |  |  |  |  |  |  | 58–62 |
 | 24 |  |  |  |  |  |  |  |  |  | 57–61 |
@@ -88,13 +88,13 @@ Of the 3,670 polar rows, 2,972 are below the support threshold, 698 use the dire
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 76 | 187 | 21 | 122 | 38 | 77 | 1 | 117 | 2 | 1 | 1 | 55 | 2972 |
+| Polar rows | 76 | 187 | 21 | 122 | 38 | 83 | 1 | 117 | 2 | 1 | 1 | 55 | 2972 |
 
 ## X6
 
 [Polar data](../../../data/X6/X6.csv) · [Exact grades and first obstruction](../../../data/X6/X6_coverage.csv) · [Primitive series through grade 1,000](../../../data/X6/X6_primitive_j1000.csv) · [Separate rank-two constraint](../../../data/X6/X6_rank2_constraint.csv)
 
-Of the 1,512 polar rows, 1,084 are below the support threshold, 428 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 4,637.
+Of the 1,518 polar rows, 1,084 are below the support threshold, 434 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 4,631.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
@@ -104,10 +104,10 @@ Of the 1,512 polar rows, 1,084 are below the support threshold, 428 use the dire
 | 4 | 0–6 | 7/7 | 3–7 | — | — | 55 |
 | 5 | 0–7 | 8/8 | 3–9 | — | — | 118 |
 | 6 | 0–9 | 10/10 | 3–10 | — | — | 251 |
-| 7 | 0–10 | 11/11 | 3–11 | — | — | 437 |
-| 8 | 0–12 | 13/13 | 3–12 | — | — | 759 |
-| 9 | 0–13 | 14/14 | 3–13 | — | — | 1,171 |
-| 10 | 0–15 | 16/16 | 3–14 | — | — | 1,828 |
+| 7 | 0–10 | 11/11 | 3–11 | — | — | 436 |
+| 8 | 0–12 | 13/13 | 3–12 | — | — | 758 |
+| 9 | 0–13 | 14/14 | 3–13 | — | — | 1,169 |
+| 10 | 0–15 | 16/16 | 3–14 | — | — | 1,826 |
 
 ### X6 Fourier grades by rank and degree
 
@@ -123,16 +123,16 @@ Of the 1,512 polar rows, 1,084 are below the support threshold, 428 use the dire
 | 7 |  |  |  |  | 9–11 | 12–14 | 15–17 | 19–21 | 22–24 | 25–27 |
 | 8 |  |  |  |  |  | 12–14 | 16–18 | 20–22 | 24–26 | 28–30 |
 | 9 |  |  |  |  |  | 11–13 | 15–18 | 19–22 | 24–27 | 28–31 |
-| 10 |  |  |  |  |  |  | 17–19 | 22–24 | 26–28 | 31–33 |
+| 10 |  |  |  |  |  |  | 17–20 | 22–25 | 26–29 | 31–34 |
 | 11 |  |  |  |  |  |  |  | 22–25 | 27–31 | 33–37 |
 | 12 |  |  |  |  |  |  |  | 21–26 | 26–31 | 32–37 |
-| 13 |  |  |  |  |  |  |  |  | 28–31 | 34–37 |
+| 13 |  |  |  |  |  |  |  |  | 28–32 | 34–38 |
 | 14 |  |  |  |  |  |  |  |  |  | 35–39 |
 | 15 |  |  |  |  |  |  |  |  |  | 33–39 |
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 54 | 139 | 16 | 43 | 10 | 54 | 1 | 72 | 2 | 1 | 1 | 35 | 1084 |
+| Polar rows | 54 | 139 | 16 | 43 | 10 | 60 | 1 | 72 | 2 | 1 | 1 | 35 | 1084 |
 
 ## X8
 

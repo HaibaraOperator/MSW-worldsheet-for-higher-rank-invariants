@@ -698,6 +698,18 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             expected = ordinary + (-1) ** (s + width) * N * extra
             require(b == expected, "two marks on graph quadric", row, b, expected)
             tally["graph quadric"] += 1
+        elif k in (5, 3) and (d, i) in ((3 * k + 1, 3), (4 * k + 1, 4)):
+            s = (2 * k + c) // 12
+            N = abs(h[1][1]) // (s - 2)
+            # Independent low width from the Euler polynomial of a
+            # hyperplane section. This is the factor after removing
+            # the point convolution from all the exported grades.
+            width = s + k * i * (i - 1) // 2
+            extra = (s - 1) * (width - 2) * e + 2 * s * (width - 1)
+            expected = (-1) ** (width + i - 3) * (width - 2) * h[1][i + 1]
+            expected += (-1) ** (s + width + i) * N * extra
+            require(b == expected, "one point on a graph column", row, b, expected)
+            tally["next graph"] += 1
         elif k == 5 and d == 7 and i == 2:
             N = abs(h[1][1]) // 3
             C = -h[2][2] // 2
