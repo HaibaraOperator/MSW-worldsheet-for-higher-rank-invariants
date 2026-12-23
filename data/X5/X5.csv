@@ -1087,6 +1087,7 @@ X5,7,17,18,17,27,967/35,-49067/840,49067/840,211/2,232,0,0,0,below first allowed
 X5,7,17,18,17,28,1002/35,-48227/840,48227/840,211/2,231,-6473890500,0,-6473890500,maximum-genus flags,F,full coefficient in stated window
 X5,7,17,18,17,29,1037/35,-47387/840,47387/840,211/2,230,3525537405000,0,3525537405000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,7,17,18,17,30,1072/35,-46547/840,46547/840,211/2,229,4015927380051250,0,4015927380051250,primitive series on a hyperplane,H,full coefficient in stated window
+X5,7,17,18,17,31,1107/35,-45707/840,45707/840,211/2,228,129964613018550000,0,129964613018550000,"ordered line ideals, coincident lines and the missed primitive evaluation",J,full coefficient in stated window
 X5,8,0,0,0,0,0,-370/3,370/3,160,460,-460,0,-460,surface with points,F,full coefficient in stated window
 X5,8,0,0,0,1,1,-367/3,367/3,160,459,91800,0,91800,surface with points,F,full coefficient in stated window
 X5,8,0,0,0,2,2,-364/3,364/3,160,458,-8931000,0,-8931000,surface with points,F,full coefficient in stated window
@@ -1578,6 +1579,7 @@ X5,8,17,23,17,35,2849/80,-21053/240,21053/240,143,360,0,0,0,below first allowed 
 X5,8,17,23,17,36,2929/80,-20813/240,20813/240,143,359,-10061154500,0,-10061154500,maximum-genus flags,F,full coefficient in stated window
 X5,8,17,23,17,37,3009/80,-20573/240,20573/240,143,358,5487575613000,0,5487575613000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,8,17,23,17,38,3089/80,-20333/240,20333/240,143,357,6260637880691250,0,6260637880691250,primitive series on a hyperplane,H,full coefficient in stated window
+X5,8,17,23,17,39,3169/80,-20093/240,20093/240,143,356,202927202783350000,0,202927202783350000,"ordered line ideals, coincident lines and the missed primitive evaluation",J,full coefficient in stated window
 X5,8,18,22,18,0,1/20,-7397/60,7397/60,142,392,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,18,22,18,1,21/20,-7337/60,7337/60,142,391,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,18,22,18,2,41/20,-7277/60,7277/60,142,390,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2267,6 +2269,7 @@ X5,9,17,28,17,43,1967/45,-45689/360,45689/360,371/2,528,0,0,0,below first allowe
 X5,9,17,28,17,44,2012/45,-45329/360,45329/360,371/2,527,-14769438500,0,-14769438500,maximum-genus flags,F,full coefficient in stated window
 X5,9,17,28,17,45,2057/45,-44969/360,44969/360,371/2,526,8062750761000,0,8062750761000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,9,17,28,17,46,2102/45,-44609/360,44609/360,371/2,525,9206820412781250,0,9206820412781250,primitive series on a hyperplane,H,full coefficient in stated window
+X5,9,17,28,17,47,2147/45,-44249/360,44249/360,371/2,524,298690601849650000,0,298690601849650000,"ordered line ideals, coincident lines and the missed primitive evaluation",J,full coefficient in stated window
 X5,9,18,27,18,0,3/5,-6801/40,6801/40,369/2,567,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,18,27,18,1,8/5,-6761/40,6761/40,369/2,566,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,18,27,18,2,13/5,-6721/40,6721/40,369/2,565,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2517,6 +2520,7 @@ X5,9,22,23,22,47,2132/45,-44369/360,44369/360,361/2,504,-24564960000,0,-24564960
 X5,9,22,23,22,48,2177/45,-44009/360,44009/360,361/2,503,13573354777250,0,13573354777250,primitive series on a hyperplane,H,full coefficient in stated window
 X5,9,22,23,22,49,2222/45,-43649/360,43649/360,361/2,502,15985329209305000,0,15985329209305000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,9,22,23,22,50,2267/45,-43289/360,43289/360,361/2,501,600290153941878750,0,600290153941878750,primitive series on a hyperplane,H,full coefficient in stated window
+X5,9,22,23,22,51,2312/45,-42929/360,42929/360,361/2,500,-63028967186483000000,0,-63028967186483000000,"ordered line ideals, coincident lines and the missed primitive evaluation",J,full coefficient in stated window
 X5,10,0,0,0,0,0,-1375/6,1375/6,250,875,875,0,875,surface with points,F,full coefficient in stated window
 X5,10,0,0,0,1,1,-1369/6,1369/6,250,874,-174800,0,-174800,surface with points,F,full coefficient in stated window
 X5,10,0,0,0,2,2,-1363/6,1363/6,250,873,17023500,0,17023500,surface with points,F,full coefficient in stated window
@@ -3164,6 +3168,7 @@ X5,10,17,33,17,51,5189/100,-53183/300,53183/300,233,741,0,0,0,below first allowe
 X5,10,17,33,17,52,5289/100,-52883/300,52883/300,233,740,20738870000,0,20738870000,maximum-genus flags,F,full coefficient in stated window
 X5,10,17,33,17,53,5389/100,-52583/300,52583/300,233,739,-11327704966500,0,-11327704966500,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,17,33,17,54,5489/100,-52283/300,52283/300,233,738,-12942158980252500,0,-12942158980252500,primitive series on a hyperplane,H,full coefficient in stated window
+X5,10,17,33,17,55,5589/100,-51983/300,51983/300,233,737,-420104911380137500,0,-420104911380137500,"ordered line ideals, coincident lines and the missed primitive evaluation",J,full coefficient in stated window
 X5,10,18,32,18,0,6/25,-34339/150,34339/150,232,788,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,18,32,18,1,31/25,-34189/150,34189/150,232,787,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,18,32,18,2,56/25,-34039/150,34039/150,232,786,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -3463,6 +3468,7 @@ X5,10,22,28,22,57,1446/25,-25699/150,25699/150,228,712,-34702880000,0,-347028800
 X5,10,22,28,22,58,1471/25,-25549/150,25549/150,228,711,19186193333250,0,19186193333250,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,22,28,22,59,1496/25,-25399/150,25399/150,228,710,22608732547025000,0,22608732547025000,primitive series on a hyperplane,H,full coefficient in stated window
 X5,10,22,28,22,60,1521/25,-25249/150,25249/150,228,709,849512413462658750,0,849512413462658750,primitive series on a hyperplane,H,full coefficient in stated window
+X5,10,22,28,22,61,1546/25,-25099/150,25099/150,228,708,-89249017536059928000,0,-89249017536059928000,"ordered line ideals, coincident lines and the missed primitive evaluation",J,full coefficient in stated window
 X5,10,23,27,23,0,29/100,-68663/300,68663/300,227,765,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,23,27,23,1,129/100,-68363/300,68363/300,227,764,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,23,27,23,2,229/100,-68063/300,68063/300,227,763,0,0,0,below first allowed level,Z,full coefficient in stated window

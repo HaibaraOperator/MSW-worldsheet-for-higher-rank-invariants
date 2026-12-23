@@ -741,6 +741,14 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             )
             require(expected == b, "octic curve support and point factors", row, b, expected)
             tally["octic pencil"] += 1
+        elif k == 5 and (d, i) in ((17, 3), (22, 4)):
+            N = h[1][1] // 3
+            width = comb(i + 3, 3) + i - 3
+            target = (-1) ** (width + i - 1) * width * h[2][i + 2] + (-1) ** (
+                width + 1
+            ) * 3 * width * N * N
+            require(b == target, "ordered line flag", row, b, target)
+            tally["ordered lines"] += 1
         elif (k, d, i) == (5, 18, 4):
             # Signed primitive term plus the moving hyperplane incidence.
             # The two curve multiplicities come from independent primitive entries.
@@ -1182,8 +1190,9 @@ def main():
     print(split_contact_checks(), "polynomial commutator entries at split contacts.")
     from itertools import product
 
-    from quintic_flags import net_rank
+    from quintic_flags import miss_checks, net_rank
 
+    require(miss_checks() == 583, "residual line pairings and local multiplicities")
     require(net_rank() == (26, 4), "common factor modulo the hyperplane")
     from six_marks import compare
     from two_marks import incidence, trace_polynomial

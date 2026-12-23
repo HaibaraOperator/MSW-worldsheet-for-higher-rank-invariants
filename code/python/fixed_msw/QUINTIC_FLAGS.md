@@ -51,3 +51,148 @@ $$
  B_i=-(26-i)h_{1,2}[2+i]+[i=4]\,44N C_2,\qquad 0\le i\le4 .
 $$
 The new term is $77\,070\,125\,000$. The [verifier](verify.py) obtains both multiplicities independently from the primitive coefficients $h_{1,1}[1]/3$ and $-h_{1,2}[2]/2$. Inverting the point convolution on each exported coefficient gives the same $B_4=-489\,691\,218\,749\,086\,750$. The answer is $-(V-4)\sum_{i=0}^4p_{4-i} B_i$. Neither row has a lower-rank multicover. In rank ten the halved $\widehat q_0$ already exceeds the rank-five support ceiling.
+
+## Ordered lines in degrees 17 and 22
+
+Write $d=5a+2$ for $a=3,4$. We take $i=a$ in the rows below. This is the first time a nonplanar degree-$d$ curve can occur. The two lines in the answer are ordered, and may coincide.
+
+| Rank | $d$ | $j$ | Power of $q$ | $\chi$ | $\Omega=\overline\Omega$ |
+|---:|---:|---:|---:|---:|---:|
+| 7 | 17 | 31 | $-45707/840$ | 228 | 129,964,613,018,550,000 |
+| 8 | 17 | 39 | $-20093/240$ | 356 | 202,927,202,783,350,000 |
+| 9 | 17 | 47 | $-44249/360$ | 524 | 298,690,601,849,650,000 |
+| 10 | 17 | 55 | $-51983/300$ | 737 | −420,104,911,380,137,500 |
+| 9 | 22 | 51 | $-42929/360$ | 500 | −63,028,967,186,483,000,000 |
+| 10 | 22 | 61 | $-25099/150$ | 708 | −89,249,017,536,059,928,000 |
+
+Set $b=m_a-m_{a-1}$, $L=5+P(d)-d$, $l=L-i=b+a-3$, $V=m_r-rd+P(d)$ and $U=V-i$. We obtain
+$$
+ B_j=(-1)^{L-1}(L-j)h_{1,2}[2+j]+[j=i]\,(-1)^{l+1}3lN^2,\qquad 0\le j\le i ,
+$$
+where $j$ in this formula alone is a **loss**. The factor is inserted in the [point convolution](CALCULATION.md#finite-modifications). The extra term is $-495\,937\,500$ or $-892\,687\,500$. The proof below gives the sign at the special primitive modules through a calculation in local analytic coordinates at the prescribed Hilbert polynomial. It uses no change of stability, no other chamber and no curve invariant as input.
+
+### A projective bundle of extensions
+
+Both rows of the [map test](CALCULATION.md#fixed-charge-map-test) and the high evaluations hold in all six cases. Here the target $P(d)-a=P(d-1)$ is 32 or 53. The least-equation tests of `tests` in [quintic_flags.py](quintic_flags.py) give the following bounds.
+
+| $d$ | No equation through the stated degree | Bound | Semistable quadric | Semistable cubic if needed |
+|---:|---:|---:|---:|---:|
+| 17 | 2 | 31 | 31 | |
+| 22 | 3 | 49 | 46 | 49 |
+
+The sole remaining split is on a quadric with a residual line $R$ and a maximal degree-$(d-1)$ flag on a hyperplane $H$ through a line $M$. We write $S=X\cap H$. The residual sequence of a nonplanar curve $Y$ must be
+$$
+ 0\longrightarrow I_R\longrightarrow I_Y(1)
+ \longrightarrow I_{M/S}(1-a)\longrightarrow0,
+$$
+as in the conic case. Use all projective classes of extensions in this sequence for the moment, with middle sheaf $B$. Pushing out to the unit gives the section
+$$
+ \sigma\in\operatorname{Ext}^1_X(I_{M/S}(1-a),\mathcal O_X)=H^0(D_M(a)).
+$$
+For $\sigma\ne0$ it is injective as a map of generic surface modules into $\mathcal O_S(1)$. Pulling back the hyperplane sequence and using the inclusion of $I_R$ yields $B=I_Y(1)$. The curve is CM by the exact sequence with the hyperplane divisor and $\mathcal O_R(-1)$. Its hyperplane part has degree greater than five, so a containing hyperplane could only be $H$. But $H$ itself is missing by $H^0(I_R)=0$ and negativity of the quotient. Evaluation in degree $r$ follows from surjectivity on the lines and the residual sequence. Hence the support fibre has vector dimension $U$.
+
+We describe the whole parameter space, including $\sigma=0$. Pull the sequence back to $I_M(1-a)$, obtaining an extension $W$ of $I_M(1-a)$ by $I_R$ and a lift to $W$ of the relation $\mathcal O_X(-a)\xrightarrow{H}I_M(1-a)$. Every relation lifts since $H^1(I_R(a))=0$. The three columns below give the dimension of the extension space for $W$, the space of differences of lifts and the changes of splitting. The last column is the sum of the first two minus the third.
+
+| Position | $\dim\operatorname{Ext}^1(I_M(1-a),I_R)$ | $h^0(I_R(a))$ | $\dim\operatorname{Hom}(I_M(1-a),I_R)$ | Width |
+|---|---:|---:|---:|---:|
+| $M\ne R$ | $a-2$ | $m_a-a-1$ | $m_{a-1}-a$ | $l$ |
+| $M=R$ | $2(a-1)$ | $m_a-a-1$ | $m_{a-1}$ | $l$ |
+
+For distinct lines the local first Ext sheaf is $\det N_M(a-1)=\mathcal O_M(a-3)$, where $N_M=\mathcal O_M(-1)^2$ is the normal bundle. For equal lines it is $N_M(a-1)$ by the two-generator resolution. The first and second cohomologies of the corresponding Hom sheaves vanish. The changes of splitting act injectively on the lifted relation by multiplication by $H$. Thus the projective classes form a projective bundle of dimension $l+1$ and Euler number $3l$ for each ordered pair of lines.
+
+This is also the deformation space of $B$ at every nonzero extension class. Indeed $H^{1,2,3}(W(a))=0$ from the two ideal factors, so the presentation $0\to\mathcal O_X(-a)\to W\to B\to0$ lifts over small extensions and is unique up to scaling. More precisely $\operatorname{Ext}^1(B,\mathcal O_X(-a))$ has dimension one and $\operatorname{Ext}^2$ vanishes. The line filtration of $W$ lifts uniquely by the vanishing of
+$$
+ \operatorname{Hom}(I_R,I_M(1-a))=\operatorname{Ext}^1(I_R,I_M(1-a))=0 .
+$$
+The same local calculation in the opposite order uses the negative twist, and the first cohomology of the ideal of a line vanishes in every twist. The two ideals are rigid. After lifting the filtration the quotient of the relation recovers $H$. The only automorphisms of the presentation left after the triangular changes and the two relative scales are common scalars, since the class is nonzero. The germ is therefore smooth, including at $\sigma=0$. Smoothness here concerns the whole bundle. The locus cut out by $\sigma=0$ need not itself be smooth.
+
+### The exceptional parameters
+
+The classes with $\sigma=0$ are given by nonzero maps up to scale
+$$
+ v:I_{M/S}(1-a)\longrightarrow\mathcal O_R .
+$$
+Indeed this is the kernel of the pushout map, since there is no map from a surface torsion module into $\mathcal O_X$. Necessarily $R\subset S$. The middle sheaf at this class is
+$$
+ B=\ker\big(\mathcal O_X\oplus I_{M/S}(1-a)\xrightarrow{(1,-v)}\mathcal O_R\big).
+$$
+It has surface torsion and is omitted from the curve count.
+
+* For distinct lines the two skew lines determine $H$. The vector $v$ is a polynomial of degree $a-1$ on $R$. Its divisor has length $n=a-1$ and the projective choices have Euler number $a$.
+* For equal lines use the [conormal description](CALCULATION.md#the-ribbon-and-the-hyperplane-boundary). The entries of $v$ have degree $a-2$. They annihilate the pair of conormal quadratics of $H$. If these have a common divisor of degree $c$, then the entries of $v$ are a primitive syzygy times a polynomial of degree $n=a-4+c$. A negative degree gives no choice. For $c=0,1,2$ the Euler numbers of the corresponding hyperplanes are $4,-4,3$. Indeed the incidence of a common zero with its hyperplane is the line itself. Its map to the hyperplane parameter plane is given by the three general normal quartics. It is the general projection of the rational normal quartic. There are three two-point fibres and no ramification. Equivalently, the three rank-two determinant roots of the conormal calculation give the three common quadratic divisors, with distinct roots for a general equation. A multiple common root would have to annihilate both first jets, four independent conditions on a moving hyperplane and a point of the line. These dimension counts follow by varying the two quadratics freely for each fixed hyperplane in a general conormal matrix.
+
+Thus the Euler number removed per repeated line is 2 for $a=3$ and 5 for $a=4$. Its numerical value will cancel out.
+
+### Why the same parameters occur at a missed evaluation
+
+Let $J$ be a torsion-free primitive module of degree $d$ on $S$, possibly a kernel after point modifications. We use $D_M=\mathcal Hom_S(I_{M/S},\mathcal O_S)$ as before. For $H^1(J)\ne0$ the [surface extension test](CALCULATION.md#evaluation-of-primitive-quotients) excludes the semistable case. In the positive split it forces cost exactly $i$ and smaller quotient degree one, with equality for both factors. The factors are $D_M(a-1)$ and $D_R$. Dividing by the unit of $D_R$ and twisting back gives
+$$
+ 0\longrightarrow D_M(a)\longrightarrow J\longrightarrow\omega_R\longrightarrow0 .
+$$
+Now $H^1(D_M(a))=H^2(D_M(a))=0$ by duality and ordinary restriction to the line. Hence $h^1(J)=1$. The unique projective extension of $J(-1)$ by the unit and its slope filtration recover the two factors. The zero-dimensional part of the quotient before passing to its hull must vanish, by equality of the costs.
+
+Derived duality on the Gorenstein surface identifies the extensions in the display with the maps $v$ above. In detail, apply $R\mathcal Hom_S(-,\mathcal O_S(1))$ and use $D_M^\vee=I_{M/S}$ and the dual of $\omega_R$, which is $\mathcal O_R[-1]$. Torsion freeness is equivalent to $v\ne0$. A nonzero map is generically onto on the integral line, and a finite torsion subsheaf could only map to a finite subsheaf of $\omega_R$. The finite quotient $J^{**}/J$ is dual, up to twist, to the cokernel of $v$. It is cyclic on the length-$n$ divisor just described. This gives exactly the exceptional parameters, with one missed value on each. None can occur earlier.
+
+The ordinary hyperplane argument applies away from these parameters. At primitive cost zero use the conic with at most four marks, at cost one the spanning twisted cubic or the skew lines with at most three marks, and at cost two the [isolated primitive line bundles](TWO.md#the-cost-two-modules) with at most two marks. The hypotheses and tests are the same as in [degree 23](TWO.md), now in the dual residue. In particular the high first jet when needed is checked at degree $5r-d-5$. The cost just below $i$ with one mark uses [the one-mark calculation](CALCULATION.md#one-remaining-mark-on-a-primitive-cm-sheaf). It remains to determine the change caused by each miss.
+
+### Local weight at the missed value
+
+We give the calculation since multiplying an extra dimension of sections by the primitive index can give a wrong answer. All Euler integrals here are integrals of local germs. We use [the proper blowup identity for a potential](TWO.md#a-local-identity-for-auxiliary-variables). Put $\Phi(W)=1-\chi(\mathrm{MF}(W))$. When two coordinate blocks $x,y$ of sizes $p,q$ occur only through $x_j y_k$, the integral at $[x],y=0$ is the integral at $x=0,[y]$ plus $(p-q)\Phi(W|_{x=y=0})$. This follows by comparing the two projections of $\mathcal O(-1,-1)$ and applies with any fixed values of the other coordinates. We use the full potential germ at the axes. The auxiliary zero vectors are omitted from the final fibre, and no invariant of another stability condition is required.
+
+Write $T=J(1-r)$, $P=\mathcal O_X(1-r)[1]$, $O=\mathcal O_X$, $m=m_{r-1}$, $h=U-m$. With the ambient unit zero on the mark the sheaf is the cokernel of the low column in the extension of $T$ by $O$. In local analytic coordinates consider the [cyclic potential of the three objects](CALCULATION.md#one-remaining-mark-on-a-primitive-cm-sheaf). The dimension of the loop space of $T$ is denoted by $z$. There are no other loops. The only degree-zero arrows are the scalars, and there are no negative ones. For example $\operatorname{Hom}(T,P)=H^2(J)^*=0$ and $\operatorname{Hom}(O,T)=0$. The degree-one arrows have dimensions
+
+| Arrow | Coordinate | Dimension |
+|---|---|---:|
+| $P\to T$ | $\tau$ | $l+1$ |
+| $T\to P$ | $\lambda$ | $1$ |
+| $T\to O$ | $A$ | $h+n$ |
+| $O\to T$ | $\beta$ | $n$ |
+| $P\to O$ | $g$ | $m$ |
+
+Indeed $H^1(T)$ is the length-$n$ quotient of its hull, since the high evaluation test and duality give $H^{0,1}(T^{**})=0$. Serre duality gives the high dimension. The high extension classes are restrictions from the hull by depth. At the desired sheaves the arrows $\lambda,\beta$ vanish, and the two nonzero projective choices are $\tau$ and $(A,g)$. One fixes a representative for $[\tau]$ before projectivizing the high coordinates. Changing that representative acts by a linear change on the second fibre. These arrows parametrize the required fibre by CM recovery and taking the kernel of the point quotient. In this description $g$ denotes any linear choice of lifts of the low column, so triangular changes are allowed. By cyclicity the higher change of a lift with both reverse coordinates zero can only shift $g$ by a term linear in $A$ and $\tau$. The total dimension parity after the two relative scalars is $z+l+U$.
+
+For clarity, this uses the analytic chart directly for the cokernel. The upper triangular twisted object of $P,T,O$ is the two-step presentation of that sheaf. The filtration, convergence after rescaling, and removal of free frame orbits are as in [the local weight comparison](CALCULATION.md#local-weight-comparison). There is no requirement here that the space of low sections have locally constant dimension.
+
+For each $\tau$ use the proper blowup identity on $(A,g)$ and $\beta$. Every cycle through $O$ uses one arrow of each kind per visit. This gives $U$ times the integral for $P,T$ alone, plus the auxiliary integral over $[\beta]$. On $P,T$ alone apply the identity to $\tau,\lambda$. The answer there is $l\Phi(W_T)+\Phi_\lambda$, where the second term is taken at $\lambda\ne0,\tau=0$.
+
+To evaluate $\Phi_\lambda$, undo the common twist. The object has triangle
+$$
+ \mathcal O_X[1]\longrightarrow \Gamma\longrightarrow J
+ \xrightarrow{\lambda}\mathcal O_X[2].
+$$
+The last arrow is the composition through $\omega_R$, by the isomorphism on first cohomology above. Its dual shifted by one is exactly the sheaf $B$ at the exceptional parameter. Indeed $R\mathcal Hom_X(J,\mathcal O_X)[1]$ is the fibre of $v:I_{M/S}(1-a)\to\mathcal O_R$, and adjoining the dual of the last arrow adds the ordinary restriction $\mathcal O_X\to\mathcal O_R$ to that map. Duality preserves the deformation germ. The [smooth calculation of $B$](#a-projective-bundle-of-extensions) gives dimension $l+1$. The potential chart after removing its relative scalar has dimension $z+l+1$. Thus
+$$
+ (-1)^z\Phi_\lambda=1 .
+$$
+In particular a singularity of the incidence of common conormal zeros gives no extra multiplicity.
+
+For $[\beta]$ the residual integral is independent of $\tau$. In fact the cubic term $\lambda\beta g$ pairs $\lambda$ with one $g$ coordinate for every nonzero $\beta$. Its coefficient is multiplication
+$$
+ H^1(T)\otimes H^0(\mathcal O_X(r-1))\longrightarrow H^1(J).
+$$
+On the cyclic divisor algebra every nonzero ideal has nonzero image under the one missing functional, since otherwise a proper quotient would already miss a value. The high forms reach the whole algebra. Equivalently the functional is a unit multiple of the top-coefficient functional on the monic remainder algebra. This gives a perfect pairing including at multiple roots. A cycle involving $g$ also uses $\lambda$ and $\beta$. At this centre a longer cycle linear in $\lambda$ and $g$ would need a loop, an $A$ or a second $\lambda$. Thus the analytic coefficient of $\lambda$ can be used as one coordinate, splitting a quadratic pair. At $\lambda=0$ the function is independent of $g,\tau$. This leaves just the $T,O$ germ at $\beta$ with $A=0$.
+
+Let $D_\beta$ be the integral of that last Euler factor over $[\beta]$, multiplied by $(-1)^z$, or zero for $n=0$. In units of the common sign $(-1)^{l+U}$, the pure contribution is consequently
+$$
+ \boxed{\displaystyle U(l\nu_J+1)+(l+1)D_\beta} .
+$$
+Here $\nu_J=(-1)^z\Phi(W_T)$ is the intrinsic primitive weight. Without the missed value the same two projections give $Ul\nu_J+lD_\beta$, since there is no $\lambda$ and the low vector space has dimension $l$. The change at zero ambient unit on the mark is $U+D_\beta$.
+
+### Cancellation of the auxiliary integral
+
+Here are details of the other marks, including the singular primitive surfaces. Write $Q=T^{**}/T$. A nonzero $\beta$ is a vector in $Q$, by the cohomology calculation above. The auxiliary object on $T,O$ is the kernel of
+$$
+ O\oplus T^{**}\longrightarrow Q
+$$
+with the original quotient on $T^{**}$ and value $\beta$ on the unit. This is also the auxiliary zero high vector in the point chart with a nonzero image of the unit. The parity used in the two descriptions agrees. The first chart has dimension $z+h+2n-1$ after the relative scalar. For one point the chart with the CM hull has the hull tangent dimension plus $(h+1)+3+2b'+1-2$, with $b'$ the fibre dimension there. For a line bundle and a length-$n$ cyclic mark it has the hull tangent dimension plus $h+n+2n^2+3n-1$ at a single position, and the corresponding sum for distinct positions with the relative scalar removed once. In each case the excess parity over the primitive tangent dimension is $h-1$.
+
+With nonzero unit image, the low section first needs to vanish on the proper quotient by that image. All those evaluations are onto. The other coordinates of the low column lift using the $g$ evaluations on the unit image. Thus at such marks the change can arise when deleting the zero high vector, which requires vanishing of the entire low value. We record the cancellation explicitly.
+
+* **One point, any CM hull.** The auxiliary weight is the hull weight by splitting the high coordinates against the returns with nonzero unit. In the [single-mark subtraction](CALCULATION.md#local-weight-comparison) the number of projective low choices killed by this particular functional increases from $l$ to $l+1$. Hence the change is minus that same hull weight.
+* **Two or three points on the distinct-line hull.** This is the isolated line bundle on the smooth span of the two skew lines. The unique section before the twist lifts because the linear restriction onto the two lines is an isomorphism. The supporting surface is smooth for general $X$ by varying the first derivatives along the lines and the equation off the lines. The whole missed quotient is cyclic on a divisor of $R$. At the auxiliary unit vectors the smooth-surface mark has factor one. In local coordinates with the primitive generator fixed, the surface relation is $f+Au=0$ on the finite algebra, where $f$ is the smooth normal coordinate and $u$ the unit image. At $A=0$ the normal motions give all the relations. For the nonzero-unit incidence the same follows by using $A$ on the unit submodule and the normal coordinate on its quotient. The low column uses $g$ there and the shorter primitive evaluation on the quotient. These are exactly the [regular marked tests](CALCULATION.md#local-sign-test-for-the-regular-marked-incidences). The curvilinear divisor motions lift to shears. Deleting the zero high vector removes one more choice for each $[u]\in\mathbb P Q$. Indeed after fixing the cyclic primitive generator and $[u]$, imposing the low column modulo $uQ$ gives an affine high fibre, from which the origin must be removed precisely if the full low value vanishes. If the primitive image is shorter than $Q$, that deletion involves only a surjective evaluation. This gives $-n=-D_\beta$.
+* **Two points on the minimal ribbon hull.** This case is possible for $a=4$. The hull is an isolated line bundle, including on its possibly singular surface by the [ribbon argument](CALCULATION.md#the-ribbon-and-the-hyperplane-boundary). Use the [two-mark calculation](TWO.md#local-calculation-at-two-marks) with unmarked dimensions $l_0=l+2$ and $U_0=U+2$. At distinct points the two individual values are onto and together have rank one. In the [distinct-point formula](TWO.md#two-distinct-positions) the terms with both unit images nonzero depend only on the individual zero counts. With just one nonzero unit image the exclusion at simultaneous vanishing increases by one, with the primitive factor of the other point. These two weights are precisely the coordinate directions of $[\beta]$. Off the coordinate directions both returns split, giving weight one over a locus of Euler number zero.
+* **A double point on the same hull.** On its tangent scheme the low image is generated by a unit. In the [cyclic calculation](TWO.md#the-cyclic-contribution-at-a-singularity) the count when the ambient image is a unit changes from $(U_0-2)+(U_0-3)+(l_0-2)(U_0-4)$ to $(U_0-2)+(l_0-1)(U_0-4)$. This loses one. When the ambient image is nonzero nilpotent the contribution changes from $(l_0-1)w_p-(l_0-2)B'$ to $(l_0-1)(w_p-B')$. Here $B'$ is the auxiliary weight at the zero high vector. The pairing at a nonzero ambient image still solves for the constant low coordinate and the high lift, as required by that proof. The net change is $-1-B'$, exactly $-D_\beta$ from the unit and nilpotent directions. The split quotient uses a single ordinary low value and is unchanged.
+
+These exhaust the possibilities since the repeated-line cokernel has length at most $a-2$. When $n=0$ the boxed calculation already gives the whole change. In all cases the change in the signed integral is $(-1)^{l+U}U$ for each exceptional parameter. This is the same as the open CM contribution per point of the projective bundle, since $(-1)^{l+1}(-1)^{U-1}=(-1)^{l+U}$. Adding back the omitted fibres therefore gives the full Euler number $3l$ with that sign.
+
+The generator checks the residual equations, dimensions and restored multiplicities. The verifier tests the perfect pairing on 39 divisors, including repeated roots, and 544 sign and multiplicity identities with independent local weights. It recovers the correction in all six rows from the primitive trace and the inverse point series. These are numerical checks of the argument. The analytic charts and their identification with the sheaf germs remain mathematical inputs.

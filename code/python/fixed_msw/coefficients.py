@@ -311,6 +311,10 @@ def cutoff(k, r, d):
         return 6
     if k in (3, 5) and d == 4 * k and r >= 8:
         return 5
+    if k == 5 and d == 17 and r >= 7:
+        return 3
+    if k == 5 and r >= 9 and d == 22:
+        return 4
     if k == 5 and r >= 9 and d == 18:
         return 4
     if (k, r) == (5, 10) and d in (19, 23):
@@ -877,6 +881,17 @@ def extension(k, r, d, i):
             method, cell = "neutral quadric with three marks", "H"
         else:
             method, cell = "vertical triple and its projected curve limits", "J"
+    elif k == 5 and (d, i) in ((17, 3), (22, 4)) and 2 * d < k * r:
+        from quintic_flags import two_lines
+
+        if not all_twists(k, k * r - d, i) or not all_twists(k, d, i - 1):
+            return None, "two-line flag evaluation"
+        B = planar(k, d, i)
+        B[i] += two_lines(r, i)
+        method, cell = (
+            "ordered line ideals, coincident lines and the missed primitive evaluation",
+            "J",
+        )
     elif (k, d, i) == (5, 18, 4) and r >= 9:
         from quintic_flags import conic_and_line
 
