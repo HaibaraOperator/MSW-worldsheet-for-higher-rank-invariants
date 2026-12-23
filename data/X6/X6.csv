@@ -321,6 +321,7 @@ X6,7,0,0,0,12,12,-345/8,345/8,147/2,184,-242081686889765267264,0,-24208168688976
 X6,7,0,0,0,13,13,-337/8,337/8,147/2,183,2322184805341618695444,0,2322184805341618695444,marked graph ideals with cancellation of the zero determinants,Y,full coefficient in stated window
 X6,7,0,0,0,14,14,-329/8,329/8,147/2,182,-18832383822676757608296,0,-18832383822676757608296,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X6,7,0,0,0,15,15,-321/8,321/8,147/2,181,125001208032921420912744,0,125001208032921420912744,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
+X6,7,0,0,0,16,16,-313/8,313/8,147/2,180,-623163892605354842635584,0,-623163892605354842635584,marked pencils and the induced maps on their individual components,Y,full coefficient in stated window
 X6,7,1,20,1,0,11/21,-9173/168,9173/168,145/2,192,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,1,20,1,1,32/21,-9005/168,9005/168,145/2,191,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,1,20,1,2,53/21,-8837/168,8837/168,145/2,190,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -504,6 +505,7 @@ X6,8,0,0,0,15,15,-63,63,96,269,186746828021948756814024,0,1867468280219487568140
 X6,8,0,0,0,16,16,-62,62,96,268,-951017920202767459488480,0,-951017920202767459488480,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X6,8,0,0,0,17,17,-61,61,96,267,2818511896046791198988268,0,2818511896046791198988268,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X6,8,0,0,0,18,18,-60,60,96,266,6240293222968225656768636,0,6240293222968225656768636,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
+X6,8,0,0,0,19,19,-59,59,96,265,-147528322400408706064499328,0,-147528322400408706064499328,marked pencils and the induced maps on their individual components,Y,full coefficient in stated window
 X6,8,1,23,1,0,1/48,-3743/48,3743/48,95,280,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,1,23,1,1,49/48,-3695/48,3695/48,95,279,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,1,23,1,2,97/48,-3647/48,3647/48,95,278,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -776,6 +778,7 @@ X6,9,0,0,0,17,17,-719/8,719/8,243/2,379,3967704861124137276295500,0,396770486112
 X6,9,0,0,0,18,18,-711/8,711/8,243/2,378,9533583064813320395415108,0,9533583064813320395415108,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X6,9,0,0,0,19,19,-703/8,703/8,243/2,377,-221277701403590084526875184,0,-221277701403590084526875184,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X6,9,0,0,0,20,20,-695/8,695/8,243/2,376,1605840546908467916950358520,0,1605840546908467916950358520,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
+X6,9,0,0,0,21,21,-687/8,687/8,243/2,375,-6442658459424789786850791060,0,-6442658459424789786850791060,marked pencils and the induced maps on their individual components,Y,full coefficient in stated window
 X6,9,1,26,1,0,14/27,-22973/216,22973/216,241/2,391,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,1,26,1,1,41/27,-22757/216,22757/216,241/2,390,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,1,26,1,2,68/27,-22541/216,22541/216,241/2,389,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1122,6 +1125,7 @@ X6,10,0,0,0,19,19,-247/2,247/2,150,516,301948250339263045482569664,0,30194825033
 X6,10,0,0,0,20,20,-245/2,245/2,150,515,-2183820386891780980666070235,0,-2183820386891780980666070235,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X6,10,0,0,0,21,21,-243/2,243/2,150,514,8600637757158435357000977112,0,8600637757158435357000977112,point ideals and pairs of degree one and two at one Hilbert polynomial,Y,full coefficient in stated window
 X6,10,0,0,0,22,22,-241/2,241/2,150,513,-3369733878605282493728405040,0,-3369733878605282493728405040,"elliptic residuals, their pencils and the partial images at split curves",Y,full coefficient in stated window
+X6,10,0,0,0,23,23,-239/2,239/2,150,512,-209943044316569121125026546752,0,-209943044316569121125026546752,marked pencils and the induced maps on their individual components,Y,full coefficient in stated window
 X6,10,1,29,1,0,1/60,-8549/60,8549/60,149,530,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,1,29,1,1,61/60,-8489/60,8489/60,149,529,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,1,29,1,2,121/60,-8429/60,8429/60,149,528,0,0,0,below first allowed level,Z,full coefficient in stated window

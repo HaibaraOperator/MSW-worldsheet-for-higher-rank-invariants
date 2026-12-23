@@ -649,7 +649,7 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
                 if d == 0 and j >= 2 * r + {5: 2, 3: 0, 2: -4}[k] and j >= r + 4:
                     require(
                         r >= {5: 5, 3: 7, 2: 8}[k]
-                        and j <= 2 * r + {5: 3, 3: 1 if r == 7 else 2, 2: -4}[k],
+                        and j <= 2 * r + {5: 3, 3: 2 if r == 7 else 3, 2: -3 if r == 8 else -2}[k],
                         "neutral two-curve range",
                         rows[j],
                     )
@@ -1266,6 +1266,57 @@ def audit_quintic_charges(h, rows, tally):
                 tally["quintic cross-sector checks"] += 1
 
 
+def audit_pencil_poles(k, h, rows, tally):
+    """Remove one ordinary point product from each square of a curve series."""
+    from coefficients import intersection, point_degree, small_conics
+    from marked_poles import projected
+
+    e = -296 if k == 2 else -204
+    N = abs(h[1][1]) // 2
+    p = inverse_points(-e, 24)
+    inv = inverse_points(e, 4)
+    for r in range(8 if k == 2 else 7, 11):
+        first = 2 * r - 4 if k == 2 else 2 * r + 2 - int(r == 7)
+        last = first + (1 if k == 3 or r == 8 else 2)
+        V = int(rows[r, 0, 0]["chi"])
+        for i in range(first, last + 1):
+            q = V - i
+            row = rows[r, 0, i]
+            b = i - r - 2
+            total = q * p[i] + (q - r) * N * N * sum(
+                p[b - j] * comb(j + 3, 3) for j in range(b + 1)
+            )
+            for d in range(2, k + 1):
+                a = i - ({2: 2 * r - 4, 3: 3 * r - 6}[k] if d == k else 2 * r)
+                if a < 0:
+                    continue
+                vals = []
+                for j in range(a + 1):
+                    source = rows[r, d, j]
+                    require(source["cell"] not in ("Y", "G"), "pencil source", source)
+                    u = int(source["chi"])
+                    vals.append((-1) ** (u + j - 1) * Q(source["bar_Omega"]) / u)
+                    require(vals[-1].denominator == 1, "ideal before pole", source)
+                total += (q - d * r) * sum(
+                    vals[v] * vals[w] * inv[a - v - w]
+                    for v in range(a + 1)
+                    for w in range(a + 1 - v)
+                )
+            expect = (-1) ** (V - 1) * total
+            require(
+                q == int(row["chi"]) and Q(row["bar_Omega"]) == expect,
+                "pencil pole from two adjacent series",
+                row,
+                expect,
+            )
+            if i == first:
+                old = projected(
+                    k, r, i, point_degree, small_conics(k) if k == 3 else 0, intersection(k, k)
+                )
+                require(old == expect, "unmarked pencil overlap", row, old)
+            tally["pencil pole checks"] += 1
+
+
 def audit_octic_twos(h, rows, tally):
     """Recover the graph pole from the adjacent marked degree-three rows."""
     from branch_lines import graph_conics, incidence_series
@@ -1643,6 +1694,8 @@ def check_model(root, name, k, c, grade):
         audit_sextic_charges(h, supported, tally)
     if k == 2:
         audit_octic_twos(h, supported, tally)
+    if k in (2, 3):
+        audit_pencil_poles(k, h, supported, tally)
     audit_neutral_twos(k, c, h, supported, tally)
     audit_long_lines(k, c, h, supported, tally)
     audit_long_twos(k, c, h, supported, tally)

@@ -78,6 +78,8 @@ from low_rank import (
     quintic_two_columns,
     sextic_two_columns,
 )
+from marked_poles import interval as pencil_interval
+from marked_poles import projected as pencil_poles
 from marked_square import marked_square, square_three
 from marked_square import tests as square_tests
 from middle_octic import (
@@ -351,6 +353,8 @@ def cutoff(k, r, d):
         return 4
     if k == d == 5 and 4 <= r <= 10:
         return 4
+    if not d and (extent := pencil_interval(k, r)) is not None:
+        return extent[1]
     if k == 3 and (extent := sextic_window(r, d)) is not None:
         return extent[1]
     if k == 5 and (extent := charged_window(r, d)) is not None:
@@ -482,6 +486,18 @@ def first_open_test(k, r, d, i, stop):
         return reason("two curve ideals", "a full pencil and a cubic enter the pair test together")
     if (k, r, d, i) == (2, 10, 2, 13):
         return reason("support", "additional signatures and a two-mark cubic against a graph")
+    if not d and (extent := pencil_interval(k, r)) is not None and i == extent[1] + 1:
+        if (k, r) in ((2, 8), (3, 7)):
+            return reason("support", "additional signatures at the next marked pencil pair")
+        if k == 2:
+            return reason(
+                "two curve ideals",
+                "the third loss allows graph conics and longer divisors on pencils",
+            )
+        return reason(
+            "two curve ideals",
+            "a fourth loss on two degree-two curves, including overlapping skew and ribbon cases",
+        )
     if k == 3 and (extent := sextic_window(r, d)) is not None and i == extent[1] + 1:
         if d:
             if r == 7:
@@ -652,6 +668,15 @@ def extension(k, r, d, i):
         cubic_factors[1] += first_graph(k, r, 3)
         value = octic_pair(d, i, point_degree, cubic_factors)
         return (value, "octic pencil and ribbon quotients with one graph pole", "Y"), ""
+    if not d and (extent := pencil_interval(k, r)) is not None and i >= extent[0]:
+        value = pencil_poles(
+            k, r, i, point_degree, small_conics(k) if k == 3 else 0, intersection(k, k)
+        )
+        return (
+            value,
+            "marked pencils and the induced maps on their individual components",
+            "Y",
+        ), ""
     if k == 3 and (extent := sextic_window(r, d)) is not None and i >= extent[0]:
         value = sextic_projected(r, d, i, point_degree, small_conics(k), intersection(k, k))
         return (
