@@ -834,7 +834,7 @@ def check_model(root, name, k, c, grade):
         # Regression floors for the refined minimal-equation test.
         if (k, d) == (5, 20) and r >= 9:
             require(n > floor(first) + 5, "fifth loss on the quintic", cov)
-        if ((k, d) == (3, 12) and r >= 8) or (k, r, d) == (5, 10, 19):
+        if ((k, d) == (3, 12) and r >= 8) or ((k, r) == (5, 10) and d in (19, 23)):
             require(n > floor(first) + 4, "fourth loss from minimality", cov)
         audit_factors(name, k, c, r, d, h, first, part, seen, tally)
     require(offset == len(rows), "extra rows", name)
@@ -862,6 +862,12 @@ def main():
     print(checked, "fixed curve ideal signs checked.")
     print(neutral_normal_checks(), "neutral divisor and direction tests.")
     print(split_contact_checks(), "polynomial commutator entries at split contacts.")
+    from itertools import product
+
+    from two_marks import incidence, trace_polynomial
+
+    checks = sum(incidence(a, b) for a, b in product(range(3, 6), range(5, 8)))
+    print(checks, "two-mark multiplicity checks and", trace_polynomial(), "trace monomials.")
     from line_marks import tangent_cones
 
     print(tangent_cones(), "graded dimension checks for repeated and split marks.")

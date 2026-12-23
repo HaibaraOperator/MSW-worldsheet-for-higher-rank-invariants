@@ -300,7 +300,7 @@ def cutoff(k, r, d):
         return 3
     if k == 5 and d == 20 and r >= 9:
         return 5
-    if (k, r, d) == (5, 10, 19):
+    if (k, r) == (5, 10) and d in (19, 23):
         return 4
     if k == d == 5 and 4 <= r <= 10:
         return 4
@@ -767,9 +767,17 @@ def extension(k, r, d, i):
         if not all_twists(k, k * r - d, i):
             return None, "dual section evaluation"
         if i == 4 and (
-            (k, r, d) != (5, 10, 19) or not one_mark_test(k, r, d, i) or point_degree(k, i) > 3
+            (k, r) != (5, 10)
+            or d not in (19, 23)
+            or not one_mark_test(k, r, d, i)
+            or point_degree(k, i) > 3
         ):
             return None, "four marks on a charged primitive chart"
+        if i == 4 and d == 23:
+            from two_marks import conic_four
+
+            if conic_four(r, d) != 22:
+                raise ArithmeticError("Two marks on the quintic primitive line bundle")
         if i == 3 and (not one_mark_test(k, r, d, i) or point_degree(k, i) > r - 1):
             return None, "three-mark primitive incidence"
         B = planar(k, d, i)

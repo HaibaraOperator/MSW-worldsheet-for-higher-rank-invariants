@@ -6,7 +6,7 @@ A sector is a conjugate pair at fixed rank and degree. The target is **three non
 
 Each rank table gives the number of sectors meeting the target without extra local hypotheses, the range of nonzero counts across the rank, and the degrees still short. A dash means the set is empty. The grade tables give the inclusive interval from `first_supported_j` through `last_available_j`. Grades below it are computed zeros. Grades beyond it are open unless covered by a separate formula. A bold interval covers every polar grade. The rank-one intervals also include nonpolar grades.
 
-These are research calculations. The [geometric arguments](CALCULATION.md), including the [rank-two quintic term](QUADRIC.md), [three marks at the rank-two middle degree](THREE.md), [two degree-three sectors on X8](OCTIC.md), [the neutral terms at grade r + 3](NEUTRAL.md) and [the moving pencils on X6 and X8](RESIDUAL.md), still require independent mathematical review.
+These are research calculations. The [geometric arguments](CALCULATION.md), including the [rank-two quintic term](QUADRIC.md), [degree 23 on X5](TWO.md), [three marks at the rank-two middle degree](THREE.md), [two degree-three sectors on X8](OCTIC.md), [the neutral terms at grade r + 3](NEUTRAL.md) and [the moving pencils on X6 and X8](RESIDUAL.md), still require independent mathematical review.
 
 | Model | Total sectors | At least three | Without extra assumptions | Still short | Further terms for three | Conditional polar rows |
 |---|---:|---:|---:|---:|---:|---:|
@@ -19,7 +19,7 @@ These are research calculations. The [geometric arguments](CALCULATION.md), incl
 
 [Polar data](../../../data/X5/X5.csv) · [Exact grades and first obstruction](../../../data/X5/X5_coverage.csv) · [Primitive series through grade 1,000](../../../data/X5/X5_primitive_j1000.csv)
 
-Of the 3,643 polar rows, 2,972 are below the support threshold, 671 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,168.
+Of the 3,644 polar rows, 2,972 are below the support threshold, 672 use the direct calculation without extra local assumptions and 0 are conditional. The number of open polar grades is 12,167.
 
 | Rank | Degrees | ≥3 without extra hypotheses | Nonzero terms per sector | Short degrees | Complete polar degrees | Open polar grades |
 |---:|---|---:|---:|---|---|---:|
@@ -32,7 +32,7 @@ Of the 3,643 polar rows, 2,972 are below the support threshold, 671 use the dire
 | 7 | 0–17 | 18/18 | 3–11 | — | — | 1,139 |
 | 8 | 0–20 | 21/21 | 3–12 | — | — | 1,984 |
 | 9 | 0–22 | 23/23 | 3–13 | — | — | 3,111 |
-| 10 | 0–25 | 26/26 | 3–14 | — | — | 4,831 |
+| 10 | 0–25 | 26/26 | 3–14 | — | — | 4,830 |
 
 ### X5 Fourier grades by rank and degree
 
@@ -61,13 +61,13 @@ Of the 3,643 polar rows, 2,972 are below the support threshold, 671 use the dire
 | 20 |  |  |  |  |  |  |  | 35–39 | 44–49 | 54–59 |
 | 21 |  |  |  |  |  |  |  |  | 46–49 | 56–59 |
 | 22 |  |  |  |  |  |  |  |  | 47–50 | 57–60 |
-| 23 |  |  |  |  |  |  |  |  |  | 58–61 |
+| 23 |  |  |  |  |  |  |  |  |  | 58–62 |
 | 24 |  |  |  |  |  |  |  |  |  | 57–60 |
 | 25 |  |  |  |  |  |  |  |  |  | 56–61 |
 
 | Calculation flag | `D` | `F` | `G` | `H` | `I` | `J` | `L` | `Q` | `S` | `S2` | `S3` | `Y` | `Z` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Polar rows | 76 | 187 | 14 | 119 | 38 | 62 | 1 | 117 | 2 | 1 | 1 | 53 | 2972 |
+| Polar rows | 76 | 187 | 14 | 120 | 38 | 62 | 1 | 117 | 2 | 1 | 1 | 53 | 2972 |
 
 ## X6
 
