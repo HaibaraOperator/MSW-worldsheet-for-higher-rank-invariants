@@ -15,7 +15,8 @@ from bounds import (
     primitive_eval,
     section_gap,
 )
-from charged_pairs import last_line
+from charged_pairs import degree_two as projected_two
+from charged_pairs import last_line, last_two
 from charged_pairs import line as projected_line
 from complement import (
     complementary_excess,
@@ -343,6 +344,8 @@ def cutoff(k, r, d):
         return 4
     if k == d == 5 and 4 <= r <= 10:
         return 4
+    if d == 2 and (last := last_two(k, r)) is not None:
+        return last
     if d == 1 and (last := last_line(k, r)) is not None:
         return last
     if d == 0 and (last := last_neutral(k, r)) is not None:
@@ -465,6 +468,14 @@ def first_open_test(k, r, d, i, stop):
     if not d and i >= r + 4 and i == 2 * r + {2: -4, 3: 0, 5: 2}[k]:
         label = {2: "two pencil curves", 3: "two elliptic curves", 5: "two conics"}[k]
         return reason("two curve ideals", f"{label} enter the degree-two pair test at this grade")
+    if d == 2 and last_two(k, r) is not None and i == last_two(k, r) + 1:
+        if k == 5:
+            return reason(
+                "two curve ideals", "a curve pair of degrees two and four is no longer excluded"
+            )
+        if r == 7:
+            return reason("support", "additional image and kernel tests at the marked pair")
+        return reason("pencil", "degree-three sextic ideals require the fourth marked coefficient")
     if d == 1 and last_line(k, r) is not None and i == last_line(k, r) + 1:
         if k == 2:
             return reason(
@@ -581,6 +592,16 @@ def extension(k, r, d, i):
             octic_pencil_neutral(r),
             "two pencils, point incidence and any graph pairs at this grade",
             "J",
+        ), ""
+    if d == 2 and last_two(k, r) is not None and i >= r + P(k, 2) + 3 - P(k, 3):
+        pencil = intersection(k, k) + [three_marks(k, prim(k)[0][3])] if k == 3 else []
+        value = projected_two(
+            k, r, i, point_degree, small_conics(k), twisted_cubics() if k == 5 else 0, pencil
+        )
+        return (
+            value,
+            "degree-two ideals, ribbon quotients and marked degree-three ideals",
+            "Y",
         ), ""
     if d == 1 and last_line(k, r) is not None and i >= r - P(k, 2) + 2:
         value = projected_line(k, r, i, point_degree, small_conics(k) if k != 2 else 0)

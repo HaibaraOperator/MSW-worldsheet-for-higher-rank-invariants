@@ -17,7 +17,7 @@ ONE = ((0, 0),)
 TWO = ONE + ((1, 0),)
 THREE = TWO + ((2, 0),)
 FORK = TWO + ((0, 1),)
-DEPTH = {ONE: 11, TWO: 9, THREE: 4, FORK: 5}
+DEPTH = {ONE: 11, TWO: 15, THREE: 4, FORK: 5}
 
 
 def neighbours(a, b, c):
@@ -162,7 +162,38 @@ def local_series(edge):
     return tuple(sum(v[i] * v[n - i] for i in range(n + 1)) for n in range(top + 1))
 
 
+@cache
+def one_leg(n, cap=None):
+    """Order ideals outside the infinite axis, sliced along that axis.
+
+    Each layer contains the axis box. Only the other boxes use up n.
+    A layer with no extra boxes terminates the nonempty layers.
+    """
+    from branch_lines import partitions
+
+    if n == 0:
+        return 1
+    result = 0
+    for size in range(1, min(n + 1, sum(cap)) if cap else n + 1):
+        for shape in partitions(size + 1, size + 1):
+            if cap is None or (len(shape) <= len(cap) and all(i <= j for i, j in zip(shape, cap))):
+                result += one_leg(n - size, shape)
+    return result
+
+
+@cache
+def line_integral(e, n):
+    """Remove two ordinary charts and insert the two ends of the line."""
+    return sum(
+        one_leg(u) * one_leg(v) * points(e - 2, n - u - v)
+        for u in range(n + 1)
+        for v in range(n + 1 - u)
+    )
+
+
 def term(edge, n):
+    if edge == ONE and DEPTH[ONE] < n <= 19:
+        return line_integral(0, n)
     return 0 if n < 0 else local_series(edge)[n]
 
 

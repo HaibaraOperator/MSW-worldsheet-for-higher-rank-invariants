@@ -1,11 +1,15 @@
 """Degree one by the two fixed presentations. See CHARGED_PAIRS.md."""
 
-from functools import cache
-
 from bounds import costs, middle
-from branch_lines import partitions
 from geometry import MODELS, P, lines, points, sign, support
-from line_ideals import ONE, curve_factor, local_series, separates
+from line_ideals import (
+    ONE,
+    curve_factor,
+    line_integral,
+    local_series,
+    one_leg,
+    separates,
+)
 from pair_projection import line_test
 
 
@@ -13,33 +17,6 @@ def last_line(k, r):
     if {5: 5, 3: 7, 2: 9}[k] <= r <= 10:
         return 2 * r - {5: 1, 3: 5, 2: 7}[k]
     return None
-
-
-@cache
-def one_leg(n, cap=None):
-    """Order ideals outside the infinite axis, sliced along that axis.
-
-    Each layer contains the axis box. Only the other boxes use up n.
-    A layer with no extra boxes terminates the nonempty layers.
-    """
-    if n == 0:
-        return 1
-    result = 0
-    for size in range(1, min(n + 1, sum(cap)) if cap else n + 1):
-        for shape in partitions(size + 1, size + 1):
-            if cap is None or (len(shape) <= len(cap) and all(i <= j for i, j in zip(shape, cap))):
-                result += one_leg(n - size, shape)
-    return result
-
-
-@cache
-def line_integral(e, n):
-    """Remove two ordinary charts and insert the two ends of the line."""
-    return sum(
-        one_leg(u) * one_leg(v) * points(e - 2, n - u - v)
-        for u in range(n + 1)
-        for v in range(n + 1 - u)
-    )
 
 
 def verify_leg(n):
@@ -130,4 +107,117 @@ def line(k, r, i, point_degree, conics):
             raise ArithmeticError("Two-curve incidence dimension")
         ideal = sign(a) * sum(factors[v] * points(e, a - v) for v in range(a + 1))
         second += sign(width - 1) * width * ideal * sign(t) * (t + 1) * N
+    return first_term + second
+
+
+def last_two(k, r):
+    if k == 5 and 5 <= r <= 10:
+        return 2 * r - 3
+    if k == 3 and 7 <= r <= 10:
+        return 7 if r == 7 else r + 1
+    return None
+
+
+def ribbon_bound(r, c, n):
+    """Test the square-ideal filtration of an arbitrary quintic ribbon."""
+    if c < 3 or c + n > 2 * r - 2:
+        raise ArithmeticError("Characteristic or point budget")
+    for l in range(n + 1):
+        q = n - l
+        degree = 4 - c - l
+        # A miss coming from the quotient line. The kernel V of
+        # the map to this line is generated in degree r.
+        if degree + r <= -2 and (q > r - 8 or q + 2 > r):
+            raise ArithmeticError("Large ribbon with excess square marks")
+        if q < r:
+            if q and q - 1 > r - 2:
+                raise ArithmeticError("Square generators")
+            continue
+        # A miss on the square forces one line. The remaining length
+        # fits on the moving quotient in twist r-1.
+        if r > 5:
+            line_test(5, r - 2, q)
+        elif q != 5:
+            raise ArithmeticError("Quintic equation at five points")
+        if c + l > r - 2 or r - 1 + 4 - c < l - 1 or r + 2 < c - 4 or c - n <= -2 * (r + 2):
+            raise ArithmeticError("Ribbon conormal and unique low quotient")
+
+
+def degree_two_test(k, r, i, b, point_degree):
+    """Line-supported missed functionals for smooth curves, unions or ribbons."""
+    from bounds import section_gap
+
+    if k == 5:
+        # C a conic. If all linear generators are killed the residual
+        # elliptic cubic evaluates. Otherwise use a single missed line.
+        if i >= 3 * (r - 2) or i - (r + 1) > r - 2:
+            raise ArithmeticError("Conic residual")
+        line_test(k, r - 1, i)
+        if r == 5:
+            if i - 1 > 6:
+                raise ArithmeticError("Five-point exception")
+        else:
+            line_test(k, r - 2, i - 1)
+        for c in range(3, i + 2):
+            ribbon_bound(r, c, i + 1 - c)
+        # Degree three on the other ideal. At characteristic c>=2
+        # the ordinary bound is c+2. The cases c=0,1 use degrees 3,2.
+        for c in range(b + 1):
+            degree = (3, 2)[c] if c < 2 else c + 2
+            if r - 1 < degree + max(b - c - 1, 0):
+                raise ArithmeticError("Marked third degree")
+        if r == 5 and b > 2:
+            raise ArithmeticError("Rank-five tensor on the elliptic cubic")
+        return
+    if k != 3 or b > 3 or section_gap(k, 3) <= 3:
+        raise ArithmeticError("Sextic degree three")
+    if i > r + 1 or r - 3 < point_degree(k, b):
+        raise ArithmeticError("Pencil marking")
+    # Elliptic residual and graph conic.
+    line_test(k, r - 1, i)
+    if r == 7:
+        if point_degree(k, i - 1) > r - 2:
+            raise ArithmeticError("Conic at rank seven")
+    else:
+        line_test(k, r - 2, i - 1)
+    if i - 2 >= 2 * (r - 2) or point_degree(k, i - 2) > r - 2:
+        raise ArithmeticError("Skew projections")
+    for c in range(3, i + 1):
+        n = i - c
+        if point_degree(k, n) > r - 3 or n >= 2 * (r - 4) or r + 4 - c < n - 1:
+            raise ArithmeticError("Sextic ribbon")
+
+
+def degree_two(k, r, i, point_degree, conics, cubics, pencil):
+    """Use the marked degree-three and degree-two ideals at the given charge."""
+    first = r + P(k, 2) + 1 - P(k, 3)
+    b = i - first
+    if last_two(k, r) is None or not first <= i <= last_two(k, r):
+        raise ValueError((k, r, i))
+    if not middle(k, r, 2, i) or costs(k, r, 2, i) != (
+        ("full", 0, 2, 0, 0),
+        ("full", 1, 3, first, 0),
+    ):
+        raise ArithmeticError("Degree-two signatures")
+    if any(2 * max(3 * r - 2 * a, r + 2 * a) >= k * a * r * (r - a) for a in range(1, r)) or any(
+        2 * P(k, d) >= r * d for d in (1, 2, 3)
+    ):
+        raise ArithmeticError("Degree-two slopes and unit")
+    degree_two_test(k, r, i, b, point_degree)
+    e = MODELS[k][2]
+    V = support(k, r, 2)
+    first_term = (
+        sign(V - 1)
+        * (V - i)
+        * sum(curve_factor(k, 2, j, conics) * points(e, i - j) for j in range(i + 1))
+    )
+    factors = [curve_factor(k, 3, j, conics, cubics) for j in range(b + 1)] if k == 5 else pencil
+    second = 0
+    for a in range(b + 1):
+        t = b - a
+        width = support(k, r, 3) - a - (r + 1 + t)
+        if width != V - r - i or width <= 0:
+            raise ArithmeticError("Degree-three incidence dimension")
+        ideal = sign(a) * sum(factors[v] * points(e, a - v) for v in range(a + 1))
+        second += sign(width - 1) * width * ideal * sign(t) * (t + 1) * lines(k)
     return first_term + second

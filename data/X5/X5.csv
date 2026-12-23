@@ -248,6 +248,7 @@ X5,5,2,23,2,9,227/25,-16427/600,16427/600,121/2,111,89434226333250,0,89434226333
 X5,5,2,23,2,10,252/25,-15827/600,15827/600,121/2,110,-4179602248525000,0,-4179602248525000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,5,2,23,2,11,277/25,-15227/600,15227/600,121/2,109,151502728783796375,0,151502728783796375,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,5,2,23,2,12,302/25,-14627/600,14627/600,121/2,108,-4426973195670928625,0,-4426973195670928625,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
+X5,5,2,23,2,13,327/25,-14027/600,14027/600,121/2,107,106959447319141430500,0,106959447319141430500,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
 X5,5,3,22,3,0,17/25,-21467/600,21467/600,119/2,117,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,3,22,3,1,42/25,-20867/600,20867/600,119/2,116,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,5,3,22,3,2,67/25,-20267/600,20267/600,119/2,115,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -440,6 +441,8 @@ X5,6,2,28,2,11,166/15,-1393/30,1393/30,88,188,-7143320206570000,0,-7143320206570
 X5,6,2,28,2,12,181/15,-1363/30,1363/30,88,187,259917838051056625,0,259917838051056625,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,6,2,28,2,13,196/15,-1333/30,1333/30,88,186,-7624455224329183500,0,-7624455224329183500,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,6,2,28,2,14,211/15,-1303/30,1303/30,88,185,184968422673857049375,0,184968422673857049375,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
+X5,6,2,28,2,15,226/15,-1273/30,1273/30,88,184,-3776236183051394388000,0,-3776236183051394388000,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,6,2,28,2,16,241/15,-1243/30,1243/30,88,183,65646037817327915218125,0,65646037817327915218125,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
 X5,6,3,27,3,0,3/20,-1147/20,1147/20,87,196,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,3,27,3,1,23/20,-1127/20,1127/20,87,195,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,6,3,27,3,2,43/20,-1107/20,1107/20,87,194,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -745,6 +748,9 @@ X5,7,2,33,2,13,457/35,-61307/840,61307/840,241/2,295,410030814037763125,0,410030
 X5,7,2,33,2,14,492/35,-60467/840,60467/840,241/2,294,-12051557759453971500,0,-12051557759453971500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,7,2,33,2,15,527/35,-59627/840,59627/840,241/2,293,292949630980132857000,0,292949630980132857000,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,7,2,33,2,16,562/35,-58787/840,58787/840,241/2,292,-5992660913334612015875,0,-5992660913334612015875,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
+X5,7,2,33,2,17,597/35,-57947/840,57947/840,241/2,291,104382229959116860592500,0,104382229959116860592500,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,7,2,33,2,18,632/35,-57107/840,57107/840,241/2,290,-1559538771296711208448125,0,-1559538771296711208448125,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,7,2,33,2,19,667/35,-56267/840,56267/840,241/2,289,20052640532675072899154000,0,20052640532675072899154000,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
 X5,7,3,32,3,0,22/35,-71747/840,71747/840,239/2,304,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,3,32,3,1,57/35,-70907/840,70907/840,239/2,303,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,7,3,32,3,2,92/35,-70067/840,70067/840,239/2,302,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1177,6 +1183,10 @@ X5,8,2,38,2,15,301/20,-6497/60,6497/60,158,437,17913369866943488250,0,1791336986
 X5,8,2,38,2,16,321/20,-6437/60,6437/60,158,436,-435925048893360614000,0,-435925048893360614000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,8,2,38,2,17,341/20,-6377/60,6377/60,158,435,8927423471153030076250,0,8927423471153030076250,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,8,2,38,2,18,361/20,-6317/60,6317/60,158,434,-155676682937190668001250,0,-155676682937190668001250,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
+X5,8,2,38,2,19,381/20,-6257/60,6257/60,158,433,2328561321897097782174000,0,2328561321897097782174000,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,8,2,38,2,20,401/20,-6197/60,6197/60,158,432,-29975415114133566422177000,0,-29975415114133566422177000,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,8,2,38,2,21,421/20,-6137/60,6137/60,158,431,331762203000798685438044000,0,331762203000798685438044000,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,8,2,38,2,22,441/20,-6077/60,6077/60,158,430,-3135876782721696105434185000,0,-3135876782721696105434185000,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
 X5,8,3,37,3,0,9/80,-29573/240,29573/240,157,448,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,3,37,3,1,89/80,-29333/240,29333/240,157,447,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,8,3,37,3,2,169/80,-29093/240,29093/240,157,446,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1814,6 +1824,11 @@ X5,9,2,43,2,17,767/45,-55289/360,55289/360,401/2,619,618893590057317018500,0,618
 X5,9,2,43,2,18,812/45,-54929/360,54929/360,401/2,618,-12683098171747934526000,0,-12683098171747934526000,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,9,2,43,2,19,857/45,-54569/360,54569/360,401/2,617,221319154472173203297500,0,221319154472173203297500,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,9,2,43,2,20,902/45,-54209/360,54209/360,401/2,616,-3312687568322691673238625,0,-3312687568322691673238625,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
+X5,9,2,43,2,21,947/45,-53849/360,53849/360,401/2,615,42673321724980851089265000,0,42673321724980851089265000,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,9,2,43,2,22,992/45,-53489/360,53489/360,401/2,614,-472625670030285515658957875,0,-472625670030285515658957875,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,9,2,43,2,23,1037/45,-53129/360,53129/360,401/2,613,4470412669271616997498477250,0,4470412669271616997498477250,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,9,2,43,2,24,1082/45,-52769/360,52769/360,401/2,612,-35533117800242075643014621250,0,-35533117800242075643014621250,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,9,2,43,2,25,1127/45,-52409/360,52409/360,401/2,611,228956862101644167300256278000,0,228956862101644167300256278000,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
 X5,9,3,42,3,0,3/5,-6801/40,6801/40,399/2,631,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,3,42,3,1,8/5,-6761/40,6761/40,399/2,630,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,9,3,42,3,2,13/5,-6721/40,6721/40,399/2,629,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -2662,6 +2677,12 @@ X5,10,2,48,2,19,476/25,-31519/150,31519/150,248,846,-17362299438994745322000,0,-
 X5,10,2,48,2,20,501/25,-31369/150,31369/150,248,845,303103218038713542287500,0,303103218038713542287500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,10,2,48,2,21,526/25,-31219/150,31219/150,248,844,-4538812188815156981219500,0,-4538812188815156981219500,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X5,10,2,48,2,22,551/25,-31069/150,31069/150,248,843,58493675326477566088363625,0,58493675326477566088363625,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
+X5,10,2,48,2,23,576/25,-30919/150,30919/150,248,842,-648128378727643340846983000,0,-648128378727643340846983000,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,10,2,48,2,24,601/25,-30769/150,30769/150,248,841,6133144694989627920134862625,0,6133144694989627920134862625,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,10,2,48,2,25,626/25,-30619/150,30619/150,248,840,-48770994054609674278435675000,0,-48770994054609674278435675000,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,10,2,48,2,26,651/25,-30469/150,30469/150,248,839,314395838197016829104504915750,0,314395838197016829104504915750,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,10,2,48,2,27,676/25,-30319/150,30319/150,248,838,-1496161035016852506451844958000,0,-1496161035016852506451844958000,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X5,10,2,48,2,28,701/25,-30169/150,30169/150,248,837,3447309074071207910768120019875,0,3447309074071207910768120019875,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
 X5,10,3,47,3,0,9/100,-68723/300,68723/300,247,860,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,3,47,3,1,109/100,-68423/300,68423/300,247,859,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,10,3,47,3,2,209/100,-68123/300,68123/300,247,858,0,0,0,below first allowed level,Z,full coefficient in stated window

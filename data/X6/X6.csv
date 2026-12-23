@@ -347,6 +347,7 @@ X6,7,2,19,2,10,212/21,-7565/168,7565/168,143/2,179,24429824292996,0,244298242929
 X6,7,2,19,2,11,233/21,-7397/168,7397/168,143/2,178,-1559072316089880,0,-1559072316089880,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X6,7,2,19,2,12,254/21,-7229/168,7229/168,143/2,177,73162916163275112,0,73162916163275112,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X6,7,2,19,2,13,275/21,-7061/168,7061/168,143/2,176,-2676912663339297216,0,-2676912663339297216,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
+X6,7,2,19,2,14,296/21,-6893/168,6893/168,143/2,175,79232450423559518736,0,79232450423559518736,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
 X6,7,3,18,3,0,5/7,-3047/56,3047/56,141/2,185,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,3,18,3,1,12/7,-2991/56,2991/56,141/2,184,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,7,3,18,3,2,19/7,-2935/56,2935/56,141/2,183,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -530,6 +531,8 @@ X6,8,2,22,2,12,145/12,-791/12,791/12,94,264,-2312331974425440,0,-231233197442544
 X6,8,2,22,2,13,157/12,-779/12,779/12,94,263,108710999734781448,0,108710999734781448,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X6,8,2,22,2,14,169/12,-767/12,767/12,94,262,-3984949536555378456,0,-3984949536555378456,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X6,8,2,22,2,15,181/12,-755/12,755/12,94,261,118169540868914029872,0,118169540868914029872,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
+X6,8,2,22,2,16,193/12,-743/12,743/12,94,260,-2905678059503376073536,0,-2905678059503376073536,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X6,8,2,22,2,17,205/12,-731/12,731/12,94,259,60261681474621450431100,0,60261681474621450431100,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
 X6,8,3,21,3,0,3/16,-1245/16,1245/16,93,272,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,3,21,3,1,19/16,-1229/16,1229/16,93,271,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,8,3,21,3,2,35/16,-1213/16,1213/16,93,270,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -798,6 +801,8 @@ X6,9,2,25,2,14,380/27,-20045/216,20045/216,239/2,373,154179478711306008,0,154179
 X6,9,2,25,2,15,407/27,-19829/216,19829/216,239/2,372,-5658019952649355440,0,-5658019952649355440,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X6,9,2,25,2,16,434/27,-19613/216,19613/216,239/2,371,167972795636064546816,0,167972795636064546816,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X6,9,2,25,2,17,461/27,-19397/216,19397/216,239/2,370,-4135003391621773463904,0,-4135003391621773463904,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
+X6,9,2,25,2,18,488/27,-19181/216,19181/216,239/2,369,85855445330328346869684,0,85855445330328346869684,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X6,9,2,25,2,19,515/27,-18965/216,18965/216,239/2,368,-1521145229338729157330304,0,-1521145229338729157330304,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
 X6,9,3,24,3,0,2/3,-2549/24,2549/24,237/2,382,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,3,24,3,1,5/3,-2525/24,2525/24,237/2,381,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,9,3,24,3,2,8/3,-2501/24,2501/24,237/2,380,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -1141,6 +1146,8 @@ X6,10,2,28,2,16,241/15,-3793/30,3793/30,148,509,7741753107254091180,0,7741753107
 X6,10,2,28,2,17,256/15,-3763/30,3763/30,148,508,-230000485668812638272,0,-230000485668812638272,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X6,10,2,28,2,18,271/15,-3733/30,3733/30,148,507,5666072215013188781976,0,5666072215013188781976,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X6,10,2,28,2,19,286/15,-3703/30,3703/30,148,506,-117731315277849048652872,0,-117731315277849048652872,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
+X6,10,2,28,2,20,301/15,-3673/30,3673/30,148,505,2087441144179230851430390,0,2087441144179230851430390,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
+X6,10,2,28,2,21,316/15,-3643/30,3643/30,148,504,-31818024020626544156838048,0,-31818024020626544156838048,"degree-two ideals, ribbon quotients and marked degree-three ideals",Y,full coefficient in stated window
 X6,10,3,27,3,0,3/20,-2847/20,2847/20,147,520,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,3,27,3,1,23/20,-2827/20,2827/20,147,519,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,10,3,27,3,2,43/20,-2807/20,2807/20,147,518,0,0,0,below first allowed level,Z,full coefficient in stated window

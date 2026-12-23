@@ -618,6 +618,14 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             tally["first pair"] += 1
             for j in range(i + 1, len(rows)):
                 require(rows[j]["cell"] == "Y", "unverified pair tail", row)
+                if d == 2 and j > i + 1:
+                    require(
+                        (k == 5 and 5 <= r and j <= 2 * r - 3)
+                        or (k == 3 and 7 <= r and j <= (7 if r == 7 else r + 1)),
+                        "degree two range",
+                        rows[j],
+                    )
+                    continue
                 if d == 1 and j > i + 1:
                     require(
                         r >= {5: 5, 3: 7, 2: 9}[k] and j <= 2 * r - {5: 1, 3: 5, 2: 7}[k],
@@ -1200,6 +1208,50 @@ def audit_long_lines(k, c, h, rows, tally):
             tally["charged projection checks"] += 1
 
 
+def audit_long_twos(k, c, h, rows, tally):
+    """Reconstruct marked degree-three ideals from the neighbouring sector."""
+    if k == 2:
+        return
+    from charged_pairs import degree_two
+    from coefficients import intersection, point_degree, small_conics, twisted_cubics
+    from pencil_marks import three_marks_check
+
+    e = {5: -200, 3: -204}[k]
+    N = abs(h[1][1]) // ((2 * k + c) // 12 - 2)
+    for r in range(5 if k == 5 else 7, 11):
+        V = int(rows[r, 2, 0]["chi"])
+        W = int(rows[r, 3, 0]["chi"])
+        low = r if k == 5 else r - 2
+        high = 2 * r - 3 if k == 5 else (7 if r == 7 else r + 1)
+        p = inverse_points(-e, high + 1)
+        for i in range(low, high + 1):
+            row = rows[r, 2, i]
+            x = int(row["chi"])
+            ordinary = sum(ideal_curve_factor(k, 2, a, h, e) * p[i - a] for a in range(i + 1))
+            b = i - low
+            target = 0
+            for a in range(b + 1):
+                other = rows[r, 3, a]
+                require(other["cell"] not in ("Y", "G"), "missing ordinary degree three", other)
+                target += Q(other["bar_Omega"]) * (b - a + 1) / (W - a)
+            require(target.denominator == 1 and x == V - i, "degree-three integral", row)
+            expect = (-1) ** (V - 1) * x * ordinary + N * (-1) ** (r + 1) * (x - r) * target
+            require(Q(row["bar_Omega"]) == expect, "degree-two from degree-three", row, expect)
+            if b < 2:
+                pencil = intersection(k, k) + [three_marks_check(k, h[0][3])] if k == 3 else []
+                value = degree_two(
+                    k,
+                    r,
+                    i,
+                    point_degree,
+                    small_conics(k),
+                    twisted_cubics() if k == 5 else 0,
+                    pencil,
+                )
+                require(value == expect, "degree-two overlap", row)
+            tally["degree-two projection checks"] += 1
+
+
 def check_model(root, name, k, c, grade):
     path = root / name
     h = check_primitive(read(path / f"{name}_primitive_j{grade}.csv"), name, k, c, grade)
@@ -1355,6 +1407,7 @@ def check_model(root, name, k, c, grade):
     audit_two_sides(k, c, h, genus, seen, paired, tally)
     audit_matrices(k, c, h, supported, tally)
     audit_long_lines(k, c, h, supported, tally)
+    audit_long_twos(k, c, h, supported, tally)
     print(name, dict(tally))
     print(
         name,
