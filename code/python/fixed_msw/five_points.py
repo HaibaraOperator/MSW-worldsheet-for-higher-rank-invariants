@@ -14,7 +14,9 @@ def rank(columns):
     pivots = {}
     for col in columns:
         v = list(map(Fraction, col))
-        for j, a in enumerate(v):
+        for j in range(len(v)):
+            # Use the current entry after every reduction.
+            a = v[j]
             if not a:
                 continue
             if j not in pivots:

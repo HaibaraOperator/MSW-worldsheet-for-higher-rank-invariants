@@ -854,6 +854,13 @@ def main():
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("--grade", default=1000, type=int)
     args = parser.parse_args()
+    from five_points import point_five, rank
+
+    # Subtracting the first pivot can create or remove a later pivot.
+    require(
+        rank([[1, 1], [1, 1]]) == 1 and rank([[1, 1], [1, 0]]) == 2, "rank after a pivot update"
+    )
+    require(point_five(), "five-point tangent dimensions")
     from line_ideals import DEPTH, edge_check
     from low_rank import check_fibre_relations
 
