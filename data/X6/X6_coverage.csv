@@ -17,9 +17,9 @@ X6,4,3,9,27/8,43/8,5,6,3,15,9,6,3,3,5,3,yes,0,3,yes,,4 5,original window / plane
 X6,4,4,8,17/3,23/3,7,8,5,15,7,8,5,3,7,3,yes,0,3,yes,,6 7,original window / plane projection / dual evaluation kernels,outside the tested window
 X6,4,5,7,145/24,193/24,8,9,6,15,6,9,6,3,8,3,yes,0,3,yes,,7 8,original window / plane projection,outside the tested window
 X6,4,6,6,9/2,13/2,6,7,4,15,8,7,4,3,6,3,yes,0,3,yes,,5 6,original window / plane projection,outside the tested window
-X6,5,0,0,0,6,6,7,0,25,18,7,0,7,6,7,yes,0,7,yes,,,original window / Chern inequality,outside the tested window
-X6,5,1,14,53/15,98/15,6,7,3,24,17,7,3,4,6,4,yes,0,4,yes,,,original window / Chern inequality,outside the tested window
-X6,5,2,13,77/15,107/15,7,8,5,25,17,8,5,3,7,3,yes,0,3,yes,,6 7,original window / Chern inequality,competing two-curve hull / complementary curve / primitive kernel / proper image
+X6,5,0,0,0,8,8,9,0,25,16,9,0,9,8,9,yes,0,9,yes,,7 8,original window / Chern inequality,outside the tested window
+X6,5,1,14,53/15,128/15,8,9,3,24,15,9,3,6,8,6,yes,0,6,yes,,8,original window / Chern inequality,outside the tested window
+X6,5,2,13,77/15,137/15,9,10,5,25,15,10,5,5,9,5,yes,0,5,yes,,6 7 8 9,original window / Chern inequality,outside the tested window
 X6,5,3,12,24/5,39/5,7,8,4,24,16,8,4,4,7,4,yes,0,4,yes,,5 6 7,original window / Chern inequality,outside the tested window
 X6,5,4,11,113/15,143/15,9,10,7,24,14,10,7,3,9,3,yes,0,3,yes,,8 9,original window / Chern inequality,outside the tested window
 X6,5,5,10,25/3,31/3,10,11,8,25,14,11,8,3,10,3,yes,0,3,yes,,9 10,original window / Chern inequality,outside the tested window

@@ -9,14 +9,14 @@ from geometry import MODELS, P, curve_family, lines, m, sign
 
 MIN_RANK = {
     (5, 0): 4,
-    (3, 0): 6,
+    (3, 0): 5,
     (2, 0): 7,
     (5, 1): 4,
-    (3, 1): 6,
+    (3, 1): 5,
     (5, 2): 4,
     (5, 3): 4,
-    (2, 1): 7,
-    (3, 2): 6,
+    (2, 1): 6,
+    (3, 2): 5,
 }
 
 
@@ -28,7 +28,7 @@ def loss(k, r, d):
 
 def pair_test(k, r, d, i):
     """Test the two possible full images, including the low-rank reductions."""
-    from bounds import Q, ceil, floor, gap, tail
+    from bounds import Q, ceil, floor, gap, proper_lift, section_gap, tail
     from geometry import GAMMA, start
 
     j = loss(k, r, d)
@@ -43,6 +43,14 @@ def pair_test(k, r, d, i):
         (2, 7, 1, 5),
         (2, 7, 1, 6),
         (3, 6, 1, 7),
+        (5, 4, 2, 5),
+        (3, 5, 0, 7),
+        (3, 5, 0, 8),
+        (3, 5, 1, 5),
+        (3, 5, 2, 3),
+        (3, 5, 2, 4),
+        (2, 6, 1, 4),
+        (2, 6, 1, 5),
     ):
         return False
 
@@ -57,17 +65,38 @@ def pair_test(k, r, d, i):
         ("proper", 1, 0, j, 1 - t),
         ("proper", 1, 1, j + 1, -t),
     }
-    if not set(expected) <= set(signatures) <= allowed or i - j not in (0, 1):
+    if not set(expected) <= set(signatures) or i - j not in (0, 1):
+        return False
+    for sig in signatures:
+        if sig in allowed:
+            continue
+        kind, x, y, low, h = sig
+        if kind == "proper" and x == y and h == -t and 2 * d < k * r:
+            continue
+        if (
+            kind == "kernel"
+            and not x
+            and 0 < y <= 2
+            and h == -t - y
+            and proper_lift(k, h, i - low)
+        ):
+            continue
+        if kind == "twist" and 0 < y <= 2 and x == D + y and section_gap(k, x) > i - low:
+            continue
         return False
     # A nonzero image of the unit or a graph ideal has full support.
     if any(-Q(a, 2) - Q(1, k * a) <= -Q(r, 2) + Q(d, k * r) for a in range(1, r)):
         return False
     # The complementary curve either has a linear equation or has a
     # residual line on a minimal quadric. Check every other possibility.
-    last = 2 if k == 5 else 3
+    last = 2 if (k, D) == (5, 17) else 3
     tests = [last * D - m(k, last) + tail(k, D, last + 1, D)]
     for a in range(2, last + 1):
-        tests.append(floor(Q(a * D, 2) + Q(D * D, 2 * k * a) + k * a * GAMMA[k]))
+        if (k, D) in ((3, 13), (3, 14), (3, 15), (5, 18)):
+            E0 = start(k, a, min(D % (k * a), -D % (k * a)))
+        else:
+            E0 = -k * a * GAMMA[k]
+        tests.append(floor(Q(a * D, 2) + Q(D * D, 2 * k * a) - E0))
         for b in range(1, a):
             v = a - b
             for x in range(1, ceil(Q(b * D, a) - Q(k * b * v, 2))):
@@ -95,12 +124,18 @@ def pair_test(k, r, d, i):
     ]
     if [(x, p) for x, p in candidates if p <= i] != [(1, j)]:
         return False
-    # For graph kernels the restriction of the dual is tested using
-    # the unit, a line or the disjoint graph conic, as in the note.
+    # The remaining low twists and CM costs are listed in the note.
     a, b = divmod(t - 1, k)
     if b == 0:
         return a + 1 >= MODELS[k][3]
-    return b == 1 and ((k, a, i - j) == (5, 2, 0) or (k, a, i - j) == (3, 4, 1))
+    return (k, a, b, i - j) in {
+        (5, 2, 1, 0),
+        (3, 4, 1, 1),
+        (5, 2, 2, 1),
+        (3, 3, 1, 0),
+        (3, 3, 2, 0),
+        (3, 3, 2, 1),
+    }
 
 
 def ordinary_evaluation(k, r, d, i, degree):
@@ -161,7 +196,9 @@ def correction(k, r, d, i, degree):
     count, dim = curve_family(k, d + 1)
     N = lines(k)
     M = m(k, r) - (d + 2) * r + P(k, 1) + P(k, d + 1)
-    if M <= 0 or r < k * MODELS[k][3] - 1:
+    # For a pencil the only relation is the degree-two Koszul one.
+    relation = 2 if d == k - 1 and k in (2, 3) else k * MODELS[k][3]
+    if M <= 0 or r < relation - 1:
         raise ArithmeticError("Pair restriction bound")
     value = sign(dim + M - 1) * N * count * M
     if d == 0 or (d == k - 1 and k in (3, 2)):
@@ -176,9 +213,9 @@ def correction(k, r, d, i, degree):
 
 def marked_loss(k, r, d):
     """One further coefficient with positive degrees on both curves."""
-    if d == 0 and {5: 4, 3: 6, 2: 8}[k] <= r <= 10:
+    if d == 0 and {5: 4, 3: 5, 2: 8}[k] <= r <= 10:
         return r + 3
-    if k == 5 and ((d == 1 and 4 <= r <= 10) or (d == 2 and 5 <= r <= 10)):
+    if k == 5 and d in (1, 2) and 4 <= r <= 10:
         return loss(k, r, d) + 1
     if k == 5 and d == 3 and 5 <= r <= 10:
         return r
@@ -281,7 +318,7 @@ def marked_correction(k, r, d, i, C, T):
             raise ArithmeticError("Divisor smoothing dimension")
     else:
         n = i - P(k, d) - 1
-        if n != r + 1 or n <= 5 or n >= 3 * (r - 2):
+        if n != r + 1 or n < 5 or n >= 3 * (r - 2):
             raise ArithmeticError("Conic or residual cubic")
         # For a ribbon use I_L^2, then the line quotient O(4-chi).
         for chi in range(3, i - P(k, d) + 1):
@@ -338,7 +375,7 @@ def residual_marked(k, r, n, M, V, N, e):
         return max((w * j + a // (j + 1) - 1 for j in range(min(a, k))), default=-1)
 
     if (
-        r < k * w - 1
+        r < w + 1
         or n != r - 1
         or r - 1 < point(n)
         or M != V - 2 * n
@@ -348,7 +385,9 @@ def residual_marked(k, r, n, M, V, N, e):
         raise ArithmeticError("Moving pencil or linear restriction")
     if k == 3:
         # A graph conic, a skew pair, or a ribbon.
-        if r - 2 < max(point(n - 1), point(n - 2)):
+        # At length three the conic's monic relation rules out
+        # the only possible missed value on a triple fibre.
+        if r - 2 < point(n - 2) or (r - 2 < point(n - 1) and n - 1 != 3):
             raise ArithmeticError("Quadrics on the sextic")
         for chi in range(3, n + 1):
             t = n - chi

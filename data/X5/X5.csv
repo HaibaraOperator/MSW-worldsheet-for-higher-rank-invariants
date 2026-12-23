@@ -121,6 +121,7 @@ X5,4,2,18,2,6,61/10,-467/30,467/30,38,60,-7485772500,0,-7485772500,small curve f
 X5,4,2,18,2,7,71/10,-437/30,437/30,38,59,734446543500,0,734446543500,small curve families,Q,full coefficient in stated window
 X5,4,2,18,2,8,81/10,-407/30,407/30,38,58,-46731397543500,0,-46731397543500,fixed curve ideals and punctual tangent signs,I,full coefficient in stated window
 X5,4,2,18,2,9,91/10,-377/30,377/30,38,57,2165886726886250,0,2165886726886250,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X5,4,2,18,2,10,101/10,-347/30,347/30,38,56,-77901814681345500,0,-77901814681345500,one mark on the pair of curves and the next CM targets,Y,full coefficient in stated window
 X5,4,3,17,3,0,9/40,-2573/120,2573/120,37,64,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,3,17,3,1,49/40,-2453/120,2453/120,37,63,0,0,0,below first allowed level,Z,full coefficient in stated window
 X5,4,3,17,3,2,89/40,-2333/120,2333/120,37,62,0,0,0,below first allowed level,Z,full coefficient in stated window

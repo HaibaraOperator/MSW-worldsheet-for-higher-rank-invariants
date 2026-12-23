@@ -100,6 +100,8 @@ X6,5,0,0,0,3,3,-171/8,171/8,75/2,77,100991968,0,100991968,surface with points,D,
 X6,5,0,0,0,4,4,-163/8,163/8,75/2,76,-4698149988,0,-4698149988,surface with points,F,full coefficient in stated window
 X6,5,0,0,0,5,5,-155/8,155/8,75/2,75,169703208900,0,169703208900,surface with points,F,full coefficient in stated window
 X6,5,0,0,0,6,6,-147/8,147/8,75/2,74,-4947249730068,0,-4947249730068,surface with points,F,full coefficient in stated window
+X6,5,0,0,0,7,7,-139/8,139/8,75/2,73,119413297588008,0,119413297588008,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,5,0,0,0,8,8,-131/8,131/8,75/2,72,-2428093898358408,0,-2428093898358408,one mark on two graphs and both sizes of point evaluation jump,Y,full coefficient in stated window
 X6,5,1,14,1,0,8/15,-2861/120,2861/120,73/2,77,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,5,1,14,1,1,23/15,-2741/120,2741/120,73/2,76,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,5,1,14,1,2,38/15,-2621/120,2621/120,73/2,75,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -107,6 +109,8 @@ X6,5,1,14,1,3,53/15,-2501/120,2501/120,73/2,74,-583416,0,-583416,degree-one grap
 X6,5,1,14,1,4,68/15,-2381/120,2381/120,73/2,73,116257464,0,116257464,one point on a graph hull,D,full coefficient in stated window
 X6,5,1,14,1,5,83/15,-2261/120,2261/120,73/2,72,-11292221664,0,-11292221664,rigid graph with points,F,full coefficient in stated window
 X6,5,1,14,1,6,98/15,-2141/120,2141/120,73/2,71,711793663344,0,711793663344,rigid graph with points,F,full coefficient in stated window
+X6,5,1,14,1,7,113/15,-2021/120,2021/120,73/2,70,-32701471694640,0,-32701471694640,rigid graph with points,F,full coefficient in stated window
+X6,5,1,14,1,8,128/15,-1901/120,1901/120,73/2,69,1165740554208816,0,1165740554208816,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
 X6,5,2,13,2,0,2/15,-2909/120,2909/120,71/2,75,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,5,2,13,2,1,17/15,-2789/120,2789/120,71/2,74,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,5,2,13,2,2,32/15,-2669/120,2669/120,71/2,73,0,0,0,below first allowed level,Z,full coefficient in stated window
@@ -115,6 +119,8 @@ X6,5,2,13,2,4,62/15,-2429/120,2429/120,71/2,71,0,0,0,below first allowed level,Z
 X6,5,2,13,2,5,77/15,-2309/120,2309/120,71/2,70,-551880,0,-551880,maximum-genus flags,D,full coefficient in stated window
 X6,5,2,13,2,6,92/15,-2189/120,2189/120,71/2,69,526938372,0,526938372,small curve families,Q,full coefficient in stated window
 X6,5,2,13,2,7,107/15,-2069/120,2069/120,71/2,68,-95801903496,0,-95801903496,small curve families,Q,full coefficient in stated window
+X6,5,2,13,2,8,122/15,-1949/120,1949/120,71/2,67,9144121243860,0,9144121243860,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X6,5,2,13,2,9,137/15,-1829/120,1829/120,71/2,66,-578082116400984,0,-578082116400984,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
 X6,5,3,12,3,0,4/5,-943/40,943/40,69/2,72,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,5,3,12,3,1,9/5,-903/40,903/40,69/2,71,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,5,3,12,3,2,14/5,-863/40,863/40,69/2,70,0,0,0,below first allowed level,Z,full coefficient in stated window

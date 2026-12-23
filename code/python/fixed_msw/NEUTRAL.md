@@ -2,12 +2,12 @@
 
 [Repository guide](../../../README.md) · [Coverage](COVERAGE.md) · [General assumptions](CALCULATION.md) · [Generator](pairs.py) · [Numerical checks](verify.py)
 
-This note treats 15 further entries of the $d=0$ series. The geometric arguments are research calculations for independent review. The calculation uses one Hilbert polynomial throughout. It has no curve-invariant inputs and uses no change of stability.
+This note treats 16 further entries of the $d=0$ series. The geometric arguments are research calculations for independent review. The calculation uses one Hilbert polynomial throughout. It has no curve-invariant inputs and uses no change of stability.
 
 | Threefold | Ranks | Absolute Fourier grades $j=r+3$ |
 |---|---:|---:|
 | X5 | 4–10 | 7–13 |
-| X6 | 6–10 | 9–13 |
+| X6 | 5–10 | 8–13 |
 | X8 | 8–10 | 11–13 |
 
 Write $n=r+3$, $m=h^0(\mathcal O_X(r))$, $M=m-2(r+1)$ and $h=M-n$. Use $e=e(X)$, $N$ for the number of degree-one graphs and $p_n$ for the coefficient of $q^n$ in $\prod_{j\ge1}(1-q^j)^{-je}$. The formula in the normalization of the [data tables](CALCULATION.md#lattice-and-first-allowed-grade) is
@@ -21,7 +21,7 @@ The first term counts the point modifications with the expected number of indepe
 
 ## Cases at this polynomial
 
-The [signature test](bounds.py) in [marked_correction](pairs.py) permits exactly the full signatures of degrees $(0,0)$ and $(1,1)$, with minimum losses $0$ and $n-1$. The same slope and absence-of-sections arguments as for the [first pair](CALCULATION.md#separating-the-two-cases) give disjoint cases and stability. The first is a surface ideal $I_{Z/P}$ with $P$ of degree $r$ and $\operatorname{length}Z=n$. The second has a pair of rigid lines $L,U$. In this note a line includes a graph on a cover. Their normal bundles are $\mathcal O(-1)^2$. Neither line can spend a unit of genus. There is either one mark on a CM pair or one unit of colength in the sum of the CM sheaf and the surface unit. Here CM means Cohen–Macaulay.
+The [signature test](bounds.py) in [marked_correction](pairs.py), with a [separate reduction for X6 in rank five](CALCULATION.md#further-reductions-at-ranks-four-to-six), permits exactly the full signatures of degrees $(0,0)$ and $(1,1)$, with minimum losses $0$ and $n-1$. The same slope and absence-of-sections arguments as for the [first pair](CALCULATION.md#separating-the-two-cases) give disjoint cases and stability. The first is a surface ideal $I_{Z/P}$ with $P$ of degree $r$ and $\operatorname{length}Z=n$. The second has a pair of rigid lines $L,U$. In this note a line includes a graph on a cover. Their normal bundles are $\mathcal O(-1)^2$. Neither line can spend a unit of genus. There is either one mark on a CM pair or one unit of colength in the sum of the CM sheaf and the surface unit. Here CM means Cohen–Macaulay.
 
 The charts use the [two ideals](CALCULATION.md#the-family-with-two-curve-ideals), their dimensions and higher vanishing. In particular $r\ge kw-1$ and $r\ge 2w$, where $k=H^3$ and $w$ is the extra coordinate weight. For $L=U$, multiplication of the tensor ideal gives $I_L^2$ with kernel $\mathcal O_L(2)$ before twisting. The dimensions of the tensor space, its kernel and its image are $M,n,h$. The product supports generate the full quadratic normal fibre at each point, since $I_L$ is generated through degree $w$. The conormal is also generated on global sections in twist $r$ by the ambient normal sequence with relation of twist $r-kw$. We use these facts also for nonreduced divisors on the line.
 

@@ -116,6 +116,8 @@ X8,6,1,11,1,4,97/24,-599/24,599/24,35,87,2566848,0,2566848,degree-one graph,D,fu
 X8,6,1,11,1,5,121/24,-575/24,575/24,35,86,-745979136,0,-745979136,one point on a graph hull,D,full coefficient in stated window
 X8,6,1,11,1,6,145/24,-551/24,551/24,35,85,106530535360,0,106530535360,rigid graph with points,F,full coefficient in stated window
 X8,6,1,11,1,7,169/24,-527/24,527/24,35,84,-9960640564224,0,-9960640564224,rigid graph with points,F,full coefficient in stated window
+X8,6,1,11,1,8,193/24,-503/24,503/24,35,83,685483294450624,0,685483294450624,first pair of nonzero curve degrees at fixed support rank,Y,full coefficient in stated window
+X8,6,1,11,1,9,217/24,-479/24,479/24,35,82,-37006460812258048,0,-37006460812258048,one mark on a graph and a moving pencil with both evaluation jumps,Y,full coefficient in stated window
 X8,6,2,10,2,0,1/6,-173/6,173/6,34,88,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,2,10,2,1,7/6,-167/6,167/6,34,87,0,0,0,below first allowed level,Z,full coefficient in stated window
 X8,6,2,10,2,2,13/6,-161/6,161/6,34,86,0,0,0,below first allowed level,Z,full coefficient in stated window

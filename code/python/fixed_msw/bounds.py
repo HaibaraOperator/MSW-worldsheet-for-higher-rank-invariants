@@ -231,7 +231,7 @@ def section_gap(k, d):
             + [2 * d - m(k, 2) + tail(k, d, 3, d)]
         )
         v = max(v, min(3, P(k, d) - u))
-    if (k, d) in ((5, 18), (5, 21)):
+    if (k, d) in ((5, 18), (5, 21), (3, 14)):
         # With no cubic, use the exact Hilbert function through degree 3.
         # A minimal cubic has either a semistable ideal, or one residual
         # piece still requires a quadratic equation.

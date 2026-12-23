@@ -296,7 +296,7 @@ def low_two(k, d, i):
 
 def cutoff(k, r, d):
     """Numerical ceiling to test. These are upper limits, not promises."""
-    if (k, r, d) in ((5, 3, 1), (2, 5, 2), (2, 6, 1)):
+    if (k, r, d) in ((5, 3, 1), (2, 5, 2)):
         return 3
     if k in (3, 5) and r == 10 and d == 5 * k:
         return 6
