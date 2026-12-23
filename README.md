@@ -60,7 +60,7 @@ For X10 at ranks 11–50, the 24,261 nonzero entries fall into three groups. Her
 
 ### X5, X6 and X8 through rank 10
 
-**All 300 sectors have at least three nonzero coefficients.** The extension retains all 866 original polar rows. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) gives the grade intervals and summarizes the [first open calculation](code/python/fixed_msw/COVERAGE.md#first-open-polar-grade) in each unfinished sector. The new local calculations are research arguments that still need independent mathematical review.
+**All 300 sectors have at least three consecutive nonzero coefficients.** [Read the first three terms](code/python/fixed_msw/FIRST_TERMS.md) by rank and degree, with the exact leading power of $q$ and the [ten multicover adjustments](code/python/fixed_msw/FIRST_TERMS.md#multicover-adjustments) among those 900 entries. The extension retains all 866 original polar rows. The [rank and degree report](code/python/fixed_msw/COVERAGE.md) gives the grade intervals and summarizes the [first open calculation](code/python/fixed_msw/COVERAGE.md#first-open-polar-grade) in each unfinished sector. The new local calculations are research arguments that still need independent mathematical review.
 
 | Model | Primitive coefficients through grade 1,000 | Sectors with at least three terms | Short sectors | Fourier grades |
 |---|---|---:|---:|---|
@@ -76,11 +76,12 @@ The target counts nonzero rational coefficients `bar_Omega` in each independent 
 
 **A separate [rank-two modular test](code/python/fixed_msw/RANK_TWO.md)** uses the MSW modular anomaly as an additional assumption. It predicts the last neutral polar coefficient on [X6](data/X6/X6_rank2_constraint.csv) and [X8](data/X8/X8_rank2_constraint.csv) and gives one relation among the four open [X5](data/X5/X5_rank2_constraint.csv) entries. These conditional results are excluded from the direct coverage totals. No GV, PT or wall-crossing calculation enters this test.
 
-The [calculation notes](code/python/fixed_msw/CALCULATION.md) give the geometric inputs, rank-one modular basis and boundary assumptions. The [Python generator](code/python/fixed_msw/build.py) reads no reference tables. The [verifier](code/python/fixed_msw/verify.py) checks lattice and multicover sums, tests tangent signs for 17,725,037 pairs of [fixed ideals](code/python/fixed_msw/line_ideals.py), recovers curve factors from the coefficients, compares them across ranks, [checks the tabulated values](code/python/fixed_msw/check_tables.py) and rebuilds the files in a temporary directory. Run from the repository root with Python 3.10 or newer.
+The [calculation notes](code/python/fixed_msw/CALCULATION.md) give the geometric inputs, rank-one modular basis and boundary assumptions. The [local calculation of extension weights](code/python/fixed_msw/PAIR_PROJECTION.md#local-weights-at-fixed-charge) uses an identity that also occurs in wall-crossing proofs. It compares local Milnor fibres at fixed charge, with no stability change or index from another chamber. The [Python generator](code/python/fixed_msw/build.py) reads no reference tables. The [verifier](code/python/fixed_msw/verify.py) checks lattice and multicover sums, tests tangent signs for 17,725,037 pairs of [fixed ideals](code/python/fixed_msw/line_ideals.py), recovers curve factors from the coefficients, compares them across ranks, [checks the tabulated values](code/python/fixed_msw/check_tables.py) and rebuilds the files in a temporary directory. Run from the repository root with Python 3.10 or newer.
 
 ```sh
 python code/python/fixed_msw/build.py --output new-data
 python code/python/fixed_msw/verify.py --data data
+python code/python/fixed_msw/coverage_report.py --data new-data --output code/python/fixed_msw/COVERAGE.md --terms code/python/fixed_msw/FIRST_TERMS.md
 ```
 
 ### X10 modular forms

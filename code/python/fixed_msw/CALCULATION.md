@@ -1,6 +1,6 @@
 # Direct MSW windows on X5, X6 and X8
 
-[Repository guide](../../../README.md) · [Generator](build.py) · [Coverage by rank and degree](COVERAGE.md)
+[Repository guide](../../../README.md) · [Generator](build.py) · [Coverage by rank and degree](COVERAGE.md) · [First three terms](FIRST_TERMS.md)
 
 These are research calculations on **generic** hypersurfaces, in the same convention as *Higher-Rank D4 Counting* (sections on fixed flux, projection and charged residues). The program regenerates the tables from the weights, Chern numbers and the indicated geometric rules. It reads no reference coefficients, GV/PT archive or X10 output. Every D4 count uses the given reduced Hilbert polynomial. The tests on filtrations bound possible sheaves at a fixed charge. No change of stability, wall term or inversion of a curve series enters the count.
 

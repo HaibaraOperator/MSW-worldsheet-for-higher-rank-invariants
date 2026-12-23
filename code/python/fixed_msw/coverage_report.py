@@ -1,8 +1,9 @@
-"""Render the per-rank coverage table from the three direct exports."""
+"""Render coverage and the first three MSW coefficients from the direct exports."""
 
 import argparse
 import csv
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
 
@@ -21,7 +22,7 @@ def report(root):
     guide = [
         "# X5, X6 and X8 through rank 10",
         "",
-        "[Repository guide](../../../README.md) · [Calculation and assumptions](CALCULATION.md) · [Reproduce](build.py) · [Check](verify.py)",
+        "[Repository guide](../../../README.md) · [First three coefficients](FIRST_TERMS.md) · [Calculation and assumptions](CALCULATION.md) · [Reproduce](build.py) · [Check](verify.py)",
         "",
         (
             "A sector is a conjugate pair at fixed rank and degree. The target is **three nonzero coefficients** of the rational MSW series. "
@@ -205,9 +206,137 @@ def report(root):
     return "\n".join(guide + sections).replace("@", chr(96)) + "\n"
 
 
+def first_terms(root, grade=1000):
+    """List the first three coefficients with an exact rational check."""
+    models = (("X5", 5, 50), ("X6", 3, 42), ("X8", 2, 44))
+    links = []
+    tables = []
+    adjustments = []
+    nseries = 0
+    for name, k, c in models:
+        directory = root / name
+        base = "../../../data/" + name + "/" + name
+        coverage = read(directory / f"{name}_coverage.csv")
+        by_key = {(int(v["r"]), int(v["d"])): v for v in coverage}
+        expected = {(r, d) for r in range(1, 11) for d in range(k * r // 2 + 1)}
+        if len(by_key) != len(coverage) or set(by_key) != expected:
+            raise ValueError((name, "charge representatives"))
+        rows = {}
+        for suffix in ("", f"_primitive_j{grade}"):
+            seen = set()
+            for item in read(directory / f"{name}{suffix}.csv"):
+                r, d, j = (int(item[t]) for t in ("r", "d", "j"))
+                key = (r, d, j)
+                if item["X"] != name or (r, d) not in expected or (suffix and r != 1):
+                    raise ValueError((name, key, "unexpected row"))
+                data = tuple(
+                    Fraction(item[t]) for t in ("q_power", "bar_Omega", "multicover", "Omega")
+                )
+                if key in seen or (key in rows and rows[key] != data):
+                    raise ValueError((name, key, "overlap or duplicate"))
+                seen.add(key)
+                rows[key] = data
+        links.append(
+            f"| [{name}](#{name.lower()}) | "
+            + " | ".join(f"[d=0–{k * r // 2}](#{name.lower()}-rank-{r})" for r in range(1, 11))
+            + " |"
+        )
+        tables.extend(
+            [
+                "",
+                f"## {name}",
+                "",
+                (
+                    f"[Polar entries]({base}.csv) · [Rank one]({base}_primitive_j{grade}.csv) · "
+                    f"[Grade intervals]({base}_coverage.csv)"
+                ),
+            ]
+        )
+        for r in range(1, 11):
+            tables.extend(
+                [
+                    "",
+                    f"### {name} rank {r}",
+                    "",
+                    "| $d$ | $j_0$ | $\\alpha$ | $c_0$ | $c_1$ | $c_2$ |",
+                    "|---:|---:|---:|---:|---:|---:|",
+                ]
+            )
+            for d in range(k * r // 2 + 1):
+                cv = by_key[r, d]
+                j0 = int(cv["first_supported_j"])
+                if any(rows[r, d, j][1] for j in range(j0)):
+                    raise ValueError((name, r, d, "earlier nonzero term"))
+                offset = (Fraction(d * d, 2 * k * r) - Fraction(r * d, 2)) % 1
+                alpha = j0 + offset - Fraction(k * r**3 + c * r, 24)
+                terms = []
+                for j in range(j0, j0 + 3):
+                    power, value, cover, integer = rows[r, d, j]
+                    if (
+                        not value
+                        or power != alpha + j - j0
+                        or not integer
+                        or integer.denominator != 1
+                    ):
+                        raise ValueError((name, r, d, j, "term, grade or integer"))
+                    if integer + cover != value or str(j) in cv["qualified_grades"].split():
+                        raise ValueError((name, r, d, j, "multicover or conditional term"))
+                    terms.append(value)
+                    if cover:
+                        adjustments.append(
+                            f"| [{name}](#{name.lower()}-rank-{r}) | {r} | {d} | "
+                            f"{j} | {power} | {value} | {cover} | {integer} |"
+                        )
+                tables.append("| " + " | ".join(map(str, (d, j0, alpha, *terms))) + " |")
+                nseries += 1
+    guide = [
+        "# First three nonzero MSW coefficients",
+        "",
+        (
+            "[Repository](../../../README.md) · [All grade intervals](COVERAGE.md) · "
+            "[Calculation and assumptions](CALCULATION.md) · [Multicover adjustments](#multicover-adjustments)"
+        ),
+        "",
+        (
+            f"Each of the {nseries} charge sectors has three consecutive nonzero terms. "
+            "With the representative $\\mu=-d\\bmod(\\kappa r)$, read each row as"
+        ),
+        "",
+        "$$",
+        "h_{r,-d}(q)=q^{\\alpha}\\big(c_0+c_1q+c_2q^2+\\cdots\\big).",
+        "$$",
+        "",
+        (
+            "$j_0$ is the first nonzero Fourier grade and $\\alpha$ its exact power of $q$. "
+            "Thus $c_0,c_1,c_2$ are the rational @bar_Omega@ entries at grades $j_0,j_0+1,j_0+2$. "
+            "The rank-one files supply any nonpolar terms. The omitted higher terms may be known or open. "
+            "The separate modular predictions for rank two are excluded."
+        ),
+        "",
+        "| Model | " + " | ".join(f"r={r}" for r in range(1, 11)) + " |",
+        "|---|" + "---:|" * 10,
+        *links,
+        "",
+        "## Multicover adjustments",
+        "",
+        (
+            f"Only {len(adjustments)} of these {3 * nseries} terms differ from the integer @Omega@. "
+            "For them @Omega = bar_Omega - multicover@. All other displayed coefficients are already equal to the integer index."
+        ),
+        "",
+        "| Model | $r$ | $d$ | $j$ | Power of $q$ | @bar_Omega@ | @multicover@ | @Omega@ |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *adjustments,
+    ]
+    return "\n".join(guide + tables).replace("@", chr(96)) + "\n"
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--terms", type=Path, help="also write the first three terms per sector")
     args = parser.parse_args()
+    if args.terms:
+        args.terms.write_text(first_terms(args.data), encoding="utf-8", newline="\n")
     args.output.write_text(report(args.data), encoding="utf-8", newline="\n")

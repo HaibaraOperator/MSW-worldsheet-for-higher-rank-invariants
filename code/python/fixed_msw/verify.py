@@ -1796,6 +1796,15 @@ def main():
     print("Pencil, branch and conic integrals reproduced at independent weights.")
     for name, (k, c) in PARAMETERS.items():
         check_model(args.data, name, k, c, args.grade)
+    from coverage_report import first_terms
+
+    preview = first_terms(args.data, args.grade)
+    if args.grade == 1000:
+        page = Path(__file__).with_name("FIRST_TERMS.md")
+        require(page.read_text(encoding="utf-8") == preview, "first three terms report")
+    print(
+        "All 300 sectors have three consecutive nonzero terms, with powers and multicovers checked."
+    )
     from check_tables import check as check_tables
 
     mentions, unique = check_tables(args.data)
