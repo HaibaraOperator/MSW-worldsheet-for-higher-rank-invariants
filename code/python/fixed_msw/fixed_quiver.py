@@ -120,6 +120,56 @@ def quiver(s, R=6):
     return out
 
 
+@memo(None)
+def cubic_point(s=4, n=3):
+    """Euler number of stable marked matrices above a fixed point.
+
+    The first arrow evaluates at the point. A nonzero row c kills this
+    arrow and must not kill any equal-dimensional subrepresentation.
+    The count still includes the Koszul matrices.
+    """
+    if n not in (1, 2, 3) or s != 4:
+        raise ValueError("Only the cubic and its two factors are used")
+
+    @memo(None)
+    def flags(a, b, v):
+        # v records whether c restricts nontrivially to the old image.
+        result = shift((1,), (s * n - 1) * (n - a))
+        for A in range(a + 1, n + 1):
+            h = A - a
+            for B in range(b, A + 1):
+                j = B - b
+                all_images = gaussian(n - b, j)
+                inside = gaussian(n - b - 1, j) if not v else ()
+                for t in range(v, 2):
+                    if A == B and t:
+                        continue
+                    image = add(all_images, scale(inside, -1)) if t else inside
+                    if not image:
+                        continue
+                    if t and not v:
+                        if j == 0:
+                            raise ArithmeticError("New row but unchanged image")
+                        # The first row vanishes on h prescribed columns.
+                        block = add(shift((1,), (s - 1) * h), (-1,))
+                        for r in range(1, j):
+                            block = mul(block, add(shift((1,), s * h), shift((-1,), r)))
+                    else:
+                        block = onto(s * h, j)
+                    block = shift(block, (s * b - v) * h)
+                    ways = mul(mul(gaussian(n - a, h), image), block)
+                    result = add(result, scale(mul(ways, flags(A, B, t)), -1))
+        return result
+
+    numerator = mul(add(shift((1,), n), (-1,)), flags(0, 0, 0))
+    denom = mul(onto(n, n), onto(n, n))
+    lead = at_one(numerator, 2 * n)
+    norm = at_one(denom, 2 * n)
+    if any(lead[:-1]) or any(norm[:-1]) or not norm[-1] or lead[-1] % norm[-1]:
+        raise ArithmeticError("Marked cubic pole")
+    return lead[-1] // norm[-1]
+
+
 if __name__ == "__main__":
     for s in (1, 2, 3, 4, 5, 7):
         a = quiver(s)

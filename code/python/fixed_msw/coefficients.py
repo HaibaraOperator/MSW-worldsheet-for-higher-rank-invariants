@@ -52,6 +52,7 @@ from line_ideals import curve_factor, separates
 from line_marks import joined, quadric_joined
 from low_rank import (
     extra,
+    marked_cubic_neutral,
     marked_cubic_targets,
     marked_line_column,
     neutral_check,
@@ -297,8 +298,8 @@ def low_two(k, d, i):
 
 def cutoff(k, r, d):
     """Numerical ceiling to test. These are upper limits, not promises."""
-    if d == 0 and (k, r) in ((5, 3), (3, 3)):
-        return k
+    if d == 0 and r == 3:
+        return k + int(k != 5)
     if d == 0 and (k, r) in ((3, 4), (2, 4), (2, 5), (2, 6)):
         return {(3, 4): 5, (2, 4): 3, (2, 5): 5, (2, 6): 7}[k, r]
     if (k, r, d) in ((5, 3, 1), (2, 5, 2)):
@@ -385,7 +386,7 @@ def section_test(k, r, d, i):
         return "original window"
     if r == 2:
         return "fixed presentation"
-    if r == 3 and d == 0 and i == k:
+    if r == 3 and d == 0 and i >= k:
         return "plane projection and cubic presentation"
     if (k, r, d, i) == (3, 5, 7, 2):
         return "evaluation at two successive twists"
@@ -411,6 +412,12 @@ def extension(k, r, d, i):
         return (
             neutral_cubic(k),
             "three linear relations, cubic matrix stack and point incidence",
+            "J",
+        ), ""
+    if r == 3 and d == 0 and k != 5 and i == k + 1:
+        return (
+            marked_cubic_neutral(k),
+            "marked cubic matrix and a full fibre with one point",
             "J",
         ), ""
     if i == marked_loss(k, r, d):

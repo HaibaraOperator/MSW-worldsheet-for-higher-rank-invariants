@@ -11,6 +11,7 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
+from itertools import pairwise
 from math import ceil, comb, floor
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -329,6 +330,62 @@ def audit_first_pair(k, c, r, d, i, V, h, e, row):
     require(Q(row["bar_Omega"]) == result, "first pair", row, result)
 
 
+def independent_cubic_point():
+    """Evaluate the other subspace count at integers and interpolate at q=1."""
+
+    def value(q):
+        s = 4
+
+        def onto(b, n):
+            result = 1
+            for i in range(n):
+                result *= q**b - q**i
+            return result
+
+        def mu(n, a):
+            choices = 1 if a in (0, n) else sum(q**i for i in range(n))
+            return choices * (-1) ** a * q ** comb(a, 2)
+
+        stable = {0: 1}
+        unmarked = {0: 1}
+        for n in range(1, 4):
+            T = U = 0
+            for a in range(n + 1):
+                for b in range(n + 1):
+                    x = n - a
+                    y = n - b
+                    mult = mu(n, a) * mu(n, b)
+                    U += mult * q ** (s * x * y)
+                    T += mult * q ** (b + s * x * y)
+                    if y:
+                        T += mult * (q**n - q**b) * q ** ((s * y - 1) * x)
+            if n == 3:
+                p = (q * q + q + 1) ** 2
+                L = onto(s, 2)
+                U -= p * q**s * L * L
+                T -= p * (
+                    q**s * L * L
+                    + (q * q - 1) * q**s * L * (q ** (s - 1) - 1) * (q**s - q)
+                    + (q**3 - q * q) * q ** (s - 1) * onto(s - 1, 2) * L
+                )
+            den = onto(n, n) ** 2
+            unmarked[n] = Q(U, den)
+            stable[n] = Q(T, den) - sum(
+                q ** ((s - 2) * a * (n - a)) * unmarked[a] * stable[n - a] for a in range(1, n + 1)
+            )
+            require(stable[n].denominator == 1, "framed class", q, n)
+        return int(stable[3])
+
+    # Reduced presentation has degree 18, with three extra sample points.
+    row = [value(q) for q in range(2, 24)]
+    result = 0
+    for i in range(19):
+        result += (-1) ** i * row[0]
+        row = [b - a for a, b in pairwise(row)]
+    require(not any(row), "marked class degree")
+    return result
+
+
 def cubic_log(s):
     """Independent rank-three logarithm by subspace exclusion.
 
@@ -449,6 +506,17 @@ def audit_factors(name, k, c, r, d, h, first, part, seen, tally):
             require(Q(row["bar_Omega"]) == target == neutral_cubic(k), "neutral cubic", row)
             require(Q(row["multicover"]) == Q(h[0][0], 9), "cubic cover", row)
             tally["neutral cubic"] += 1
+            if k != 5:
+                j = i + 1
+                require(len(rows) == j + 1, "missing marked cubic", row)
+                marked = rows[j]
+                target = -(V - j) * inverse_points(-e, j + 1)[j] - e * independent_cubic_point()
+                require(
+                    Q(marked["bar_Omega"]) == target == int(marked["Omega"]),
+                    "marked cubic",
+                    marked,
+                )
+                tally["marked neutral cubic"] += 1
             break
         if (k, r, d, i) == (5, 2, 0, 4):
             target = (V - i) * inverse_points(-e, i + 1)[i] + 5 * h[0][1] + h[1][1] ** 2

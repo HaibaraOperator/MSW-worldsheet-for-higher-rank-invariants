@@ -25,6 +25,7 @@ X6,3,0,0,0,0,0,-69/8,69/8,27/2,24,-24,0,-24,surface with points,D,full coefficie
 X6,3,0,0,0,1,1,-61/8,61/8,27/2,23,4692,0,4692,surface with points,D,full coefficient in stated window
 X6,3,0,0,0,2,2,-53/8,53/8,27/2,22,-446556,0,-446556,surface with points,D,full coefficient in stated window
 X6,3,0,0,0,3,3,-45/8,45/8,27/2,21,27543120,-4/9,247888076/9,"three linear relations, cubic matrix stack and point incidence",J,full coefficient in stated window
+X6,3,0,0,0,4,4,-37/8,37/8,27/2,20,-1236303648,0,-1236303648,marked cubic matrix and a full fibre with one point,J,full coefficient in stated window
 X6,3,1,8,1,0,5/9,-581/72,581/72,25/2,22,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,3,1,8,1,1,14/9,-509/72,509/72,25/2,21,0,0,0,below first allowed level,Z,full coefficient in stated window
 X6,3,1,8,1,2,23/9,-437/72,437/72,25/2,20,-157680,0,-157680,degree-one graph,D,full coefficient in stated window

@@ -5,7 +5,7 @@ nonzero determinant. No enumeration in a second stability condition.
 See CALCULATION.md for the deformation calculations behind these rows.
 """
 
-from itertools import combinations
+from itertools import combinations, pairwise
 from math import comb
 
 from fixed_quiver import quiver
@@ -511,3 +511,34 @@ def neutral_cubic(k):
     net = quiver(s, 3)[3][0] - sign(dimension) * h
     result = sign(V - 1) * ((V - k) * points(MODELS[k][2], k) + jump) + net + graphs
     return result
+
+
+def marked_cubic_neutral(k):
+    """One point beyond the neutral cubic on the two covers."""
+    from fixed_quiver import cubic_point
+
+    if k not in (2, 3):
+        raise ValueError(k)
+    w = MODELS[k][3]
+    shape = tuple((3, -3 * (1 + i * w)) for i in range(k))
+    if profiles(k, 3, 0, k + 1) != [(1, shape)]:
+        raise ArithmeticError("Cubic marked profile")
+    # Successive ranks generated from the first block cannot drop.
+    from itertools import product
+
+    for later in product(range(4), repeat=k - 1):
+        b = (3,) + later
+        if any(x < y for x, y in pairwise(b)) or min(b) == 3:
+            continue
+        if sum((2 - a * w) * x for a, x in enumerate(b)) <= 0:
+            raise ArithmeticError("Generated block could have smaller rank")
+    n = k + 1
+    e = MODELS[k][2]
+    V = m(k, 3)
+    dim = 3 + 2 + 36 - 3 - 17
+    pairs = 3 * n - 6
+    if 6 + V - n - pairs + 1 != dim or V - (n - 1) - pairs != 15:
+        raise ArithmeticError("Marked cubic smoothing")
+    jump = (4 - 1 + 3) * e  # Replace the graph of the projection by a plane bundle.
+    koszul = 3 + 3  # One marked direction off the vertex, a plane at the vertex.
+    return sign(V - 1) * ((V - n) * points(e, n) + jump) + sign(dim) * e * (cubic_point() - koszul)

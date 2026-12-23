@@ -5,7 +5,7 @@ X6,2,0,0,0,3,3,4,0,5,1,4,0,4,3,4,yes,0,4,yes,,3,original window / fixed presenta
 X6,2,1,5,25/12,49/12,4,5,2,5,0,,2,3,4,3,yes,0,3,yes,,4,original window / fixed presentation,end of polar window
 X6,2,2,4,7/3,13/3,4,5,2,5,0,,2,3,4,3,yes,0,3,yes,,4,original window / fixed presentation,end of polar window
 X6,2,3,3,3/4,15/4,3,4,0,4,0,,0,4,3,4,yes,0,4,yes,,,original window / fixed presentation,end of polar window
-X6,3,0,0,0,3,3,4,0,9,5,4,0,4,3,4,yes,0,4,yes,,3,original window / plane projection and cubic presentation,outside the tested window
+X6,3,0,0,0,4,4,5,0,9,4,5,0,5,4,5,yes,0,5,yes,,3 4,original window / plane projection and cubic presentation,outside the tested window
 X6,3,1,8,23/9,41/9,4,5,2,9,4,5,2,3,4,3,yes,0,3,yes,,4,original window / plane projection,outside the tested window
 X6,3,2,7,29/9,47/9,5,6,3,9,3,6,3,3,5,3,yes,0,3,yes,,4 5,original window / plane projection,surviving filtered projections
 X6,3,3,6,2,4,4,5,2,9,4,5,2,3,4,3,yes,0,3,yes,,3 4,original window / plane projection,outside the tested window

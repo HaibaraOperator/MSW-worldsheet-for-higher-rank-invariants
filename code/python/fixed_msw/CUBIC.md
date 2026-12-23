@@ -130,3 +130,78 @@ The following seven coefficients have just the ordinary term $(-1)^{m_r-1}(m_r-j
 | X8 | 6 | 6, 7 | 6 | −62776399914624, 2342927815240560 |
 
 The first three rows have empty projection lists without a section in either orientation. In the last row each surviving list forces a section of the opposite twist. The gap of a complementary degree-twelve curve is eight and the proper lift passes. There is also a direct check on this last row. In the separate [map test](bounds.py) the only proper images have $x=y$ and are excluded by slope as [above](CALCULATION.md#additional-signatures-and-the-two-inequalities). The only primitive kernel has $(x,y)=(0,0)$ and the lifting threshold passes. This leaves the unit and the same complementary degree twelve. In all four rows the standard-monomial weight test gives independent evaluation. The [verifier](verify.py) checks the terms via the inverse point product and the [coverage report](COVERAGE.md) gives the resulting intervals.
+
+## A marked cubic on X6 and X8
+
+On each cover $k=3,2$ we can take one more point. Set $n=k+1$. Both charges are primitive. The formulas below use the same Hilbert polynomial for the point ideals and the marked matrices.
+$$
+ \boxed{\displaystyle
+ \overline\Omega_{3,0}[k+1]=\Omega_{3,0}[k+1]
+            =-(V-n)p_n-253e(X).}
+$$
+
+| Threefold | $r$ | $d$ | Grade | Power of $q$ | $\chi$ | $\Omega$ |
+|---|---:|---:|---:|---:|---:|---:|
+| X6 | 3 | 0 | 4 | $-37/8$ | 20 | −1,236,303,648 |
+| X8 | 3 | 0 | 3 | $-19/4$ | 17 | 69,848,600 |
+
+### Why the additional point is on the same hull
+
+The projection list with neither section is still the single list above, now with one unit of slack. Let $E_0$ be its first term on the plane. The remaining ordinary coordinate preserves each filtration step since the gap $w$ exceeds one. Generate from $E_0$ by the covering variable $z$ and saturate. The ranks $b_j$ of the successive increments by $1,z,\dots,z^{k-1}$ are nonincreasing with $b_0=3$, and the slopes contributed are at least $-1-jw$ since the unsaturated increments are quotients of $E_0(-jw)$. These increments suffice by commutation and the monic relation. If any rank drops, their weighted average is strictly greater than $-3$, contradicting slope semistability. The finite check in `marked_cubic_neutral` tests all such sequences.
+
+Multiplication by $z$ takes each step to the next by the slope gaps. Hence the maps from $E_0(-jw)$ to the successive factors are generically isomorphisms of equal slopes. The first term is locally free by saturation in the plane bundle. Its image cannot have a proper finite enlargement in a torsion-free sheaf, so each map is an isomorphism. The total discriminant cost beyond the displayed list is a multiple of $k$, since the factors are twists of one another. This rules out one additional unit on the hull. Thus either the sheaf is a surface ideal with $n$ points or it has one point removed from a cubic matrix hull. The latter is exactly as in the unmarked calculation, since the relations only used slope semistability before reconstructing the matrix.
+
+### The marked matrix germ
+
+At a fixed point $p\in X$ choose coordinates so that $A_0$ is the linear matrix evaluated at $p$. Write $U,W$ for the column and row spaces, and use a nonzero covector $c\in W^*$ satisfying $cA_0=0$. On every nonzero subrepresentation of equal dimensions the covector on its target must be nonzero. This condition is necessary and sufficient for the kernel of the point quotient to be stable. Indeed at equal slope a proper subobject of the unmarked hull that is below its reduced constant falls short by at least $1/2$ per rank, whereas the point decreases the constant of the whole by $1/3$. The only remaining tests are the equal-polynomial subobjects already identified with the square blocks. This also implies freeness of the two basis groups with $c$ an actual nonzero vector. Any difference of an automorphism from the identity has equal-dimensional image killed by $c$, and must vanish.
+
+The equations $cA_0=0$ are three independent equations on the matrix because $c\ne0$. The marked moduli above $X$ are smooth of dimension $3+2+36-3-17=21$ with the projective convention on $c$. To see that the germ is the full sheaf germ let $K$ be the kernel of $G\to k_p$ in the twisted convention. The map
+$$
+ \operatorname{Ext}^1(G,G)\longrightarrow\operatorname{Ext}^1(G,k_p)
+$$
+is surjective by the same matrix variation, using the two-term resolution to compute the target. By duality $\operatorname{Ext}^2(k_p,G)\to\operatorname{Ext}^2(G,G)$ is injective. Thus $\operatorname{Ext}^1(G,G)\to\operatorname{Ext}^1(K,G)$ is onto by the exact sequence. Any first-order motion of $K$ lifts to a motion of its inclusion in a deformation of $G$, and the quotient remains flat of length one. The lift introduces no extra tangent after changing frames since $\operatorname{Ext}^1(k_p,G)=0$ by depth and $\operatorname{Hom}(K,G)=\operatorname{End}(G)$. Equivalently these same exact sequences identify the tangent of the marked incidence with the kernel sheaf tangent. This gives negative sign throughout.
+
+### Counting the marked matrices
+
+Here is a finite calculation of the Euler number 253 **before** deleting zero determinants, at each fixed point. In this paragraph only $q$ denotes the affine-line class. For size $m=3$ use four arrows and fix $c\ne0$. Given a nonzero subspace $D\subset U$ let $B$ be the combined image in $W$ with $a=\dim D$, $b=\dim B$ and $v=\dim cB$. Exclude all spaces with $b<a$ or $b=a$ and $v=0$. The quantity
+$$
+ (m+1)(a-b)+a-(m+1)v
+$$
+is positive exactly on the excluded spaces and is supermodular on subspaces. Hence if any excluded space exists, sums with a maximizing space remain excluded. This contracts the poset of excluded spaces by the two inclusions into the sum. For the flag count the same cancellation can be seen by taking the unique largest maximizer, stratifying by the dimensions of the sums and inserting or deleting the sum in the chain. In detail, at the last member not fixed by adding the maximizer, toggle its sum with the maximizer, which lies below the next member if present. When all members are fixed, toggle the maximizer at the beginning. The operations are algebraic on constant-rank strata. The largest maximizer is intrinsic and can be selected constructibly by its dimension and maximal value.
+
+This leaves the alternating count of flags used by `cubic_point` in [fixed_quiver.py](fixed_quiver.py). For a step increasing the source rank by $h$ and the target rank by $j$ with the old covector rank $v$, choose the enlarged subspaces by the usual Grassmann polynomials, distinguishing containment in $\ker c$. The new maps have $q^{(4b-v)h}$ choices of lifts from the quotient. The onto factor is $L(4h,j)$ unless the covector first becomes nonzero in this step. Then one row vanishes on $h$ prescribed columns, so the factor is
+$$
+ (q^{3h}-1)\prod_{i=1}^{j-1}(q^{4h}-q^i).
+$$
+The free columns at the end have one equation each. Restore $q^m-1$ choices for the covector and divide by $L(m,m)^2$. Evaluation at one gives $3,21,253$ at sizes $1,2,3$.
+
+There is an independent calculation in `independent_cubic_point` in [verify.py](verify.py). First count semistable matrices with all covectors satisfying the evaluation equation, including zero. Impose zero common kernel and full combined image by two subspace inversions. For a prescribed source kernel of dimension $a$ and target image bound of codimension $b$ the count before inversion is
+$$
+ q^{b+4(m-a)(m-b)}
+ +(q^m-q^b)q^{(4(m-b)-1)(m-a)},
+$$
+omitting the second term for $b=m$. In size three remove the unique bad two-space mapping into a line as in the unmarked calculation. With $L=L(4,2)$, the deletion including covectors is
+$$
+ (1+q+q^2)^2\left(q^4 L^2+
+ (q^2-1)q^4 L(q^3-1)(q^4-q)
+ +(q^3-q^2)q^3 L(3,2)L\right).
+$$
+These terms correspond to zero covector, nonzero covector killing the line, and covector nonzero on the line. For the last case the first arrow vanishes on the two-space, and the lift of the remaining column loses one free parameter.
+
+Normalize these counts by the basis groups, calling the result $T_m$. Let $P_m$ be the analogous **unmarked** class and $F_m$ the required class, with zero-size classes one. The largest equal subrepresentation killed by $c$ is unique by sums. Choosing it gives
+$$
+ T_m=\sum_{a=0}^m q^{2a(m-a)}P_a F_{m-a}
+$$
+by the free block above the diagonal and the two triangular changes of frame. The checker uses this identity independently of the flag count. The polynomial degree for $m=3$ is at most 18 by the free quotient and the dimension of the incidence over a fixed point. Polynomiality follows also by comparing the two rational formulas at every finite field, since the first is a rational class and the quotient is an integer count at every prime power. Dividing rational polynomials leaves a proper fraction tending to zero, which must vanish if the result is integral for unbounded integral arguments. The check uses 22 samples, including three checks on the degree.
+
+The excluded Koszul matrices are parametrized by their projected vertex in $\mathbb P^3$. The skew evaluation at the projected mark has a unique row direction for a different vertex and a full plane of directions at the same vertex. This removes $3+3=6$ per point. Thus the matrix contribution is $-e(X)(253-6)$.
+
+### The point jump and cancellation
+
+In the ordinary incidence the only deficient schemes are a full fibre with an extra point, with one lost value. As a scheme the locus is the blowup of $\mathbb P^3\times X$ in the graph of the projection. Once the fibre is specified, the extra point is a one-point quotient of its ideal. That universal ideal is the regular ideal of the graph, so its projectivization is this blowup. Its dimension is six and its Euler number $6e(X)$.
+
+For X8 this is the [rank-two length-three incidence](CALCULATION.md#incidence-limits-of-three-points). Cubics have the same rank-drop condition since the ordinary image is a two-dimensional subalgebra there. For X6 write $z$ for the weight-two coordinate. At length four the ordinary span through degree three already contains the whole ordinary algebra. If the evaluation is deficient this algebra has dimension two. Indeed dimension one would put all four points in a length-three fibre, and in dimension three the missing generator $z$ would already belong to it. With a nonconstant ordinary coordinate $t$ the evaluation has basis $1,t,z$, and the scheme algebra has basis $1,t,z,z^2$.
+
+To check over local Artin bases, every ordinary linear coordinate lies in the span of $1,t,z$, and its product with $z$ does too. Since $tz$ is in this span, the $z$ coefficient of every such coordinate is zero. Write $tz=A+Bt+Cz$. The $z$ coefficient of $t^2$ is zero by comparing $t(tz)$ with $t^2z$. Thus $t^2=D+Et$. The same comparison gives $C^2=D+EC$. The line generated by $t-C$ is stable under $t$, with eigenvalue $E-C$, and also under $z$. Indeed $(t-C)z=A+BC+B(t-C)$, and multiplication by $t-(E-C)$ forces $A+BC=0$. The quotient by that line is the full triple fibre with ordinary coordinates set by $t=C$. This recovers the fibre and the remaining quotient in families. Conversely such a scheme has the indicated deficiency by restriction to its fibre.
+
+The Hilbert chart is smooth of dimension $3n$ on the jump locus. Locally at a collision a length-one extension of a curvilinear algebra has embedding dimension at most two, so the point scheme is planar. The last support equation gives $3n-6$ transverse pairs, since the locus just proved smooth is defined by its coefficients. The singular family has dimension $6+V-n-(3n-6)=20$. At a general flag the extra point is separate, and the support is a cubic double at the projected fibre and passing through this point. Indeed these cubics have zero transverse derivative at the fibre and dimension 15 before projectivizing, exactly the kernel dimension. Apply the [Koszul smoothing](#the-ordinary-point-ideals), now retaining the additional mark at a general smooth point of the support. It lifts by the implicit function theorem, and away from zero the kernels are stable by openness. The marked family has dimension 21, giving the regular sign everywhere on the jump by the same critical-chart argument. The extra $-6e(X)$ thus cancels the Koszul deletion. This proves the displayed formula.
