@@ -38,6 +38,8 @@ The [rank-six family](SIX.md) is quadratic in the unknown integer indices. **Rea
 | X6 | [418 rows](../../../data/X6/modular/X6_r6_first4.csv) | [Products](../../../data/X6/modular/r6_products.csv) · [Covers](../../../data/X6/modular/r6_covers.csv) | [Polynomial](../../../data/X6/modular/modular_form_r6.csv) · [Operators](../../../data/X6/modular/r6_operators.csv) | 432 |
 | X8 | [231 rows](../../../data/X8/modular/X8_r6_first4.csv) | [Products](../../../data/X8/modular/r6_products.csv) · [Covers](../../../data/X8/modular/r6_covers.csv) | [Polynomial](../../../data/X8/modular/modular_form_r6.csv) · [Operators](../../../data/X8/modular/r6_operators.csv) | 248 |
 
+Under an additional hypothesis the [shared curve equations](SHARED.md) relate 982 free polar inputs across the three models. They eliminate 673 choices on X5 and 42 on X6. They also test divisibility on all three. These substitutions are optional and leave the main parameterization intact.
+
 The [additional incidences](INCIDENCE.md) contribute 322 conditional values at ranks 5–10. Of these, 286 use the extra hypothesis for pairs. Each summary reports counts both with and without those 286. The [response calculation](RESPONSE.md) gives the exact dependence of each pivot on the preceding rank, holding all earlier ranks fixed. The [three-charge calculation](TRIPLE.md) gives the effect of changing inputs two ranks below. Ranks 7–10 have a [recursive period representation](PERIODS.md) and rational interpolation matrices. The coefficients of a unique physical series remain unknown. The number of free coordinates at each rank holds the lower ranks fixed and counts dimensions over the rationals for the supplied constraints.
 
 ## Quintic at rank two
