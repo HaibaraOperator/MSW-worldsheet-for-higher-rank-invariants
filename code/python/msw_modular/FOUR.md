@@ -2,11 +2,11 @@
 
 [Overview](README.md) · [Series convention](low/README.md) · [Cauchy representation](PERIODS.md) · [Two-charge response](RESPONSE.md)
 
-We obtain an all-orders expression with parameters. No numerical choice of a free index is proposed. Results at this rank assume the completion and holomorphy in [the period argument](PERIODS.md), the fixed geometric inputs used through rank four and the existence of **at least one physical solution with integer indices** after the indicated multicover subtraction. On X5 this includes [the four additional rank-two counts](README.md#quintic-at-rank-two). All three use the [low-rank pencil inputs](LOW_PENCILS.md). The higher-rank incidence hypothesis is unnecessary for these results.
+We obtain an all-orders expression with parameters. No numerical choice of a free index is proposed. Results at this rank assume the completion and holomorphy in [the period argument](PERIODS.md), the fixed geometric inputs used through rank four and the existence of **at least one physical solution with integer indices** after the indicated multicover subtraction. On X5 this includes [the four additional rank-two counts](README.md#quintic-at-rank-two) and [the marked cubic](MARKED_CUBIC.md). All three use the [low-rank pencil inputs](LOW_PENCILS.md). The higher-rank incidence hypothesis is unnecessary for these results.
 
 | Model | Rank 3 inputs | New rank 4 inputs | Rank 4 pivots | Rank 4 physical poles | Rows including nonpolar examples |
 |---|---:|---:|---:|---:|---:|
-| X5 | 38 | 122 | 3 | 241 | 351 |
+| X5 | 37 | 122 | 3 | 241 | 351 |
 | X6 | 15 | 54 | 0 | 105 | 175 |
 | X8 | 11 | 33 | 1 | 65 | 115 |
 

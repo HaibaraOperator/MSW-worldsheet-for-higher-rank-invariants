@@ -110,7 +110,7 @@ def auxiliary(k, s, U, n):
 
 
 def band_table(path, k, s, top, VS):
-    assert 3 <= s <= 8 and k in (2, 3, 5) and 0 <= top <= 150
+    assert 3 <= s <= 8 and k in (2, 3, 5) and 0 <= top <= (260 if s == 4 else 150)
     fn = CDLL(str(Path(path).resolve())).bands
     fn.argtypes = [c_int] * 5 + [POINTER(c_int)] * 2 + [POINTER(c_int64)] * 3
     fn.restype = c_int

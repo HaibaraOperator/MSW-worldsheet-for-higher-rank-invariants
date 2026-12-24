@@ -30,8 +30,10 @@ def specialize(k):
     pars, expect = parameters(k, folder)
     giv = inputs(k)
     extra = {}
-    if (folder / "low_pencils.csv").exists():
-        for row in read(folder / "low_pencils.csv"):
+    for file in ("low_pencils.csv", "marked_cubic.csv"):
+        if not (folder / file).exists():
+            continue
+        for row in read(folder / file):
             r, d, j = key(row)
             if r == 3:
                 extra[r, d, j] = row

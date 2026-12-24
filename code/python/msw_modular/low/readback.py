@@ -16,8 +16,9 @@ def low_family(k, folder):
     M, inv, known, free, dep, C = info
     known = dict(known)
     free = list(free)
-    path = folder / "low_pencils.csv"
-    if path.exists():
+    for path in (folder / "low_pencils.csv", folder / "marked_cubic.csv"):
+        if not path.exists():
+            continue
         for rec in v.read(path):
             if rec["r"] == "3":
                 d, j = int(rec["d"]), int(rec["j"])

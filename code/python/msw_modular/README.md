@@ -12,7 +12,7 @@ These files use the fixed-polynomial D4 calculation, additional local geometry a
 
 The first two ranks determine all orders under the assumptions below. The X5 rank-two result uses four conditional counts. The rank-three series are exact affine families. Each `u_d_j` is the integer index at the indicated missing grade. Multiply each parameter by the value in its column and add to the corresponding constant. **A constant term alone may depend on a choice of origin.** It gives the index only if every parameter coefficient in the row vanishes. The output grade limits 1,000 and 100 are inclusive. See [the low-rank guide](low/README.md) for conventions and the original affine X5 family.
 
-The [low-rank pencil calculation](LOW_PENCILS.md) adds five conditional values under flag `LP`. Each model gains one rank-three pole. X6 and X8 each gain one rank-four pole. The [X5](../../../data/X5/modular/low_pencils.csv), [X6](../../../data/X6/modular/low_pencils.csv) and [X8](../../../data/X8/modular/low_pencils.csv) term tables separate the ordinary and complementary contributions. The specialized series and formulas use these values. To recover the larger family, rebuild in a fresh directory omitting `pencil_low.py`.
+The [low-rank pencil calculation](LOW_PENCILS.md) adds five conditional values under flag `LP`. Each model gains one rank-three pole. X6 and X8 each gain one rank-four pole. The [X5](../../../data/X5/modular/low_pencils.csv), [X6](../../../data/X6/modular/low_pencils.csv) and [X8](../../../data/X8/modular/low_pencils.csv) term tables separate the ordinary and complementary contributions. The [marked cubic on X5](MARKED_CUBIC.md) adds one more conditional rank-three value under flag `MC`. Its [signed contributions](../../../data/X5/modular/marked_cubic.csv) include the repeated line. The specialized series and formulas use these values. To recover the larger family, rebuild in a fresh directory omitting `pencil_low.py` and `marked_cubic.py`.
 
 The [rank-four calculation](FOUR.md) extends the affine construction to rank four. It uses the physical integrality assumption after multicover subtraction. The formula includes a Cauchy integral for the affine origin and explicit Jacobi products for the preceding-rank responses.
 
@@ -26,7 +26,7 @@ The [rank-five calculation](FIVE.md) eliminates the rank-four initial condition 
 
 | Model | Polar and first seven nonpolar coefficients per sector | All-order polynomial terms | Free inputs at ranks 3–5 | Dependence on the rank two steps below, through rank 10 |
 |---|---|---|---:|---|
-| X5 | [566 rows](../../../data/X5/modular/X5_r5_first7.csv) | [CSV](../../../data/X5/modular/modular_form_r5.csv) | 431 | [Response](../../../data/X5/modular/response_two.csv) |
+| X5 | [566 rows](../../../data/X5/modular/X5_r5_first7.csv) | [CSV](../../../data/X5/modular/modular_form_r5.csv) | 430 | [Response](../../../data/X5/modular/response_two.csv) |
 | X6 | [253 rows](../../../data/X6/modular/X6_r5_first7.csv) | [CSV](../../../data/X6/modular/modular_form_r5.csv) | 185 | [Response](../../../data/X6/modular/response_two.csv) |
 | X8 | [159 rows](../../../data/X8/modular/X8_r5_first7.csv) | [CSV](../../../data/X8/modular/modular_form_r5.csv) | 115 | [Response](../../../data/X8/modular/response_two.csv) |
 
@@ -64,6 +64,7 @@ python low/run_set.py
 python low/run_set.py --check --previous ../../../data
 python quintic.py
 python pencil_low.py
+python marked_cubic.py
 python specialize.py
 python low/readback.py
 python principal.py

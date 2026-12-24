@@ -2,11 +2,11 @@
 
 [Overview](README.md) · [Polar data through rank 10](PERIODS.md) · [Rank four](FOUR.md) · [Three-charge kernel](TRIPLE.md) · [Integral](fifth.py) · [Assembly](fifth_export.py)
 
-The series are affine through rank five. Every varying rank is at least three, so two varying factors cannot occur in the same splitting yet. These formulas assume the lower input hypotheses, a completion as in [PERIODS.md](PERIODS.md) and existence of at least one solution with integral physical indices. They do not determine a unique index in a row with a nonzero input coefficient. In particular X5 at rank five also uses ten `IP` inputs from the [pair incidence](INCIDENCE.md).
+The series are affine through rank five. Every varying rank is at least three, so two varying factors cannot occur in the same splitting yet. These formulas assume the lower input hypotheses, a completion as in [PERIODS.md](PERIODS.md) and existence of at least one solution with integral physical indices. They do not determine a unique index in a row with a nonzero input coefficient. The X5 series uses [the marked cubic](MARKED_CUBIC.md) at rank three and ten `IP` inputs from the [pair incidence](INCIDENCE.md).
 
 | Model | Rank 3 inputs | Rank 4 inputs | New rank 5 inputs | Rank 5 pivots | Polar slots | Total series rows |
 |---|---:|---:|---:|---:|---:|---:|
-| X5 | 38 | 122 | 271 | 2 | 475 | 566 |
+| X5 | 37 | 122 | 271 | 2 | 475 | 566 |
 | X6 | 15 | 54 | 116 | 2 | 197 | 253 |
 | X8 | 11 | 33 | 71 | 1 | 117 | 159 |
 

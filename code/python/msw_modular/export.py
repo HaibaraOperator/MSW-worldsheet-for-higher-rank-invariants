@@ -57,7 +57,7 @@ def found(k):
                 known[u] = (*method, y, z)
             else:
                 raise AssertionError(u)
-    for filename in ("incidence.csv", "low_pencils.csv"):
+    for filename in ("incidence.csv", "low_pencils.csv", "marked_cubic.csv"):
         if not (folder / filename).exists():
             continue
         for t in read(folder / filename):
