@@ -56,11 +56,18 @@ def tensor(k, r, n, cut, levels, sub):
                     if ix or not g
                 }
                 local = []
+                # A column can occur in many sectors. Share its immutable
+                # interval for this node, without changing summation order.
+                shared = {}
                 for d, grp in enumerate(groups):
                     for (p, q), v in grp.items():
-                        z = sum((exp[g] for g in v if g in exp), arb(0))
-                        if z:
-                            local.append((d, p, q, z))
+                        charges = tuple(g for g in v if g in exp)
+                        if charges:
+                            if charges not in shared:
+                                shared[charges] = sum((exp[g] for g in charges), arb(0))
+                            z = shared[charges]
+                            if z:
+                                local.append((d, p, q, z))
                 block.append(local)
             table.append(block)
         out.append((a, b, table))

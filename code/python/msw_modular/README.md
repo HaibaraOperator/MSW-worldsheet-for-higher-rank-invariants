@@ -1,6 +1,6 @@
 # MSW reconstruction on X5, X6 and X8
 
-[Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Additional geometry](INCIDENCE.md) · [Successive ranks](RESPONSE.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
+[Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Rank 6](SIX.md) · [Additional geometry](INCIDENCE.md) · [Successive ranks](RESPONSE.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
 
 These files use the fixed-polynomial D4 calculation, additional local geometry and the MSW modular completion. They use **no GV or PT index data and no formula for a change of stability chamber**. The completion is additional theoretical input. No derivation of it from the compact worldsheet is assumed to have been proved here.
 
@@ -30,7 +30,15 @@ The [rank-five calculation](FIVE.md) eliminates the rank-four initial condition 
 | X6 | [253 rows](../../../data/X6/modular/X6_r5_first7.csv) | [CSV](../../../data/X6/modular/modular_form_r5.csv) | 185 | [Response](../../../data/X6/modular/response_two.csv) |
 | X8 | [159 rows](../../../data/X8/modular/X8_r5_first7.csv) | [CSV](../../../data/X8/modular/modular_form_r5.csv) | 115 | [Response](../../../data/X8/modular/response_two.csv) |
 
-The [additional incidences](INCIDENCE.md) contribute 322 conditional values at ranks 5–10. Of these, 286 use the extra hypothesis for pairs. Each summary reports counts both with and without those 286. The [response calculation](RESPONSE.md) gives the exact dependence of each pivot on the preceding rank, holding all earlier ranks fixed. The [three-charge calculation](TRIPLE.md) gives the effect of changing inputs two ranks below. Ranks 6–10 have a [recursive period representation](PERIODS.md) and rational interpolation matrices. The coefficients of a unique physical series remain unknown. The number of free coordinates at each rank holds the lower ranks fixed and counts dimensions over the rationals for the supplied constraints.
+The [rank-six family](SIX.md) is quadratic in the unknown integer indices. **Read the series, products and covers together.** The [reader](read_six.py) accepts integer assignments and distinguishes conditional fixed results from values that depend on the assignment. The formula uses a reduced polynomial at the origin and an explicit homogeneous interpolation for changes of the inputs. See [the charge blocks](BLOCKS.md) for the auxiliary choice and finite zero test.
+
+| Model | Polar and first four nonnegative powers per sector | Additional terms | Reduced expression | Free inputs at ranks 3–6 |
+|---|---|---|---|---:|
+| X5 | [987 rows](../../../data/X5/modular/X5_r6_first4.csv) | [Products](../../../data/X5/modular/r6_products.csv) · [Covers](../../../data/X5/modular/r6_covers.csv) | [Polynomial](../../../data/X5/modular/modular_form_r6.csv) · [Operators](../../../data/X5/modular/r6_operators.csv) | 1,009 |
+| X6 | [418 rows](../../../data/X6/modular/X6_r6_first4.csv) | [Products](../../../data/X6/modular/r6_products.csv) · [Covers](../../../data/X6/modular/r6_covers.csv) | [Polynomial](../../../data/X6/modular/modular_form_r6.csv) · [Operators](../../../data/X6/modular/r6_operators.csv) | 432 |
+| X8 | [231 rows](../../../data/X8/modular/X8_r6_first4.csv) | [Products](../../../data/X8/modular/r6_products.csv) · [Covers](../../../data/X8/modular/r6_covers.csv) | [Polynomial](../../../data/X8/modular/modular_form_r6.csv) · [Operators](../../../data/X8/modular/r6_operators.csv) | 248 |
+
+The [additional incidences](INCIDENCE.md) contribute 322 conditional values at ranks 5–10. Of these, 286 use the extra hypothesis for pairs. Each summary reports counts both with and without those 286. The [response calculation](RESPONSE.md) gives the exact dependence of each pivot on the preceding rank, holding all earlier ranks fixed. The [three-charge calculation](TRIPLE.md) gives the effect of changing inputs two ranks below. Ranks 7–10 have a [recursive period representation](PERIODS.md) and rational interpolation matrices. The coefficients of a unique physical series remain unknown. The number of free coordinates at each rank holds the lower ranks fixed and counts dimensions over the rationals for the supplied constraints.
 
 ## Quintic at rank two
 
@@ -97,4 +105,30 @@ python verify_response.py
 
 On Windows, `zig cc -O3 -shared -o bands.dll bands.c` and the path `./bands.dll` work as well. The shared library is optional for computing the rank-five family itself.
 
-Intermediate files appear under `inputs/`, `low/data/` and `basis/`. The published files are in `data/X*/modular/`. The unnormalized `relations.csv` and preliminary `dimensions.csv` are scratch outputs. The specialized readback expands the saved formulas independently. The low-rank tests change both the kernel representative and the auxiliary vectors. The higher-rank tests check every polar position, the normalized equations and the change of basis. The low-rank diagnostic in `check_period.py` is separate from all index assignments. Each pair of rank-four and rank-five integrations uses two precisions. The compilers require agreement of the recovered integers. The analytic error estimates are in [FOUR.md](FOUR.md#a-bound-on-the-period-calculation) and [FIVE.md](FIVE.md#bounds-for-the-second-run).
+The rank-six calculation uses both summation libraries. Use a compiler supporting signed 128-bit integers. For the two larger integrations, running one model at a time reduces peak memory. The commands below use the directory of the earlier runs.
+
+```sh
+cc -O3 -fPIC -shared -o trace4.so trace4.c
+python direct4.py ./trace4.so
+python cancellation.py --lib ./trace4.so
+python block_test.py ./trace4.so
+python four.py --k 5 --depth 12 --opts 168 130 76 119 730 1
+python four.py --k 5 --depth 12 --opts 200 296 256 140 940 1
+python extend_four.py
+python generate.py --r 6 --depth 4 --lib ./trace4.so --bands ./bands.so
+python third_response.py 2 3 5
+for k in 2 3 5
+do
+  python wide3.py "$k" 6 ./bands.so
+done
+python sixth.py --k 2 3 --lib ./bands.so --threads 1
+python sixth.py --k 5 --lib ./bands.so --opts 172 144 76 122 820 150 8
+python sixth.py --k 2 3 --lib ./bands.so --threads 1 --opts 200 360 288 190 1180 252 9
+python sixth.py --k 5 --lib ./bands.so --opts 200 328 256 172 1010 252 8
+python sixth_bounds.py ./bands.so
+python sixth_export.py
+python shift_six.py ./bands.so
+python verify_six.py
+```
+
+Intermediate files appear under `inputs/`, `low/data/` and `basis/`. The published files are in `data/X*/modular/`. The unnormalized `relations.csv` and preliminary `dimensions.csv` are scratch outputs. The specialized readback expands the saved formulas independently. The low-rank tests change both the kernel representative and the auxiliary vectors. The higher-rank tests check every polar position, the normalized equations and the change of basis. The low-rank diagnostic in `check_period.py` is separate from all index assignments. The integrations at ranks four, five and six each use two precisions. The compilers require agreement of the recovered integers. The analytic error estimates are in [FOUR.md](FOUR.md#a-bound-on-the-period-calculation), [FIVE.md](FIVE.md#bounds-for-the-second-run) and [SIX.md](SIX.md#checks-on-integer-recovery).

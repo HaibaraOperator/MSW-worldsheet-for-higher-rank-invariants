@@ -29,17 +29,17 @@ def cover(k, u, values):
     return sum((F(values[t], n * n) for t, n in covers(k, *u)), F(0))
 
 
-def evaluate(k, options, progress=True):
+def evaluate(k, options, progress=True, depth=10):
     order, narc, neta, cut, bits, sub = options
     ctx.prec = bits
     known = found(k)
     low = lower(k)
     _b, _p, _, _ = data(k, 4, known)
-    targets, U, _D, period = maps(k, 4, known, 10)
+    targets, U, _D, period = maps(k, 4, known, depth)
     B = {r: data(k, r, known)[0] for r in (2, 3, 4)}
     M = {r: diagnostics(k, r, t.top + 1)[1] for r, t in B.items() if r < 4}
     got = {
-        r: {ij: arb(0) for ij in (M[r] if r < 4 else periods(t, t.top + 10))}
+        r: {ij: arb(0) for ij in (M[r] if r < 4 else periods(t, t.top + depth))}
         for r, t in B.items()
     }
     t0 = perf_counter()
@@ -51,7 +51,7 @@ def evaluate(k, options, progress=True):
             y = V.solve(acb_mat([[z] for z in extra[r]]))
             weight = (dJ * dt).real / arb.pi()
             W = [weight]
-            for i in range(t.top + 10):
+            for i in range(t.top + depth):
                 W.append(W[-1] * J)
             for i, u in got[r]:
                 got[r][i, u] += W[u - 1] * y[i, 0].imag
@@ -94,7 +94,7 @@ def evaluate(k, options, progress=True):
         "distance by power",
         [
             max([v[-1] for v in result if i <= v[3] < i + 1] or [0])
-            for i in range(-1, 10)
+            for i in range(-1, depth)
         ],
         flush=True,
     )
@@ -114,7 +114,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--opts", type=int, nargs=6, default=[160, 96, 54, 92, 560, 1])
     parser.add_argument("--k", type=int, nargs="+", default=[2, 3, 5])
+    parser.add_argument("--depth", type=int, default=10)
     opt = parser.parse_args()
     with ProcessPoolExecutor(3) as pool:
-        stats = list(pool.map(run, [(k, opt.opts) for k in opt.k]))
+        stats = list(pool.map(run, [(k, opt.opts, True, opt.depth) for k in opt.k]))
     print(stats)
