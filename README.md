@@ -6,6 +6,7 @@ This repository collects Maldacena–Strominger–Witten (MSW) indices, Gopakuma
 - [`data/X10/`](data/X10) — [modular forms](#x10-modular-forms) and coefficient generator
 - [`data/GV&PT/`](data/GV%26PT) — [curve data](#gv-and-pt-data) and [worldsheet comparisons](#worldsheet-comparison)
 - [`code/python/fixed_msw/`](code/python/fixed_msw) — [build](code/python/fixed_msw/build.py) and [verify](code/python/fixed_msw/verify.py) the [X5, X6 and X8 tables](#x5-x6-and-x8-through-rank-10)
+- [`code/python/msw_modular/`](code/python/msw_modular) — [X5, X6 and X8 modular reconstruction](#x5-x6-and-x8-modular-reconstruction)
 - [`code/lean/`](code/lean) — [proofs and verification archives](#lean-code) for Theorems 8.1 and 8.4
 
 ## Higher-rank D4 indices
@@ -63,6 +64,18 @@ This repository collects Maldacena–Strominger–Witten (MSW) indices, Gopakuma
 | X5 | [3 series](data/X5/X5_primitive_j1000.csv) | 145/145 | 0 | [By rank and degree](code/python/fixed_msw/COVERAGE.md#x5-fourier-grades-by-rank-and-degree) |
 | X6 | [2 series](data/X6/X6_primitive_j1000.csv) | 90/90 | 0 | [By rank and degree](code/python/fixed_msw/COVERAGE.md#x6-fourier-grades-by-rank-and-degree) |
 | X8 | [2 series](data/X8/X8_primitive_j1000.csv) | 65/65 | 0 | [By rank and degree](code/python/fixed_msw/COVERAGE.md#x8-fourier-grades-by-rank-and-degree) |
+
+### X5, X6 and X8 modular reconstruction
+
+[Guide and generator](code/python/msw_modular) · [Rank 1–3 formulas](code/python/msw_modular/low) · [Higher-rank equations](code/python/msw_modular/PERIODS.md) · [Conditional X5 inputs](code/python/msw_modular#quintic-at-rank-two)
+
+| Model | Polar status, ranks 1–10 | Ranks 1 and 2 through grade 1,000 | Rank 3 through grade 100 | Rank 1–3 expressions |
+|---|---|---|---|---|
+| X5 | [All slots](data/X5/modular/polar.csv) · [Counts](data/X5/modular/summary.csv) | [1](data/X5/modular/X5_r1_j1000.csv) · [2, conditional](data/X5/modular/X5_r2_j1000.csv) | [39 inputs](data/X5/modular/X5_r3_j100.csv) | [CSV](data/X5/modular/modular_form_X5.csv) |
+| X6 | [All slots](data/X6/modular/polar.csv) · [Counts](data/X6/modular/summary.csv) | [1](data/X6/modular/X6_r1_j1000.csv) · [2](data/X6/modular/X6_r2_j1000.csv) | [16 inputs](data/X6/modular/X6_r3_j100.csv) | [CSV](data/X6/modular/modular_form_X6.csv) |
+| X8 | [All slots](data/X8/modular/polar.csv) · [Counts](data/X8/modular/summary.csv) | [1](data/X8/modular/X8_r1_j1000.csv) · [2](data/X8/modular/X8_r2_j1000.csv) | [12 inputs](data/X8/modular/X8_r3_j100.csv) | [CSV](data/X8/modular/modular_form_X8.csv) |
+
+These reconstructions use no GV or PT data or wall crossing. Rank 3 gives parameterized families. Ranks 4–10 still have open poles. A blank index is unresolved.
 
 ### X10 modular forms
 

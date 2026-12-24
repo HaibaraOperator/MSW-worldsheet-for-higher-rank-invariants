@@ -1,0 +1,56 @@
+# MSW reconstruction on X5, X6 and X8
+
+[Rank 1–3 formulas](low/README.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
+
+These files use the fixed-polynomial D4 calculation, additional local geometry and the MSW modular completion. They use **no GV or PT index data and no formula for a change of stability chamber**. The completion is additional theoretical input. No derivation of it from the compact worldsheet is assumed to have been proved here.
+
+| Model | Polar positions through rank 10 | Counts | Exact expressions at ranks 1–3 | Expansions |
+|---|---|---|---|---|
+| X5 | [Polar CSV](../../../data/X5/modular/polar.csv) | [Rank](../../../data/X5/modular/summary.csv) · [Sector](../../../data/X5/modular/coverage.csv) | [Formula CSV](../../../data/X5/modular/modular_form_X5.csv) | [1](../../../data/X5/modular/X5_r1_j1000.csv) · [2](../../../data/X5/modular/X5_r2_j1000.csv) · [3](../../../data/X5/modular/X5_r3_j100.csv) |
+| X6 | [Polar CSV](../../../data/X6/modular/polar.csv) | [Rank](../../../data/X6/modular/summary.csv) · [Sector](../../../data/X6/modular/coverage.csv) | [Formula CSV](../../../data/X6/modular/modular_form_X6.csv) | [1](../../../data/X6/modular/X6_r1_j1000.csv) · [2](../../../data/X6/modular/X6_r2_j1000.csv) · [3](../../../data/X6/modular/X6_r3_j100.csv) |
+| X8 | [Polar CSV](../../../data/X8/modular/polar.csv) | [Rank](../../../data/X8/modular/summary.csv) · [Sector](../../../data/X8/modular/coverage.csv) | [Formula CSV](../../../data/X8/modular/modular_form_X8.csv) | [1](../../../data/X8/modular/X8_r1_j1000.csv) · [2](../../../data/X8/modular/X8_r2_j1000.csv) · [3](../../../data/X8/modular/X8_r3_j100.csv) |
+
+The first two ranks determine all orders under the assumptions below. The X5 rank-two result uses four conditional counts. The rank-three series are exact affine families. Each `u_d_j` is the integer index at the indicated missing grade. Multiply each parameter by the value in its column and add to the corresponding constant. **A constant term alone may depend on a choice of origin.** It gives the index only if every parameter coefficient in the row vanishes. The output grade limits 1,000 and 100 are inclusive. See [the low-rank guide](low/README.md) for conventions and the original affine X5 family.
+
+Ranks 4–10 have a [recursive period representation](PERIODS.md) and rational interpolation matrices. The coefficients of a unique physical series remain unknown. The number of free coordinates at each rank holds the lower ranks fixed and counts dimensions over the rationals for the supplied constraints.
+
+## Quintic at rank two
+
+The new [four poles](../../../data/X5/modular/quintic_poles.csv) and [signed contributions](../../../data/X5/modular/quintic_terms.csv) are evaluated by [quintic.py](quintic.py). They use geometric classification and local weight assumptions, including extension and stack weights. They are research calculations requiring independent review. There is no assertion of machine verification.
+
+| Degree | Grade | Rational index | Integer index | Argument |
+|---:|---:|---:|---:|---|
+| 0 | 5 | −33,337,210,300 | −33,337,210,300 | [Neutral](QUINTIC_NEUTRAL.md) |
+| 1 | 5 | 43,202,895,250 | 43,202,895,250 | [Line](QUINTIC_LINE.md) |
+| 4 | 5 | −6,018,459,251,750 | −6,018,459,251,750 | [Residual quartic](QUINTIC_QUARTIC.md) |
+| 5 | 5 | −439,524,971,175 | −439,524,985,800 | [Middle square](QUINTIC_SQUARE.md) |
+
+Writing $b_d=\bar\Omega_{2,d}[5]$, the four evaluations satisfy $25b_0-34b_1-b_4+10b_5=-679119156000$. This check helped identify a sign issue in the proper-section term of the middle square during development. It is therefore a consistency check with a known equation. The final computation evaluates all four expressions before testing that equation. Omitting these new assumptions restores three free coordinates at rank two and their effect on rank three.
+
+## Reading the tables
+
+- `polar.csv` contains every admissible negative exponent. The key is `r,d,j`. The actual exponent is `q_power`. Read integers and rational numbers using exact arithmetic. `mu` is the residue of $-d$ modulo $kr$. The two signs label conjugate sectors.
+- `fixed` means imported from the original direct table and retains its flags and assumptions. `conditional` records additional geometric input. `modular` denotes a solved coefficient on X6 or X8. `dependent` identifies an equation pivot still depending on open data. `free` identifies an independent input. Empty index fields mean unresolved. An explicit zero is a value.
+- `covers.csv` has one line per charge division with an allowed lower grade. Sum the lower integer indices divided by `divisor` squared to get `multicover`. Add it to `Omega` to obtain `bar_Omega`. A cover with an unknown lower index can leave this correction blank.
+- `summary.csv` counts independent charge sectors, theta monomials, auxiliary zeros, physical polar slots, homogeneous dimension, modular equations and the five data statuses. `coverage.csv` splits these counts by degree. `known_Omega_zero` counts integer-index zeros.
+- `theta.csv` specifies the basis for all ranks. `weights.csv` and `moments.csv` give the two sides of each [period equation](PERIODS.md#finite-equations-and-arbitrary-continuation). Join them to `pivots.csv` by rank and column number. `known_other_terms` excludes the pivot. The rank-two pivot is already resolved. Higher-rank periods require lower-rank functions.
+- `modular_form_X*.csv` and `X*_polar_map.csv` use the separate [low-rank basis](low/README.md). Here `dependent` labels a pivot of the low-rank calculation even if later evaluated. The map also records auxiliary zeros and particular solutions. The published X5 formulas incorporate the four values above.
+
+## Reproduce
+
+Use Python 3.12 with `python-flint` 0.9.0 and assertions enabled. From this directory run the following commands. The first command selects only the three direct tables. The low-rank generator has an independent, checked subset of those rows in [direct_inputs.csv](low/direct_inputs.csv).
+
+```sh
+python import_fixed.py ../../../data
+python low/run_set.py
+python low/run_set.py --check --previous ../../../data
+python quintic.py
+python specialize.py
+python low/readback.py
+python principal.py
+python export.py
+python verify.py
+python check_period.py
+```
+
+Intermediate files appear under `inputs/`, `low/data/` and `basis/`. The published files are in `data/X*/modular/`. The unnormalized `relations.csv` and preliminary `dimensions.csv` are scratch outputs. The specialized readback expands the saved formulas independently. The low-rank tests change both the kernel representative and the auxiliary vectors. The higher-rank tests check every polar position, the normalized equations and the change of basis. The final numerical diagnostic is separate from all index assignments.

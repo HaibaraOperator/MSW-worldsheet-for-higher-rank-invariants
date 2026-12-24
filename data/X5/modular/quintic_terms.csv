@@ -1,0 +1,26 @@
+r,d,j,family,signed_contribution
+2,0,5,ordinary,-20377910400
+2,0,5,miss one,-1485000
+2,0,5,miss two,28770
+2,0,5,marked net,956800
+2,0,5,skew,-12955992000
+2,0,5,repeated,-2811750
+2,0,5,outside,3280
+2,0,5,extra,0
+2,1,5,ordinary,30936046500
+2,1,5,miss one,1138500
+2,1,5,cubic,12261156250
+2,1,5,pencils,4554000
+2,4,5,ordinary,-6062843358000
+2,4,5,extra ordinary miss,117311500
+2,4,5,two marked columns,2270933750
+2,4,5,one marked column family,-11413750
+2,4,5,cubic pencil,43125
+2,4,5,proper section,175967250
+2,4,5,conic against quartic,-17515937500
+2,4,5,two lines against quartic,59347201875
+2,5,5,connected square,-6848376675
+2,5,5,primitive cost four,-449483028000
+2,5,5,marked primitive cost three,16971688500
+2,5,5,two orientations,-99153000
+2,5,5,proper section in dual,-66102000
