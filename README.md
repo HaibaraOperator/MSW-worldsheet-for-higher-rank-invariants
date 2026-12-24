@@ -166,7 +166,19 @@ The 27,153 pairs also appear in four files covering [four hypersurfaces and YS](
 
 ## Lean code
 
-The [Lean 4 project guide](code/lean/README.md) maps the main results to their source files, lists the geometric hypotheses and gives the build and audit commands.
+The [Lean 4 project guide](code/lean/README.md) covers the partial formalizations of [Theorem 8.1](code/lean/NeutralBranch.lean#L113) and [Theorem 8.4](code/lean/ChargedGeometry.lean#L176), their geometric hypotheses and the build and audit commands.
+
+In the strict range $d>0$, $r\ge 3d+11$ and $i<r-d-2$, the Theorem 8.4 extension [`Main84.strict`](code/lean/Main84.lean#L19) derives three results from more basic geometric hypotheses.
+
+1. The sum of the local quotient lengths equals the global point count.
+2. Compatible local quotient isomorphisms glue uniquely on the given cover, with the glued map commuting with the quotient projections.
+3. Generic multiplicities and the decomposition of the support give the strict stability slope bound for subobjects of degree $0<k<r$.
+
+The weighted decantic $X_{10}$ example tests all three results together in an algebraic model with $(r,d,i)=(14,1,3)$. The local quotient has length one, and the slope difference is $-700$, below the bound $-672$. One auxiliary projection fails to be linear over the chart ring. A full geometric proof still requires constructing the restriction maps and the other inputs for sheaves and families on $X_{10}$.
+
+The [verification report in Chinese](code/lean/验收说明.md) records successful compilation under Lean 4.24.0 with no `sorry` or additional axioms. It includes a positive example and two deliberately broken variants that failed as expected. The report’s internal links refer to the unpacked extension.
+
+Download the [verification archive](code/lean/MSW-Lean-verification-b149eaf.zip) and the [Theorem 8.4 extension](code/lean/MSW-8.4-P0-b149eaf.zip) for revision [`b149eaf`](https://github.com/HaibaraOperator/MSW-worldsheet-for-higher-rank-invariants/tree/b149eaf88481b05e803a14c84c7ce9a8ec5a21b3/code/lean). The default Lake build covers the original project. The extension has a separate verification procedure described in the report.
 
 ## Sources
 

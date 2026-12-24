@@ -4,6 +4,8 @@ This project accompanies Zhi-Zhen Wang’s *Higher-Rank D4 Counting* (the editio
 
 **Scope.** This is a partial formalization. The kernel checks the mathematical implications in the files, including arbitrary-rank inequalities, algebraic identities, and reductions conditional on stated geometric hypotheses. A proof of the entire manuscript for sheaves on an actual Calabi–Yau threefold would also require formal constructions of the geometric inputs below. The tag T in the paper retains its conditional status.
 
+The [Theorem 8.4 extension](../../README.md#lean-code) adds proofs about local lengths, gluing and stability. See [`Main84.strict`](Main84.lean#L19) for the combined statement and the [verification report](验收说明.md) for the separate checks on the [extension archive](MSW-8.4-P0-b149eaf.zip). The [original verification archive](MSW-Lean-verification-b149eaf.zip) is also available.
+
 ## Building and auditing
 
 From this directory, with the pinned Lean 4.24.0 toolchain available, run
