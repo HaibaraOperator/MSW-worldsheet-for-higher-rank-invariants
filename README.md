@@ -184,4 +184,10 @@ Download the [verification archive](code/lean/MSW-Lean-verification-b149eaf.zip)
 
 The one-wall range follows Proposition 3.1 of *Worldsheet constructions and multiplet splitting in MSW theory*. The comparison assumes the stated geometry and stability conditions and identifies the protected trace with the MSW index. Wall conventions follow [Quantum geometry, stability and modularity](https://arxiv.org/abs/2301.08066).
 
-The [CYCLOPS collaboration (2026)](https://github.com/cyclops-collab/cyclops-public/tree/ca6be4bfc01dac2c7a9b9cce2e2148d45732616a/data/one-parameter) supplies the X8 inputs and comparison references under [CC BY 4.0](https://github.com/cyclops-collab/cyclops-public/blob/ca6be4bfc01dac2c7a9b9cce2e2148d45732616a/LICENSE). We selected entries from the four hypersurfaces’ `GVTab` arrays, converted them to CSV and added method or comparison columns.
+### CYCLOPS collaboration
+
+Sergei Alexandrov, Soheyla Feyzbakhsh, Albrecht Klemm, Boris Pioline and Thorsten Schimannek, for the CYCLOPS collaboration. [*Pushing the boundaries: new MSW invariants for compact Calabi–Yau threefolds*](https://arxiv.org/abs/2612.02600) (2026), arXiv:2612.02600 [hep-th].
+
+For the [rank-3 reconstruction on X10](#x10-modular-forms), see also the [companion note by Alexandrov, Klemm and Pioline](https://doi.org/10.5281/zenodo.24757092).
+
+The [CYCLOPS data release (2026)](https://github.com/cyclops-collab/cyclops-public/tree/ca6be4bfc01dac2c7a9b9cce2e2148d45732616a/data/one-parameter) supplies the X8 inputs and comparison references under [CC BY 4.0](https://github.com/cyclops-collab/cyclops-public/blob/ca6be4bfc01dac2c7a9b9cce2e2148d45732616a/LICENSE). We selected entries from the four hypersurfaces’ `GVTab` arrays, converted them to CSV and added method or comparison columns.
