@@ -57,8 +57,10 @@ def found(k):
                 known[u] = (*method, y, z)
             else:
                 raise AssertionError(u)
-    if (folder / "incidence.csv").exists():
-        for t in read(folder / "incidence.csv"):
+    for filename in ("incidence.csv", "low_pencils.csv"):
+        if not (folder / filename).exists():
+            continue
+        for t in read(folder / filename):
             u = key(t)
             assert u not in known
             known[u] = ("conditional", t["flag"], int(t["Omega"]), F(t["bar_Omega"]))

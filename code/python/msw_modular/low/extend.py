@@ -5,6 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import cache
 
 import reconstruct as a
+from readback import low_family
 
 import verify as v
 
@@ -20,8 +21,7 @@ def make(job):
     h = v.primitive.expand(k, n)
     f = folder / f"modular_form_{name}.csv"
     sol = v.expressions(f, k, 2)
-    info = v.data(k, 3)
-    dirs = v.rank3(k, info)
+    info, dirs = low_family(k, folder)
     _, c, vals = v.rank_three.affine(k, n, h, sol, info, dirs)
     assert c == v.expressions(f, k, 3)
     known = v.read(folder / f"{name}_r3_j100.csv")

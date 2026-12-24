@@ -29,6 +29,14 @@ def specialize(k):
     src = LOW / model
     pars, expect = parameters(k, folder)
     giv = inputs(k)
+    extra = {}
+    if (folder / "low_pencils.csv").exists():
+        for row in read(folder / "low_pencils.csv"):
+            r, d, j = key(row)
+            if r == 3:
+                extra[r, d, j] = row
+                pars[f"u_{d}_{j}"] = int(row["Omega"])
+        giv.update(extra)
     seen = set()
     values = {}
     for r, n in ((1, 1000), (2, 1000), (3, 100)):
@@ -97,8 +105,13 @@ def specialize(k):
             t["direct_bar_Omega"] = expect[d]
             t["parameter"] = ""
             t["status"] = "conditional"
+        if (r, d, j) in extra:
+            assert t["parameter"] in pars
+            t["direct_bar_Omega"] = extra[r, d, j]["bar_Omega"]
+            t["parameter"] = ""
+            t["status"] = "conditional"
         t["particular_constant"] = F(t["particular_constant"]) + sum(
-            x * F(t[f"particular_{p}"]) for p, x in pars.items()
+            x * F(t[f"particular_{p}"]) for p, x in pars.items() if p in "xyz"
         )
     header = [
         a for a in amap[0] if a not in ["particular_x", "particular_y", "particular_z"]

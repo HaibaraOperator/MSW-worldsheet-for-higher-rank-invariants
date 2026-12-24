@@ -1,6 +1,6 @@
 # MSW modular expressions for X5, X6 and X8
 
-This folder computes the **unspecialized** family for ranks 1–3. Use the [main guide](../README.md) for the published series, including the four new conditional X5 inputs. The rank-two families for X6 and X8 and all three primitive vectors are fixed by the original input and modularity. The low-rank program keeps X5's three rank-two coordinates symbolic so the geometric hypotheses can be tested separately.
+This folder computes the **unspecialized** family for ranks 1–3. Use the [main guide](../README.md) for the published series, including the four conditional X5 rank-two inputs and [three further rank-three inputs](../LOW_PENCILS.md). The rank-two families for X6 and X8 and all three primitive vectors are fixed by the original input and modularity. The low-rank program keeps X5's three rank-two coordinates symbolic so the geometric hypotheses can be tested separately.
 
 The formulas specify every order in $q$. The two grade limits only set the sizes of the example expansions. In a row with parameters, **add each parameter times its column entry** to either `bar_Omega_constant` or `Omega_constant`. The two choices give the rational index or the integer index. The constant term alone is not a prediction when any parameter column is nonzero. Read large integers and fractions as text or with Python exact arithmetic.
 

@@ -10,6 +10,23 @@ import reconstruct as a
 import verify as v
 
 
+def low_family(k, folder):
+    info = v.data(k, 3)
+    directions = v.rank3(k, info)
+    M, inv, known, free, dep, C = info
+    known = dict(known)
+    free = list(free)
+    path = folder / "low_pencils.csv"
+    if path.exists():
+        for rec in v.read(path):
+            if rec["r"] == "3":
+                d, j = int(rec["d"]), int(rec["j"])
+                free.remove((d, j))
+                known[d, j] = v.Q(rec["bar_Omega"])
+                del directions[f"u_{d}_{j}"]
+    return (M, inv, known, free, dep, C), directions
+
+
 def check(job):
     k, base = job
     a.fast_products()
@@ -29,8 +46,7 @@ def check(job):
                 assert sol["constant"] == v.primitive.fit(k)
             sol2 = sol
         else:
-            info = v.data(k, 3)
-            directions = v.rank3(k, info)
+            info, directions = low_family(k, folder)
             _, expected, vals = v.rank_three.affine(k, n, h, sol2, info, directions)
             assert expected == sol
         for rec, actual in zip(
