@@ -23,9 +23,13 @@ def whole(q):
     return int(q)
 
 
-def tree_sum(n, w):
-    """Top Chern integral over stable maps to P4, or normal excess on P1."""
-    assert len(w) in (2, 5) and 1 <= n <= 4
+def tree_sum(n, w, k=None):
+    """Ambient integral for P4 or graph lifts over P3, or excess on P1."""
+    assert (
+        len(w) == 4 and k in (2, 3) or len(w) in (2, 5) and k is None
+    ) and 1 <= n <= 4
+    if k:
+        weight = 4 // (k - 1)
     total = Q(0)
 
     @cache
@@ -43,6 +47,14 @@ def tree_sum(n, w):
             if len(w) == 5
             else prod(root(b) ** 2 for b in range(1, m))
         )
+        if k:
+            # Push down the projectivized graph integral. All weights
+            # of k times the graph bundle cancel in the total Chern class.
+            top = prod(
+                root(b) + (k * weight - 1) * y
+                for b in range(1, k * weight * m)
+                if b % k
+            )
         return (
             top
             * Q((-1) ** m * m ** (2 * m), m * factorial(m) ** 2 * (x - y) ** (2 * m))
@@ -54,6 +66,8 @@ def tree_sum(n, w):
         v = len(flags)
         a = t(x) ** (v - 1)
         eq = Q(1, (5 * x) ** (v - 1)) if len(w) == 5 else x ** (2 * (v - 1))
+        if k:
+            eq = 1
         return a * eq * prod(flags) * sum(flags) ** (v - 3)
 
     def colors(parents, c):
@@ -80,7 +94,7 @@ def tree_sum(n, w):
                     for x, b in zip(c, flags):
                         val *= vertex(x, tuple(sorted(b)))
                     total += val
-    return total
+    return total * (k ** (weight * n + 1) if k else 1)
 
 
 def embedded(w):

@@ -57,14 +57,17 @@ def polyE(w, n):
 
 
 def basis_value(b, tau, n):
+    # The radius is used by the rank-four proof, see FOUR.md.
+    err = arb(0, "1e-210") if n >= 200 and b.r <= 4 else arb(0)
+    eps = acb(err, err)
     tauq = 2 * arb.pi() * I * tau
     q = tauq.exp()
     J = tau.modular_j()
-    dj = -2 * arb.pi() * I * J * polyE(6, n)(q) / polyE(4, n)(q)
+    dj = -2 * arb.pi() * I * J * (polyE(6, n)(q) + eps) / (polyE(4, n)(q) + eps)
 
     def V(i, d):
         exponent = b.p[d] - F(b.N, 24) + b.T[i]
-        return monomials(b.k, b.r, n)[i][d](q) * (tauq * real(exponent)).exp()
+        return (monomials(b.k, b.r, n)[i][d](q) + eps) * (tauq * real(exponent)).exp()
 
     return acb_mat([[V(i, d) for i in b.D] for d in b.D]), J.real, dj
 

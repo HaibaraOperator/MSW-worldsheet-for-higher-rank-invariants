@@ -130,6 +130,8 @@ def fold_model(k):
                         assert int(z["Omega_constant"]) == 0
                         assert all(int(z[v]) == int(v == param) for v in low_fields)
             counters[kind] += 1
+            if kind == "conditional":
+                counters[flag] += 1
             degree[d][kind] += 1
             degree[d]["zero"] += int(omega == 0)
             table.append(
@@ -187,6 +189,9 @@ def fold_model(k):
                     counters[x]
                     for x in ["fixed", "conditional", "modular", "dependent", "free"]
                 ],
+                counters["IP"],
+                counters["free"] + counters["IP"],
+                max(0, len(slots) - counters["fixed"] - b.h),
             ]
         )
         for i in b.D:
@@ -261,7 +266,7 @@ def fold_model(k):
     )
     write(
         folder / "summary.csv",
-        "X r sectors eta_power scalar_weight columns auxiliary polar dimension equations fixed conditional modular dependent free",
+        "X r sectors eta_power scalar_weight columns auxiliary polar dimension equations fixed conditional modular dependent free IP free_without_IP free_before_new_geometry",
         counts,
     )
     write(
