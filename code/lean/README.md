@@ -4,7 +4,21 @@ This project accompanies Zhi-Zhen Wang’s *Higher-Rank D4 Counting* (the editio
 
 **Scope.** This is a partial formalization. The kernel checks the mathematical implications in the files, including arbitrary-rank inequalities, algebraic identities, and reductions conditional on stated geometric hypotheses. A proof of the entire manuscript for sheaves on an actual Calabi–Yau threefold would also require formal constructions of the geometric inputs below. The tag T in the paper retains its conditional status.
 
-The [Theorem 8.4 extension](../../README.md#lean-code) adds proofs about local lengths, gluing and stability. See [`Main84.strict`](Main84.lean#L19) for the combined statement and the [verification report](验收说明.md) for the separate checks on the [extension archive](MSW-8.4-P0-b149eaf.zip). The [original verification archive](MSW-Lean-verification-b149eaf.zip) is also available.
+[Repository overview](../../README.md#lean-code) · [Theorem 8.4 extension](#theorem-84-extension) · [Build and audit](#building-and-auditing)
+
+## Theorem 8.4 extension
+
+In the strict range $d>0$, $r\ge 3d+11$ and $i<r-d-2$, the Theorem 8.4 extension [`Main84.strict`](Main84.lean#L19) derives three results from more basic geometric hypotheses.
+
+1. The sum of the local quotient lengths equals the global point count.
+2. Compatible local quotient isomorphisms glue uniquely on the given cover, with the glued map commuting with the quotient projections.
+3. Generic multiplicities and the decomposition of the support give the strict stability slope bound for subobjects of degree $0<k<r$.
+
+The weighted decantic $X_{10}$ example tests all three results together in an algebraic model with $(r,d,i)=(14,1,3)$. The local quotient has length one, and the slope difference is $-700$, below the bound $-672$. One auxiliary projection fails to be linear over the chart ring. A full geometric proof still requires constructing the restriction maps and the other inputs for sheaves and families on $X_{10}$.
+
+The [verification report in Chinese](验收说明.md) records successful compilation under Lean 4.24.0 with no `sorry` or additional axioms. It includes a positive example and two deliberately broken variants that failed as expected. The report’s internal links refer to the unpacked extension.
+
+Download the [verification archive](MSW-Lean-verification-b149eaf.zip) and the [Theorem 8.4 extension](MSW-8.4-P0-b149eaf.zip) for revision [`b149eaf`](https://github.com/HaibaraOperator/MSW-worldsheet-for-higher-rank-invariants/tree/b149eaf88481b05e803a14c84c7ce9a8ec5a21b3/code/lean). The default Lake build covers the original project. The extension has a separate verification procedure described in the report.
 
 ## Building and auditing
 
