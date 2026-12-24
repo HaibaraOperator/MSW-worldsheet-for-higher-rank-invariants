@@ -1,6 +1,6 @@
 # MSW reconstruction on X5, X6 and X8
 
-[Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Additional geometry](INCIDENCE.md) · [Successive ranks](RESPONSE.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
+[Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Additional geometry](INCIDENCE.md) · [Successive ranks](RESPONSE.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
 
 These files use the fixed-polynomial D4 calculation, additional local geometry and the MSW modular completion. They use **no GV or PT index data and no formula for a change of stability chamber**. The completion is additional theoretical input. No derivation of it from the compact worldsheet is assumed to have been proved here.
 
@@ -22,7 +22,15 @@ The [rank-four calculation](FOUR.md) extends the affine construction to rank fou
 | X6 | [175 rows](../../../data/X6/modular/X6_r4_first10.csv) | [CSV](../../../data/X6/modular/modular_form_r4.csv) | [Response](../../../data/X6/modular/response.csv) |
 | X8 | [115 rows](../../../data/X8/modular/X8_r4_first10.csv) | [CSV](../../../data/X8/modular/modular_form_r4.csv) | [Response](../../../data/X8/modular/response.csv) |
 
-The [additional incidences](INCIDENCE.md) contribute 322 conditional values at ranks 5–10. Of these, 286 use the extra hypothesis for pairs. Each summary reports counts both with and without those 286. The [response calculation](RESPONSE.md) gives the exact dependence of each pivot on the preceding rank, holding all earlier ranks fixed. Ranks 5–10 have a [recursive period representation](PERIODS.md) and rational interpolation matrices. The coefficients of a unique physical series remain unknown. The number of free coordinates at each rank holds the lower ranks fixed and counts dimensions over the rationals for the supplied constraints.
+The [rank-five calculation](FIVE.md) eliminates the rank-four initial condition from the integral. It gives the complete dependence on all the remaining rank-three, four and five inputs under the same existence and integrality assumptions. In these series a parameter may be needed even for a polar entry. The parameter count includes earlier ranks.
+
+| Model | Polar and first seven nonpolar coefficients per sector | All-order polynomial terms | Free inputs at ranks 3–5 | Dependence on the rank two steps below, through rank 10 |
+|---|---|---|---:|---|
+| X5 | [566 rows](../../../data/X5/modular/X5_r5_first7.csv) | [CSV](../../../data/X5/modular/modular_form_r5.csv) | 431 | [Response](../../../data/X5/modular/response_two.csv) |
+| X6 | [253 rows](../../../data/X6/modular/X6_r5_first7.csv) | [CSV](../../../data/X6/modular/modular_form_r5.csv) | 185 | [Response](../../../data/X6/modular/response_two.csv) |
+| X8 | [159 rows](../../../data/X8/modular/X8_r5_first7.csv) | [CSV](../../../data/X8/modular/modular_form_r5.csv) | 115 | [Response](../../../data/X8/modular/response_two.csv) |
+
+The [additional incidences](INCIDENCE.md) contribute 322 conditional values at ranks 5–10. Of these, 286 use the extra hypothesis for pairs. Each summary reports counts both with and without those 286. The [response calculation](RESPONSE.md) gives the exact dependence of each pivot on the preceding rank, holding all earlier ranks fixed. The [three-charge calculation](TRIPLE.md) gives the effect of changing inputs two ranks below. Ranks 6–10 have a [recursive period representation](PERIODS.md) and rational interpolation matrices. The coefficients of a unique physical series remain unknown. The number of free coordinates at each rank holds the lower ranks fixed and counts dimensions over the rationals for the supplied constraints.
 
 ## Quintic at rank two
 
@@ -43,7 +51,7 @@ Writing $b_d=\bar\Omega_{2,d}[5]$, the four evaluations satisfy $25b_0-34b_1-b_4
 - `fixed` means imported from the original direct table and retains its flags and assumptions. `conditional` records additional geometric input. `modular` denotes a solved coefficient on X6 or X8. `dependent` identifies an equation pivot still depending on open data. `free` identifies an independent input. Empty index fields mean unresolved. An explicit zero is a value.
 - `covers.csv` has one line per charge division with an allowed lower grade. Sum the lower integer indices divided by `divisor` squared to get `multicover`. Add it to `Omega` to obtain `bar_Omega`. A cover with an unknown lower index can leave this correction blank.
 - `summary.csv` counts independent charge sectors, theta monomials, auxiliary zeros, physical polar slots, homogeneous dimension, modular equations and the five data statuses. `coverage.csv` splits these counts by degree. `known_Omega_zero` counts integer-index zeros.
-- `theta.csv` specifies the basis for all ranks. `weights.csv` and `moments.csv` give the two sides of each [period equation](PERIODS.md#finite-equations-and-arbitrary-continuation). Join them to `pivots.csv` by rank and column number. `known_other_terms` excludes the pivot. The rank-two pivot is already resolved. The rank-four right sides are in `r4_anomaly.csv` with their parameter dependence. Higher-rank periods require lower-rank functions.
+- `theta.csv` specifies the basis for all ranks. `weights.csv` and `moments.csv` give the two sides of each [period equation](PERIODS.md#finite-equations-and-arbitrary-continuation). Join them to `pivots.csv` by rank and column number. `known_other_terms` excludes the pivot. The rank-two pivot is already resolved. The rank-four and rank-five right sides are in `r4_anomaly.csv` and `r5_anomaly.csv` with their parameter dependence. Higher-rank periods require lower-rank functions.
 - `modular_form_X*.csv` and `X*_polar_map.csv` use the separate [low-rank basis](low/README.md). Here `dependent` labels a pivot of the low-rank calculation even if later evaluated. The map also records auxiliary zeros and particular solutions. The published X5 formulas incorporate the four values above.
 
 ## Reproduce
@@ -69,6 +77,23 @@ python low/extend.py
 python four.py
 python four.py --opts 200 280 256 140 940 1
 python four_export.py
+python unequal.py
+python fifth_bounds.py
+python fifth.py --opts 170 112 60 105 620 1
+python fifth.py --opts 200 300 256 160 980 1
+python fifth_export.py
+python shift_check.py
 ```
 
-Intermediate files appear under `inputs/`, `low/data/` and `basis/`. The published files are in `data/X*/modular/`. The unnormalized `relations.csv` and preliminary `dimensions.csv` are scratch outputs. The specialized readback expands the saved formulas independently. The low-rank tests change both the kernel representative and the auxiliary vectors. The higher-rank tests check every polar position, the normalized equations and the change of basis. The low-rank diagnostic in `check_period.py` is separate from all index assignments. The two subsequent rank-four integrations use different precisions. The last step requires agreement of the recovered integers and [the error bounds](FOUR.md#a-bound-on-the-period-calculation).
+To reproduce the larger two-rank responses, compile the local integer summation routine as a shared library. For example, on Linux run
+
+```sh
+cc -O3 -fPIC -shared -o bands.so bands.c
+python stream.py ./bands.so
+python wide.py --lib ./bands.so --check
+python verify_response.py
+```
+
+On Windows, `zig cc -O3 -shared -o bands.dll bands.c` and the path `./bands.dll` work as well. The shared library is optional for computing the rank-five family itself.
+
+Intermediate files appear under `inputs/`, `low/data/` and `basis/`. The published files are in `data/X*/modular/`. The unnormalized `relations.csv` and preliminary `dimensions.csv` are scratch outputs. The specialized readback expands the saved formulas independently. The low-rank tests change both the kernel representative and the auxiliary vectors. The higher-rank tests check every polar position, the normalized equations and the change of basis. The low-rank diagnostic in `check_period.py` is separate from all index assignments. Each pair of rank-four and rank-five integrations uses two precisions. The compilers require agreement of the recovered integers. The analytic error estimates are in [FOUR.md](FOUR.md#a-bound-on-the-period-calculation) and [FIVE.md](FIVE.md#bounds-for-the-second-run).

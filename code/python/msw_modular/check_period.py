@@ -58,7 +58,7 @@ def polyE(w, n):
 
 def basis_value(b, tau, n):
     # The radius is used by the rank-four proof, see FOUR.md.
-    err = arb(0, "1e-210") if n >= 200 and b.r <= 4 else arb(0)
+    err = arb(0, "1e-210") if n >= 200 and b.r <= 5 else arb(0)
     eps = acb(err, err)
     tauq = 2 * arb.pi() * I * tau
     q = tauq.exp()

@@ -67,15 +67,15 @@ This repository collects Maldacena–Strominger–Witten (MSW) indices, Gopakuma
 
 ### X5, X6 and X8 modular reconstruction
 
-[Guide and generator](code/python/msw_modular) · [Rank 1–3 formulas](code/python/msw_modular/low) · [Rank 4](code/python/msw_modular/FOUR.md) · [Additional geometry](code/python/msw_modular/INCIDENCE.md) · [Higher-rank equations](code/python/msw_modular/PERIODS.md) · [Conditional X5 inputs](code/python/msw_modular#quintic-at-rank-two)
+[Guide and generator](code/python/msw_modular) · [Rank 1–3 formulas](code/python/msw_modular/low) · [Rank 4](code/python/msw_modular/FOUR.md) · [Rank 5](code/python/msw_modular/FIVE.md) · [Additional geometry](code/python/msw_modular/INCIDENCE.md) · [Higher-rank equations](code/python/msw_modular/PERIODS.md) · [Conditional X5 inputs](code/python/msw_modular#quintic-at-rank-two)
 
-| Model | Polar status, ranks 1–10 | Ranks 1 and 2 through grade 1,000 | Rank 3 through grade 100 | Rank 1–3 expressions | Rank 4 family |
-|---|---|---|---|---|---|
-| X5 | [All slots](data/X5/modular/polar.csv) · [Counts](data/X5/modular/summary.csv) | [1](data/X5/modular/X5_r1_j1000.csv) · [2, conditional](data/X5/modular/X5_r2_j1000.csv) | [38 inputs](data/X5/modular/X5_r3_j100.csv) | [CSV](data/X5/modular/modular_form_X5.csv) | [Series](data/X5/modular/X5_r4_first10.csv) · [Form](data/X5/modular/modular_form_r4.csv) |
-| X6 | [All slots](data/X6/modular/polar.csv) · [Counts](data/X6/modular/summary.csv) | [1](data/X6/modular/X6_r1_j1000.csv) · [2](data/X6/modular/X6_r2_j1000.csv) | [15 inputs](data/X6/modular/X6_r3_j100.csv) | [CSV](data/X6/modular/modular_form_X6.csv) | [Series](data/X6/modular/X6_r4_first10.csv) · [Form](data/X6/modular/modular_form_r4.csv) |
-| X8 | [All slots](data/X8/modular/polar.csv) · [Counts](data/X8/modular/summary.csv) | [1](data/X8/modular/X8_r1_j1000.csv) · [2](data/X8/modular/X8_r2_j1000.csv) | [11 inputs](data/X8/modular/X8_r3_j100.csv) | [CSV](data/X8/modular/modular_form_X8.csv) | [Series](data/X8/modular/X8_r4_first10.csv) · [Form](data/X8/modular/modular_form_r4.csv) |
+| Model | Polar status, ranks 1–10 | Ranks 1 and 2 through grade 1,000 | Rank 3 through grade 100 | Rank 1–3 expressions | Rank 4 family | Rank 5 family |
+|---|---|---|---|---|---|---|
+| X5 | [All slots](data/X5/modular/polar.csv) · [Counts](data/X5/modular/summary.csv) | [1](data/X5/modular/X5_r1_j1000.csv) · [2, conditional](data/X5/modular/X5_r2_j1000.csv) | [38 inputs](data/X5/modular/X5_r3_j100.csv) | [CSV](data/X5/modular/modular_form_X5.csv) | [Series](data/X5/modular/X5_r4_first10.csv) · [Form](data/X5/modular/modular_form_r4.csv) | [Series](data/X5/modular/X5_r5_first7.csv) · [Form](data/X5/modular/modular_form_r5.csv) |
+| X6 | [All slots](data/X6/modular/polar.csv) · [Counts](data/X6/modular/summary.csv) | [1](data/X6/modular/X6_r1_j1000.csv) · [2](data/X6/modular/X6_r2_j1000.csv) | [15 inputs](data/X6/modular/X6_r3_j100.csv) | [CSV](data/X6/modular/modular_form_X6.csv) | [Series](data/X6/modular/X6_r4_first10.csv) · [Form](data/X6/modular/modular_form_r4.csv) | [Series](data/X6/modular/X6_r5_first7.csv) · [Form](data/X6/modular/modular_form_r5.csv) |
+| X8 | [All slots](data/X8/modular/polar.csv) · [Counts](data/X8/modular/summary.csv) | [1](data/X8/modular/X8_r1_j1000.csv) · [2](data/X8/modular/X8_r2_j1000.csv) | [11 inputs](data/X8/modular/X8_r3_j100.csv) | [CSV](data/X8/modular/modular_form_X8.csv) | [Series](data/X8/modular/X8_r4_first10.csv) · [Form](data/X8/modular/modular_form_r4.csv) | [Series](data/X8/modular/X8_r5_first7.csv) · [Form](data/X8/modular/modular_form_r5.csv) |
 
-These reconstructions use neither GV/PT data nor wall crossing. Ranks 3 and 4 give parameterized families. These include [five conditional poles](code/python/msw_modular/LOW_PENCILS.md). Ranks 5–10 include 322 additional conditional poles. A blank index is unresolved.
+These reconstructions use neither GV/PT data nor wall crossing. Ranks 3–5 give parameterized families. [Response tables](code/python/msw_modular/TRIPLE.md) track the effect of changing inputs at either of the two preceding ranks through rank 10. These include [five conditional poles](code/python/msw_modular/LOW_PENCILS.md). Ranks 5–10 include 322 additional conditional poles. A blank index is unresolved.
 
 ### X10 modular forms
 

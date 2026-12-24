@@ -173,7 +173,7 @@ def run(k):
     variation_rows = []
     for r in range(4, 11):
         tic = perf_counter()
-        n = 10 if r == 4 else 0
+        n = {4: 10, 5: 7, 6: 4}.get(r, 0)
         targets, U, D, _mom = maps(k, r, known, n)
         if not targets:
             continue
