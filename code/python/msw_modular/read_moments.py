@@ -63,20 +63,30 @@ def raw8(k, path, coeff, x):
     return out
 
 
-def check(k, r, x):
+def check(k, r, x, extended=False):
+    if extended and (r != 7 or k not in (2, 3)):
+        raise ValueError("Extended moments only available for rank seven on X6 and X8")
     path = locate(name(k))
     b = Basis(k, r)
     p = [key(t)[1:] for t in read(path / "pivots.csv") if int(t["r"]) == r]
     assert len(p) == b.h
-    L = min(b.last) + 4 if r == 7 else b.top
+    depth = {2: 6, 3: 7}[k] if extended else 4
+    L = min(b.last) + depth if r == 7 else b.top
     iv = Inverse(b, p, L)
     y = {
         (d, j): bar
-        for _, _, d, j, _, _, _, _, bar, _, _ in evaluate(path, name(k), x, r)
+        for _, _, d, j, _, _, _, _, bar, _, _ in evaluate(path, name(k), x, r, extended)
     }
     P, M = decompose(iv, y)
     if r == 7 and not any(x.values()):
-        origin7(k, path, iv, y)
+        if extended:
+            base_iv = Inverse(b, p, min(b.last) + 4)
+            base_y = {
+                u: v for u, v in y.items() if u[1] <= b.last[u[0]] + b.off[u[0]] + 4
+            }
+            origin7(k, path, base_iv, base_y)
+        else:
+            origin7(k, path, iv, y)
     if r == 8:
         z = raw8(k, path, y, x)
         assert z.keys() <= M.keys()
@@ -112,6 +122,7 @@ if __name__ == "__main__":
     p.add_argument("r", type=int, choices=(7, 8))
     p.add_argument("--set", nargs="*", default=[])
     p.add_argument("--sample", action="store_true")
+    p.add_argument("--extended", action="store_true")
     p.add_argument("--output", type=str)
     a = p.parse_args()
     x = {z: int(v) for z, v in (t.split("=", 1) for t in a.set)}
@@ -124,7 +135,7 @@ if __name__ == "__main__":
             for i, u in enumerate(next(records(files)))
             if u.startswith("u_")
         }
-    value = check(a.k, a.r, x)
+    value = check(a.k, a.r, x, a.extended)
     if a.output:
         with open(a.output, "x", encoding="utf-8", newline="") as file:
             w = csv.writer(file, lineterminator="\n")

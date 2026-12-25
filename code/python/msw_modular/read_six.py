@@ -32,13 +32,12 @@ def columns(path, model, rank, extended=False):
     products = [path / f"r{rank}_products.csv"] if rank >= 6 else []
     covers = [path / f"r{rank}_covers.csv"] if rank in (6, 8) else []
     if extended:
-        if rank not in (3, 4, 5, 6):
-            raise ValueError(
-                "Extra orders are stored separately for ranks 3 through 6 only"
-            )
+        if rank not in (3, 4, 5, 6) and not (rank == 7 and model in ("X6", "X8")):
+            raise ValueError("No separate extension for this model and rank")
         files.append(path / f"{stem}extended.csv")
-        if rank == 6:
+        if rank in (6, 7):
             products.append(path / f"{stem}more_products.csv")
+        if rank == 6:
             covers.append(path / f"{stem}more_covers.csv")
     return files, products, covers
 
@@ -122,7 +121,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--extended",
         action="store_true",
-        help="Include the additional grades at ranks three through six",
+        help="Include extra grades at ranks three through six and at rank seven on X6 and X8",
     )
     p.add_argument("--folder", type=Path)
     p.add_argument("--set", nargs="*", default=[], metavar="u_d_j=value")

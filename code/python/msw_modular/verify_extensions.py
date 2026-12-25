@@ -28,7 +28,7 @@ def check(k, stop):
         for t in read(p / f"{model}_r{r}_j1000.csv")
     }
     for r in range(3, stop + 1):
-        extended = 3 <= r <= 6
+        extended = 3 <= r <= 6 or (r == 7 and k in (2, 3))
         files, _prod, _cov = columns(p, model, r, extended)
         free = {
             t["parameter"]
@@ -79,7 +79,7 @@ def check(k, stop):
             4: 45,
             5: 25,
             6: 15 if k == 5 else 11,
-            7: 4,
+            7: {2: 6, 3: 7, 5: 4}[k],
             8: {2: 2, 3: 3, 5: None}[k],
         }[r]
         assert {u for u in info if u[0] == r} <= seen

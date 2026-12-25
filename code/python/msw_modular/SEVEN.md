@@ -18,6 +18,17 @@ Run `python read_moments.py 5 7 --set u_3_11=1 --output example.csv` for an exam
 
 The output columns are the column of the modular basis, power of $J$ and exact rational coefficient **at the chosen assignment**. Nonnegative powers are the polynomial, negative powers are the initial raw Cauchy moments. The reader reconstructs them from the rational Fourier coefficients using the inverse in [interpolate.py](interpolate.py) and verifies every available order in the decomposition, including all polar obstructions. The full expression uses the anomaly integral in [the period prescription](PERIODS.md). Truncating the list of moments does not truncate that integral.
 
+## Additional orders on X6 and X8
+
+| Model | Nonnegative orders per sector | Extra rows | Extra products | Total rows |
+|---|---:|---:|---:|---:|
+| X6 | 7 | [33](../../../data/X6/modular/X6_r7_extended.csv) | [30,690](../../../data/X6/modular/X6_r7_more_products.csv) | 685 |
+| X8 | 6 | [16](../../../data/X8/modular/X8_r7_extended.csv) | [6,864](../../../data/X8/modular/X8_r7_more_products.csv) | 381 |
+
+Use `python read_six.py X6 --rank 7 --extended --output my_series.csv` to join the tables and evaluate the coefficients. The same command works for X8. The variable convention and integer-recovery qualification are the same as above. Both auxiliary lattice choices gave identical responses at the added orders. The X6 constants use two longer evaluations of the periods. X8 also uses two Fourier grids for the continuation.
+
+Run `python read_moments.py 3 7 --extended --sample` for X6 and `python read_moments.py 2 7 --extended --sample` for X8. The reader recovers 65 and 41 raw moments respectively through the last common order in the shifted basis. Omitting `--sample` checks the reference assignment. The check against the original reduced moments still uses the four-order window. Run `python verify_extensions.py --k 2 3 --stop 7` to check the sector ranges and covers of every row.
+
 ## Construction
 
 Denote the vector of rational series at the zero assignment by $h^0_a$ and its change by $x_a$. In `r7_operators.csv` the four step numbers give finite expansions of $A,M,N,P$ acting on ranks six, five, four and three, respectively. The operator entries include the grade shifts relative to each sector. For the origin remove $A h^0_6+M h^0_5$ before taking the inverse. The remaining polynomial and reduced moments give the two files in the last columns above. Thus the stored polynomial by itself does not encode a general assignment.
