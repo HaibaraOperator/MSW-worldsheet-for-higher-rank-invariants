@@ -1,6 +1,6 @@
 # MSW reconstruction on X5, X6 and X8
 
-[Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Rank 6](SIX.md) · [Additional geometry](INCIDENCE.md) · [Successive ranks](RESPONSE.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
+[Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Rank 6](SIX.md) · [Additional geometry](INCIDENCE.md) · [Successive ranks](RESPONSE.md) · [Ranks 8–10](UPPER.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
 
 These files use the fixed-polynomial D4 calculation, additional local geometry and the MSW modular completion. They use **no GV or PT index data and no formula for a change of stability chamber**. The completion is additional theoretical input. No derivation of it from the compact worldsheet is assumed to have been proved here.
 
@@ -37,6 +37,8 @@ The [rank-six family](SIX.md) is quadratic in the unknown integer indices. **Rea
 | X5 | [987 rows](../../../data/X5/modular/X5_r6_first4.csv) | [Products](../../../data/X5/modular/r6_products.csv) · [Covers](../../../data/X5/modular/r6_covers.csv) | [Polynomial](../../../data/X5/modular/modular_form_r6.csv) · [Operators](../../../data/X5/modular/r6_operators.csv) | 1,009 |
 | X6 | [418 rows](../../../data/X6/modular/X6_r6_first4.csv) | [Products](../../../data/X6/modular/r6_products.csv) · [Covers](../../../data/X6/modular/r6_covers.csv) | [Polynomial](../../../data/X6/modular/modular_form_r6.csv) · [Operators](../../../data/X6/modular/r6_operators.csv) | 432 |
 | X8 | [231 rows](../../../data/X8/modular/X8_r6_first4.csv) | [Products](../../../data/X8/modular/r6_products.csv) · [Covers](../../../data/X8/modular/r6_covers.csv) | [Polynomial](../../../data/X8/modular/modular_form_r6.csv) · [Operators](../../../data/X8/modular/r6_operators.csv) | 248 |
+
+The [rank 8–10 files](UPPER.md) give every rational and integer polar index as a function of the remaining integer coordinates and the raw anomaly integrals. Use the [reader](read_upper.py) with the polynomial, dual and polar tables together. It checks the full principal part over the rationals, including zero rows and variable covers.
 
 Under an additional hypothesis the [shared curve equations](SHARED.md) relate 982 free polar inputs across the three models. They eliminate 673 choices on X5 and 42 on X6. They also test divisibility on all three. These substitutions are optional and leave the main parameterization intact. The [stronger rank-zero hypothesis](RANK_ZERO.md) gives 46 numerical candidates on X6 and 39 on X8. Its equation sets include the shared substitutions.
 
