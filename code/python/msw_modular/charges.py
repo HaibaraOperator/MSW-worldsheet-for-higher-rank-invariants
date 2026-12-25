@@ -316,8 +316,10 @@ def pack_kernel(file, data):
 def load_kernel(file):
     from common import read
 
-    out = [{}, {}, {}]
+    out = []
     for row in read(file):
+        while len(out) < int(row["steps"]):
+            out.append({})
         c = P(list(map(int, row["coefficients"].split())))
         out[int(row["steps"]) - 1][int(row["d"]), int(row["source_d"])] = QP(c) / int(
             row["denominator"]

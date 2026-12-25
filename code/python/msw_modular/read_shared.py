@@ -12,15 +12,15 @@ from pathlib import Path
 from common import read, write
 
 
-def load(path, r=10):
+def load(path, r=10, prefix="curve"):
     root = Path(path)
     pivots = [
         (t["curve"], t["parameter"], int(t["diagonal"]))
-        for t in read(root / "curve_coordinates.csv")
+        for t in read(root / f"{prefix}_coordinates.csv")
         if int(t["r"]) <= r
     ]
     rows = defaultdict(list)
-    for t in read(root / "curve_terms.csv"):
+    for t in read(root / f"{prefix}_terms.csv"):
         if int(t["r"]) <= r:
             rows[t["parameter"]].append(
                 (tuple(t[z] for z in ["left", "right"] if t[z]), int(t["coefficient"]))
@@ -39,10 +39,10 @@ def at(row, values, skip=None):
     return s
 
 
-def apply(path, values, r=10, source="b", require_integral=True):
+def apply(path, values, r=10, source="b", require_integral=True, prefix="curve"):
     if r < 1 or r > 10 or source not in ("b", "u"):
         raise ValueError((r, source))
-    pivots, rows = load(path, r)
+    pivots, rows = load(path, r, prefix)
     variables = {p[0 if source == "b" else 1] for p in pivots}
     if set(values) != variables:
         raise ValueError(
@@ -84,12 +84,26 @@ if __name__ == "__main__":
     p.add_argument("--output", required=True)
     p.add_argument("--source", choices=["b", "u"], default="b")
     p.add_argument("--rational", action="store_true")
+    p.add_argument(
+        "--bmt",
+        action="store_true",
+        help="Use the stronger conditional rank-zero test for X6 or X8",
+    )
     a = p.parse_args()
+    if a.bmt and a.model == "X5":
+        p.error("Use the default tables for X5")
     rows = read(a.input)
     x = {t["parameter"]: Fraction(t["value"]) for t in rows}
     if len(rows) != len(x):
         raise ValueError("Duplicate input")
-    B, U = apply(folder(a.model), x, a.through, a.source, not a.rational)
+    B, U = apply(
+        folder(a.model),
+        x,
+        a.through,
+        a.source,
+        not a.rational,
+        "bmt" if a.bmt else "curve",
+    )
     write(a.output, "parameter value", list(U.items()))
     print(
         a.model,

@@ -42,14 +42,14 @@ def signatures(k, r, d, i):
     return entries
 
 
-def seed(k, L, known):
+def seed(k, L, known, admitted=signatures):
     B, details = make_small(k, L)
     e = MODELS[k][2]
     direct = []
     for d in range(1, 5 * k):
         for i in range(7):
             j = i + floor(start(k, 10, d))
-            if (10, d, j) not in known or signatures(k, 10, d, i) != (
+            if (10, d, j) not in known or admitted(k, 10, d, i) != (
                 ("full", 0, d, 0, 0),
             ):
                 break

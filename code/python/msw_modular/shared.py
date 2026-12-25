@@ -49,11 +49,12 @@ def terms(k, r, d, i, entries, known):
     return {a: v for a, v in row.items() if v}
 
 
-def compute(k):
+def compute(k, cases=None, prefix="curve", admitted=signatures):
     folder = ROOT / "basis" / name(k)
     tab = {key(z): z for z in read(folder / "polar.csv")}
-    cases = list(admissible(k))
-    known, _, seeds = seed(k, max(i for u, i, t in cases), inputs(k))
+    if cases is None:
+        cases = list(admissible(k))
+    known, _, seeds = seed(k, max(i for u, i, t in cases), inputs(k), admitted)
     anchors = {}
     rows = {}
     checks = set()
@@ -77,7 +78,9 @@ def compute(k):
             (a, v) for _, x, y, f, _ in t for a in (x, y) for v in range(i - f + 1)
         )
         local = {v for mon in row for v in mon}
-        assert local
+        assert local or prefix != "curve"
+        if not row:
+            row = {(): 0}
         need.update(local)
         if (d, i) not in known:
             # Each pivot has nonzero diagonal. In its row every other input
@@ -135,23 +138,23 @@ def compute(k):
         flush=True,
     )
     write(
-        folder / "curve_terms.csv",
+        folder / f"{prefix}_terms.csv",
         "r d j parameter left right coefficient",
         terms_table,
     )
     write(
-        folder / "curve_coordinates.csv",
+        folder / f"{prefix}_coordinates.csv",
         "curve degree loss r d j parameter diagonal",
         inputs_table,
     )
     write(
-        folder / "curve_substitutions.csv",
+        folder / f"{prefix}_substitutions.csv",
         "r d j loss q_power parameter pivot variables max_degree",
         windows,
     )
-    write(folder / "curve_constants.csv", "d loss B", factor_rows)
+    write(folder / f"{prefix}_constants.csv", "d loss B", factor_rows)
     write(
-        folder / "curve_counts.csv",
+        folder / f"{prefix}_counts.csv",
         "X r free incidence coordinates eliminated remaining comparisons",
         summary,
     )
