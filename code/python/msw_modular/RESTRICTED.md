@@ -10,7 +10,7 @@ The five files below give a single, stronger set of boundary conditions. They le
 |---|---|---|---|---|---|
 | X5 | [15,811](../../../data/X5/modular/restricted_polar.csv) | [Summary](../../../data/X5/modular/restricted_summary.csv) | [10,993](../../../data/X5/modular/restricted_coordinates.csv) | [Terms](../../../data/X5/modular/restricted_terms.csv) | [31 rows](../../../data/X5/modular/restricted_witness.csv) |
 | X6 | [6,149](../../../data/X6/modular/restricted_polar.csv) | [Summary](../../../data/X6/modular/restricted_summary.csv) | [4,283](../../../data/X6/modular/restricted_coordinates.csv) | [Terms](../../../data/X6/modular/restricted_terms.csv) | [16 rows](../../../data/X6/modular/restricted_witness.csv) |
-| X8 | [3,182](../../../data/X8/modular/restricted_polar.csv) | [Summary](../../../data/X8/modular/restricted_summary.csv) | [2,233](../../../data/X8/modular/restricted_coordinates.csv) | [Terms](../../../data/X8/modular/restricted_terms.csv) | [14 rows](../../../data/X8/modular/restricted_witness.csv) |
+| X8 | [3,182](../../../data/X8/modular/restricted_polar.csv) | [Summary](../../../data/X8/modular/restricted_summary.csv) | [2,232](../../../data/X8/modular/restricted_coordinates.csv) | [Terms](../../../data/X8/modular/restricted_terms.csv) | [14 rows](../../../data/X8/modular/restricted_witness.csv) |
 
 The table counts new independent rational coordinates at rank $r$ with lower ranks fixed. Columns headed “numerical” include zeros. A pole expressed as a nonconstant polynomial is still of unknown value. Solving several such rows in terms of one coordinate can reduce the number of inputs without supplying an absolute value.
 
@@ -23,16 +23,16 @@ The table counts new independent rational coordinates at rank $r$ with lower ran
 | 5 | 203 | 270 | 80 | 115 | 45 | 71 |
 | 6 | 351 | 567 | 140 | 235 | 71 | 132 |
 | 7 | 507 | 1,016 | 202 | 403 | 104 | 227 |
-| 8 | 729 | 1,780 | 298 | 703 | 152 | 364 |
-| 9 | 954 | 2,805 | 378 | 1,075 | 208 | 562 |
-| 10 | 1,287 | 4,396 | 514 | 1,684 | 274 | 834 |
+| 8 | 729 | 1,780 | 298 | 703 | 153 | 363 |
+| 9 | 954 | 2,805 | 378 | 1,075 | 209 | 562 |
+| 10 | 1,287 | 4,396 | 514 | 1,684 | 277 | 834 |
 
 ## Which conditions are combined
 
 * Start with all [primary assumptions](README.md), including the [extended local incidence calculation](INCIDENCE.md), [low pencils](LOW_PENCILS.md), [marked cubic](MARKED_CUBIC.md) and the four conditional X5 rank-two values.
 * On X5 impose the [shared equations](SHARED.md) with the [degree-five calculation](QUINTIC_FIVE.md), its [genus-one specialization](ELLIPTIC.md), the [degree-six graph calculation](QUINTIC_SIX.md), the [degree-nine calculation](NINE.md) and the [degree-15 calculation](SCROLL.md). This eliminates 719 inputs. Of the 908 affected slots, 180 become numerical. The others depend on 189 shared coordinates.
 * On X6 and X8 use the [stronger rank-zero hypothesis](RANK_ZERO.md) and the [two-mark cubic candidates](CUBIC_TWO.md). The stronger system already contains the shared equations. Counting it once removes 182 and 70 inputs respectively, including one rank-three input per model.
-* On X8 also use the [marked degree-three calculation](OCTIC_THREE.md) through loss twelve. This eliminates ten further inputs and supplies 29 additional numerical candidates, for a combined reduction of 80. The source `octic_three` marks every affected expression, including those still dependent on other inputs.
+* On X8 also use the [marked degree-three calculation](OCTIC_THREE.md) through loss twelve. This eliminates ten further inputs and supplies 29 additional numerical candidates, and the [degree-four calculation](OCTIC_FOUR.md) adds one elimination and five more candidates. The combined reduction is 81. The source `octic_four` takes precedence over `octic_three` for the mixed rows.
 
 ## Reading the files
 

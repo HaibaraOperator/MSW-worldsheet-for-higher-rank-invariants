@@ -13,6 +13,7 @@ from read_shared import (
     folder,
     load,
     nine,
+    octic_four,
     octic_three,
     scroll,
     six,
@@ -35,7 +36,7 @@ def reduce_terms(row, known):
 def conditions(k, src):
     if k == 5:
         return elliptic(src, 10) | scroll(src, 10) | nine(src, 10) | six(src, 10)
-    return octic_three(src, 10, "bmt") if k == 2 else {}
+    return octic_three(src, 10, "bmt") | octic_four(src, 10, "bmt") if k == 2 else {}
 
 
 def compile_rows(k, src, out):
@@ -43,6 +44,9 @@ def compile_rows(k, src, out):
     prefix = "curve" if k == 5 else "bmt"
     curves, raw = load(src, 10, prefix)
     B = conditions(k, src)
+    conics = {
+        a for a, terms in raw.items() if k == 2 and any("b_4_3" in z for z, c in terms)
+    }
     marked = {
         a
         for a, terms in raw.items()
@@ -104,6 +108,8 @@ def compile_rows(k, src, out):
             flag = (
                 "cubic_two"
                 if a in extra
+                else "octic_four"
+                if a in conics
                 else "octic_three"
                 if a in marked
                 else "bmt"
@@ -292,11 +298,13 @@ def validate(k, src):
         observed = {
             t["parameter"]: int(t["Omega"])
             for t in read(src / "restricted_polar.csv")
-            if t["source"] == "octic_three" and t["status"] == "additional"
+            if t["source"] in ("octic_three", "octic_four")
+            and t["status"] == "additional"
         }
         assert observed == {
             t["parameter"]: int(t["Omega"])
-            for t in read(p / "octic_three_candidates.csv")
+            for file in ("octic_three_candidates.csv", "octic_four_candidates.csv")
+            for t in read(p / file)
         }
     cross = "curve" if k == 5 else "bmt"
     coords = read(src / "restricted_coordinates.csv")

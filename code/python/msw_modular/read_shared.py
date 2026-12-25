@@ -78,6 +78,15 @@ def scroll(path, r):
     }
 
 
+def octic_four(path, r, prefix="curve"):
+    active = {z for z, a, d in load(path, r, prefix)[0]}
+    return {
+        t["curve"]: int(t["B"])
+        for t in read(Path(path) / "octic_four.csv")
+        if t["curve"] in active
+    }
+
+
 def octic_three(path, r, prefix="curve", max_loss=12):
     active = {z for z, a, d in load(path, r, prefix)[0]}
     return {
@@ -175,7 +184,14 @@ if __name__ == "__main__":
     p.add_argument(
         "--six", action="store_true", help="Include the degree-six, loss-three X5 model"
     )
+    p.add_argument(
+        "--octic-four",
+        action="store_true",
+        help="Include the X8 degree-four conic calculation at loss three",
+    )
     a = p.parse_args()
+    if a.octic_four and a.model != "X8":
+        p.error("--octic-four applies only to X8")
     if a.six and a.model != "X5":
         p.error("--six applies only to X5")
     if a.octic_three and a.model != "X8":
@@ -211,6 +227,11 @@ if __name__ == "__main__":
         | (scroll(folder(a.model), a.through) if a.scroll else {})
         | (nine(folder(a.model), a.through) if a.nine else {})
         | (six(folder(a.model), a.through) if a.six else {})
+        | (
+            octic_four(folder(a.model), a.through, "bmt" if a.bmt else "curve")
+            if a.octic_four
+            else {}
+        )
         | (
             octic_three(
                 folder(a.model), a.through, "bmt" if a.bmt else "curve", a.octic_three
