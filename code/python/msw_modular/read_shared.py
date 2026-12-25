@@ -71,6 +71,15 @@ def scroll(path, r):
     }
 
 
+def octic_three(path, r, prefix="curve", max_loss=12):
+    active = {z for z, a, d in load(path, r, prefix)[0]}
+    return {
+        t["curve"]: int(t["B"])
+        for t in read(Path(path) / "octic_three.csv")
+        if t["curve"] in active and int(t["loss"]) <= max_loss
+    }
+
+
 def apply(
     path, values, r=10, source="b", require_integral=True, prefix="curve", implied=None
 ):
@@ -148,7 +157,17 @@ if __name__ == "__main__":
         action="store_true",
         help="Impose the conditional degree-nine calculation on X5",
     )
+    p.add_argument(
+        "--octic-three",
+        nargs="?",
+        type=int,
+        choices=range(3, 13),
+        const=12,
+        help="Use the X8 degree-three pencil model, optionally through a chosen loss",
+    )
     a = p.parse_args()
+    if a.octic_three and a.model != "X8":
+        p.error("--octic-three applies only to X8")
     if a.nine and a.model != "X5":
         p.error("--nine applies only to X5")
     if a.elliptic and a.model != "X5":
@@ -178,7 +197,14 @@ if __name__ == "__main__":
             else {}
         )
         | (scroll(folder(a.model), a.through) if a.scroll else {})
-        | (nine(folder(a.model), a.through) if a.nine else {}),
+        | (nine(folder(a.model), a.through) if a.nine else {})
+        | (
+            octic_three(
+                folder(a.model), a.through, "bmt" if a.bmt else "curve", a.octic_three
+            )
+            if a.octic_three
+            else {}
+        ),
     )
     write(a.output, "parameter value", list(U.items()))
     print(

@@ -6,7 +6,7 @@ from fractions import Fraction as Q
 from pathlib import Path
 
 from common import MODELS, covers, key, name, polar, read, write
-from read_shared import apply, at, elliptic, folder, load, nine, scroll
+from read_shared import apply, at, elliptic, folder, load, nine, octic_three, scroll
 
 
 def reduce_terms(row, known):
@@ -22,11 +22,22 @@ def reduce_terms(row, known):
     return sorted((z, a) for z, a in group.items() if a)
 
 
+def conditions(k, src):
+    if k == 5:
+        return elliptic(src, 10) | scroll(src, 10) | nine(src, 10)
+    return octic_three(src, 10, "bmt") if k == 2 else {}
+
+
 def compile_rows(k, src, out):
     model = name(k)
     prefix = "curve" if k == 5 else "bmt"
     curves, raw = load(src, 10, prefix)
-    B = (elliptic(src, 10) | scroll(src, 10) | nine(src, 10)) if k == 5 else {}
+    B = conditions(k, src)
+    marked = {
+        a
+        for a, terms in raw.items()
+        if k == 2 and any(v in B for z, c in terms for v in z)
+    }
     extra = (
         {}
         if k == 5
@@ -83,6 +94,8 @@ def compile_rows(k, src, out):
             flag = (
                 "cubic_two"
                 if a in extra
+                else "octic_three"
+                if a in marked
                 else "bmt"
                 if k != 5
                 else "curve_specialization"
@@ -256,7 +269,17 @@ def expand(src, inputs, r=10):
 
 def validate(k, src):
     p = folder(name(k))
-    B = (elliptic(p, 10) | scroll(p, 10) | nine(p, 10)) if k == 5 else {}
+    B = conditions(k, p)
+    if k == 2:
+        observed = {
+            t["parameter"]: int(t["Omega"])
+            for t in read(src / "restricted_polar.csv")
+            if t["source"] == "octic_three" and t["status"] == "additional"
+        }
+        assert observed == {
+            t["parameter"]: int(t["Omega"])
+            for t in read(p / "octic_three_candidates.csv")
+        }
     cross = "curve" if k == 5 else "bmt"
     coords = read(src / "restricted_coordinates.csv")
     for r in range(1, 11):
