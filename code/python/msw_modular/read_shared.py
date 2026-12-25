@@ -63,6 +63,13 @@ def six(path, r):
     return {row["curve"]: int(row["B"])}
 
 
+def ten(path, r):
+    if r < 7:
+        return {}
+    [t] = read(Path(path) / "ten_factors.csv")
+    return {t["curve"]: int(t["B"])}
+
+
 def nine(path, r):
     if r < 7:
         return {}
@@ -169,6 +176,11 @@ if __name__ == "__main__":
         help="Include --degree-five and the reduced genus-one plane calculation on X5",
     )
     p.add_argument(
+        "--ten",
+        action="store_true",
+        help="Impose the optional degree-ten calculation on X5",
+    )
+    p.add_argument(
         "--nine",
         action="store_true",
         help="Impose the conditional degree-nine calculation on X5",
@@ -196,6 +208,8 @@ if __name__ == "__main__":
         p.error("--six applies only to X5")
     if a.octic_three and a.model != "X8":
         p.error("--octic-three applies only to X8")
+    if a.ten and a.model != "X5":
+        p.error("--ten applies only to X5")
     if a.nine and a.model != "X5":
         p.error("--nine applies only to X5")
     if a.elliptic and a.model != "X5":
@@ -225,6 +239,7 @@ if __name__ == "__main__":
             else {}
         )
         | (scroll(folder(a.model), a.through) if a.scroll else {})
+        | (ten(folder(a.model), a.through) if a.ten else {})
         | (nine(folder(a.model), a.through) if a.nine else {})
         | (six(folder(a.model), a.through) if a.six else {})
         | (

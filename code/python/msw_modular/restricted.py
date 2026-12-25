@@ -17,6 +17,7 @@ from read_shared import (
     octic_three,
     scroll,
     six,
+    ten,
 )
 
 
@@ -35,7 +36,13 @@ def reduce_terms(row, known):
 
 def conditions(k, src):
     if k == 5:
-        return elliptic(src, 10) | scroll(src, 10) | nine(src, 10) | six(src, 10)
+        return (
+            elliptic(src, 10)
+            | scroll(src, 10)
+            | nine(src, 10)
+            | six(src, 10)
+            | ten(src, 10)
+        )
     return octic_three(src, 10, "bmt") | octic_four(src, 10, "bmt") if k == 2 else {}
 
 
@@ -292,7 +299,7 @@ def validate(k, src):
             for t in read(src / "restricted_polar.csv")
             if t["status"] == "additional"
         }
-        for e in read(p / "six_candidates.csv"):
+        for e in read(p / "six_candidates.csv") + read(p / "ten_candidates.csv"):
             assert active[e["parameter"]] == int(e["Omega"])
     if k == 2:
         observed = {
