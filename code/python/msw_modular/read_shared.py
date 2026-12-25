@@ -48,6 +48,14 @@ def degree_five(path, r):
     }
 
 
+def elliptic(path, r):
+    fixed = degree_five(path, r)
+    if r >= 5:
+        [x] = read(Path(path) / "elliptic_geometry.csv")
+        fixed[x["curve"]] = int(x["B"])
+    return fixed
+
+
 def scroll(path, r):
     return {
         t["curve"]: int(t["B"])
@@ -123,7 +131,14 @@ if __name__ == "__main__":
         action="store_true",
         help="Include the conditional degree-15 calculation on X5",
     )
+    p.add_argument(
+        "--elliptic",
+        action="store_true",
+        help="Include --degree-five and the reduced genus-one plane calculation on X5",
+    )
     a = p.parse_args()
+    if a.elliptic and a.model != "X5":
+        p.error("--elliptic applies only to X5")
     if a.scroll and a.model != "X5":
         p.error("--scroll applies only to X5")
     if a.degree_five and a.model != "X5":
@@ -141,7 +156,13 @@ if __name__ == "__main__":
         a.source,
         not a.rational,
         "bmt" if a.bmt else "curve",
-        (degree_five(folder(a.model), a.through) if a.degree_five else {})
+        (
+            elliptic(folder(a.model), a.through)
+            if a.elliptic
+            else degree_five(folder(a.model), a.through)
+            if a.degree_five
+            else {}
+        )
         | (scroll(folder(a.model), a.through) if a.scroll else {}),
     )
     write(a.output, "parameter value", list(U.items()))

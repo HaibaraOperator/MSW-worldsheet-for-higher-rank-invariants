@@ -4,10 +4,13 @@ This is conditional on the local identifications in SCROLL.md. The two
 smaller-degree comparisons are read only after evaluating the formula.
 """
 
+import sys
 from collections import Counter
 from itertools import combinations, combinations_with_replacement
 from math import ceil, comb, floor
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fixed_msw"))
 from bounds import tail
 from coefficients import planar, prim
 from geometry import P, lines, m, sign, start, support

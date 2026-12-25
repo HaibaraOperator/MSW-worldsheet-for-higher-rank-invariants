@@ -25,6 +25,8 @@ Counts are new independent inputs **at the indicated rank**, holding all earlier
 
 Two further optional calculations on X5 can be applied individually or together. The [degree-five factors](QUINTIC_FIVE.md) remove another 42 input choices. The [linear-minor calculation](SCROLL.md) removes one more and gives a numerical candidate at rank ten, degree fifteen, grade 52. Using both leaves 4,396 inputs first appearing at rank ten on X5. To impose them, omit the implied coordinates from the assignment and pass `--degree-five --scroll` to the reader.
 
+A further [reduced genus-one calculation](ELLIPTIC.md) gives 146 candidate indices from the one missing elliptic coordinate on X5. Use `--elliptic` to impose the complete degree-five list instead of `--degree-five`. This uses additional map-space geometry.
+
 ## Hypothesis and scope
 
 We extend [the incidence assumptions](INCIDENCE.md#additional-hypothesis-for-ip) to every polynomial listed in `curve_substitutions.csv`. This includes the unique presentation, the signed local chart and its deletion step for all surviving signatures, even for coincident curve components and long zero-dimensional defects. For single signatures we require the same net signed incidence, including any missed sections. We further assume the diagonal factors are independent of the containing surface rank. In particular the small-support calculation in [FACTORS.md](FACTORS.md) and the free-point factor must continue to the longer lengths used here. The largest surface losses are 74, 38 and 6 respectively. The largest unknown **curve** losses are 47, 15 and 6. No change of stability condition or reference GV/PT numbers enter this computation.

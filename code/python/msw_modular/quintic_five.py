@@ -7,8 +7,6 @@ curve indices are read. The characteristic-zero factor is left free.
 from itertools import permutations
 from math import factorial
 
-from pencil_marks import pencil_euler
-
 from ambient import TREES, relative_points, tree_sum, whole
 from common import ROOT, read, write
 from factors import combine, graph_counts, make_small, product, staircase
@@ -34,6 +32,8 @@ def verify_trees():
 
 
 def ambient(w):
+    from pencil_marks import pencil_euler
+
     N, C, T, Q = graph_counts(5, w)
     rational = whole(tree_sum(5, w) - N * tree_sum(5, w[:2]))
     plane = [pencil_euler(5, i, w) for i in range(12)]

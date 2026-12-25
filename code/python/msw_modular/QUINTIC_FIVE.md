@@ -4,6 +4,8 @@
 
 With the extra hypotheses below, `b_5_6` through `b_5_47` can be supplied to [read_shared.py](read_shared.py) using `--degree-five`. The 42 substitutions remove 6, 6, 9, 10 and 11 choices first appearing at ranks 6 through 10. They leave `b_5_5` open. In particular the first undetermined elliptic contribution affects many different surface indices. The 42 substitutions by themselves do **not** supply 42 numerical MSW indices.
 
+The optional [genus-one Euler integral](ELLIPTIC.md) adds the remaining elliptic factor and gives 146 numerical candidates under additional assumptions. The tables on this page work independently of that step.
+
 ## Hypotheses
 
 This calculation uses the [fixed-polynomial incidence hypothesis](SHARED.md#hypothesis-and-scope) and the following additional geometry on a general smooth quintic. The formula is conditional even when the arithmetic checks pass.
