@@ -1,6 +1,6 @@
 # MSW reconstruction on X5, X6 and X8
 
-[Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Rank 6](SIX.md) · [Rank 7](SEVEN.md) · [Extra orders at ranks 4–6](CONTINUE.md) · [Additional geometry](INCIDENCE.md) · [Combined conditions](RESTRICTED.md) · [Lifted sections and remaining inputs](LIFT.md) · [Successive ranks](RESPONSE.md) · [Ranks 8–10](UPPER.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
+[Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Rank 6](SIX.md) · [Rank 7](SEVEN.md) · [Rank 8 on X6 and X8](EIGHT.md) · [Extra orders at ranks 4–6](CONTINUE.md) · [Additional geometry](INCIDENCE.md) · [Combined conditions](RESTRICTED.md) · [Lifted sections and remaining inputs](LIFT.md) · [Successive ranks](RESPONSE.md) · [Ranks 8–10](UPPER.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
 
 **Review note for X5.** The [support sign comparison](SUPPORT_SIGN.md) lists nine entries at degrees 13 and 17 where the stored and direct fibre conventions differ. The main reconstruction uses the stored values. The optional [degree-six calculation](QUINTIC_SIX.md) contributes 29 candidates at ranks 6–10. The optional [degree-nine](NINE.md) and [degree-ten](QUINTIC_TEN.md) calculations each contribute four candidates at ranks 7–10.
 

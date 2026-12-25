@@ -1,6 +1,6 @@
 # Rank seven with independent polar inputs
 
-[Guide](README.md) · [Rank six](SIX.md) · [Periods and basis](PERIODS.md) · [Compiler](seventh_export.py) · [Reader](read_moments.py) · [Optional geometry](LIFT.md)
+[Guide](README.md) · [Rank six](SIX.md) · [Rank eight](EIGHT.md) · [Periods and basis](PERIODS.md) · [Compiler](seventh_export.py) · [Reader](read_moments.py) · [Optional geometry](LIFT.md)
 
 Every folded sector includes its entire polar range and the next four orders. The coefficient at a given position is an integer-valued polynomial of degree at most two in the unresolved integer indices of ranks three through seven. Its rational multicover is fixed by rank one. There is no GV/PT input or change of stability chamber. The tables use the [main assumptions](README.md), with further geometric substitutions kept separate.
 
