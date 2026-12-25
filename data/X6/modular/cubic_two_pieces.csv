@@ -1,0 +1,10 @@
+X,r,d,j,term,factor,euler,signed_contribution
+X6,3,0,5,ordinary,19,-2262709452,42991479588
+X6,3,0,5,marked_distinct,420,20910,-8782200
+X6,3,0,5,marked_jet,160,-612,97920
+X6,3,0,5,marked_split,130,-204,26520
+X6,3,0,5,marked_vertical_excess,156,-204,31824
+X6,3,0,5,graph_excess,30924,1,-30924
+X6,3,0,5,distinct_graphs,16,62149572,-994393152
+X6,3,0,5,repeated_graph,12,7884,-94608
+X6,3,0,5,intersecting_pencils,6,-204,1224

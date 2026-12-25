@@ -1,0 +1,8 @@
+X,r,d,j,term,factor,euler,signed_contribution
+X8,3,0,4,ordinary,16,288003190,-4608051040
+X8,3,0,4,marked_distinct,420,43956,-18461520
+X8,3,0,4,marked_jet,160,-888,142080
+X8,3,0,4,marked_split,130,-296,38480
+X8,3,0,4,marked_vertical_excess,156,4,-624
+X8,3,0,4,double_fiber_remainder,3,4,-12
+X8,3,0,4,bundle_hull,24,1,-24
