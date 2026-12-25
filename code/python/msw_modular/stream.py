@@ -11,7 +11,6 @@ from pathlib import Path
 from time import perf_counter
 
 from flint import fmpz_poly as P
-
 from unequal import double, eisenstein, eta, lattice11, orbit
 
 
@@ -77,9 +76,58 @@ def fast_theta(d, a, n):
 def Dtheta(d, a, n, alt):
     if alt:
         return fast_theta(d, a, n)
-    shift, v = lattice11.dtheta(d, a, n)
-    den = lcm(*(x.denominator for x in v))
-    return shift, P([int(x * den) for x in v]), den
+    return symmetric_theta(d, a, n)
+
+
+@cache
+def symmetric_theta(d, a, n):
+    """Two balanced blocks, and the single -2 coordinate in odd dimension."""
+    if d < 4:
+        shift, v = lattice11.dtheta(d, a, n)
+        den = lcm(*(x.denominator for x in v))
+        return shift, P([int(x * den) for x in v]), den
+    a %= d
+    shift = Q(a * (d - a), 2 * d) - Q(d, 8)
+    if 2 * a > d:
+        _, v, h = symmetric_theta(d, d - a, n)
+        return shift, v * ((-1) ** d), h
+    if not a and d % 2:
+        return shift, P([]), 1
+    pos = (d + 1) // 2
+    neg = d // 2 - d % 2
+    odd = d % 2
+    left = theta_powers(pos, n)
+    right = theta_powers(neg, n)
+    stop = 2 * n + a
+    radius = isqrt(stop) if odd else 0
+    # Cache by total charge before taking the d+1 possible powers.
+    charges = defaultdict(lambda: P([]))
+    for last in range(-radius, radius + 1):
+        bound = isqrt(pos * (stop - last * last))
+        for x in range(-bound, bound + 1):
+            y = -a - last - x
+            power = (min_sq(pos, x) + min_sq(neg, y) + last * last - a) // 2
+            if power > n:
+                continue
+            r = x % pos
+            t = y % neg
+            u = left[min(r, pos - r)]
+            v = right[min(t, neg - t)]
+            charges[y - x + 2 * last] += u.mul_low(v, n + 1 - power).left_shift(power)
+    phase = (-1) ** ((d + 1) // 2)
+    product = (-1) ** neg * (-2) ** odd
+    correction = Q(-d - 3 * odd, 24)
+    scales = [
+        phase * correction**j / (product * factorial(j) * factorial(d - 2 * j))
+        for j in range(d // 2 + 1)
+    ]
+    den = lcm(*(w.denominator for w in scales))
+    E = P(eisenstein(2, n))
+    w = P([])
+    for j in range(d // 2, -1, -1):
+        term = sum((f * (x ** (d - 2 * j)) for x, f in charges.items()), P([]))
+        w = w.mul_low(E, n + 1) + int(scales[j] * den) * term
+    return shift, w.mul_low(P(eta(-3 * d, n)), n + 1), den
 
 
 def auxiliary(k, s, U, n):
@@ -110,7 +158,7 @@ def auxiliary(k, s, U, n):
 
 
 def band_table(path, k, s, top, VS):
-    assert 3 <= s <= 8 and k in (2, 3, 5) and 0 <= top <= (260 if s == 4 else 150)
+    assert 3 <= s <= 8 and k in (2, 3, 5) and 0 <= top <= 320
     fn = CDLL(str(Path(path).resolve())).bands
     fn.argtypes = [c_int] * 5 + [POINTER(c_int)] * 2 + [POINTER(c_int64)] * 3
     fn.restype = c_int
@@ -322,6 +370,13 @@ def fast_adjacent(k, s, top):
 if __name__ == "__main__":
     from unequal import triple_h
 
+    lattice11.select_alternate(False)
+    for d in range(2, 21):
+        for a in range(d):
+            p, t, den = symmetric_theta(d, a, 7)
+            b, v = lattice11.dtheta(d, a, 7)
+            assert b == p and all(x * den == int(t[j]) for j, x in enumerate(v))
+    print("Balanced DTheta checked", flush=True)
     lattice11.select_alternate(True)
     for d in range(2, 21):
         for a in range(d):

@@ -90,3 +90,31 @@ $$
 Indeed the lower homogeneous changes are $x_s$, $x_{s+1}-K_s x_s$ and $x_{s+2}-K_{s+1}(x_{s+1}-K_s x_s)-Q_s^{\mathcal K}x_s$. Substitute in the ordered expansion, using Jacobi representatives only in the last step on homogeneous arguments. The products of two changing lower blocks vanish by rank unless $s=3$. If $s>3$ and $h_3$ is off the origin, add $\mathcal J_{3s}(x_3,x_s)$ to the displayed response, where $x_3=h_3-h_3^0$. All ranks below $s$ are held fixed during this change. For $s=3$ the factor of one half accounts for the identical charges.
 
 [wide3.py](wide3.py) applies the adjoints of the homogeneous interpolations successively. It compares two auxiliary vector choices. With $R>6$, division of the target charge cannot reach a changing rank. [pack_three.py](pack_three.py) generates the higher-rank tables separately as the two choices finish. In `response_three.csv` the key is `r,d,j`, the varying input is `input_r,input_d,input_j` and a nonempty `rank3_d,rank3_j` multiplies the coefficient by that **additional** rank-three input. Add these terms to the effects from `response.csv` and `response_two.csv` when varying just the three highest lower ranks. The baseline, including its independent dependence on lower ranks, is still needed. Zero entries are omitted. X6 rank eight has no dependent polar row. Rank six uses [the separate full family](SIX.md).
+## Response tables through rank ten
+
+The three files contain 473,494 nonzero multipliers. The columns count terms in a response polynomial. For example X5 rank ten has 5,350 linear and 197,949 mixed terms for five dependent poles.
+
+| Model and table | Rank 7 | Rank 8 | Rank 9 | Rank 10 |
+|---|---:|---:|---:|---:|
+| [X5](../../../data/X5/modular/response_three.csv) | 18,543 | 61,788 | 132,003 | 203,299 |
+| [X6](../../../data/X6/modular/response_three.csv) | 2,591 | 0 | 11,855 | 26,943 |
+| [X8](../../../data/X8/modular/response_three.csv) | 785 | 2,556 | 4,787 | 8,344 |
+
+These tables are exact for the indicated variation under the modular assumptions. To use them at rank $R$, fix all inputs below $R-3$ including the rank-three vector. A row with a rank-three factor multiplies the *level* of that coordinate by the *change* of the indicated rank-$(R-3)$ input. It gives no information about changing rank three alone. The two lower-step tables give the terms for changes of inputs at $R-1$ and $R-2$. These particular terms are independent of the unknown values of the periods at the origin.
+
+After the [lower-rank preparation](README.md#reproduce), run
+
+```sh
+for r in 7 8 9 10
+do
+  for k in 2 3 5
+  do
+    if [ "$k" = 3 ] && [ "$r" = 8 ]; then continue; fi
+    python generate.py --k "$k" --r "$r" --depth 0 --lib ./trace4.so --bands ./bands.so
+    python wide3.py "$k" "$r" ./bands.so
+  done
+done
+python pack_three.py
+```
+
+The summation is finite. Each linear response is calculated in two auxiliary conventions. The mixed part uses the Jacobi representative for the product of two homogeneous changes. The packer checks all targets, free coordinates and sparse keys.

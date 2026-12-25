@@ -118,7 +118,7 @@ static int single(Params *p,int a,int b,int c,int X,int Y) {
 
 API int bands(int k,int s,int top,int x,int z,const int *key,int *remainder,
               Z *g,Z *b,Z *e) {
-    if (s<3 || s>8 || (k!=2 && k!=3 && k!=5) || top<0 || top>(s==4 ? 260 : 150)) return -7;
+    if (s<3 || s>8 || (k!=2 && k!=3 && k!=5) || top<0 || top>320) return -7;
     int r=s+2,L=k*r,N=L*s;
     if(x<0 || x>=L || z<0 || z>=N) return -8;
     int H=N*top+N*L/8;
