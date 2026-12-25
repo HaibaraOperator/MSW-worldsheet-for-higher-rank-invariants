@@ -1,6 +1,6 @@
 # MSW reconstruction on X5, X6 and X8
 
-[Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Rank 6](SIX.md) · [Additional geometry](INCIDENCE.md) · [Combined conditions and remaining inputs](RESTRICTED.md) · [Successive ranks](RESPONSE.md) · [Ranks 8–10](UPPER.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
+[Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Rank 6](SIX.md) · [Extra orders at ranks 4–6](CONTINUE.md) · [Additional geometry](INCIDENCE.md) · [Combined conditions and remaining inputs](RESTRICTED.md) · [Successive ranks](RESPONSE.md) · [Ranks 8–10](UPPER.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
 
 **Review note for X5.** The [support sign comparison](SUPPORT_SIGN.md) lists nine entries at degrees 13 and 17 where the stored and direct fibre conventions differ. The main reconstruction uses the stored values. The optional [degree-six calculation](QUINTIC_SIX.md) contributes 29 candidates at ranks 6–10. The optional [degree-nine](NINE.md) and [degree-ten](QUINTIC_TEN.md) calculations each contribute four candidates at ranks 7–10.
 
@@ -33,6 +33,8 @@ The [rank-five calculation](FIVE.md) eliminates the rank-four initial condition 
 | X5 | [566 rows](../../../data/X5/modular/X5_r5_first7.csv) | [CSV](../../../data/X5/modular/modular_form_r5.csv) | 430 | [Response](../../../data/X5/modular/response_two.csv) |
 | X6 | [253 rows](../../../data/X6/modular/X6_r5_first7.csv) | [CSV](../../../data/X6/modular/modular_form_r5.csv) | 185 | [Response](../../../data/X6/modular/response_two.csv) |
 | X8 | [159 rows](../../../data/X8/modular/X8_r5_first7.csv) | [CSV](../../../data/X8/modular/modular_form_r5.csv) | 115 | [Response](../../../data/X8/modular/response_two.csv) |
+
+The [extended tables](CONTINUE.md) give 45 nonpolar orders per charge at rank four, 25 at rank five, and 15 on X5 or 11 on X6 and X8 at rank six. They retain all free parameters.
 
 The [rank-six family](SIX.md) is quadratic in the unknown integer indices. **Read the series, products and covers together.** The [reader](read_six.py) accepts integer assignments and distinguishes conditional fixed results from values that depend on the assignment. The formula uses a reduced polynomial at the origin and an explicit homogeneous interpolation for changes of the inputs. See [the charge blocks](BLOCKS.md) for the auxiliary choice and finite zero test.
 

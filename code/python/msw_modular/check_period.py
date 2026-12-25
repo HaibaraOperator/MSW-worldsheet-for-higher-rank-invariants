@@ -8,9 +8,8 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import cache
 from math import isqrt
 
-from flint import acb, acb_mat, acb_poly, arb, ctx
-
 from common import ROOT, F, integral, lead, name, sectors, sgn, write
+from flint import acb, acb_mat, acb_poly, arb, ctx
 from interpolate import diagnostics, low_jet, rat
 from principal import Basis, eisen
 
@@ -60,7 +59,11 @@ def basis_value(b, tau, n):
     # The radius is used by the rank-four proof, see FOUR.md.
     err = arb(0, "1e-210") if n >= 200 and b.r <= 5 else arb(0)
     if n >= 200 and b.r == 6:
-        err = arb(0, '1e-170')
+        err = arb(0, "1e-170")
+    if n >= 200 and b.r == 7:
+        err = arb(0, "1e-215") if n >= 286 else arb(0, "1e-145")
+    if b.r >= 8 and n >= 200:
+        err = arb(0, "1e-215") if n >= 286 else arb(0, "1e-118")
     eps = acb(err, err)
     tauq = 2 * arb.pi() * I * tau
     q = tauq.exp()

@@ -297,6 +297,8 @@ def low_jet(k, r, L, folder=None):
     folder = folder or ROOT / "basis" / name(k)
     n = 1000 if r < 3 else 100
     rows = read(folder / f"{name(k)}_r{r}_j{n}.csv")
+    if r == 3 and L > n:
+        rows.extend(read(folder / f"{name(k)}_r3_extended.csv"))
     field = "bar_Omega_constant" if "bar_Omega_constant" in rows[0] else "bar_Omega"
     return {key(t)[1:]: F(t[field]) for t in rows if int(t["j"]) <= L}
 
