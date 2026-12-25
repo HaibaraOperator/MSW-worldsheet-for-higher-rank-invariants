@@ -56,6 +56,13 @@ def elliptic(path, r):
     return fixed
 
 
+def nine(path, r):
+    if r < 7:
+        return {}
+    [t] = read(Path(path) / "nine_factors.csv")
+    return {t["curve"]: int(t["B"])}
+
+
 def scroll(path, r):
     return {
         t["curve"]: int(t["B"])
@@ -136,7 +143,14 @@ if __name__ == "__main__":
         action="store_true",
         help="Include --degree-five and the reduced genus-one plane calculation on X5",
     )
+    p.add_argument(
+        "--nine",
+        action="store_true",
+        help="Impose the conditional degree-nine calculation on X5",
+    )
     a = p.parse_args()
+    if a.nine and a.model != "X5":
+        p.error("--nine applies only to X5")
     if a.elliptic and a.model != "X5":
         p.error("--elliptic applies only to X5")
     if a.scroll and a.model != "X5":
@@ -163,7 +177,8 @@ if __name__ == "__main__":
             if a.degree_five
             else {}
         )
-        | (scroll(folder(a.model), a.through) if a.scroll else {}),
+        | (scroll(folder(a.model), a.through) if a.scroll else {})
+        | (nine(folder(a.model), a.through) if a.nine else {}),
     )
     write(a.output, "parameter value", list(U.items()))
     print(

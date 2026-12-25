@@ -2,6 +2,8 @@
 
 [Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Rank 6](SIX.md) · [Additional geometry](INCIDENCE.md) · [Combined conditions and remaining inputs](RESTRICTED.md) · [Successive ranks](RESPONSE.md) · [Ranks 8–10](UPPER.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
 
+**Review note for X5.** The [support sign comparison](SUPPORT_SIGN.md) lists nine entries at degrees 13 and 17 where the stored and direct fibre conventions differ. The main reconstruction uses the stored values. The optional [degree-nine calculation](NINE.md) contributes four more candidates at ranks 7–10.
+
 These files use the fixed-polynomial D4 calculation, additional local geometry and the MSW modular completion. They use **no GV or PT index data and no formula for a change of stability chamber**. The completion is additional theoretical input. No derivation of it from the compact worldsheet is assumed to have been proved here.
 
 | Model | Polar positions through rank 10 | Counts | Exact expressions at ranks 1–3 | Expansions |

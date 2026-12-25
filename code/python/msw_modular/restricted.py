@@ -6,7 +6,7 @@ from fractions import Fraction as Q
 from pathlib import Path
 
 from common import MODELS, covers, key, name, polar, read, write
-from read_shared import apply, at, elliptic, folder, load, scroll
+from read_shared import apply, at, elliptic, folder, load, nine, scroll
 
 
 def reduce_terms(row, known):
@@ -26,7 +26,7 @@ def compile_rows(k, src, out):
     model = name(k)
     prefix = "curve" if k == 5 else "bmt"
     curves, raw = load(src, 10, prefix)
-    B = (elliptic(src, 10) | scroll(src, 10)) if k == 5 else {}
+    B = (elliptic(src, 10) | scroll(src, 10) | nine(src, 10)) if k == 5 else {}
     extra = (
         {}
         if k == 5
@@ -256,7 +256,7 @@ def expand(src, inputs, r=10):
 
 def validate(k, src):
     p = folder(name(k))
-    B = (elliptic(p, 10) | scroll(p, 10)) if k == 5 else {}
+    B = (elliptic(p, 10) | scroll(p, 10) | nine(p, 10)) if k == 5 else {}
     cross = "curve" if k == 5 else "bmt"
     coords = read(src / "restricted_coordinates.csv")
     for r in range(1, 11):
