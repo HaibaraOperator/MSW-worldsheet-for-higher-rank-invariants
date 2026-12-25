@@ -32,15 +32,23 @@ def make(job):
         "X r d mu j q_power bar_Omega multicover Omega",
         (t[:9] for t in vals),
     )
+    if n > 100:
+        a.save(
+            folder / f"{name}_r3_extended.csv",
+            " ".join(known[0]),
+            (t for t in vals if 100 < t[4] <= n),
+        )
     return name, len(vals)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--n", type=int, default=200)
-    n = p.parse_args().n
+    p.add_argument("--k", type=int, nargs="+", choices=(2, 3, 5), default=[2, 3, 5])
+    args = p.parse_args()
+    n = args.n
     assert n >= 100
     (a.ROOT.parent / "basis" / "extra").mkdir(parents=True, exist_ok=True)
-    with ProcessPoolExecutor(3) as pool:
-        for res in pool.map(make, [(k, n) for k in (2, 3, 5)]):
+    with ProcessPoolExecutor(len(args.k)) as pool:
+        for res in pool.map(make, [(k, n) for k in args.k]):
             print(res, flush=True)
