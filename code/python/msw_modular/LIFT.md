@@ -25,6 +25,8 @@ Here “remaining” counts rational coordinates first used at each rank, with a
 | 9 | 956 | 2,796 | 378 | 1,065 | 209 | 554 |
 | 10 | 1,288 | 4,388 | 514 | 1,674 | 277 | 823 |
 
+The separate [X6 degree-six analysis](SEXTIC_SIX.md) supplies six further candidates, including a rank-three value with an additional assumption on the two orientations. These are excluded from the counts above.
+
 ## Geometry and limits
 
 The earlier optional [rank-zero test](RANK_ZERO.md) stopped when it saw other numerical signatures. We now examine the signatures separately. We keep the original rank-zero constant on X5 and use the zero-correction **hypothesis** on X6 and X8. For the particular charge, `tested_gamma` gives the largest point on the earlier 17-point grid that also works. All stored tests use zero. Curve factors inferred from other charges require their own hypotheses.
