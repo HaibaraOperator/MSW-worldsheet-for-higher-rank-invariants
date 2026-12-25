@@ -6,7 +6,17 @@ from fractions import Fraction as Q
 from pathlib import Path
 
 from common import MODELS, covers, key, name, polar, read, write
-from read_shared import apply, at, elliptic, folder, load, nine, octic_three, scroll
+from read_shared import (
+    apply,
+    at,
+    elliptic,
+    folder,
+    load,
+    nine,
+    octic_three,
+    scroll,
+    six,
+)
 
 
 def reduce_terms(row, known):
@@ -24,7 +34,7 @@ def reduce_terms(row, known):
 
 def conditions(k, src):
     if k == 5:
-        return elliptic(src, 10) | scroll(src, 10) | nine(src, 10)
+        return elliptic(src, 10) | scroll(src, 10) | nine(src, 10) | six(src, 10)
     return octic_three(src, 10, "bmt") if k == 2 else {}
 
 
@@ -270,6 +280,14 @@ def expand(src, inputs, r=10):
 def validate(k, src):
     p = folder(name(k))
     B = conditions(k, p)
+    if k == 5:
+        active = {
+            t["parameter"]: int(t["Omega"])
+            for t in read(src / "restricted_polar.csv")
+            if t["status"] == "additional"
+        }
+        for e in read(p / "six_candidates.csv"):
+            assert active[e["parameter"]] == int(e["Omega"])
     if k == 2:
         observed = {
             t["parameter"]: int(t["Omega"])

@@ -27,6 +27,8 @@ Two further optional calculations on X5 can be applied individually or together.
 
 A further [reduced genus-one calculation](ELLIPTIC.md) gives 146 candidate indices from the one missing elliptic coordinate on X5. Use `--elliptic` to impose the complete degree-five list instead of `--degree-five`. This uses additional map-space geometry.
 
+The [degree-six calculation](QUINTIC_SIX.md) supplies an additional factor at loss three. It gives five direct candidates and another 24 with the optional degree-five inputs. Use `--six` or `--six --elliptic` respectively.
+
 The [degree-nine calculation](NINE.md) fixes a further independent factor `b_9_3` at rank seven and gives four conditional numerical rows on X5. Use `--nine` to impose it. See [the combined tables](RESTRICTED.md) for counts after all optional conditions.
 
 ## Hypothesis and scope

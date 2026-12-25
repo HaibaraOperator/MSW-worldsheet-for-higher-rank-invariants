@@ -56,6 +56,13 @@ def elliptic(path, r):
     return fixed
 
 
+def six(path, r):
+    if r < 6:
+        return {}
+    [row] = [t for t in read(Path(path) / "six_factors.csv") if t["loss"] == "3"]
+    return {row["curve"]: int(row["B"])}
+
+
 def nine(path, r):
     if r < 7:
         return {}
@@ -165,7 +172,12 @@ if __name__ == "__main__":
         const=12,
         help="Use the X8 degree-three pencil model, optionally through a chosen loss",
     )
+    p.add_argument(
+        "--six", action="store_true", help="Include the degree-six, loss-three X5 model"
+    )
     a = p.parse_args()
+    if a.six and a.model != "X5":
+        p.error("--six applies only to X5")
     if a.octic_three and a.model != "X8":
         p.error("--octic-three applies only to X8")
     if a.nine and a.model != "X5":
@@ -198,6 +210,7 @@ if __name__ == "__main__":
         )
         | (scroll(folder(a.model), a.through) if a.scroll else {})
         | (nine(folder(a.model), a.through) if a.nine else {})
+        | (six(folder(a.model), a.through) if a.six else {})
         | (
             octic_three(
                 folder(a.model), a.through, "bmt" if a.bmt else "curve", a.octic_three
