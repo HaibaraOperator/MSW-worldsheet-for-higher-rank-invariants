@@ -1,7 +1,7 @@
 """Small-degree geometry on a general quintic from ambient Euler classes.
 
-The four types of trees with at most five vertices are supplemented with the
-fork and star on five vertices. No curve-count data file is consulted.
+Enumerates all unlabelled tree shapes on two to six vertices.
+No curve-count data file is consulted.
 """
 
 from fractions import Fraction as Q
@@ -15,6 +15,14 @@ TREES = {
     2: [((0, 0), 2)],
     3: [((0, 1, 2), 2), ((0, 0, 0), 6)],
     4: [((0, 1, 2, 3), 2), ((0, 0, 0, 3), 2), ((0, 0, 0, 0), 24)],
+    5: [
+        ((0, 1, 2, 3, 4), 2),
+        ((0, 0, 0, 0, 0), 120),
+        ((0, 0, 0, 0, 4), 6),
+        ((0, 0, 0, 3, 3), 8),
+        ((0, 0, 0, 3, 4), 2),
+        ((0, 0, 0, 2, 3), 2),
+    ],
 }
 
 
@@ -27,7 +35,7 @@ def tree_sum(n, w, k=None):
     """Ambient integral for P4 or graph lifts over P3, or excess on P1."""
     assert (
         len(w) == 4 and k in (2, 3) or len(w) in (2, 5) and k is None
-    ) and 1 <= n <= 4
+    ) and 1 <= n <= 5
     if k:
         weight = 4 // (k - 1)
     total = Q(0)

@@ -39,11 +39,33 @@ def at(row, values, skip=None):
     return s
 
 
-def apply(path, values, r=10, source="b", require_integral=True, prefix="curve"):
+def degree_five(path, r):
+    active = {z for z, p, w in load(path, r)[0]}
+    return {
+        f"b_5_{row['loss']}": int(row["B"])
+        for row in read(Path(path) / "degree_five.csv")
+        if row["B"] and f"b_5_{row['loss']}" in active
+    }
+
+
+def scroll(path, r):
+    return {
+        t["curve"]: int(t["B"])
+        for t in read(Path(path) / "scroll.csv")
+        if int(t["r"]) <= r
+    }
+
+
+def apply(
+    path, values, r=10, source="b", require_integral=True, prefix="curve", implied=None
+):
     if r < 1 or r > 10 or source not in ("b", "u"):
         raise ValueError((r, source))
     pivots, rows = load(path, r, prefix)
-    variables = {p[0 if source == "b" else 1] for p in pivots}
+    implied = {} if implied is None else implied
+    if not set(implied) <= {q for q, p, w in pivots}:
+        raise ValueError("Unexpected implied inputs")
+    variables = {p[0 if source == "b" else 1] for p in pivots if p[0] not in implied}
     if set(values) != variables:
         raise ValueError(
             f"Missing {sorted(variables - set(values))}, unexpected {sorted(set(values) - variables)}"
@@ -51,8 +73,10 @@ def apply(path, values, r=10, source="b", require_integral=True, prefix="curve")
     if require_integral and any(Fraction(z).denominator != 1 for z in values.values()):
         raise ValueError("Nonintegral input")
     if source == "u":
-        B = {}
+        B = dict(implied)
         for z, u, diagonal in pivots:
+            if z in implied:
+                continue
             n = values[u] - at(rows[u], B, z)
             x = Fraction(n, diagonal)
             if require_integral and x.denominator != 1:
@@ -61,7 +85,7 @@ def apply(path, values, r=10, source="b", require_integral=True, prefix="curve")
                 )
             B[z] = int(x) if x.denominator == 1 else x
     else:
-        B = dict(values)
+        B = dict(values) | implied
     out = {p: at(q, B) for p, q in rows.items()}
     if source == "u" and not all(out[p] == v for p, v in values.items()):
         raise ArithmeticError("A pivot did not reconstruct")
@@ -89,7 +113,21 @@ if __name__ == "__main__":
         action="store_true",
         help="Use the stronger conditional rank-zero test for X6 or X8",
     )
+    p.add_argument(
+        "--degree-five",
+        action="store_true",
+        help="Impose the extra degree-five geometry on X5",
+    )
+    p.add_argument(
+        "--scroll",
+        action="store_true",
+        help="Include the conditional degree-15 calculation on X5",
+    )
     a = p.parse_args()
+    if a.scroll and a.model != "X5":
+        p.error("--scroll applies only to X5")
+    if a.degree_five and a.model != "X5":
+        p.error("--degree-five applies only to X5")
     if a.bmt and a.model == "X5":
         p.error("Use the default tables for X5")
     rows = read(a.input)
@@ -103,11 +141,13 @@ if __name__ == "__main__":
         a.source,
         not a.rational,
         "bmt" if a.bmt else "curve",
+        (degree_five(folder(a.model), a.through) if a.degree_five else {})
+        | (scroll(folder(a.model), a.through) if a.scroll else {}),
     )
     write(a.output, "parameter value", list(U.items()))
     print(
         a.model,
-        len(B),
+        len(x),
         "inputs",
         len(U),
         "substitutions. Results depend on the supplied assignment.",

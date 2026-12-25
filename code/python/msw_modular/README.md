@@ -44,6 +44,8 @@ Under an additional hypothesis the [shared curve equations](SHARED.md) relate 98
 
 The [additional incidences](INCIDENCE.md) contribute 322 conditional values at ranks 5–10. Of these, 286 use the extra hypothesis for pairs. Each summary reports counts both with and without those 286. The [response calculation](RESPONSE.md) gives the exact dependence of each pivot on the preceding rank, holding all earlier ranks fixed. The [three-charge calculation](TRIPLE.md) gives the effect of changing inputs two ranks below. Ranks 7–10 have a [recursive period representation](PERIODS.md) and rational interpolation matrices. The coefficients of a unique physical series remain unknown. The number of free coordinates at each rank holds the lower ranks fixed and counts dimensions over the rationals for the supplied constraints.
 
+On X5, [degree-five geometry](QUINTIC_FIVE.md) and [linear minors in degree fifteen](SCROLL.md) are optional refinements of the shared equations. The latter gives [one conditional rank-ten value](../../../data/X5/modular/scroll.csv) at grade 52. Neither refinement changes the primary polar status.
+
 ## Quintic at rank two
 
 The new [four poles](../../../data/X5/modular/quintic_poles.csv) and [signed contributions](../../../data/X5/modular/quintic_terms.csv) are evaluated by [quintic.py](quintic.py). They use geometric classification and local weight assumptions, including extension and stack weights. They are research calculations requiring independent review. There is no assertion of machine verification.
