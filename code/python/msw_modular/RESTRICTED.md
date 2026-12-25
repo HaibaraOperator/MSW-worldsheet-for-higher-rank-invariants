@@ -2,6 +2,8 @@
 
 [Guide](README.md) · [Program](restricted.py) · [Main polar equations](PERIODS.md) · [Rank 8–10 formulas](UPPER.md)
 
+The optional [lifted-section extension](LIFT.md) gives 12 additional numerical candidates and lowers the totals of remaining coordinates to 10,957, 4,248 and 2,207 respectively. The tables below describe the system before this extension.
+
 See the [support sign comparison](SUPPORT_SIGN.md) for nine X5 inputs under review. The combined branch uses the stored values for these entries.
 
 The five files below give a single, stronger set of boundary conditions. They leave the main files unchanged. All numerical values rely on the geometric and modular assumptions of their sources. There is no GV/PT index input or comparison between chambers.
