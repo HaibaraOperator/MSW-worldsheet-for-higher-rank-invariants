@@ -38,15 +38,13 @@ def arc(n):
 @cache
 def monomials(k, r, n):
     b = Basis(k, r)
-    vals = []
-    for i, t in enumerate(b.T):
-        vals.append(
-            [
-                acb_poly([int(x) for x in v.coeffs()])
-                for d, j, v in b.cols(t, n)
-                if j == i
-            ]
-        )
+    vals = [[] for _ in b.D]
+    for t in sorted(set(b.T)):
+        for d, i, v in b.cols(t, n):
+            if b.T[i] == t:
+                assert d == len(vals[i])
+                vals[i].append(acb_poly([int(x) for x in v.coeffs()]))
+    assert all(len(v) == b.n for v in vals)
     return vals
 
 
@@ -64,6 +62,8 @@ def basis_value(b, tau, n):
         err = arb(0, "1e-215") if n >= 286 else arb(0, "1e-145")
     if b.r >= 8 and n >= 200:
         err = arb(0, "1e-215") if n >= 286 else arb(0, "1e-118")
+    if n >= 416 and 8 <= b.r <= 10:
+        err = arb(0, "1e-410")
     eps = acb(err, err)
     tauq = 2 * arb.pi() * I * tau
     q = tauq.exp()
