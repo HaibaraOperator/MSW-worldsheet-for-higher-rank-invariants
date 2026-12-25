@@ -23,3 +23,13 @@ python verify_extensions.py --k 2 3 --stop 8
 Omit `--sample` for the reference assignment. Use `--set u_0_4=2` on X8 to supply an individual input, with unspecified inputs zero. Add `--output result.csv` to save the recovered polynomial in a new file.
 
 These checks use exact arithmetic on the exported coefficients. Identification of integers from numerical period integrals is conditional. Independent resolutions of the integration agree, without a rigorous bound on the full truncation error. The readers validate the release without repeating the numerical integrations. The X5 data at this rank are still given by [the general prescription](UPPER.md).
+
+## Rank nine on X8
+
+All three modularly dependent negative powers are now expressed directly in the original integer inputs. Their coordinates are $(d,j)=(0,77),(2,77),(5,77)$, with powers $-1/4,-5/36,-1/18$, respectively. Each has zero multicover correction. The other polar positions are listed as fixed or independent in [polar.csv](../../../data/X8/modular/polar.csv).
+
+For each row of [the cubic family](../../../data/X8/modular/r9_pivot_family.csv), group the nonempty entries of `first,second,third` by variable. If a variable occurs $m$ times, multiply the row coefficient by $\binom{x}{m}$, also for negative $x$. Sum by position. The three constants, 3,971 linear terms, 16,730 quadratic terms and 858 cubic terms are in this binomial basis.
+
+Run `python read_nine.py --set u_0_4=-2` or `python read_nine.py --sample`. The [reader](read_nine.py) checks all 6,620 terms involving rank-six through rank-eight inputs against the existing [response tables](TRIPLE.md). It also checks all 345 low-rank linear entries against the [integration diagnostics](../../../data/X8/modular/r9_derivative_check.csv). Here `partial` is the rational contribution before the residual integral, and `linear` is the resulting integer in the binomial basis. The two distances measure the deviations of the combined values from that integer. The maximum was below $5.0\times10^{-33}$ in the first run and $1.1\times10^{-39}$ in the second. The numerical qualification above also applies here.
+
+This removes the unevaluated period variables from the **polar** table at rank nine on X8. Independent polar inputs still have to be determined to obtain a unique physical series.
