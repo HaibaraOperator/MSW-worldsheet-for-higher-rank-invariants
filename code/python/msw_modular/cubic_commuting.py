@@ -29,11 +29,15 @@ def exclusions(k, d, i):
                 if all(v[1:3] == (2, 3) for v in terms):
                     break
             else:
-                assert (
-                    dual[0] == (2, -2) and dual[1][1] == -2 * dual[1][0] and slack <= 3
-                )
-                reason = "gap"
-                terms = ()
+                if dual[0] == (2, -2) and dual[1][1] == -2 * dual[1][0] and slack <= 3:
+                    reason = "gap"
+                    terms = ()
+                else:
+                    assert (k, d, i, slack) == (5, 5, 5, 0)
+                    assert h == ((4, -4), (3, -6), (3, -9), (3, -12), (2, -9))
+                    terms = tuple(first_layers(3, d, h))
+                    assert Counter(v[1:3] for v in terms) == {(2, 3): 2, (3, 3): 2}
+                    reason = "alternating"
         layers = " | ".join(" ".join(map(str, v)) for v in terms)
         yield slack, " ".join(f"{p}/{g}" for g, p in h), need, reason, layers
 

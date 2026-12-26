@@ -34,6 +34,8 @@ def check(k, grade):
             "extended_gv",
             "point",
             "point_gv",
+            "alternating",
+            "alternating_gv",
         ),
         3: ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
         2: ("fixed", "dual", "frame", "frame_gv", "extended", "extended_gv"),
@@ -46,13 +48,15 @@ def check(k, grade):
             "extended_gv",
             "point",
             "point_gv",
+            "alternating",
+            "alternating_gv",
         ):
             extra = [
                 t | {"curve": ""}
                 for t in v.read(src / "dual_polar.csv")
                 if t["source"] == "cubic" and t["r"] == "3"
             ]
-            if mode.startswith(("extended", "point")):
+            if mode.startswith(("extended", "point", "alternating")):
                 suffix = "_gv" if mode.endswith("_gv") else ""
                 frame = "frame" if k == 5 else f"frame{suffix}"
                 case = "degree_four" if k == 5 else "degree_two"
@@ -60,8 +64,10 @@ def check(k, grade):
                 extra.extend(v.read(src / f"{case}{suffix}.csv"))
                 if k == 5:
                     extra.extend(v.read(src / f"commuting_cubic{suffix}.csv"))
-                    if mode.startswith("point"):
+                    if mode.startswith(("point", "alternating")):
                         extra.extend(v.read(src / f"pencil_point{suffix}.csv"))
+                    if mode.startswith("alternating"):
+                        extra.extend(v.read(src / f"alternating{suffix}.csv"))
             elif mode != "dual":
                 extra.extend(v.read(src / f"{mode}.csv"))
         else:

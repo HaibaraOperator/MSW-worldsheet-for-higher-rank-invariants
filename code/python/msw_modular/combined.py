@@ -11,7 +11,7 @@ from restricted import folder
 from shared import curve
 
 
-def append_extensions(k, src, out, T, gv, pencil=True):
+def append_extensions(k, src, out, T, gv, pencil=True, alternating=True):
     model = name(k)
     extra = []
     neutral = "neutral_gv" if gv else "neutral"
@@ -56,6 +56,9 @@ def append_extensions(k, src, out, T, gv, pencil=True):
         if pencil:
             case = "pencil_point" + ("_gv" if gv else "")
             additional.extend((t, "pencil_point") for t in read(src / f"{case}.csv"))
+        if alternating:
+            case = "alternating" + ("_gv" if gv else "")
+            additional.extend((t, "alternating") for t in read(src / f"{case}.csv"))
     for t, tag in additional:
         insert(t, tag)
         if not t["Omega"]:
@@ -102,14 +105,14 @@ def covered(k, T):
     return changed
 
 
-def analyze(k, src, out, gv, pencil=True):
+def analyze(k, src, out, gv, pencil=True, alternating=True):
     model = name(k)
     suffix = "_gv" if gv else ""
     base = "dual" + suffix
     dest = "combined" + suffix
     T = {key(t): t for t in read(src / f"{base}_polar.csv")}
     assert list(T) == [(r, *v) for r in range(1, 11) for v in polar(k, r)]
-    append_extensions(k, src, out, T, gv, pencil)
+    append_extensions(k, src, out, T, gv, pencil, alternating)
     changed = covered(k, T)
     write(
         out / f"{dest}_polar.csv",
@@ -224,17 +227,17 @@ def verify(src, out, gv):
     return full
 
 
-def run(k, out, gv, check, pencil=True):
+def run(k, out, gv, check, pencil=True, alternating=True):
     src = folder(name(k))
     if out is None:
         out = src
     else:
         out = out / name(k)
-    A = analyze(k, src, out, False, pencil)
+    A = analyze(k, src, out, False, pencil, alternating)
     if check:
         verify(src, out, False)
     if gv:
-        B = analyze(k, src, out, True, pencil)
+        B = analyze(k, src, out, True, pencil, alternating)
         values = verify(src, out, True) if check else None
         for u, z in A.items():
             if z["Omega"]:
@@ -271,6 +274,18 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the additional one-point pencil hypothesis on X5",
     )
+    p.add_argument(
+        "--without-alternating",
+        action="store_true",
+        help="Omit the additional alternating-matrix hypothesis on X5",
+    )
     args = p.parse_args()
     for k in args.k:
-        run(k, args.dest, args.gv, args.verify, not args.without_pencil)
+        run(
+            k,
+            args.dest,
+            args.gv,
+            args.verify,
+            not args.without_pencil,
+            not args.without_alternating,
+        )
