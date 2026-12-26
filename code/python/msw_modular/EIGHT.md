@@ -33,3 +33,19 @@ For each row of [the cubic family](../../../data/X8/modular/r9_pivot_family.csv)
 Run `python read_nine.py --set u_0_4=-2` or `python read_nine.py --sample`. The [reader](read_nine.py) checks all 6,620 terms involving rank-six through rank-eight inputs against the existing [response tables](TRIPLE.md). It also checks all 345 low-rank linear entries against the [integration diagnostics](../../../data/X8/modular/r9_derivative_check.csv). Here `partial` is the rational contribution before the residual integral, and `linear` is the resulting integer in the binomial basis. The two distances measure the deviations of the combined values from that integer. The maximum was below $5.0\times10^{-33}$ in the first run and $1.1\times10^{-39}$ in the second. The numerical qualification above also applies here.
 
 This removes the unevaluated period variables from the **polar** table at rank nine on X8. Independent polar inputs still have to be determined to obtain a unique physical series.
+
+## Rank nine on X6
+
+The [X6 pivot family](../../../data/X6/modular/r9_pivot_family.csv) uses the same binomial convention. It supplies all three dependent integer indices at $(d,j)=(3,106),(10,106),(13,106)$. The family has three constants, 8,013 linear terms, 42,371 quadratic terms and 2,040 cubic terms. Its variables use the original `polar.csv` basis through rank nine.
+
+The reader cross-checks all 15,302 terms involving inputs of ranks six through eight against the exact response tables. For the remaining 555 low-rank linear terms the [two evaluations](../../../data/X6/modular/r9_derivative_check.csv) give the same integers. The largest distances to these integers were below $2.3\times10^{-27}$ and $4.7\times10^{-28}$. These are empirical convergence diagnostics. The calculation assumes the period expansion and the integrality of the coefficients in the binomial basis.
+
+```sh
+python read_nine.py X6 --rational
+python read_nine.py X6 --set u_0_5=-1 --rational
+python read_nine.py X8 --sample
+```
+
+The option `--rational` reports both indices. For the first X6 pivot add $\Omega_{3,1}[8]/9$ to the integer index. The reader computes this from the complete affine [rank-three row](../../../data/X6/modular/X6_r3_j100.csv). The correction at zero inputs is $-73\,293\,071\,674\,608$ and changes with the inputs. The other two X6 pivots and all three X8 pivots have zero correction.
+
+The [X6](../../../data/X6/modular/r9_origin_check.csv) and [X8](../../../data/X8/modular/r9_origin_check.csv) check files compare two evaluations at **all original free inputs set to zero**. Each contains the dependent polar rows and the first two nonnegative orders of each sector. The integer and rational values agree between the two calculations. The polar rows also match the constant terms of the exported polynomials. This arbitrary assignment is only for testing. It does not determine the physical values, and can violate later geometric conditions.

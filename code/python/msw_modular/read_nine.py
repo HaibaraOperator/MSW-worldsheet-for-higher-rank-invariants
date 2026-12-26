@@ -1,11 +1,11 @@
-"""Evaluate the three X8 rank-nine dependent integer indices in a binomial basis."""
+"""Evaluate rank-nine dependent integer indices in a binomial basis."""
 
 import argparse
 from collections import Counter
 from fractions import Fraction
 from math import comb, prod
 
-from common import key
+from common import covers, key
 from read_six import locate
 from verify_steps import label, stream
 
@@ -21,12 +21,56 @@ def evaluate(row, x):
     )
 
 
+COUNTS = {
+    "X8": (3, 3971, 16730, 858, 6620, 345),
+    "X6": (3, 8013, 42371, 2040, 15302, 555),
+}
+
+
+def model(path):
+    return path.parent.name if path.name == "modular" else path.name
+
+
+def corrections(path, targets, fields):
+    """Return rational multicover polynomials in the same unspecialized inputs."""
+    k = {"X5": 5, "X6": 3, "X8": 2}[model(path)]
+    need = {u: list(covers(k, *u)) for u in targets}
+    saved = {v for V in need.values() for v, _ in V}
+    coefficients = {}
+    for r in {v[0] for v in saved}:
+        assert r in (1, 3)
+        suffix = "j100" if r == 3 else "j1000"
+        for t in stream(path / f"{model(path)}_r{r}_{suffix}.csv"):
+            v = key(t)
+            if v in saved:
+                coefficients[v] = {(): int(t["Omega_constant" if r == 3 else "Omega"])}
+                coefficients[v].update(
+                    {(z,): int(t[z]) for z in fields if z in t and int(t[z])}
+                )
+    assert coefficients.keys() == saved
+    corr = {}
+    for u, row in need.items():
+        c = Counter()
+        for v, m in row:
+            for z, val in coefficients[v].items():
+                c[z] += Fraction(val, m * m)
+        corr[u] = dict(c)
+    return corr
+
+
 def load(path):
     polar = [t for t in stream(path / "polar.csv") if int(t["r"]) <= 9]
     fields = {t["parameter"]: int(t["r"]) for t in polar if t["status"] == "free"}
     targets = {key(t): t for t in polar if t["r"] == "9" and t["status"] == "dependent"}
-    assert len(targets) == 3
-    assert all(t["multicover"] == "0" for t in targets.values())
+    n, lin, quad, cub, high_count, low_count = COUNTS[model(path)]
+    assert len(targets) == n
+    corr = corrections(path, targets, fields)
+    for u, t in targets.items():
+        if t["multicover"]:
+            assert not any(c for z, c in corr[u].items() if z)
+            assert corr[u].get((), 0) == Fraction(t["multicover"])
+        else:
+            assert any(c for z, c in corr[u].items() if z)
     rows = {u: {} for u in targets}
     counts = Counter()
     for t in stream(path / "r9_pivot_family.csv"):
@@ -38,7 +82,7 @@ def load(path):
         assert sum(fields[z] for z in m) <= 9
         rows[u][m] = int(t["coefficient"])
         counts[len(m)] += 1
-    assert counts == {0: 3, 1: 3971, 2: 16730, 3: 858}, counts
+    assert counts == {0: n, 1: lin, 2: quad, 3: cub}, counts
     expected = {}
     for file in ("response.csv", "response_two.csv", "response_three.csv"):
         for t in stream(path / file):
@@ -55,9 +99,9 @@ def load(path):
         for m, c in row.items()
         if any(6 <= fields[z] <= 8 for z in m)
     }
-    assert high == expected and len(high) == 6620
+    assert high == expected and len(high) == high_count
     low = {(u, z) for u in targets for z, r in fields.items() if r <= 5}
-    assert len(low) == 345
+    assert len(low) == low_count
     for t in stream(path / "r9_derivative_check.csv"):
         u, z = key(t), t["parameter"]
         low.remove((u, z))
@@ -69,11 +113,19 @@ def load(path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("model", choices=sorted(COUNTS), nargs="?", default="X8")
+    p.add_argument(
+        "--rational",
+        action="store_true",
+        help="Append the multicover contribution and rational index",
+    )
     g = p.add_mutually_exclusive_group()
     g.add_argument("--set", nargs="+", default=[])
     g.add_argument("--sample", action="store_true")
     a = p.parse_args()
-    fields, rows = load(locate("X8"))
+    path = locate(a.model)
+    fields, rows = load(path)
+    corr = corrections(path, rows, fields)
     x = {}
     for arg in a.set:
         z, v = arg.split("=", 1)
@@ -82,9 +134,11 @@ def main():
         x[z] = int(v)
     if a.sample:
         x = {z: (-1) ** i * (1 + i % 7) for i, z in enumerate(sorted(fields))}
-    print("r,d,j,Omega")
+    print("r,d,j,Omega" + (",multicover,bar_Omega" if a.rational else ""))
     for u, row in sorted(rows.items()):
-        print(*u, evaluate(row, x), sep=",")
+        n = evaluate(row, x)
+        c = evaluate(corr[u], x)
+        print(*u, n, *([c, n + c] if a.rational else []), sep=",")
 
 
 if __name__ == "__main__":
