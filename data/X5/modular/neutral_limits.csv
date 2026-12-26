@@ -1,0 +1,8 @@
+X,r,first_quadric,last_j,stop_j,reason
+X5,4,10,11,12,marked_matrix
+X5,5,20,20,21,split_ground
+X5,6,30,31,32,height
+X5,7,45,48,49,full_pair21
+X5,8,60,64,65,height
+X5,9,80,83,84,full_pair26
+X5,10,100,103,104,full_pair31

@@ -1,0 +1,8 @@
+X,r,first_quadric,last_j,stop_j,reason
+X8,4,4,5,6,marked_matrix
+X8,5,8,8,9,split_ground
+X8,6,12,13,14,positive_residual
+X8,7,18,19,20,positive_residual
+X8,8,24,27,28,positive_residual
+X8,9,32,35,36,positive_residual
+X8,10,40,45,46,positive_residual

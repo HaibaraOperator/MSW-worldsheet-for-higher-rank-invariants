@@ -127,9 +127,9 @@ def cubic_point(s=4, n=3):
     The first arrow evaluates at the point. A nonzero row c kills this
     arrow and must not kill any equal-dimensional subrepresentation.
     Includes zero determinants. Also used for two quadratic generators
-    on the double octic, where evaluation uses one of ten arrows.
+    on X5, X6 and X8, where evaluation uses one of 15, 11 and 10 arrows.
     """
-    if (s, n) not in ((4, 1), (4, 2), (4, 3), (10, 2)):
+    if (s, n) not in ((4, 1), (4, 2), (4, 3), (10, 2), (11, 2), (15, 2)):
         raise ValueError("Unsupported marked matrix size")
 
     @memo(None)

@@ -1,6 +1,6 @@
 # Polar coefficients from two orientations
 
-[Code](dual_release.py) · [Reader](read_dual.py) · [Curve factors](dual_curves.py) · [Graph calculation](GRAPH_NETS.md) · [Further optional degree-one inputs](FRAMED_THREE.md) · [Earlier geometric layer](BOUNDARY.md) · [GV conventions](GV_RECURSION.md) · [Modular families](README.md)
+[Code](dual_release.py) · [Reader](read_dual.py) · [Curve factors](dual_curves.py) · [Graph calculation](GRAPH_NETS.md) · [Further optional degree-one inputs](FRAMED_THREE.md) · [Optional neutral coefficients](NEUTRAL_FRAMES.md) · [Earlier geometric layer](BOUNDARY.md) · [GV conventions](GV_RECURSION.md) · [Modular families](README.md)
 
 **The conditional geometric calculation and the optional GV specialization agree on all 7,215 common numerical positions through rank ten.** The two added geometric inputs close the shared curve variables in the [rank-three equations](CUBIC_LIFTS.md). There are still 32, 12 and 10 independent integer indices, respectively, at rank three. The forms below are exact affine families with the specified mock modular completion. Neither calculation fixes a unique form at any rank from three through ten.
 

@@ -33,12 +33,16 @@ def moment(k, s, g, n):
 
 
 @cache
-def sections(k, a, d):
+def sections(k, a, d, *, no_section_twist=None):
     """Upper bound on h^0(D_W(1)) if the degree-a surface ideal is semistable."""
     u = F(d, k * a)
     mean = u - F(a + 3, 2)
     total = 0
-    for i in range(floor(u) + 2):
+    end = floor(u) + 2
+    if no_section_twist is not None:
+        assert no_section_twist > 0
+        end = min(end, no_section_twist + 1)
+    for i in range(end):
         best = 0
         for s in range(1, a + 1):
             n = k * s

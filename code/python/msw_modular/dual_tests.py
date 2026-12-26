@@ -26,10 +26,12 @@ def limit(k, r, d):
     return max(0, ceil(F((r - 1) * (k * r - 2 * d), 2 * r)) - 1)
 
 
-def inspect(k, r, d, i):
+def inspect(k, r, d, i, *, quadric_neutral=False):
+    if quadric_neutral:
+        assert d == 0 and 4 <= r <= 10 and i >= P(k, k * r) - k * r - cap2(k, k * r)
     H = F((r - 1) * (k * r - 2 * d), 2 * r)
     h = limit(k, r, d)
-    if d == 0:
+    if d == 0 and not quadric_neutral:
         n = k * r
         assert r >= 5 and h == ceil(F(n - k, 2)) - 1
         if i >= P(k, n) - n - cap2(k, n):
@@ -50,16 +52,47 @@ def inspect(k, r, d, i):
         if 2 * P(k, b) >= r * b and (
             h < D - b or 2 * avoid_any(k, b, h - D + b) >= r * b
         ):
+            if quadric_neutral and r == 4 and b == D:
+                cert.append(("second_section", b, b, 2 * k, i - 2 * k, "", ""))
+                continue
             return [], [], "dualuniq"
     for n, a, t, s, left, right in raw_maps(k, r, d, i, F(0)):
         if max(left, right) >= 13 * k + 1:
             return [], [], "degree"
+        if quadric_neutral and r == 4 and n > 1:
+            if (n, a, t, r - s) == (2, -2, 0, 0) and floor(left) == floor(
+                right
+            ) == i - 2 * k <= 1:
+                cert.append(("matrix", 0, 0, 2 * k, i - 2 * k, "", ""))
+                continue
+            if (
+                k == 2
+                and i == 5
+                and (n, a, t, r - s) == (3, -4, 0, 0)
+                and floor(left) == floor(right) == 0
+            ):
+                cert.append(("octic_check", 0, 0, 5, 0, "", ""))
+                continue
         if n == 1 and a == -1 and t + r - s <= 2:
             for item in negative(
                 k, r, d, i, t, s, left, right, strong, bound, residual
             ):
                 tag, x, y, cost, loss, _, _ = item
                 if tag == "block":
+                    if quadric_neutral and x == 0:
+                        kind = {
+                            (0, 0): "reverse_unit",
+                            (0, 1): "reverse_proper",
+                            (0, 2): "quadric_image",
+                            (2, 0): "quadric_kernel",
+                        }.get((t, r - s))
+                        if kind and (
+                            (t == r - s == 0 and y == D)
+                            or (t + r - s == 2 and y == 0)
+                            or t + r - s == 1
+                        ):
+                            cert.append((kind, x, y, cost, loss, "", ""))
+                            continue
                     if (
                         H == 0
                         and t == r - s == 0
@@ -92,6 +125,10 @@ def inspect(k, r, d, i):
                     cert.append(("low", x, y, cost, loss, "", ""))
                 else:
                     if residual(k, y, loss, 0) is None:
+                        if quadric_neutral and residual(k, x, loss // 2, 0) is not None:
+                            assert x == y
+                            cert.append(("either_hyperplane", x, y, cost, loss, 0, ""))
+                            continue
                         return [], [], f"full_pair{x}"
                     cert.append(("full_high", x, y, cost, loss, 0, ""))
         else:
@@ -112,11 +149,15 @@ def inspect(k, r, d, i):
                     if low > i or removed(k, r, d, i, x, y, t, strong):
                         continue
                     loss = i - int(low)
+                    if quadric_neutral and t and x - y > H:
+                        cert.append(("torsion_slope", x, y, int(low), loss, "", delta))
+                        continue
                     if t:
                         if not y:
                             tag = "kernel_high"
                         elif not x and proper_lift(k, delta, loss):
                             tag = "kernel_low"
+
                         else:
                             return [], [], f"kernel{x}_{y}"
                     else:
