@@ -16,8 +16,8 @@ from restricted import folder
 def choices(model):
     return {
         "X5": ("fixed", "fibre", "gv", "dual", "frame"),
-        "X6": ("fixed", "gv", "dual", "frame", "frame_gv"),
-        "X8": ("fixed", "dual", "frame", "frame_gv"),
+        "X6": ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
+        "X8": ("fixed", "dual", "frame", "frame_gv", "extended", "extended_gv"),
     }[model]
 
 
@@ -25,7 +25,14 @@ def replacements(src, model, mode):
     if mode not in choices(model):
         raise ValueError((model, mode))
     replace = {a: (b, "", 0) for a, b in specialization(src).items()}
-    if mode in ("dual", "frame", "frame_gv"):
+    if mode in ("extended", "extended_gv"):
+        suffix = mode[len("extended") :]
+        replace = replacements(src, model, "frame" + suffix)
+        for row in read(src / f"degree_two{suffix}.csv"):
+            p = row["parameter"]
+            assert p not in replace
+            replace[p] = (int(row["constant"]), row["curve"], int(row["multiplier"]))
+    elif mode in ("dual", "frame", "frame_gv"):
         for row in read(src / "dual_polar.csv"):
             if row["source"] != "cubic" or row["r"] != "3":
                 continue
@@ -98,8 +105,23 @@ def check(k, mode, out):
     names = expressions(model, mode, out)
     expected = {
         "X5": {"dual": 32, "frame": 31, "gv": 32, "fixed": 33, "fibre": 33},
-        "X6": {"frame": 12, "frame_gv": 11, "dual": 12, "gv": 12, "fixed": 13},
-        "X8": {"frame": 10, "frame_gv": 9, "fixed": 10, "dual": 10},
+        "X6": {
+            "extended": 12,
+            "extended_gv": 10,
+            "frame": 12,
+            "frame_gv": 11,
+            "dual": 12,
+            "gv": 12,
+            "fixed": 13,
+        },
+        "X8": {
+            "extended": 10,
+            "extended_gv": 8,
+            "frame": 10,
+            "frame_gv": 9,
+            "fixed": 10,
+            "dual": 10,
+        },
     }
     assert len(names) == expected[model][mode], (model, mode, len(names))
     replace = replacements(src, model, mode)
@@ -160,7 +182,16 @@ def main():
     p.add_argument("model", choices=("X5", "X6", "X8"))
     p.add_argument(
         "--mode",
-        choices=("fixed", "fibre", "gv", "dual", "frame", "frame_gv"),
+        choices=(
+            "fixed",
+            "fibre",
+            "gv",
+            "dual",
+            "frame",
+            "frame_gv",
+            "extended",
+            "extended_gv",
+        ),
         default="fixed",
     )
     p.add_argument("--degree", type=int)

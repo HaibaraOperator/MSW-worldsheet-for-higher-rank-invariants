@@ -1,14 +1,14 @@
 # Polar coefficients through rank ten
 
-[Generator](combined.py) · [Reader](read_dual.py) · [Two orientations](DUAL.md) · [Extra X5 cubic](QUINTIC_TWO.md) · [Extra X6 and X8 cubics](FRAMED_THREE.md) · [Neutral extensions](NEUTRAL_FRAMES.md) · [Modular reconstruction](README.md)
+[Generator](combined.py) · [Reader](read_dual.py) · [Two orientations](DUAL.md) · [Extra X5 cubic](QUINTIC_TWO.md) · [Extra X6 and X8 cubics](FRAMED_THREE.md) · [Degree-two tests](CUBIC_DEGREE_TWO.md) · [Neutral extensions](NEUTRAL_FRAMES.md) · [Modular reconstruction](README.md)
 
 The geometric interpretation of these files is conditional on the signed incidence and support assumptions in the linked notes. Each table contains **all positions**, with a status distinguishing numbers, equations and gaps. The GV option uses no wall-crossing formula.
 
 | Threefold | Geometry only | With GV | Rank summaries | Rank-three family without GV | Rank-three family with GV |
 |---|---:|---:|---|---|---|
 | X5 | [4,424](../../../data/X5/modular/combined_polar.csv) | [7,109](../../../data/X5/modular/combined_gv_polar.csv) | [Geometry](../../../data/X5/modular/combined_summary.csv) · [GV](../../../data/X5/modular/combined_gv_summary.csv) | [31 inputs](../../../data/X5/modular/modular_form_r3_frame.csv) | [Same 31](../../../data/X5/modular/modular_form_r3_frame.csv) |
-| X6 | [1,788](../../../data/X6/modular/combined_polar.csv) | [2,767](../../../data/X6/modular/combined_gv_polar.csv) | [Geometry](../../../data/X6/modular/combined_summary.csv) · [GV](../../../data/X6/modular/combined_gv_summary.csv) | [12 inputs](../../../data/X6/modular/modular_form_r3_frame.csv) | [11 inputs](../../../data/X6/modular/modular_form_r3_frame_gv.csv) |
-| X8 | [1,017](../../../data/X8/modular/combined_polar.csv) | [1,363](../../../data/X8/modular/combined_gv_polar.csv) | [Geometry](../../../data/X8/modular/combined_summary.csv) · [GV](../../../data/X8/modular/combined_gv_summary.csv) | [10 inputs](../../../data/X8/modular/modular_form_r3_frame.csv) | [9 inputs](../../../data/X8/modular/modular_form_r3_frame_gv.csv) |
+| X6 | [1,788](../../../data/X6/modular/combined_polar.csv) | [2,768](../../../data/X6/modular/combined_gv_polar.csv) | [Geometry](../../../data/X6/modular/combined_summary.csv) · [GV](../../../data/X6/modular/combined_gv_summary.csv) | [12 inputs](../../../data/X6/modular/modular_form_r3_extended.csv) | [10 inputs](../../../data/X6/modular/modular_form_r3_extended_gv.csv) |
+| X8 | [1,017](../../../data/X8/modular/combined_polar.csv) | [1,364](../../../data/X8/modular/combined_gv_polar.csv) | [Geometry](../../../data/X8/modular/combined_summary.csv) · [GV](../../../data/X8/modular/combined_gv_summary.csv) | [10 inputs](../../../data/X8/modular/modular_form_r3_extended.csv) | [8 inputs](../../../data/X8/modular/modular_form_r3_extended_gv.csv) |
 
 ## Coverage and ambiguity
 
@@ -18,16 +18,16 @@ The first three data columns show **numerical from geometry / numerical with GV 
 |---:|---:|---:|---:|---:|---:|---:|
 | 1 | 7/7/7 | 4/4/4 | 4/4/4 | 0/0 | 0/0 | 0/0 |
 | 2 | 36/36/36 | 19/19/19 | 14/14/14 | 0/0 | 0/0 | 0/0 |
-| 3 | 64/64/96 | 31/32/44 | 21/22/32 | 31/31 | 12/11 | 10/9 |
+| 3 | 64/64/96 | 31/33/44 | 21/23/32 | 31/31 | 12/10 | 10/8 |
 | 4 | 125/125/241 | 53/53/105 | 31/31/65 | 113/113 | 52/52 | 33/33 |
-| 5 | 237/274/475 | 95/105/197 | 50/52/117 | 234/199 | 100/90 | 66/64 |
-| 6 | 372/507/923 | 159/200/378 | 88/96/203 | 491/412 | 201/175 | 113/107 |
+| 5 | 237/274/475 | 95/105/197 | 50/52/117 | 234/199 | 99/90 | 66/64 |
+| 6 | 372/507/923 | 159/200/378 | 88/96/203 | 491/412 | 201/175 | 112/107 |
 | 7 | 515/800/1549 | 210/310/608 | 128/155/333 | 848/745 | 338/295 | 192/176 |
 | 8 | 746/1220/2595 | 303/477/1014 | 171/228/519 | 1496/1369 | 585/537 | 309/288 |
 | 9 | 983/1702/3928 | 384/652/1497 | 223/321/774 | 2399/2220 | 904/842 | 479/450 |
 | 10 | 1339/2374/5961 | 530/915/2283 | 287/440/1121 | 3820/3582 | 1446/1364 | 718/678 |
 
-Geometry gives **7,229** numerical positions, of which 2,663 are nonzero. With GV the counts are **11,239** and 6,673. The same 4,566 positions are zero. Of 25,142 positions, the latter tables still have 13,842 independent index inputs and 61 dependent modular positions. The geometric tables alone have 14,990 independent inputs, including the shared curve directions. These are dimensions for the implemented conditions over the rationals. Additional geometry could impose more equations.
+Geometry gives **7,229** numerical positions, of which 2,663 are nonzero. With GV the counts are **11,241** and 6,675. The same 4,566 positions are zero. Of 25,142 positions, the latter tables still have 13,840 independent index inputs and 61 dependent modular positions. The geometric tables alone have 14,988 independent inputs, including the shared curve directions. These are dimensions for the implemented conditions over the rationals. Additional geometry could impose more equations.
 
 The [rank-one and rank-two functions](low/README.md) give all orders subject to the earlier hypotheses. Rank three is the first obstruction on all three hypersurfaces. Each exact rank-three family includes the mock modular completion. Choosing an arbitrary origin for it would give numerical Fourier coefficients without determining the physical indices. The files retain the free variables.
 

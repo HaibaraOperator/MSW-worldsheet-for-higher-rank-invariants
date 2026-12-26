@@ -25,23 +25,27 @@ def check(k, grade):
     ]
     for mode in {
         5: ("fixed", "fibre", "gv", "dual", "frame"),
-        3: ("fixed", "gv", "dual", "frame", "frame_gv"),
-        2: ("fixed", "dual", "frame", "frame_gv"),
+        3: ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
+        2: ("fixed", "dual", "frame", "frame_gv", "extended", "extended_gv"),
     }[k]:
-        if mode in ("dual", "frame", "frame_gv"):
+        if mode in ("dual", "frame", "frame_gv", "extended", "extended_gv"):
             extra = [
                 t | {"curve": ""}
                 for t in v.read(src / "dual_polar.csv")
                 if t["source"] == "cubic" and t["r"] == "3"
             ]
-            if mode != "dual":
+            if mode.startswith("extended"):
+                suffix = mode[len("extended") :]
+                extra.extend(v.read(src / f"frame{suffix}.csv"))
+                extra.extend(v.read(src / f"degree_two{suffix}.csv"))
+            elif mode != "dual":
                 extra.extend(v.read(src / f"{mode}.csv"))
         else:
             extra = v.read(src / f"cubic_{mode}.csv") if k != 2 else []
         curve = {t["curve"] for t in extra if t["curve"]}
-        assert len(curve) <= 1
         sols = v.expressions(src / f"modular_form_r3_{mode}.csv", k, 3)
-        for x in [0, -7] if curve else [0]:
+        for active in [None, *sorted(curve)]:
+            x = {c: (-7 if c == active else 0) for c in curve}
             M, inv, seed, F, dep, C = base
             known = seed.copy()
             free = F.copy()
@@ -54,14 +58,16 @@ def check(k, grade):
                     known[u] = v.Q(t["bar_Omega"])
                 else:
                     assert t["Omega"] == "" or t["constant"] == t["Omega"]
-                    known[u] = v.Q(t["constant"]) + v.Q(t["multiplier"]) * x
+                    known[u] = v.Q(t["constant"]) + v.Q(t["multiplier"]) * x.get(
+                        t["curve"], 0
+                    )
             _, computed, _ = v.rank_three.affine(
                 k, grade, h, low, (M, inv, known, free, dep, C), dirs
             )
             reduced = sols.copy()
             for b in curve:
                 reduced["constant"] = [
-                    u + x * y
+                    u + x[b] * y
                     for u, y in zip(reduced["constant"], reduced.pop(b), strict=True)
                 ]
             assert reduced == computed
