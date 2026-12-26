@@ -59,3 +59,19 @@ python read_nine.py X8 --sample
 The option `--rational` reports both indices. For the first X6 pivot add $\Omega_{3,1}[8]/9$ to the integer index. The reader computes this from the complete affine [rank-three row](../../../data/X6/modular/X6_r3_j100.csv). The correction at zero inputs is $-73\,293\,071\,674\,608$ and changes with the inputs. The other two X6 pivots and all three X8 pivots have zero correction.
 
 The [X6](../../../data/X6/modular/r9_origin_check.csv) and [X8](../../../data/X8/modular/r9_origin_check.csv) check files compare two evaluations at **all original free inputs set to zero**. Each contains the dependent polar rows and the first two nonnegative orders of each sector. The integer and rational values agree between the two calculations. The polar rows also match the constant terms of the exported polynomials. This arbitrary assignment is only for testing. It does not determine the physical values, and can violate later geometric conditions.
+
+## Rank nine on X5
+
+The [six X5 pivot polynomials](../../../data/X5/modular/r9_pivot_family.csv) all have grade 170. Their folded degrees are $1,3,12,18,19,20$. All six have zero divisor correction. Use the binomial convention in the [X8 section](#rank-nine-on-x8) and the original free labels in [the polar basis](../../../data/X5/modular/polar.csv). The file contains 560,088 terms, including six constants, 41,870 linear terms, 463,379 quadratic terms and 54,833 cubic terms.
+
+The [reader](read_nine.py) checks the 149,817 terms involving at least one variable of rank six through eight against the response files. For the [2,580 linear terms in ranks three through five](../../../data/X5/modular/r9_derivative_check.csv) the two period calculations selected identical integers. Both evaluations include the longer rank-six subtraction acting on rank-three variations. For that contribution the two angular grids had 166 and 225 nodes. The direct rank-three times rank-six integral was also recomputed at higher order. The largest distances to the selected integers were below $2.5\times10^{-12}$ and $1.1\times10^{-36}$.
+
+The [reference checks](../../../data/X5/modular/r9_origin_check.csv) cover the six constants and two further grades per sector, 52 values in total. The worst discrepancies were below $1.9\times10^{-21}$ and $1.9\times10^{-42}$. The checks measure numerical agreement under the period and integrality assumptions. They do not provide rigorous truncation bounds. No extra physical input is fixed by the sample assignments.
+
+Use the [combined reader](read_combined.py) to impose the updated geometry, including the [fixed-pole changes](FIXED_DELTA.md). It evaluates all 9,850 polar positions through rank nine given the remaining integer inputs. With ranks one to eight specified, rank nine still needs 2,309 independent coordinates from geometry alone or 2,072 after the optional GV substitution.
+
+```sh
+python -B read_nine.py X5 --sample --rational
+python -B read_combined.py X5 9 --sample
+python -B read_combined.py X5 9 --gv --sample
+```

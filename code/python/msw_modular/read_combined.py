@@ -61,7 +61,7 @@ def assignment(src, model, top, values, gv=False, extended=False):
     """All polar slots with divisor check. Every free coordinate must be supplied."""
     prefix = "combined_gv" if gv else "combined"
     k = K[model]
-    if top < 1 or top > {"X5": 8, "X6": 9, "X8": 10}[model]:
+    if top < 1 or top > {"X5": 9, "X6": 9, "X8": 10}[model]:
         raise ValueError("Unsupported terminal rank for the expanded family")
     vals = inputs(src, values, top, prefix)
     basis = {

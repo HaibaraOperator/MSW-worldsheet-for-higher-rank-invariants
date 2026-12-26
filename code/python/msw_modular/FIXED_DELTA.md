@@ -15,7 +15,7 @@ Each row adds `delta_Omega` times the indicated parameter. A blank parameter mea
 
 ## Evaluation with explicit inputs
 
-The [reader](read_combined.py) applies the substitutions, the fixed shifts and their induced corrections. It checks every known integer and rational polar value and recomputes all divisors. It currently evaluates through rank seven on X5, rank nine on X6 and [rank ten on X8](TEN.md). The transfer tables can go beyond that range because they compute a difference, independently of the constant term of the unshifted solution.
+The [reader](read_combined.py) applies the substitutions, the fixed shifts and their induced corrections. It checks every known integer and rational polar value and recomputes all divisors. It currently evaluates through [rank nine on X5](EIGHT.md#rank-nine-on-x5), rank nine on X6 and [rank ten on X8](TEN.md). The transfer tables can go beyond that range because they compute a difference, independently of the constant term of the unshifted solution.
 
 To get the list of coordinates, run `python -B read_dual.py X5 7 --combined --gv --basis` in this directory. Provide one integer per coordinate in a CSV with columns `coordinate,value`. The assignment must include every coordinate at the requested terminal rank. The reduced coordinates can change when that rank changes. For example,
 
