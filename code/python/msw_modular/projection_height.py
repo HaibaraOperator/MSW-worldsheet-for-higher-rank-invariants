@@ -123,7 +123,7 @@ def half_graph(k, a, d, t):
     return scores, edges, Layers(k, a, d)
 
 
-def possible(k, a, n, b, target):
+def possible(k, a, n, b, target, *, rank_three=False):
     """Keep every possible list until one passes both no-section tests."""
     A, E, o = half_graph(k, a, n, -b)
     B, D, y = half_graph(k, a, -n, a - 1)
@@ -155,12 +155,26 @@ def possible(k, a, n, b, target):
                 if k == 5 and b == 1 and v <= 8 and h[0] == (2, 2) and h[1][1] == 0:
                     excluded += 1
                     continue
+                # A rank-three zero-slope prefix can have at most one
+                # independent functional. See CHARGED_HEIGHT.md.
+                if (
+                    rank_three
+                    and k == 5
+                    and a == 4
+                    and b == 1
+                    and v == 0
+                    and h[0] == (3, 3)
+                    and h[1][1] == 0
+                ):
+                    assert F(2, 5) > F(n, 20) - F(7, 2)
+                    excluded += 1
+                    continue
                 return True, excluded
     return False, excluded
 
 
 @cache
-def test(k, n, v, cutoff=None):
+def test(k, n, v, cutoff=None, *, rank_three=False):
     """No curve with g-1 >= v that avoids the large hyperplane cut can start at a >= 3."""
     e = ceil(F(n - k, 2)) - 1 if cutoff is None else cutoff
     if 10 * n - m(k, 10) + tail(k, n, 11, n) >= v:
@@ -183,7 +197,7 @@ def test(k, n, v, cutoff=None):
         if top >= v or a > 5:
             return False, audit
         cut = next(b for b in range(1, a + 5) if no_section(k, a, n, v, b))
-        survives, removed = possible(k, a, n, cut, v)
+        survives, removed = possible(k, a, n, cut, v, rank_three=rank_three)
         audit.append((n, v, a, old, top, cut, removed, int(survives)))
         if survives:
             return False, audit

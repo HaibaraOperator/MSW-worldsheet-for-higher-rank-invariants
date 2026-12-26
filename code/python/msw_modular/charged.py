@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from math import ceil, floor
 from pathlib import Path
 
+from charged_height import add
 from common import F, covers, key, lead, name, read, write
 from dual_curves import hyp, lin_sum, numbers
 from dual_poly import dual, expand
@@ -17,7 +18,7 @@ from surface_flags import factors as initial
 from surface_flags import threshold
 
 
-def load(k, src, gv):
+def load(k, src, gv, audit=None):
     B = factors(k, src, gv)
     # The boundary export only records the terms required by the older test.
     seed = initial(k)
@@ -35,6 +36,7 @@ def load(k, src, gv):
         assert rules.setdefault(z, row) == row, (k, z)
     if not gv:
         assert numbers(rules) == B
+    add(k, src, rules, audit)
     return numbers(rules), rules
 
 
@@ -115,7 +117,7 @@ def calculate(k, src, out, cases, gv, geometry=None):
     suffix = "_gv" if gv else ""
     tag = "charged" + suffix
     base = "dual" + suffix
-    B, rules = load(k, src, gv)
+    B, rules = load(k, src, gv, out / (tag + "_height.csv"))
     old = {key(t): t for t in read(src / (base + "_polar.csv"))}
     prev = defaultdict(dict)
     if not gv:
