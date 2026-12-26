@@ -16,6 +16,8 @@ def append_extensions(k, src, out, T, gv):
     extra = []
     neutral = "neutral_gv" if gv else "neutral"
     frame = "frame_gv" if gv and k != 5 else "frame"
+    charged = "charged_gv" if gv else "charged"
+    prefix = "combined_gv" if gv else "combined"
 
     def insert(row, tag):
         u = key(row)
@@ -30,11 +32,20 @@ def append_extensions(k, src, out, T, gv):
             z["Omega"] = row["Omega"]
             z["status"] = "numeric"
         else:
-            assert not gv
+            assert tag == "charged" or not gv
             z["status"] = "polynomial"
 
     for t in read(src / f"{neutral}_polar.csv"):
         insert(t, "neutral")
+    records = read(src / f"{charged}_polar.csv")
+    for t in records:
+        insert(t, "charged")
+    if any(t["status"] == "polynomial" for t in records):
+        for t in read(src / f"{charged}_terms.csv"):
+            assert (
+                T[key(t)]["status"] == "polynomial" and T[key(t)]["source"] == "charged"
+            )
+            extra.append((model, *key(t), t["left"], t["right"], int(t["coefficient"])))
     additional = [(t, "cubic_frame") for t in read(src / f"{frame}.csv")]
     tag = "degree_four" if k == 5 else "degree_two"
     category = tag + ("_gv" if gv else "")
@@ -55,11 +66,11 @@ def append_extensions(k, src, out, T, gv):
                 extra.append(
                     (model, *key(t), t["left"], t["right"], int(t["coefficient"]))
                 )
-        write(
-            out / "combined_extra_terms.csv",
-            "X r d j left right coefficient",
-            sorted(extra),
-        )
+    write(
+        out / f"{prefix}_extra_terms.csv",
+        "X r d j left right coefficient",
+        sorted(extra),
+    )
 
 
 def covered(k, T):
@@ -177,15 +188,17 @@ def analyze(k, src, out, gv):
     return T
 
 
+def sample(out, dest):
+    raw = coordinates(out, 10, dest, True)
+    return {p: (7 * i * i + 11 * i + 17) % 197 - 98 for i, p in enumerate(sorted(raw))}
+
+
 def verify(src, out, gv):
     """Test the parametrization at every terminal rank and under projection to the base."""
     suffix = "_gv" if gv else ""
     older = "dual" + suffix
     dest = "combined" + suffix
-    raw = coordinates(out, 10, dest, True)
-    values = {
-        p: (7 * i * i + 11 * i + 17) % 197 - 98 for i, p in enumerate(sorted(raw))
-    }
+    values = sample(out, dest)
     full = inputs(out, values, 10, dest, True, base=src)
     old = coordinates(src, 10, older, True)
     test = {p: full[p] if p.startswith("u_") else values[p] for p in old}
@@ -228,10 +241,15 @@ def run(k, out, gv, check):
                 curve(int(t["degree"]), int(t["loss"])): int(t["B"])
                 for t in read(src / "dual_gv_curves.csv")
             }
+            factors.update(
+                {
+                    p: v
+                    for p, v in sample(out, "combined_gv").items()
+                    if p.startswith("b_")
+                }
+            )
             original = coordinates(out, 10, "combined", True)
-            chosen = {
-                a: values[a] if a.startswith("u_") else factors[a] for a in original
-            }
+            chosen = {a: values[a] if a in values else factors[a] for a in original}
             assert inputs(out, chosen, 10, "combined", True, base=src) == values
             print(name(k), "GV and geometric equations agree", flush=True)
 

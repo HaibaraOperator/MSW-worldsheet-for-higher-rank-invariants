@@ -42,7 +42,9 @@ def pieces(src, r, prefix, base=None):
     if prefix == "combined":
         yield from term_rows((base or src) / "dual_terms.csv", r)
         yield from term_rows(src / "combined_extra_terms.csv", r)
-    elif prefix != "combined_gv":
+    elif prefix == "combined_gv":
+        yield from term_rows(src / "combined_gv_extra_terms.csv", r)
+    else:
         yield from term_rows(src / f"{prefix}_terms.csv", r)
 
 

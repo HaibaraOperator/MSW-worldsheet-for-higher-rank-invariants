@@ -26,7 +26,33 @@ def limit(k, r, d):
     return max(0, ceil(F((r - 1) * (k * r - 2 * d), 2 * r)) - 1)
 
 
-def inspect(k, r, d, i, *, quadric_neutral=False):
+def slice_bound(k, r, d, a, x, y, loss):
+    """An auxiliary ideal on either side admits a pure hyperplane quotient.
+
+    The positive ideal has a strict quotient inequality and the reflected
+    one a weak inequality. See CHARGED.md for the corresponding hypotheses.
+    """
+    beta = F(d, k * r) - F(r, 2)
+    if x and a - 1 > beta:
+        cap = k * (a - F(1, 2) - beta)
+        end = floor(x - cap)
+        if end >= 0:
+            z = residual(k, x, loss, end)
+            if z is not None:
+                assert x - z >= cap
+                return "positive_slice", z, cap
+    if y and -a - 1 > -r - beta:
+        cap = k * (-a - F(1, 2) + r + beta)
+        end = ceil(y - cap) - 1
+        if end >= 0:
+            z = residual(k, y, loss, end)
+            if z is not None:
+                assert y - z > cap
+                return "negative_slice", z, cap
+    return None
+
+
+def inspect(k, r, d, i, *, quadric_neutral=False, slices=False):
     if quadric_neutral:
         assert d == 0 and 4 <= r <= 10 and i >= P(k, k * r) - k * r - cap2(k, k * r)
     H = F((r - 1) * (k * r - 2 * d), 2 * r)
@@ -113,6 +139,12 @@ def inspect(k, r, d, i, *, quadric_neutral=False):
                 if cost > i:
                     continue
                 loss = i - cost
+                if slices and ((a and y) or (not a and x > h)):
+                    returned = slice_bound(k, r, d, a, x, y, loss)
+                    if returned:
+                        reason, z, cap = returned
+                        cert.append((reason, x, y, cost, loss, z, cap))
+                        continue
                 if a:
                     if not y:
                         cert.append(("complement", x, y, cost, loss, "", ""))
@@ -149,7 +181,7 @@ def inspect(k, r, d, i, *, quadric_neutral=False):
                     if low > i or removed(k, r, d, i, x, y, t, strong):
                         continue
                     loss = i - int(low)
-                    if quadric_neutral and t and x - y > H:
+                    if (quadric_neutral or slices) and t and x - y > H:
                         cert.append(("torsion_slope", x, y, int(low), loss, "", delta))
                         continue
                     if t:
