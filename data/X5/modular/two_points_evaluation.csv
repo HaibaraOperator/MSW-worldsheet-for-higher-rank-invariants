@@ -1,0 +1,16 @@
+source,stratum,rank0,rank1,rank2
+all,different,1,-806,81205
+all,cyclic,2,4,-1206
+all,split,0,2,-202
+deleted,smooth_different,37268748,71600760,34403292
+deleted,smooth_cyclic,-1076328,-14256,-1047816
+deleted,smooth_split,-7128,-349272,0
+deleted,one_node_different,-69830748,-135513936,-65764116
+deleted,one_node_cyclic,2029944,23604,1992852
+deleted,one_node_split,10116,664284,0
+deleted,two_nodes_different,24298425,47629890,23345685
+deleted,two_nodes_cyclic,-711000,-7110,-703890
+deleted,two_nodes_split,-2370,-234630,0
+deleted,cusp_different,8366040,16399152,8038008
+deleted,cusp_cyclic,-245208,-2040,-242352
+deleted,cusp_split,-816,-80784,0

@@ -38,6 +38,8 @@ def check(k, grade):
             "alternating_gv",
             "two_curve",
             "two_curve_gv",
+            "two_points",
+            "two_points_gv",
         ),
         3: ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
         2: ("fixed", "dual", "frame", "frame_gv", "extended", "extended_gv"),
@@ -54,13 +56,17 @@ def check(k, grade):
             "alternating_gv",
             "two_curve",
             "two_curve_gv",
+            "two_points",
+            "two_points_gv",
         ):
             extra = [
                 t | {"curve": ""}
                 for t in v.read(src / "dual_polar.csv")
                 if t["source"] == "cubic" and t["r"] == "3"
             ]
-            if mode.startswith(("extended", "point", "alternating", "two_curve")):
+            if mode.startswith(
+                ("extended", "point", "alternating", "two_curve", "two_points")
+            ):
                 suffix = "_gv" if mode.endswith("_gv") else ""
                 frame = "frame" if k == 5 else f"frame{suffix}"
                 case = "degree_four" if k == 5 else "degree_two"
@@ -68,12 +74,16 @@ def check(k, grade):
                 extra.extend(v.read(src / f"{case}{suffix}.csv"))
                 if k == 5:
                     extra.extend(v.read(src / f"commuting_cubic{suffix}.csv"))
-                    if mode.startswith(("point", "alternating", "two_curve")):
+                    if mode.startswith(
+                        ("point", "alternating", "two_curve", "two_points")
+                    ):
                         extra.extend(v.read(src / f"pencil_point{suffix}.csv"))
-                    if mode.startswith(("alternating", "two_curve")):
+                    if mode.startswith(("alternating", "two_curve", "two_points")):
                         extra.extend(v.read(src / f"alternating{suffix}.csv"))
-                    if mode.startswith("two_curve"):
+                    if mode.startswith(("two_curve", "two_points")):
                         extra.extend(v.read(src / f"two_curve_frames{suffix}.csv"))
+                    if mode.startswith("two_points"):
+                        extra.extend(v.read(src / f"two_points{suffix}.csv"))
             elif mode != "dual":
                 extra.extend(v.read(src / f"{mode}.csv"))
         else:

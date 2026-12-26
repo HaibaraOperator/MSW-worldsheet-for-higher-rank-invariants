@@ -29,6 +29,8 @@ def choices(model):
             "alternating_gv",
             "two_curve",
             "two_curve_gv",
+            "two_points",
+            "two_points_gv",
         ),
         "X6": ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
         "X8": ("fixed", "dual", "frame", "frame_gv", "extended", "extended_gv"),
@@ -39,10 +41,16 @@ def replacements(src, model, mode):
     if mode not in choices(model):
         raise ValueError((model, mode))
     replace = {a: (b, "", 0) for a, b in specialization(src).items()}
-    if mode in ("two_curve", "two_curve_gv"):
-        suffix = mode[len("two_curve") :]
-        replace = replacements(src, model, "alternating" + suffix)
-        (t,) = read(src / f"two_curve_frames{suffix}.csv")
+    frames = {
+        "two_curve": ("alternating", "two_curve_frames"),
+        "two_points": ("two_curve", "two_points"),
+    }
+    choice = mode.removesuffix("_gv")
+    if choice in frames:
+        suffix = mode[len(choice) :]
+        previous, file = frames[choice]
+        replace = replacements(src, model, previous + suffix)
+        (t,) = read(src / f"{file}{suffix}.csv")
         assert t["parameter"] not in replace
         replace[t["parameter"]] = (
             int(t["constant"]),
@@ -164,6 +172,8 @@ def check(k, mode, out):
             "alternating_gv": 27,
             "two_curve": 31,
             "two_curve_gv": 26,
+            "two_points": 31,
+            "two_points_gv": 25,
             "dual": 32,
             "frame": 31,
             "gv": 32,
@@ -261,6 +271,8 @@ def main():
             "alternating_gv",
             "two_curve",
             "two_curve_gv",
+            "two_points",
+            "two_points_gv",
         ),
         default="fixed",
     )

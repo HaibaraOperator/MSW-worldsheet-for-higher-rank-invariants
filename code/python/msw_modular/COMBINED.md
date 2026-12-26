@@ -1,12 +1,12 @@
 # Polar coefficients through rank ten
 
-[Generator](combined.py) · [Reader](read_dual.py) · [Two orientations](DUAL.md) · [Extra X5 cubic](QUINTIC_TWO.md) · [Extra X6 and X8 cubics](FRAMED_THREE.md) · [Degree four on X5](CUBIC_DEGREE_FOUR.md) · [Degree two on X5](CUBIC_COMMUTING.md) · [One point on the X5 pencil](PENCIL_POINT.md) · [Alternating forms on X5](ALTERNATING.md) · [Further degree-two frames on X5](TWO_CURVE_FRAMES.md) · [Degree-two tests](CUBIC_DEGREE_TWO.md) · [Neutral extensions](NEUTRAL_FRAMES.md) · [Charged extensions](CHARGED.md) · [Line lifts](LINE_AXES.md) · [Modular reconstruction](README.md)
+[Generator](combined.py) · [Reader](read_dual.py) · [Two orientations](DUAL.md) · [Extra X5 cubic](QUINTIC_TWO.md) · [Extra X6 and X8 cubics](FRAMED_THREE.md) · [Degree four on X5](CUBIC_DEGREE_FOUR.md) · [Degree two on X5](CUBIC_COMMUTING.md) · [One point on the X5 pencil](PENCIL_POINT.md) · [Alternating forms on X5](ALTERNATING.md) · [Two points on the pencil](TWO_POINTS.md) · [Further degree-two frames on X5](TWO_CURVE_FRAMES.md) · [Degree-two tests](CUBIC_DEGREE_TWO.md) · [Neutral extensions](NEUTRAL_FRAMES.md) · [Charged extensions](CHARGED.md) · [Line lifts](LINE_AXES.md) · [Modular reconstruction](README.md)
 
 The geometric interpretation of these files is conditional on the signed incidence and support assumptions in the linked notes. Each table contains **all positions**, with a status distinguishing numbers, equations and gaps. The GV option uses no wall-crossing formula.
 
 | Threefold | Geometry only | With GV | Rank summaries | Rank-three family without GV | Rank-three family with GV |
 |---|---:|---:|---|---|---|
-| X5 | [4,427](../../../data/X5/modular/combined_polar.csv) | [7,273](../../../data/X5/modular/combined_gv_polar.csv) | [Geometry](../../../data/X5/modular/combined_summary.csv) · [GV](../../../data/X5/modular/combined_gv_summary.csv) | [31 inputs](../../../data/X5/modular/modular_form_r3_two_curve.csv) | [26 inputs](../../../data/X5/modular/modular_form_r3_two_curve_gv.csv) |
+| X5 | [4,427](../../../data/X5/modular/combined_polar.csv) | [7,274](../../../data/X5/modular/combined_gv_polar.csv) | [Geometry](../../../data/X5/modular/combined_summary.csv) · [GV](../../../data/X5/modular/combined_gv_summary.csv) | [31 inputs](../../../data/X5/modular/modular_form_r3_two_points.csv) | [25 inputs](../../../data/X5/modular/modular_form_r3_two_points_gv.csv) |
 | X6 | [1,788](../../../data/X6/modular/combined_polar.csv) | [2,845](../../../data/X6/modular/combined_gv_polar.csv) | [Geometry](../../../data/X6/modular/combined_summary.csv) · [GV](../../../data/X6/modular/combined_gv_summary.csv) | [12 inputs](../../../data/X6/modular/modular_form_r3_extended.csv) | [10 inputs](../../../data/X6/modular/modular_form_r3_extended_gv.csv) |
 | X8 | [1,017](../../../data/X8/modular/combined_polar.csv) | [1,392](../../../data/X8/modular/combined_gv_polar.csv) | [Geometry](../../../data/X8/modular/combined_summary.csv) · [GV](../../../data/X8/modular/combined_gv_summary.csv) | [10 inputs](../../../data/X8/modular/modular_form_r3_extended.csv) | [8 inputs](../../../data/X8/modular/modular_form_r3_extended_gv.csv) |
 
@@ -18,24 +18,24 @@ The first three data columns show **numerical from geometry / numerical with GV 
 |---:|---:|---:|---:|---:|---:|---:|
 | 1 | 7/7/7 | 4/4/4 | 4/4/4 | 0/0 | 0/0 | 0/0 |
 | 2 | 36/36/36 | 19/19/19 | 14/14/14 | 0/0 | 0/0 | 0/0 |
-| 3 | 64/69/96 | 31/33/44 | 21/23/32 | 31/26 | 12/10 | 10/8 |
+| 3 | 64/70/96 | 31/33/44 | 21/23/32 | 31/25 | 12/10 | 10/8 |
 | 4 | 125/125/241 | 53/53/105 | 31/31/65 | 113/113 | 52/52 | 33/33 |
 | 5 | 237/274/475 | 95/105/197 | 50/52/117 | 232/199 | 99/90 | 66/64 |
-| 6 | 372/513/923 | 159/200/378 | 88/96/203 | 485/406 | 201/175 | 112/107 |
+| 6 | 372/513/923 | 159/200/378 | 88/96/203 | 484/406 | 201/175 | 112/107 |
 | 7 | 515/820/1549 | 210/317/608 | 128/157/333 | 845/725 | 337/288 | 192/174 |
 | 8 | 746/1245/2595 | 303/490/1014 | 171/232/519 | 1480/1344 | 584/524 | 308/284 |
 | 9 | 984/1751/3928 | 384/679/1497 | 223/333/774 | 2366/2167 | 889/815 | 477/438 |
 | 10 | 1341/2433/5961 | 530/945/2283 | 287/450/1121 | 3761/3511 | 1422/1334 | 710/668 |
 
-Geometry gives **7,232** numerical positions, of which 2,666 are nonzero. With GV the counts are **11,510** and 6,944. The same 4,566 positions are zero. Of 25,142 positions, the latter tables still have 13,555 independent inputs (13,519 index coordinates and 36 curve directions) and 61 dependent modular positions. The geometric tables alone have 14,817 independent inputs, including the shared curve directions. These are dimensions for the implemented conditions over the rationals. Additional geometry could impose more equations.
+Geometry gives **7,232** numerical positions, of which 2,666 are nonzero. With GV the counts are **11,511** and 6,945. The same 4,566 positions are zero. Of 25,142 positions, the latter tables still have 13,554 independent inputs (13,518 index coordinates and 36 curve directions) and 61 dependent modular positions. The geometric tables alone have 14,816 independent inputs, including the shared curve directions. These are dimensions for the implemented conditions over the rationals. Additional geometry could impose more equations.
 
 The [rank-one and rank-two functions](low/README.md) give all orders subject to the earlier hypotheses. Rank three is the first obstruction on all three hypersurfaces. Each exact rank-three family includes the mock modular completion. Choosing an arbitrary origin for it would give numerical Fourier coefficients without determining the physical indices. The files retain the free variables.
 
-The [length-one pencil](PENCIL_POINT.md), [alternating matrices](ALTERNATING.md) and [degree-two frames](TWO_CURVE_FRAMES.md) each add one conditional equation on X5. Their signed corrections require additional hypotheses. The options `--without-pencil`, `--without-alternating` and `--without-two-curve` omit them independently. Dropping all three leaves 11,507 numerical positions after GV and 29 free X5 rank-three indices. The geometry-only count of numerical positions stays the same.
+The [length-one pencil](PENCIL_POINT.md), [alternating matrices](ALTERNATING.md), [degree-two frames](TWO_CURVE_FRAMES.md) and [two-point calculation](TWO_POINTS.md) each add one conditional equation on X5. Their signed corrections require additional hypotheses. The options `--without-pencil`, `--without-alternating`, `--without-two-curve` and `--without-two-points` omit them independently. Dropping all four leaves 11,507 numerical positions after GV and 29 free X5 rank-three indices. The geometry-only count of numerical positions stays the same.
 
 ## What the recursion contributes
 
-The inversion in [Alexandrov, Feyzbakhsh, Klemm, Pioline and Schimannek, Section 4.2](https://arxiv.org/pdf/2301.08066#page=28) uses wall crossing and treats the rank-one problem. It is excluded here. The [GV series calculation](GV_RECURSION.md#which-recursion-is-used) instead uses logarithmic differentiation and an independent product check. It specializes the curve factors of the fixed-polynomial equations. See [the input ranges](DUAL.md#optional-gv-series) for the first missing connected terms, excluded source rows and inferred inputs. The [charged extensions](CHARGED.md) add 251 equations. GV inputs give 206 further numerical entries using the [height tests](CHARGED_HEIGHT.md) and [additional projection bounds](COMMUTING.md). The other 45 equations involve 29 curve factors on X5 and three on X6. The [additional presentations](LINE_AXES.md) add 65 equations, three numerical without GV and 58 with GV. The total of 52 residual curve equations now involves 36 independent directions. Supplying those would still leave 13,519 free index coordinates in this system.
+The inversion in [Alexandrov, Feyzbakhsh, Klemm, Pioline and Schimannek, Section 4.2](https://arxiv.org/pdf/2301.08066#page=28) uses wall crossing and treats the rank-one problem. It is excluded here. The [GV series calculation](GV_RECURSION.md#which-recursion-is-used) instead uses logarithmic differentiation and an independent product check. It specializes the curve factors of the fixed-polynomial equations. See [the input ranges](DUAL.md#optional-gv-series) for the first missing connected terms, excluded source rows and inferred inputs. The [charged extensions](CHARGED.md) add 251 equations. GV inputs give 206 further numerical entries using the [height tests](CHARGED_HEIGHT.md) and [additional projection bounds](COMMUTING.md). The other 45 equations involve 29 curve factors on X5 and three on X6. The [additional presentations](LINE_AXES.md) add 65 equations, three numerical without GV and 58 with GV. The total of 52 residual curve equations now involves 36 independent directions. Supplying those would still leave 13,518 free index coordinates in this system.
 
 All geometric entries survive the GV substitution unchanged, including the [revised X5 conventions](DUAL.md#scope-and-signs). The two calculations share inputs and assumptions. Agreement is a consistency check.
 
@@ -60,4 +60,4 @@ python -B read_dual.py X5 3 --combined --gv --basis
 python -B combined.py --gv --verify
 ```
 
-Use `--without-line` to omit the last two higher-rank presentations and the associated degree-28 reduction. Combine with `--without-two-curve` to return to 7,229 or 11,451 numerical positions. Omit `--gv` to use the geometric inputs alone. The optional `--dest` places regenerated files under a fresh directory. When using that output separately, pass the original table directory as `base` to `read_dual.inputs`.
+Use `--without-line` to omit the last two higher-rank presentations and the associated degree-28 reduction. Combine with `--without-two-curve --without-two-points` to return to 7,229 or 11,451 numerical positions. Omit `--gv` to use the geometric inputs alone. The optional `--dest` places regenerated files under a fresh directory. When using that output separately, pass the original table directory as `base` to `read_dual.inputs`.

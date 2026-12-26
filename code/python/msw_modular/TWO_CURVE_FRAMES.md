@@ -82,8 +82,8 @@ python -B two_curve_frames.py --gv
 python -B read_cubic_lifts.py X5 --mode two_curve --check-and-export-form rebuilt/X5
 python -B read_cubic_lifts.py X5 --mode two_curve_gv --check-and-export-form rebuilt/X5
 python -B low/check_lifts.py --grade 42
-python -B combined.py --k 5 --gv --verify
-python -B combined.py --k 5 --gv --verify --without-two-curve --dest earlier
+python -B combined.py --without-two-points --k 5 --gv --verify
+python -B combined.py --without-two-points --k 5 --gv --verify --without-two-curve --dest earlier
 ```
 
 The readers verify all 8,008 folded grade positions through 1,000. The second modular solve varies each curve factor separately. Neither test resolves the geometric assumptions.

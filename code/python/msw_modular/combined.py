@@ -62,7 +62,16 @@ def substitute_height(src, out, T, extra, active):
 
 
 def append_extensions(
-    k, src, out, T, gv, pencil=True, alternating=True, axes=True, two_curve=True
+    k,
+    src,
+    out,
+    T,
+    gv,
+    pencil=True,
+    alternating=True,
+    axes=True,
+    two_curve=True,
+    two_points=True,
 ):
     model = name(k)
     extra = []
@@ -125,6 +134,9 @@ def append_extensions(
         if two_curve:
             case = "two_curve_frames" + ("_gv" if gv else "")
             additional.extend((t, "two_curve") for t in read(src / f"{case}.csv"))
+        if two_points:
+            case = "two_points" + ("_gv" if gv else "")
+            additional.extend((t, "two_points") for t in read(src / f"{case}.csv"))
     for t, tag in additional:
         insert(t, tag)
         if not t["Omega"]:
@@ -175,14 +187,26 @@ def covered(k, T):
     return changed
 
 
-def analyze(k, src, out, gv, pencil=True, alternating=True, axes=True, two_curve=True):
+def analyze(
+    k,
+    src,
+    out,
+    gv,
+    pencil=True,
+    alternating=True,
+    axes=True,
+    two_curve=True,
+    two_points=True,
+):
     model = name(k)
     suffix = "_gv" if gv else ""
     base = "dual" + suffix
     dest = "combined" + suffix
     T = {key(t): t for t in read(src / f"{base}_polar.csv")}
     assert list(T) == [(r, *v) for r in range(1, 11) for v in polar(k, r)]
-    append_extensions(k, src, out, T, gv, pencil, alternating, axes, two_curve)
+    append_extensions(
+        k, src, out, T, gv, pencil, alternating, axes, two_curve, two_points
+    )
     changed = covered(k, T)
     write(
         out / f"{dest}_polar.csv",
@@ -304,17 +328,27 @@ def verify(src, out, gv):
     return full
 
 
-def run(k, out, gv, check, pencil=True, alternating=True, axes=True, two_curve=True):
+def run(
+    k,
+    out,
+    gv,
+    check,
+    pencil=True,
+    alternating=True,
+    axes=True,
+    two_curve=True,
+    two_points=True,
+):
     src = folder(name(k))
     if out is None:
         out = src
     else:
         out = out / name(k)
-    A = analyze(k, src, out, False, pencil, alternating, axes, two_curve)
+    A = analyze(k, src, out, False, pencil, alternating, axes, two_curve, two_points)
     if check:
         verify(src, out, False)
     if gv:
-        B = analyze(k, src, out, True, pencil, alternating, axes, two_curve)
+        B = analyze(k, src, out, True, pencil, alternating, axes, two_curve, two_points)
         values = verify(src, out, True) if check else None
         for u, z in A.items():
             if z["Omega"]:
@@ -366,6 +400,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the extra rank-three degree-two frame hypothesis on X5",
     )
+    p.add_argument(
+        "--without-two-points",
+        action="store_true",
+        help="Omit the second marked-pencil and degree-one frame hypothesis on X5",
+    )
     args = p.parse_args()
     for k in args.k:
         run(
@@ -377,4 +416,5 @@ if __name__ == "__main__":
             not args.without_alternating,
             not args.without_line,
             not args.without_two_curve,
+            not args.without_two_points,
         )
