@@ -40,6 +40,8 @@ def check(k, grade):
                 case = "degree_four" if k == 5 else "degree_two"
                 extra.extend(v.read(src / f"{frame}.csv"))
                 extra.extend(v.read(src / f"{case}{suffix}.csv"))
+                if k == 5:
+                    extra.extend(v.read(src / f"commuting_cubic{suffix}.csv"))
             elif mode != "dual":
                 extra.extend(v.read(src / f"{mode}.csv"))
         else:

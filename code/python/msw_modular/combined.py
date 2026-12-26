@@ -50,6 +50,9 @@ def append_extensions(k, src, out, T, gv):
     tag = "degree_four" if k == 5 else "degree_two"
     category = tag + ("_gv" if gv else "")
     additional.extend((t, tag) for t in read(src / f"{category}.csv"))
+    if k == 5:
+        case = "commuting_cubic" + ("_gv" if gv else "")
+        additional.extend((t, "commuting_cubic") for t in read(src / f"{case}.csv"))
     for t, tag in additional:
         insert(t, tag)
         if not t["Omega"]:

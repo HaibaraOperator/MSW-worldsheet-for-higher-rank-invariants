@@ -25,7 +25,7 @@ $$
 $$
 The [optional GV specialization](../../../data/X5/modular/degree_four_gv_overlap.csv) makes this $5\,692\,500$, adding $-79\,695\,000$ to the ordinary sum.
 
-The [extended geometric family](../../../data/X5/modular/modular_form_r3_extended.csv) has 30 free indices and one curve variable. The [GV family](../../../data/X5/modular/modular_form_r3_extended_gv.csv) has 30 free indices. The exporter checks all 8,008 folded positions through grade 1,000, and the independent solver checks the modular expression with the curve varied. These are tests of algebraic consistency. They do not prove the local weight assumptions.
+Including the [additional degree-two equation](CUBIC_COMMUTING.md), the [extended geometric family](../../../data/X5/modular/modular_form_r3_extended.csv) has 29 free indices and two curve variables. The [GV family](../../../data/X5/modular/modular_form_r3_extended_gv.csv) has 29 free indices. The exporter checks all 8,008 folded positions through grade 1,000, and the independent solver checks the modular expression with the two curve variables varied separately. These are tests of algebraic consistency. They do not prove the local weight assumptions.
 
 ```sh
 python -B cubic_degree_four.py

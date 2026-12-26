@@ -30,8 +30,8 @@ def replacements(src, model, mode):
         replace = replacements(
             src, model, "frame" if model == "X5" else "frame" + suffix
         )
-        case = "degree_four" if model == "X5" else "degree_two"
-        for row in read(src / f"{case}{suffix}.csv"):
+        cases = ("degree_four", "commuting_cubic") if model == "X5" else ("degree_two",)
+        for row in (t for case in cases for t in read(src / f"{case}{suffix}.csv")):
             p = row["parameter"]
             assert p not in replace
             replace[p] = (int(row["constant"]), row["curve"], int(row["multiplier"]))
@@ -109,7 +109,7 @@ def check(k, mode, out):
     expected = {
         "X5": {
             "extended": 31,
-            "extended_gv": 30,
+            "extended_gv": 29,
             "dual": 32,
             "frame": 31,
             "gv": 32,
