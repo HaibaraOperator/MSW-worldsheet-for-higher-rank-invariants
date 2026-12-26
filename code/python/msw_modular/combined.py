@@ -11,32 +11,65 @@ from restricted import folder
 from shared import curve
 
 
-def substitute_height(src, out, T, extra, active):
-    """Replace just the polynomials affected by the three extra quintic curve values."""
+def height_rules(src, axes, near, gv):
+    """Linear expressions in unreduced curve variables."""
+    values = {}
+    if axes and not gv:
+        values.update(
+            {
+                curve(int(t["degree"]), int(t["loss"])): {None: int(t["B"])}
+                for t in read(src / "line_axes_height.csv")
+            }
+        )
+        assert len(values) == 3
+    if near:
+        label = "near_quadric_gv" if gv else "near_quadric"
+        for t in read(src / (label + "_terms.csv")):
+            name = curve(int(t["degree"]), int(t["loss"]))
+            w = t["factor"] or None
+            row = values.setdefault(name, {})
+            assert w not in row
+            row[w] = int(t["coefficient"])
+    assert not any(w in values for row in values.values() for w in row)
+    return values
+
+
+def substitute_height(src, out, T, extra, axes, near, gv):
+    """Substitute in both multipliers of every affected polar polynomial."""
+    from dual_poly import expand
+
     path = out / "combined_replaced.csv"
-    if not active:
-        if path.exists():
+    values = height_rules(src, axes, near, gv)
+    if not values:
+        if not gv and path.exists():
             write(path, "X r d j source status", [])
         return extra
-    values = {
-        curve(int(t["degree"]), int(t["loss"])): int(t["B"])
-        for t in read(src / "line_axes_height.csv")
-    }
-    assert len(values) == 3
     changed = set()
-    for t in term_rows(src / "dual_terms.csv", 10):
-        if t["left"] in values or t["right"] in values:
-            changed.add(key(t))
-    changed.update(u[1:4] for u in extra if u[4] in values or u[5] in values)
+    second = set()
+    first = height_rules(src, axes, False, gv)
+
+    def check(u, a, b):
+        for z in (a, b):
+            if z in values:
+                changed.add(u)
+                if z not in first:
+                    second.add(u)
+
+    if not gv:
+        for t in term_rows(src / "dual_terms.csv", 10):
+            check(key(t), t["left"], t["right"])
+    for entry in extra:
+        check(entry[1:4], *entry[4:6])
     rows = defaultdict(Counter)
 
     def fold(u, a, b, c):
-        z = tuple(t for t in (a, b) if t and t not in values)
-        rows[u][z] += int(c) * values.get(a, 1) * values.get(b, 1)
+        z = tuple(t for t in (a, b) if t)
+        rows[u].update(expand({z: int(c)}, values))
 
-    for t in term_rows(src / "dual_terms.csv", 10):
-        if key(t) in changed:
-            fold(key(t), t["left"], t["right"], t["coefficient"])
+    if not gv:
+        for t in term_rows(src / "dual_terms.csv", 10):
+            if key(t) in changed:
+                fold(key(t), t["left"], t["right"], t["coefficient"])
     result = []
     for entry in extra:
         if entry[1:4] in changed:
@@ -56,8 +89,9 @@ def substitute_height(src, out, T, extra, active):
             t["Omega"] = str(f.get((), 0))
             t["status"] = "numeric"
         replaced.append(("X5", *u, t["source"], t["status"]))
-        t["source"] = "line_axes_height"
-    write(path, "X r d j source status", replaced)
+        t["source"] = "near_quadric" if u in second else "line_axes_height"
+    if not gv:
+        write(path, "X r d j source status", replaced)
     return result
 
 
@@ -78,6 +112,7 @@ def append_extensions(
     third_equal=True,
     octic_middle=True,
     restriction=True,
+    near=True,
 ):
     model = name(k)
     extra = []
@@ -183,8 +218,8 @@ def append_extensions(
                 extra.append(
                     (model, *key(t), t["left"], t["right"], int(t["coefficient"]))
                 )
-    if k == 5 and not gv:
-        extra = substitute_height(src, out, T, extra, axes)
+    if k == 5:
+        extra = substitute_height(src, out, T, extra, axes, near, gv)
     write(
         out / f"{prefix}_extra_terms.csv",
         "X r d j left right coefficient",
@@ -231,6 +266,7 @@ def analyze(
     third_equal=True,
     octic_middle=True,
     restriction=True,
+    near=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -255,6 +291,7 @@ def analyze(
         third_equal,
         octic_middle,
         restriction,
+        near,
     )
     changed = covered(k, T)
     write(
@@ -354,12 +391,12 @@ def verify(src, out, gv):
     full = inputs(out, values, 10, dest, True, base=src)
     old = coordinates(src, 10, older, True)
     if set(old) - (full.keys() | values.keys()):
-        values.update(
-            {
-                curve(int(t["degree"]), int(t["loss"])): int(t["B"])
-                for t in read(src / "line_axes_height.csv")
-            }
+        active = {t["source"] for t in read(out / f"{dest}_polar.csv")}
+        rules = height_rules(
+            src, "line_axes_height" in active, "near_quadric" in active, gv
         )
+        for p in set(old) - (full.keys() | values.keys()):
+            values[p] = sum(c * (values[w] if w else 1) for w, c in rules[p].items())
     test = {p: full[p] if p.startswith("u_") else values[p] for p in old}
     assert inputs(src, test, 10, older, True) == full
     for r in range(1, 11):
@@ -393,6 +430,7 @@ def run(
     third_equal=True,
     octic_middle=True,
     restriction=True,
+    near=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -415,6 +453,7 @@ def run(
         third_equal,
         octic_middle,
         restriction,
+        near,
     )
     if check:
         verify(src, out, False)
@@ -435,6 +474,7 @@ def run(
             third_equal,
             octic_middle,
             restriction,
+            near,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -522,6 +562,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the extra hyperplane restriction calculation",
     )
+    p.add_argument(
+        "--without-near-quadric",
+        action="store_true",
+        help="Omit the refined X5 height tests for degrees 40 to 49",
+    )
     args = p.parse_args()
     for k in args.k:
         run(
@@ -540,4 +585,5 @@ if __name__ == "__main__":
             not args.without_third_equal,
             not args.without_octic_middle,
             not args.without_restriction_axes,
+            not args.without_near_quadric,
         )
