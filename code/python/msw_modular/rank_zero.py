@@ -3,11 +3,11 @@
 from collections import Counter
 from math import ceil, floor
 
-from bounds import maps
-from geometry import GAMMA
-
+# isort: off
 from common import ROOT, F, covers, inputs, key, lead, name, read, write
 from incidence import P, evaluate, seed, start, support
+from bounds import maps
+from geometry import GAMMA
 from read_shared import apply
 from shared import admissible, compute, terms
 

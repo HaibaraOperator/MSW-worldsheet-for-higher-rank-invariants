@@ -8,8 +8,8 @@ from pathlib import Path
 
 # isort: off
 from common import F, key, lead, covers, read, write
-from geometry import lines, m, MODELS
 from incidence import support, start
+from geometry import lines, m, MODELS
 from restricted import folder
 from surface_flags import threshold
 from neutral_frames import factors
