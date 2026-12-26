@@ -54,7 +54,7 @@ def conditions(kind, independent, vertical, s):
 
 
 @cache
-def numerator(c):
+def numerator(c, arrows=4):
     m = c[-1][0]
     bad = [
         (i, j)
@@ -68,7 +68,7 @@ def numerator(c):
     def chain(a, b, it, jt):
         ca = [1, N, N, flags][it]
         cb = [1, N, N, flags][jt]
-        val = q ** ((3 - a) * (12 - c[3][1])) * ca * cb
+        val = q ** ((3 - a) * (3 * arrows - c[3][1])) * ca * cb
         for i, j in bad:
             if i < a or j < b or (i, j) == (a, b):
                 continue
@@ -78,7 +78,7 @@ def numerator(c):
                 it | (1 << (i - 1) if i < 3 else 0),
                 jt | (1 << (j - 1) if 0 < j < 3 else 0),
             )
-            val -= q ** ((i - a) * (4 * j - c[j][1])) * more
+            val -= q ** ((i - a) * (arrows * j - c[j][1])) * more
         return val
 
     return chain(0, 0, 0, 0)
@@ -97,7 +97,8 @@ def ratio(num, den):
     return F(a, b) if i == j else F(0)
 
 
-def weight(kind, vertical=False, test=True):
+def weight(kind, vertical=False, test=True, *, arrows=4):
+    assert arrows in (4, 5) and not (arrows == 5 and vertical)
     if kind == "split":
         assert not vertical
     aut = {"pair": (q - 1) ** 2, "jet": q * (q - 1), "split": G2, "single": q - 1}[kind]
@@ -113,11 +114,11 @@ def weight(kind, vertical=False, test=True):
         cases = 0
         for count, f in flag_types():
             c = tuple(conditions(kind, independent, vertical, s) for s in f)
-            cases += count * numerator(c)
+            cases += count * numerator(c, arrows)
         if test:
             for p in (2, 3, 5):
                 assert cases(p) == flags(p) * enumerate_flags(
-                    p, kind, independent, vertical
+                    p, kind, independent, vertical, arrows
                 )
         num += rows * cases
     return ratio(num * (q - 1), flags * aut * G3**2)
@@ -138,7 +139,7 @@ def field(p):
     return dim, supers, spaces
 
 
-def enumerate_flags(p, kind, independent, vertical):
+def enumerate_flags(p, kind, independent, vertical, arrows=4):
     # Independent finite field evaluation over actual pairs of subspaces.
     dim, supers, spaces = field(p)
     t, d = [], []
@@ -159,11 +160,13 @@ def enumerate_flags(p, kind, independent, vertical):
 
     @cache
     def visit(a, b):
-        left = p ** ((3 - dim[a]) * (12 - d[-1]))
+        left = p ** ((3 - dim[a]) * (3 * arrows - d[-1]))
         for i in supers[a]:
             for j in supers[b]:
                 if (i, j) != (a, b) and forbidden(i, j):
-                    left -= p ** ((dim[i] - dim[a]) * (4 * dim[j] - d[j])) * visit(i, j)
+                    left -= p ** ((dim[i] - dim[a]) * (arrows * dim[j] - d[j])) * visit(
+                        i, j
+                    )
         return left
 
     value = visit(0, 0)

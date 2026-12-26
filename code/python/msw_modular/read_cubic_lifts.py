@@ -15,7 +15,7 @@ from restricted import folder
 
 def choices(model):
     return {
-        "X5": ("fixed", "fibre", "gv", "dual"),
+        "X5": ("fixed", "fibre", "gv", "dual", "frame"),
         "X6": ("fixed", "gv", "dual", "frame", "frame_gv"),
         "X8": ("fixed", "dual", "frame", "frame_gv"),
     }[model]
@@ -97,7 +97,7 @@ def check(k, mode, out):
     src = folder(model)
     names = expressions(model, mode, out)
     expected = {
-        "X5": {"dual": 32, "gv": 32, "fixed": 33, "fibre": 33},
+        "X5": {"dual": 32, "frame": 31, "gv": 32, "fixed": 33, "fibre": 33},
         "X6": {"frame": 12, "frame_gv": 11, "dual": 12, "gv": 12, "fixed": 13},
         "X8": {"frame": 10, "frame_gv": 9, "fixed": 10, "dual": 10},
     }

@@ -24,7 +24,7 @@ def check(k, grade):
         if t["r"] == "3" and t["parameter"] and t["status"] == "numeric"
     ]
     for mode in {
-        5: ("fixed", "fibre", "gv", "dual"),
+        5: ("fixed", "fibre", "gv", "dual", "frame"),
         3: ("fixed", "gv", "dual", "frame", "frame_gv"),
         2: ("fixed", "dual", "frame", "frame_gv"),
     }[k]:
