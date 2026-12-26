@@ -51,6 +51,6 @@ Run from `code/python/msw_modular` after the original line calculation.
 
 ```sh
 python -B further_axes.py --gv
-python -B combined.py --without-quotients --without-graph-mark --gv --verify
-python -B combined.py --without-quotients --without-graph-mark --without-further-axes --gv --verify --dest earlier
+python -B combined.py --without-third-equal --without-quotients --without-graph-mark --gv --verify
+python -B combined.py --without-third-equal --without-quotients --without-graph-mark --without-further-axes --gv --verify --dest earlier
 ```

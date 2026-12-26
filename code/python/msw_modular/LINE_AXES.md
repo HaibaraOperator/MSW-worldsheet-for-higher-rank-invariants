@@ -67,8 +67,8 @@ Run from `code/python/msw_modular` with the earlier tables in place.
 
 ```sh
 python -B line_axes.py --gv
-python -B combined.py --without-quotients --without-graph-mark --without-further-axes --without-two-points --without-two-curve --gv --verify
-python -B combined.py --without-quotients --without-graph-mark --without-further-axes --without-two-points --without-two-curve --gv --verify --without-line --dest earlier
+python -B combined.py --without-third-equal --without-quotients --without-graph-mark --without-further-axes --without-two-points --without-two-curve --gv --verify
+python -B combined.py --without-third-equal --without-quotients --without-graph-mark --without-further-axes --without-two-points --without-two-curve --gv --verify --without-line --dest earlier
 ```
 
 For each threefold `line_axes_sectors.csv` gives the intervals and first failed test. `line_axes_tests.csv` gives the accepted signatures. The paired files `line_axes[_gv]_pairs.csv` give both additional costs and signed widths. The polar files distinguish previous endpoints (`check`), numbers and unevaluated polynomials. The corresponding `_terms.csv` files include the full polynomial of each unresolved row. All rank counts use the combined tables, excluding the duplicate checks.

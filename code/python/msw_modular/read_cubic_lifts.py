@@ -31,6 +31,8 @@ def choices(model):
             "two_curve_gv",
             "two_points",
             "two_points_gv",
+            "third_equal",
+            "third_equal_gv",
         ),
         "X6": ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
         "X8": (
@@ -55,6 +57,7 @@ def replacements(src, model, mode):
     frames = {
         "two_curve": ("alternating", "two_curve_frames"),
         "two_points": ("two_curve", "two_points"),
+        "third_equal": ("two_points", "third_equal"),
         "graph_mark": ("extended", "graph_mark"),
         "quotients": ("graph_mark", "octic_quotients"),
     }
@@ -187,6 +190,8 @@ def check(k, mode, out):
             "two_curve_gv": 26,
             "two_points": 31,
             "two_points_gv": 25,
+            "third_equal": 31,
+            "third_equal_gv": 24,
             "dual": 32,
             "frame": 31,
             "gv": 32,
@@ -290,6 +295,8 @@ def main():
             "two_curve_gv",
             "two_points",
             "two_points_gv",
+            "third_equal",
+            "third_equal_gv",
             "graph_mark",
             "graph_mark_gv",
             "quotients",

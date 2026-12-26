@@ -67,8 +67,8 @@ python -B two_points.py --gv
 python -B read_cubic_lifts.py X5 --mode two_points --check-and-export-form rebuilt/X5
 python -B read_cubic_lifts.py X5 --mode two_points_gv --check-and-export-form rebuilt/X5
 python -B low/check_lifts.py --grade 44
-python -B combined.py --without-further-axes --k 5 --gv --verify
-python -B combined.py --without-further-axes --k 5 --gv --verify --without-two-points --dest earlier
+python -B combined.py --without-third-equal --without-further-axes --k 5 --gv --verify
+python -B combined.py --without-third-equal --without-further-axes --k 5 --gv --verify --without-two-points --dest earlier
 ```
 
 Use `two_curve` and `two_curve_gv` for the preceding families. The rank-three readers check all 8,008 positions through grade 1,000. The modular solver also checks each of the six shared curve directions separately.

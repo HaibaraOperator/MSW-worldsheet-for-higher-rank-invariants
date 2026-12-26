@@ -75,6 +75,7 @@ def append_extensions(
     further=True,
     graph_mark=True,
     quotients=True,
+    third_equal=True,
 ):
     model = name(k)
     extra = []
@@ -149,6 +150,9 @@ def append_extensions(
     if k == 2 and quotients:
         case = "octic_quotients" + ("_gv" if gv else "")
         additional.extend((t, "octic_quotients") for t in read(src / f"{case}.csv"))
+    if k == 5 and third_equal:
+        case = "third_equal" + ("_gv" if gv else "")
+        additional.extend((t, "third_equal") for t in read(src / f"{case}.csv"))
     for t, tag in additional:
         insert(t, tag)
         if not t["Omega"]:
@@ -212,6 +216,7 @@ def analyze(
     further=True,
     graph_mark=True,
     quotients=True,
+    third_equal=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -233,6 +238,7 @@ def analyze(
         further,
         graph_mark,
         quotients,
+        third_equal,
     )
     changed = covered(k, T)
     write(
@@ -368,6 +374,7 @@ def run(
     further=True,
     graph_mark=True,
     quotients=True,
+    third_equal=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -387,6 +394,7 @@ def run(
         further,
         graph_mark,
         quotients,
+        third_equal,
     )
     if check:
         verify(src, out, False)
@@ -404,6 +412,7 @@ def run(
             further,
             graph_mark,
             quotients,
+            third_equal,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -476,6 +485,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the degree-two quotient term on X8",
     )
+    p.add_argument(
+        "--without-third-equal",
+        action="store_true",
+        help="Omit the extra equal-width degree-three equation on X5",
+    )
     args = p.parse_args()
     for k in args.k:
         run(
@@ -491,4 +505,5 @@ if __name__ == "__main__":
             not args.without_further_axes,
             not args.without_graph_mark,
             not args.without_quotients,
+            not args.without_third_equal,
         )
