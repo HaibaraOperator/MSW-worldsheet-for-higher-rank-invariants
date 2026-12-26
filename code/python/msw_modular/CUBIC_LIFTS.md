@@ -1,5 +1,7 @@
 # Conditional rank-three inputs from sections in two orientations
 
+[Later geometric resolution of both curve variables](DUAL.md#two-rank-three-curve-inputs) · [Next degree-one candidates on X6 and X8](FRAMED_THREE.md)
+
 [Program](cubic_lifts.py) · [Series reader](read_cubic_lifts.py) · [Independent modular solve](low/check_lifts.py) · [Original conventions](low/README.md) · [Geometric inputs](BOUNDARY.md) · [Optional GV inputs](GV_RECURSION.md)
 
 These are research predictions under the additional geometric hypotheses below. They leave the earlier data unchanged. The new section tests, the projective weights and the modular fit play different roles. Only the last step follows from a specified polar vector and the chosen modular completion alone.

@@ -159,9 +159,10 @@ def possible(k, a, n, b, target):
     return False, excluded
 
 
-def test(k, n, v):
+@cache
+def test(k, n, v, cutoff=None):
     """No curve with g-1 >= v that avoids the large hyperplane cut can start at a >= 3."""
-    e = ceil(F(n - k, 2)) - 1
+    e = ceil(F(n - k, 2)) - 1 if cutoff is None else cutoff
     if 10 * n - m(k, 10) + tail(k, n, 11, n) >= v:
         return False, []
     audit = []
@@ -201,3 +202,18 @@ def above_quadric(k, n):
         if good:
             return goal, attempts
     return None, attempts
+
+
+@cache
+def better(k, n, loss, e):
+    from minimal_surface import residual
+
+    v = P(k, n) - loss
+    t = residual(k, n, loss, e)
+    if t is not None:
+        return t
+    if e < 0 or n <= 4 * k or avoid(k, n, 2, e) >= v:
+        return None
+    if test(k, n, v, e)[0]:
+        return e
+    return None

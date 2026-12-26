@@ -25,15 +25,17 @@ def check(k, grade):
     ]
     for mode in {
         5: ("fixed", "fibre", "gv", "dual"),
-        3: ("fixed", "gv", "dual"),
-        2: ("fixed", "dual"),
+        3: ("fixed", "gv", "dual", "frame", "frame_gv"),
+        2: ("fixed", "dual", "frame", "frame_gv"),
     }[k]:
-        if mode == "dual":
+        if mode in ("dual", "frame", "frame_gv"):
             extra = [
                 t | {"curve": ""}
                 for t in v.read(src / "dual_polar.csv")
                 if t["source"] == "cubic" and t["r"] == "3"
             ]
+            if mode != "dual":
+                extra.extend(v.read(src / f"{mode}.csv"))
         else:
             extra = v.read(src / f"cubic_{mode}.csv") if k != 2 else []
         curve = {t["curve"] for t in extra if t["curve"]}

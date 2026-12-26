@@ -73,7 +73,9 @@ def torsion(k, t, beta, u):
     return best
 
 
-def negative(k, r, d, i, t, s, left, right, ceiling=ceiling):
+def negative(
+    k, r, d, i, t, s, left, right, ceiling=ceiling, paired=None, resolve=residual
+):
     """All rank-one maps of twist -1 with at most two missing surface units."""
     e = d + k * r
     beta = F(e, k * r) - F(r, 2)
@@ -116,11 +118,16 @@ def negative(k, r, d, i, t, s, left, right, ceiling=ceiling):
                     and total - R + ceiling(k, r, -d, y, x, False) < minimum
                 ):
                     continue
+                if t == v == 1 and paired is not None:
+                    total -= max(0, A - paired(k, beta, x, p, True))
+                    total -= max(0, R - paired(k, dual, y, q, False))
+                    if total < minimum:
+                        continue
                 if t == v == 0:
                     assert y - x == e and total.denominator == 1
                     budget = int(total - minimum)
                     mx = ceil(F((r - 1) * (k * r - 2 * d), 2 * r)) - 1
-                    z = residual(k, y, budget, mx + d)
+                    z = resolve(k, y, budget, mx + d)
                     if z is not None:
                         yield "divide", x, y, i - budget, budget, max(0, z - d), ""
                         continue

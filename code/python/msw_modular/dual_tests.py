@@ -9,10 +9,11 @@ from incidence import P, start, support
 from bounds import middle
 from geometry import m
 from lift import proper_lift, raw_maps, primitive_bound
-from minimal_surface import avoid_any, residual
+from minimal_surface import avoid_any
+from projection_height import better as residual
 from surface_test import ceiling, negative, removed
-from hyperplane_rank2 import upper
-from surface_flags import threshold
+from hyperplane_rank2 import upper, bound
+from surface_flags import threshold, cap2, reverse
 
 strong = partial(ceiling, cap=upper)
 
@@ -25,7 +26,12 @@ def inspect(k, r, d, i):
     H = F((r - 1) * (k * r - 2 * d), 2 * r)
     h = limit(k, r, d)
     if d == 0:
-        return [], [], "neutral"
+        n = k * r
+        assert r >= 5 and h == ceil(F(n - k, 2)) - 1
+        if i >= P(k, n) - n - cap2(k, n):
+            return [], [], "quadric"
+        if residual(k, n, i, h) is None or not reverse(k, n, i, h):
+            return [], [], "common_flag"
     if not middle(k, r, d, i):
         return [], [], "middle"
     D = k * r - d
@@ -45,7 +51,9 @@ def inspect(k, r, d, i):
         if max(left, right) >= 13 * k + 1:
             return [], [], "degree"
         if n == 1 and a == -1 and t + r - s <= 2:
-            for item in negative(k, r, d, i, t, s, left, right, strong):
+            for item in negative(
+                k, r, d, i, t, s, left, right, strong, bound, residual
+            ):
                 tag, x, y, cost, loss, _, _ = item
                 if tag == "block":
                     if (
@@ -143,9 +151,9 @@ def inspect(k, r, d, i):
 
 
 def sectors(k):
-    """One consecutive tested interval per folded positive charge."""
+    """One consecutive tested interval per folded charge, including neutral from rank five."""
     for r in range(4, 11):
-        for d in range(1, k * r // 2 + 1):
+        for d in range(int(r == 4), k * r // 2 + 1):
             j0 = floor(start(k, r, d))
             for j in range(j0, ceil(-lead(k, r, d))):
                 i = j - j0

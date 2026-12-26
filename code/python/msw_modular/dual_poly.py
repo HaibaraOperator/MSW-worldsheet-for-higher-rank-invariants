@@ -55,5 +55,5 @@ def high_term(k, r, d, i, rules):
 
 def dual(k, r, d, i, entries, known, rules):
     left = expand(terms(k, r, d, i, entries, known), rules)
-    right = high_term(k, r, d, i, rules)
+    right = high_term(k, r, d, i, rules) if d else {}
     return left, right, combine(left, right)

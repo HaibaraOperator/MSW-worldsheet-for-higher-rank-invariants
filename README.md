@@ -67,7 +67,7 @@ This repository collects Maldacena–Strominger–Witten (MSW) indices, Gopakuma
 
 ### X5, X6 and X8 modular reconstruction
 
-[Guide and generator](code/python/msw_modular) · [Rank 1–3 formulas](code/python/msw_modular/low) · [Polar data through rank 10](code/python/msw_modular/DUAL.md) · [Rank 3 updates](code/python/msw_modular/CUBIC_LIFTS.md) · [Rank 4](code/python/msw_modular/FOUR.md) · [Rank 5](code/python/msw_modular/FIVE.md) · [Rank 6](code/python/msw_modular/SIX.md) · [Additional geometry](code/python/msw_modular/INCIDENCE.md) · [Ranks 8–10](code/python/msw_modular/UPPER.md) · [Conditional X5 inputs](code/python/msw_modular#quintic-at-rank-two)
+[Guide and generator](code/python/msw_modular) · [Rank 1–3 formulas](code/python/msw_modular/low) · [Polar data through rank 10](code/python/msw_modular/DUAL.md) · [Rank 3 updates](code/python/msw_modular/CUBIC_LIFTS.md) · [Optional X6 and X8 cubics](code/python/msw_modular/FRAMED_THREE.md) · [Rank 4](code/python/msw_modular/FOUR.md) · [Rank 5](code/python/msw_modular/FIVE.md) · [Rank 6](code/python/msw_modular/SIX.md) · [Additional geometry](code/python/msw_modular/INCIDENCE.md) · [Ranks 8–10](code/python/msw_modular/UPPER.md) · [Conditional X5 inputs](code/python/msw_modular#quintic-at-rank-two)
 
 | Model | Polar status, ranks 1–10 | Ranks 1 and 2 through grade 1,000 | Rank 3 [through grade 1,000](code/python/msw_modular/low#rank-three-through-grade-1000) | Rank 1–3 expressions | Rank 4 family | Rank 5 family | Rank 6 family |
 |---|---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@ This repository collects Maldacena–Strominger–Witten (MSW) indices, Gopakuma
 
 [Nine X5 sign comparisons](code/python/msw_modular/SUPPORT_SIGN.md) are open for review. See [polar values and open positions by rank](code/python/msw_modular/COVERAGE.md) and [modular constraints](code/python/msw_modular/RESTRICTED.md). Ranks 1 and 2 have all-order answers under the stated assumptions. Ranks 3–6 have [extended series](code/python/msw_modular/CONTINUE.md). [Rank 7](code/python/msw_modular/SEVEN.md) gives quadratic families. See the [extended polar tables](code/python/msw_modular/BOUNDARY.md) with 200 more conditional nonzero entries and the [X6 specialization](code/python/msw_modular/SEXTIC_SIX.md). [Rank 8 on X6 and X8](code/python/msw_modular/EIGHT.md) includes the first nonnegative orders. Rank 9 on [X6](code/python/msw_modular/EIGHT.md#rank-nine-on-x6) and [X8](code/python/msw_modular/EIGHT.md#rank-nine-on-x8) gives all three dependent polar coefficients on each model. The [general formulas for ranks 8–10](code/python/msw_modular/UPPER.md) retain lower-rank anomaly integrals. See the [response tables](code/python/msw_modular/TRIPLE.md) and [geometric inputs](code/python/msw_modular/INCIDENCE.md). This branch uses no GV/PT index data or wall crossing. Blank indices are unresolved.
 
-The [updated polar tables](code/python/msw_modular/DUAL.md) give 7,213 numerical entries from geometry or 11,054 with [optional GV inputs](code/python/msw_modular/DUAL.md#optional-gv-series). Both exclude wall-crossing formulas. See the [41 X5 differences](data/X5/modular/dual_gv_compare.csv).
+The [updated polar tables](code/python/msw_modular/DUAL.md) give 7,215 numerical entries from geometry or 11,137 with [optional GV inputs](code/python/msw_modular/DUAL.md#optional-gv-series). Both exclude wall-crossing formulas. See the [42 X5 differences](data/X5/modular/dual_gv_compare.csv).
 
 ### X10 modular forms
 

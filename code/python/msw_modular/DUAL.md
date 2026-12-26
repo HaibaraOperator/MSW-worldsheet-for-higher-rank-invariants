@@ -1,14 +1,14 @@
 # Polar coefficients from two orientations
 
-[Code](dual_release.py) · [Reader](read_dual.py) · [Curve factors](dual_curves.py) · [Graph calculation](GRAPH_NETS.md) · [Earlier geometric layer](BOUNDARY.md) · [GV conventions](GV_RECURSION.md) · [Modular families](README.md)
+[Code](dual_release.py) · [Reader](read_dual.py) · [Curve factors](dual_curves.py) · [Graph calculation](GRAPH_NETS.md) · [Further optional degree-one inputs](FRAMED_THREE.md) · [Earlier geometric layer](BOUNDARY.md) · [GV conventions](GV_RECURSION.md) · [Modular families](README.md)
 
 **The conditional geometric calculation and the optional GV specialization agree at ranks one through three.** The two added geometric inputs close the shared curve variables in the [rank-three equations](CUBIC_LIFTS.md). There are still 32, 12 and 10 independent integer indices, respectively, at rank three. The forms below are exact affine families with the specified mock modular completion. Neither calculation fixes a unique form at any rank from three through ten.
 
 | Model | Geometric polar table | With optional GV | Exact rank-three family | Counts | With GV |
 |---|---:|---:|---|---|---|
-| X5 | [4,418](../../../data/X5/modular/dual_polar.csv) | [6,981](../../../data/X5/modular/dual_gv_polar.csv) | [32 directions](../../../data/X5/modular/modular_form_r3_dual.csv) | [By rank](../../../data/X5/modular/dual_summary.csv) | [By rank](../../../data/X5/modular/dual_gv_summary.csv) |
-| X6 | [1,783](../../../data/X6/modular/dual_polar.csv) | [2,732](../../../data/X6/modular/dual_gv_polar.csv) | [12 directions](../../../data/X6/modular/modular_form_r3_dual.csv) | [By rank](../../../data/X6/modular/dual_summary.csv) | [By rank](../../../data/X6/modular/dual_gv_summary.csv) |
-| X8 | [1,012](../../../data/X8/modular/dual_polar.csv) | [1,341](../../../data/X8/modular/dual_gv_polar.csv) | [10 directions](../../../data/X8/modular/modular_form_r3_dual.csv) | [By rank](../../../data/X8/modular/dual_summary.csv) | [By rank](../../../data/X8/modular/dual_gv_summary.csv) |
+| X5 | [4,420](../../../data/X5/modular/dual_polar.csv) | [7,058](../../../data/X5/modular/dual_gv_polar.csv) | [32 directions](../../../data/X5/modular/modular_form_r3_dual.csv) | [By rank](../../../data/X5/modular/dual_summary.csv) | [By rank](../../../data/X5/modular/dual_gv_summary.csv) |
+| X6 | [1,783](../../../data/X6/modular/dual_polar.csv) | [2,736](../../../data/X6/modular/dual_gv_polar.csv) | [12 directions](../../../data/X6/modular/modular_form_r3_dual.csv) | [By rank](../../../data/X6/modular/dual_summary.csv) | [By rank](../../../data/X6/modular/dual_gv_summary.csv) |
+| X8 | [1,012](../../../data/X8/modular/dual_polar.csv) | [1,343](../../../data/X8/modular/dual_gv_polar.csv) | [10 directions](../../../data/X8/modular/modular_form_r3_dual.csv) | [By rank](../../../data/X8/modular/dual_summary.csv) | [By rank](../../../data/X8/modular/dual_gv_summary.csv) |
 
 In each model column read **geometric / with GV / total** polar positions. Numerical positions include zeros. The last three columns give the additional independent inputs when extending the system by one rank, **geometric / with GV**. These are dimensions over the rationals for the indicated equations and assumptions.
 
@@ -18,14 +18,14 @@ In each model column read **geometric / with GV / total** polar positions. Numer
 | 2 | 36 / 36 / 36 | 19 / 19 / 19 | 14 / 14 / 14 | 0 / 0 | 0 / 0 | 0 / 0 |
 | 3 | 63 / 63 / 96 | 31 / 31 / 44 | 21 / 21 / 32 | 32 / 32 | 12 / 12 | 10 / 10 |
 | 4 | 123 / 123 / 241 | 52 / 52 / 105 | 31 / 31 / 65 | 115 / 115 | 53 / 53 | 33 / 33 |
-| 5 | 236 / 271 / 475 | 94 / 104 / 197 | 49 / 51 / 117 | 236 / 202 | 101 / 91 | 67 / 65 |
-| 6 | 370 / 490 / 923 | 156 / 197 / 378 | 86 / 94 / 203 | 496 / 429 | 204 / 178 | 116 / 109 |
-| 7 | 515 / 762 / 1,549 | 210 / 306 / 608 | 126 / 153 / 333 | 874 / 783 | 345 / 299 | 195 / 178 |
-| 8 | 746 / 1,189 / 2,595 | 303 / 471 / 1,014 | 171 / 224 / 519 | 1,513 / 1,400 | 595 / 543 | 315 / 292 |
-| 9 | 983 / 1,681 / 3,928 | 384 / 641 / 1,497 | 223 / 315 / 774 | 2,432 / 2,239 | 917 / 853 | 488 / 456 |
-| 10 | 1,339 / 2,359 / 5,961 | 530 / 907 / 2,283 | 287 / 434 / 1,121 | 3,836 / 3,594 | 1,452 / 1,370 | 727 / 684 |
+| 5 | 236 / 273 / 475 | 94 / 104 / 197 | 49 / 51 / 117 | 235 / 200 | 101 / 91 | 67 / 65 |
+| 6 | 372 / 503 / 923 | 156 / 197 / 378 | 86 / 94 / 203 | 493 / 416 | 204 / 178 | 116 / 109 |
+| 7 | 515 / 794 / 1,549 | 210 / 307 / 608 | 126 / 153 / 333 | 855 / 751 | 344 / 298 | 195 / 178 |
+| 8 | 746 / 1,207 / 2,595 | 303 / 471 / 1,014 | 171 / 224 / 519 | 1,503 / 1,381 | 595 / 543 | 315 / 292 |
+| 9 | 983 / 1,690 / 3,928 | 384 / 644 / 1,497 | 223 / 317 / 774 | 2,408 / 2,229 | 914 / 850 | 486 / 454 |
+| 10 | 1,339 / 2,362 / 5,961 | 530 / 907 / 2,283 | 287 / 434 / 1,121 | 3,828 / 3,591 | 1,452 / 1,370 | 727 / 684 |
 
-Relative to the earlier `boundary_` and `gv_` tables the additions are 99 and 867 numerical values. These include the six [cubic predictions](CUBIC_LIFTS.md). Every added number is nonzero. With both orientations the GV option gives another 3,841 numerical entries compared with geometry alone. Of 25,142 positions, 7,213 or 11,054 respectively are numerical. The corresponding nonzero counts are 2,647 and 6,488. No zero is assigned to a missing parameter.
+Relative to the earlier `boundary_` and `gv_` tables the additions are 101 and 950 numerical values. These include the six [cubic predictions](CUBIC_LIFTS.md). Every added number is nonzero. With both orientations the GV option gives another 3,922 numerical entries compared with geometry alone. Of 25,142 positions, 7,215 or 11,137 respectively are numerical. The corresponding nonzero counts are 2,649 and 6,571. No zero is assigned to a missing parameter.
 
 ## Scope and signs
 
@@ -33,7 +33,7 @@ Use the assumptions of the [fixed calculation](../fixed_msw/CALCULATION.md), [su
 
 The new X5 table uses the [direct fibre convention](SUPPORT_SIGN.md) for degrees 13 and 17. The two hyperplane calculations recover both signs. This resolves six overlaps which would otherwise disagree, including three polynomial identities. The original tables keep the earlier convention. The direct sign changes [15 previously numerical entries](../../../data/X5/modular/dual_revisions.csv). Nine are fixed indices of the original modular family. Use `read_dual.shifts` and the corresponding period changes for rank six and above. Substituting free variables alone misses these shifts.
 
-The [degree-six input at loss three](QUINTIC_SIX.md) remains open. The optional GV calculation replaces it. The [41 numerical differences](../../../data/X5/modular/dual_gv_compare.csv) between the two new tables can each be reproduced by propagating this single change. The [54 changes relative to the older table](../../../data/X5/modular/dual_gv_revisions.csv) include the two sign differences. These comparisons have different baselines.
+The [degree-six input at loss three](QUINTIC_SIX.md) remains open. The optional GV calculation replaces it. The [42 numerical differences](../../../data/X5/modular/dual_gv_compare.csv) between the two new tables can each be reproduced by propagating this single change. The [54 changes relative to the older table](../../../data/X5/modular/dual_gv_revisions.csv) include the two sign differences. These comparisons have different baselines.
 
 ## Restriction to one hyperplane
 
@@ -69,7 +69,13 @@ where $p$ is the free point series. The test requires $D-2h>k$ and positive widt
 * For a proper section or kernel, use the restriction exclusion before assigning a lift. A retained kernel with $y=0$ must lift on the complementary side. For a nonzero $y$ the ordinary primitive lift needs $x=0$. A proper image must have $x-y\ge H$. When $x>0$ the test requires $y=0$ and either a ground primitive quotient or its reflected lift test.
 * As in [the rank-three calculation](CUBIC_LIFTS.md), assume these surviving charts exhaust the signed integral. We require the assigned lift on singular or nonreduced supports, including the proper ground case, and restoration of the deleted presentations with the stated projective weights. When $H$ is a positive integer and $f_H\le i$, the equal axis must give the same weighted sum under the two presentations after including the proper images. `equal_axis` and `proper_high` flag these extra assumptions. These are local hypotheses at one polynomial. They are stronger than a list of slope inequalities.
 
-All 4,814 previous incidences in the accepted ranges agree, including the identities of polynomials after the fibre correction. There are 880 additional equations. The program checks each multicover against its proper divisors, including an X5 rank-four case whose divisor is zero. All 61 modular pivots still vary with free indices, as certified by the same-rank witnesses.
+All 5,463 previous incidences in the accepted ranges agree, including the identities of polynomials after the fibre correction. There are 968 additional equations. The program checks each multicover against its proper divisors, including an X5 rank-four case whose divisor is zero. All 61 modular pivots still vary with free indices, as certified by the same-rank witnesses.
+
+### Paired restrictions and the neutral range
+
+When the negative twist has one primitive torsion degree on **each** side, bound each Euler term before adding them. For slope $\beta$ and deficit $p$ on the positive side take $D=k(1/2-\beta)+p$ in the primitive restriction formula. The lower limits are $b>D+2k\beta$ and $z+b>p$. These follow by comparing the slopes of the rank-two restriction and its minimum quotient with $\beta$. On the opposite side use $\beta'=-c-\beta$, deficit $q$, and weak inequalities as in the [dual construction](BOUNDARY.md#surface-tests-and-negative-twists). The two upper bounds apply to the same presentation. The [height test](projection_height.py) is also used with the actual residual cutoff of each division, including smaller cutoffs.
+
+In neutral degree at ranks five through ten stop strictly below the first quadric cost. Both orientations have degree $kr$. Verify that the large hyperplane is forced for each unit and that the reverse test passes. Thus the entire complementary expression cancels. Beyond the ordinary support cutoff we still require the return to the other orientation through a hyperplane, with the same signed deletion hypothesis. These tests add 21 neutral equations, with a further 67 positive-degree equations on X5. The neutral rank-four cases require a separate treatment.
 
 ## Higher curve degrees
 
@@ -121,7 +127,7 @@ The two prefixes are `dual` for the geometric calculation and `dual_gv` for the 
 | `_pieces.csv`, `_tests.csv` | Ordinary and complementary pieces of each new incidence, together with the equality and proper-image flags. An omitted summand is zero. |
 | `_witness.csv`, `_revisions.csv` | Unresolved modular pivots and changes relative to `boundary_polar.csv`. A `fixed` revision also needs a change of fixed modular data. |
 
-The common `dual_sectors.csv` gives the first failed geometric test in each positive folded degree at ranks 4–10. `dual_pairs.csv` lists ordinary contributions. `dual_last_maps.csv` gives the maps at the last accepted grade. `dual_restriction.csv`, `dual_small.csv`, `dual_graph_nets.csv` where applicable, `dual_heights.csv`, `dual_profiles.csv` and `dual_curve_flags.csv` give the auxiliary checks. When `last_extended_loss` is negative, the new height test did not extend the earlier rule. The optional `dual_gv_curves.csv` gives every tested curve factor and its comparison or input status. The two rank-three tables are identical between branches at all numerical positions.
+The common `dual_sectors.csv` gives the first failed geometric test in each positive folded degree at ranks 4–10 and in neutral degree from rank five. `dual_pairs.csv` lists ordinary contributions. `dual_last_maps.csv` gives the maps at the last accepted grade. `dual_restriction.csv`, `dual_small.csv`, `dual_graph_nets.csv` where applicable, `dual_heights.csv`, `dual_profiles.csv` and `dual_curve_flags.csv` give the auxiliary checks. When `last_extended_loss` is negative, the new height test did not extend the earlier rule. The optional `dual_gv_curves.csv` gives every tested curve factor and its comparison or input status. The two rank-three tables are identical between branches at all numerical positions.
 
 For each terminal rank [the elimination](dual_rank.py) first recovers any new curve variable occurring with a nonzero constant diagonal and with all other variables already recovered. Every remaining quadratic involves only recovered factors. The remaining linear equations have full row rank in the unrecovered variables. Retain those original integer indices as coordinates. This procedure proves both the upper and the lower dimension count. Integer realizability can impose divisibility constraints on a proposed vector. The reduced basis may change when the terminal rank is increased. Use `raw=True` to keep the same curve variables throughout. The generator compares both readers and the preceding parametrization on two signed assignments.
 

@@ -2,7 +2,7 @@
 
 from functools import cache
 from itertools import accumulate
-from math import ceil
+from math import ceil, floor
 
 # isort: off
 from common import F, integral, name, write
@@ -145,3 +145,24 @@ def short_test(k, n, i):
                 if e <= P(k, y) + P(k, n - b - y) - n + b + y:
                     return None
     return a
+
+
+@cache
+def bound(k, beta, x, p, strict):
+    D = k * (F(1, 2) - beta) + p
+    assert D.denominator == 1
+    D = int(D)
+    best = -(10**9)
+    for b in range(x + 1):
+        u = D - b
+        if u <= k:
+            return 10**9
+        delta = D + 2 * k * beta
+        if b < delta or strict and b == delta:
+            continue
+        v = 2 * m(k, 1) + upper(k, u)
+        lo = floor(p - b) + 1 if strict else ceil(p - b)
+        for z in range(max(x - b, lo), ceil(F(u - k, 2))):
+            v = max(v, 2 * m(k, 1) + P(k, z) + P(k, u - z) - (u - z))
+        best = max(best, v - m(k, 1) + P(k, b) + b)
+    return best

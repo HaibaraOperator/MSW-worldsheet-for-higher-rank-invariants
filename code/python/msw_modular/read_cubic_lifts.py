@@ -16,8 +16,8 @@ from restricted import folder
 def choices(model):
     return {
         "X5": ("fixed", "fibre", "gv", "dual"),
-        "X6": ("fixed", "gv", "dual"),
-        "X8": ("fixed", "dual"),
+        "X6": ("fixed", "gv", "dual", "frame", "frame_gv"),
+        "X8": ("fixed", "dual", "frame", "frame_gv"),
     }[model]
 
 
@@ -25,13 +25,18 @@ def replacements(src, model, mode):
     if mode not in choices(model):
         raise ValueError((model, mode))
     replace = {a: (b, "", 0) for a, b in specialization(src).items()}
-    if mode == "dual":
+    if mode in ("dual", "frame", "frame_gv"):
         for row in read(src / "dual_polar.csv"):
             if row["source"] != "cubic" or row["r"] != "3":
                 continue
             p = row["parameter"]
             assert row["multicover"] == "0" and p not in replace
             replace[p] = (int(row["Omega"]), "", 0)
+        if mode != "dual":
+            (row,) = read(src / f"{mode}.csv")
+            p = row["parameter"]
+            assert p not in replace
+            replace[p] = (int(row["constant"]), row["curve"], int(row["multiplier"]))
     elif model != "X8":
         for row in read(src / f"cubic_{mode}.csv"):
             p = row["parameter"]
@@ -93,8 +98,8 @@ def check(k, mode, out):
     names = expressions(model, mode, out)
     expected = {
         "X5": {"dual": 32, "gv": 32, "fixed": 33, "fibre": 33},
-        "X6": {"dual": 12, "gv": 12, "fixed": 13},
-        "X8": {"fixed": 10, "dual": 10},
+        "X6": {"frame": 12, "frame_gv": 11, "dual": 12, "gv": 12, "fixed": 13},
+        "X8": {"frame": 10, "frame_gv": 9, "fixed": 10, "dual": 10},
     }
     assert len(names) == expected[model][mode], (model, mode, len(names))
     replace = replacements(src, model, mode)
@@ -153,7 +158,11 @@ def check(k, mode, out):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("model", choices=("X5", "X6", "X8"))
-    p.add_argument("--mode", choices=("fixed", "fibre", "gv", "dual"), default="fixed")
+    p.add_argument(
+        "--mode",
+        choices=("fixed", "fibre", "gv", "dual", "frame", "frame_gv"),
+        default="fixed",
+    )
     p.add_argument("--degree", type=int)
     p.add_argument("--grade", type=int)
     p.add_argument("--output", type=Path)
