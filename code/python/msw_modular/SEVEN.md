@@ -18,16 +18,21 @@ Run `python read_moments.py 5 7 --set u_3_11=1 --output example.csv` for an exam
 
 The output columns are the column of the modular basis, power of $J$ and exact rational coefficient **at the chosen assignment**. Nonnegative powers are the polynomial, negative powers are the initial raw Cauchy moments. The reader reconstructs them from the rational Fourier coefficients using the inverse in [interpolate.py](interpolate.py) and verifies every available order in the decomposition, including all polar obstructions. The full expression uses the anomaly integral in [the period prescription](PERIODS.md). Truncating the list of moments does not truncate that integral.
 
-## Additional orders on X6 and X8
+## Additional orders
 
 | Model | Nonnegative orders per sector | Extra rows | Extra products | Total rows |
 |---|---:|---:|---:|---:|
+| X5 | 9 | [90](../../../data/X5/modular/X5_r7_extended.csv) | [469,530](../../../data/X5/modular/X5_r7_more_products.csv) | 1,711 |
 | X6 | 7 | [33](../../../data/X6/modular/X6_r7_extended.csv) | [30,690](../../../data/X6/modular/X6_r7_more_products.csv) | 685 |
 | X8 | 6 | [16](../../../data/X8/modular/X8_r7_extended.csv) | [6,864](../../../data/X8/modular/X8_r7_more_products.csv) | 381 |
 
-Use `python read_six.py X6 --rank 7 --extended --output my_series.csv` to join the tables and evaluate the coefficients. The same command works for X8. The variable convention and integer-recovery qualification are the same as above. Both auxiliary lattice choices gave identical responses at the added orders. The X6 constants use two longer evaluations of the periods. X8 also uses two Fourier grids for the continuation.
+Use `python read_six.py X6 --rank 7 --extended --output my_series.csv` to join the tables and evaluate the coefficients. The same command works for X5 and X8. The variable convention and integer-recovery qualification are the same as above. Both auxiliary lattice choices gave identical responses at the added orders. The X6 constants use two longer evaluations of the periods. X8 also uses two Fourier grids for the continuation.
 
-Run `python read_moments.py 3 7 --extended --sample` for X6 and `python read_moments.py 2 7 --extended --sample` for X8. The reader recovers 65 and 41 raw moments respectively through the last common order in the shifted basis. Omitting `--sample` checks the reference assignment. The check against the original reduced moments still uses the four-order window. Run `python verify_extensions.py --k 2 3 --stop 7` to check the sector ranges and covers of every row.
+Run `python read_moments.py 5 7 --extended --sample` for X5. Replace 5 by 3 for X6 or 2 for X8. The reader recovers 123, 65 and 41 raw moments respectively through the last common order in the shifted basis. Omitting `--sample` checks the reference assignment. The check against the original reduced moments still uses the four-order window. Run `python verify_extensions.py --k 2 3 5 --stop 7` to check the sector ranges and covers of every row.
+
+On X5 there are five extra orders in each of 18 folded sectors. The two lattice choices give the same 1,211,073 nonzero response coefficients over the four pivots and the first nine orders. For the new constants see the [grid checks](../../../data/X5/modular/X5_r7_extension_check.csv). Both Fourier grids at height 4/5 give the same integers after subtracting covers. The 540-point grid includes a correction for aliasing from the principal S image. The 636-point grid is uncorrected. Their maximum distances from the chosen integers are below $1.7\times 10^{-43}$ and $1.8\times 10^{-79}$ respectively. The refined period calculation independently agrees on the 85 rows within its moment range, with distances below $1.5\times10^{-68}$. The other five use the fine grid as primary. The original short trial arc loses precision at these orders and was used only in its original range.
+
+The extension check file gives the primary source and the three distances. For each grid its mantissa times two to the stated exponent is the rational-index series coefficient scaled by $\exp(-2\pi Yq_0)$, where $q_0$ denotes the exponent of the term. The reader reverses this scaling and compares every entry. The numerical tests concern the chosen zero assignment of the original independent inputs. They do not determine their physical values.
 
 ## Construction
 

@@ -32,7 +32,7 @@ def columns(path, model, rank, extended=False):
     products = [path / f"r{rank}_products.csv"] if rank >= 6 else []
     covers = [path / f"r{rank}_covers.csv"] if rank in (6, 8) else []
     if extended:
-        if rank not in (3, 4, 5, 6) and not (rank == 7 and model in ("X6", "X8")):
+        if rank not in (3, 4, 5, 6, 7):
             raise ValueError("No separate extension for this model and rank")
         files.append(path / f"{stem}extended.csv")
         if rank in (6, 7):

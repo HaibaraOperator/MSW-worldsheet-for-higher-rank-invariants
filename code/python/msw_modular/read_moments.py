@@ -63,14 +63,46 @@ def raw8(k, path, coeff, x):
     return out
 
 
+def check_x5_extension(path):
+    """Recover the extended bar coefficients at the origin from both grids."""
+    from flint import arb, ctx
+
+    from check_period import real
+    from common import lead
+
+    terms = {
+        key(z)[1:]: F(z["bar_Omega_constant"])
+        for z in records([path / "X5_r7_extended.csv"])
+    }
+    assert len(terms) == 90
+    with ctx.workprec(1400):
+        for row in records([path / "X5_r7_extension_check.csv"]):
+            d, j = int(row["d"]), int(row["j"])
+            b = real(terms.pop((d, j)))
+            q = lead(5, 7, d) + j
+            assert 4 <= q < 9
+            for source in ("middle", "fine"):
+                h = F(row[source + "_height"])
+                v = arb(int(row[source + "_mantissa"])) * arb(2) ** int(
+                    row[source + "_exponent"]
+                )
+                e = abs(v * (2 * arb.pi() * real(h * q)).exp() - b).upper()
+                assert e < (1e-42 if source == "middle" else 1e-78)
+                f = float(row[source + "_grid"])
+                assert abs(float(e) - f) < 1e-12 * f
+    assert not terms
+
+
 def check(k, r, x, extended=False):
-    if extended and (r != 7 or k not in (2, 3)):
-        raise ValueError("Extended moments only available for rank seven on X6 and X8")
+    if extended and r != 7:
+        raise ValueError("Extended moments only available for rank seven")
     path = locate(name(k))
     b = Basis(k, r)
     p = [key(t)[1:] for t in read(path / "pivots.csv") if int(t["r"]) == r]
     assert len(p) == b.h
-    depth = {2: 6, 3: 7}[k] if extended else 4
+    if k == 5 and extended:
+        check_x5_extension(path)
+    depth = {2: 6, 3: 7, 5: 9}[k] if extended else 4
     L = min(b.last) + depth if r == 7 else b.top
     iv = Inverse(b, p, L)
     y = {
