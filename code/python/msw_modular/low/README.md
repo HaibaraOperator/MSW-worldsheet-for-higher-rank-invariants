@@ -213,3 +213,32 @@ The generator computes every term required at the requested precision. It uses n
 [verify.py](verify.py) reads the formula tables back and checks all exported series. It changes the $(2,1)$ kernel to an independent [Hecke and Jacobi construction](hecke.py), then separately changes all the auxiliary vectors together to equation (5.18b). The particular solutions change, while the reconstructed rank-three coefficients agree through grade 100. The second construction uses the [optimal Jacobi representative at level 15](https://arxiv.org/pdf/1208.4074#page=77). The primitive series also agree with the 7,007 previously exported rank-one rows. To repeat that comparison, pass `--previous` followed by the prior repository's `data` directory to `verify.py`.
 
 Integrality after multicover subtraction has been checked at the displayed precision for the affine constants and every parameter direction. This finite check does not prove integrality at all orders or identify which parameter values occur geometrically.
+
+## Rank three through grade 1000
+
+The three chunks for each model have the same columns in the original affine basis. Read `j` relative to the leading power of each sector. The third chunk adds **13,600** positions. The large integers in the CSV files require exact arithmetic.
+
+| Model | Grades 0–100 | Grades 101–200 | Grades 201–1000 (gzip CSV) | Sectors | Raw inputs | After surface conditions |
+|---|---|---|---|---:|---:|---:|
+| X5 | [First](../../../../data/X5/modular/X5_r3_j100.csv) | [Second](../../../../data/X5/modular/X5_r3_extended.csv) | [6,400 rows](../../../../data/X5/modular/X5_r3_j201_1000.csv.gz) | 8 | 37 | 37 |
+| X6 | [First](../../../../data/X6/modular/X6_r3_j100.csv) | [Second](../../../../data/X6/modular/X6_r3_extended.csv) | [4,000 rows](../../../../data/X6/modular/X6_r3_j201_1000.csv.gz) | 5 | 15 | 13 |
+| X8 | [First](../../../../data/X8/modular/X8_r3_j100.csv) | [Second](../../../../data/X8/modular/X8_r3_extended.csv) | [3,200 rows](../../../../data/X8/modular/X8_r3_j201_1000.csv.gz) | 4 | 11 | 10 |
+
+Run [read_thousand.py](../read_thousand.py) from the parent directory. It reads all three chunks and substitutes the [conditional inputs](../BOUNDARY.md) by default. Use `--original` to keep the original columns. The GV specialization fixes no further rank-three coordinates in this calculation. Higher orders propagate the unknowns. A row specifies a numerical invariant only if all its remaining parameter coefficients vanish.
+
+```sh
+python read_thousand.py X6 --degree 1 --grade 1000
+python read_thousand.py X5 --output X5_r3.csv
+python read_thousand.py X8 --check
+```
+
+To reproduce the third chunk, run the following from this directory with `python-flint` installed. [long_three.py](long_three.py) groups the theta coefficients by residue and uses integer polynomial arithmetic for the convolutions. [three_terms.c](three_terms.c) accelerates the rank-three lattice sum. Omit `--library` to use the slower Python lattice sum. On Windows a shared library built with `zig cc -O3 -std=c11 -shared -o three_terms.dll three_terms.c` also works.
+
+```sh
+cc -O3 -std=c11 -shared -fPIC -o three_terms.so three_terms.c
+python long_three.py 5 --library three_terms.so --dest results
+python long_three.py 3 --library three_terms.so --dest results
+python long_three.py 2 --library three_terms.so --dest results
+```
+
+The program checks the short kernels against the original implementation, matches the stored expression and every row through grade 200, then recomputes the family with the second auxiliary vector. The particular solutions differ and all 17,017 rows agree, including all parameter columns. Running the reader with `--check` for each model checks sector coverage, powers, multicover corrections and polar input rows across the three chunks. These are algebraic consistency checks. They do not establish the geometric assumptions.
