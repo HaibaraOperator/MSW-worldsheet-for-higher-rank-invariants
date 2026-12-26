@@ -123,7 +123,7 @@ def test_table(k, sec, out):
     )
 
 
-def basis_test(k, src, out, prefix, B, prior):
+def basis_test(k, src, out, prefix, B, prior, contacts):
     """Compare both readers, reconstruct the prior parametrization and check all covers."""
     raw = coordinates(out, 10, prefix, True)
     pol = {key(t): t for t in read(out / f"{prefix}_polar.csv")}
@@ -163,13 +163,20 @@ def basis_test(k, src, out, prefix, B, prior):
                     if z:
                         delta *= assignment[z]
                 compared[p] += delta
+            for u, poly in contacts.items():
+                p = pol[u]["parameter"]
+                if not p:
+                    continue
+                for mon, coef in poly.items():
+                    compared[p] += coef * (assignment[curve(*mon[0])] if mon else 1)
         assert compared == expanded, [
             (p, w, expanded.get(p)) for p, w in compared.items() if expanded.get(p) != w
         ][:5]
     assert len(shifts(out, 10, prefix)) == (9 if k == 5 else 0)
 
 
-def publish(k, src, out, sec, rules, signs, gv):
+def publish(k, src, out, sec, rules, signs, gv, contacts=None):
+    contacts = contacts or {}
     label = name(k)
     prior, prefix = ("gv", "dual_gv") if gv else ("boundary", "dual")
     B = numbers(rules)
@@ -194,6 +201,9 @@ def publish(k, src, out, sec, rules, signs, gv):
             origins[u] = "shared"
         elif base["Omega"]:
             value = int(base["Omega"]) + (0 if gv else signs.get(u, 0))
+            if u in contacts:
+                assert contacts[u].keys() == {()}
+                value += contacts[u][()]
             additions[u] = constant(value)
             origins[u] = base["source"]
         else:
@@ -301,7 +311,7 @@ def publish(k, src, out, sec, rules, signs, gv):
                         )
                     )
                     if not gv or not b["Omega"] or int(b["Omega"]) != value:
-                        source = "fibre"
+                        source = "contact" if u in contacts else "fibre"
                 assert not gv or not b["Omega"] or value == int(b["Omega"])
                 if b["Omega"] == "":
                     tally["new"] += 1
@@ -398,7 +408,7 @@ def publish(k, src, out, sec, rules, signs, gv):
         "X r d j scope previous Omega difference",
         revisions,
     )
-    basis_test(k, src, out, prefix, B, prior)
+    basis_test(k, src, out, prefix, B, prior, contacts)
     print(
         label,
         prefix,
@@ -435,8 +445,21 @@ def generate(k, out, gv_root=None):
     h = height(k, out)
     sec = list(sectors(k))
     test_table(k, sec, out)
+    contacts = {}
+    if k == 5:
+        from six_repair import correction
+
+        before, after = correction(src, out)
+        assert before == A[6, 3]
+        A[6, 3] = after
     rules = extend(k, A, h, out)
-    publish(k, src, out, sec, rules, signs, False)
+    if k == 5:
+        from dual_compare import audit, repair
+
+        contacts, full = repair(src, out, A, h, sec, rules, before)
+    publish(k, src, out, sec, rules, signs, False, contacts)
+    if k == 5:
+        audit(out, full)
     if gv_root is not None:
         from dual_gv import specialization
 
@@ -444,7 +467,7 @@ def generate(k, out, gv_root=None):
         publish(k, src, out, sec, B, signs, True)
         from dual_compare import compare
 
-        compare(k, src, out, A, h, sec, B)
+        compare(k, out)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 # Degree six on the quintic at loss three
 
+> **Superseded for loss three.** The [revised calculation](SIX_CONTACT.md) corrects the conic incidence, collinear marks and moving ratio. Use the `dual_` tables for the corrected X5 values. The text and files below document the earlier result for reproducibility.
+
 [Calculation](degree_six.py) · [New candidates](../../../data/X5/modular/six_candidates.csv) · [Four factors](../../../data/X5/modular/six_factors.csv) · [Intermediate integrals](../../../data/X5/modular/six_graph.csv) · [Combined system](RESTRICTED.md)
 
 This is a **conditional** extension of the [two-mark calculation](../fixed_msw/CALCULATION.md#two-marks-on-a-graph-pencil-flag-j). We get $B_6(3)=-3114841158125$. Its first direct application gives $\Omega(6,6,16)=255753310651875$. The other four direct applications have $r=7,\ldots,10$, $d=6$, $j=3r-2$. The 24 further values also use the [degree-five](QUINTIC_FIVE.md) and [genus-one](ELLIPTIC.md) hypotheses. No GV or PT indices or comparison of chambers are used.

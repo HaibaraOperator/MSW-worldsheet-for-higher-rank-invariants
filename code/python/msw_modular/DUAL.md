@@ -2,7 +2,7 @@
 
 [Code](dual_release.py) · [Reader](read_dual.py) · [Curve factors](dual_curves.py) · [Graph calculation](GRAPH_NETS.md) · [Further optional degree-one inputs](FRAMED_THREE.md) · [Earlier geometric layer](BOUNDARY.md) · [GV conventions](GV_RECURSION.md) · [Modular families](README.md)
 
-**The conditional geometric calculation and the optional GV specialization agree at ranks one through three.** The two added geometric inputs close the shared curve variables in the [rank-three equations](CUBIC_LIFTS.md). There are still 32, 12 and 10 independent integer indices, respectively, at rank three. The forms below are exact affine families with the specified mock modular completion. Neither calculation fixes a unique form at any rank from three through ten.
+**The conditional geometric calculation and the optional GV specialization agree on all 7,215 common numerical positions through rank ten.** The two added geometric inputs close the shared curve variables in the [rank-three equations](CUBIC_LIFTS.md). There are still 32, 12 and 10 independent integer indices, respectively, at rank three. The forms below are exact affine families with the specified mock modular completion. Neither calculation fixes a unique form at any rank from three through ten.
 
 | Model | Geometric polar table | With optional GV | Exact rank-three family | Counts | With GV |
 |---|---:|---:|---|---|---|
@@ -31,9 +31,9 @@ Relative to the earlier `boundary_` and `gv_` tables the additions are 101 and 9
 
 Use the assumptions of the [fixed calculation](../fixed_msw/CALCULATION.md), [support tests](BOUNDARY.md), [marked incidence](INCIDENCE.md) and [two orientations](CUBIC_LIFTS.md). There are further assumptions below, principally about the signed weights of coincident, singular and proper images. The code checks inequalities, projective widths, coefficient identities and finite systems of equations. It does not verify all local geometric identifications. All calculations concern a fixed Hilbert polynomial with no formula for a change in chamber.
 
-The new X5 table uses the [direct fibre convention](SUPPORT_SIGN.md) for degrees 13 and 17. The two hyperplane calculations recover both signs. This resolves six overlaps which would otherwise disagree, including three polynomial identities. The original tables keep the earlier convention. The direct sign changes [15 previously numerical entries](../../../data/X5/modular/dual_revisions.csv). Nine are fixed indices of the original modular family. Use `read_dual.shifts` and the corresponding period changes for rank six and above. Substituting free variables alone misses these shifts.
+The new X5 table uses the [direct fibre convention](SUPPORT_SIGN.md) for degrees 13 and 17. The two hyperplane calculations recover both signs. This resolves six overlaps which would otherwise disagree, including three polynomial identities. The original tables keep the earlier convention. The direct sign changes 15 previously numerical entries. Nine are fixed indices of the original modular family. Use `read_dual.shifts` and the corresponding period changes for rank six and above. Substituting free variables alone misses these shifts.
 
-The [degree-six input at loss three](QUINTIC_SIX.md) remains open. The optional GV calculation replaces it. The [42 numerical differences](../../../data/X5/modular/dual_gv_compare.csv) between the two new tables can each be reproduced by propagating this single change. The [54 changes relative to the older table](../../../data/X5/modular/dual_gv_revisions.csv) include the two sign differences. These comparisons have different baselines.
+The [degree-six calculation at loss three](SIX_CONTACT.md) now includes a moving conic, collinear incidence on the graph and a matching first derivative. This changes [42 values](../../../data/X5/modular/dual_six_revisions.csv) and [1,493 equations in all](../../../data/X5/modular/dual_six_delta.csv) relative to the first two-orientation calculation. Of the 42 values, 39 were already numerical in the earlier `boundary_` table. Including the sign choices above, both the [geometric branch](../../../data/X5/modular/dual_revisions.csv) and [GV specialization](../../../data/X5/modular/dual_gv_revisions.csv) have 54 changes relative to that earlier table. Agreement of the common entries is a consistency check. The two branches share rank-one and other geometric inputs.
 
 ## Restriction to one hyperplane
 
@@ -110,12 +110,15 @@ The first two terms count distinct and repeated split units. For an ordered nons
 
 | Model | Degrees | Raw GV | Inferred top entries | Other comparisons | First missing degree, loss, genus |
 |---|---:|---:|---:|---:|---|
-| [X5](../../../data/X5/modular/dual_gv_sources.csv) | 1–32 | 1,209 | 211 | 712 match, 1 differs | 33, 38, 86 |
+| [X5](../../../data/X5/modular/dual_gv_sources.csv) | 1–32 | 1,209 | 211 | 713 match | 33, 38, 86 |
 | [X6](../../../data/X6/modular/dual_gv_sources.csv) | 1–24 | 828 | 160 | 524 match | 25, 39, 77 |
 | [X8](../../../data/X8/modular/dual_gv_sources.csv) | 1–19 | 733 | 0 | 510 match | none needed through rank ten |
 
 Only the GV column is used, skipping records tagged `wall` before their value is parsed. [The archive provenance warning](GV_RECURSION.md#input-provenance) applies. Nothing here uses the rank-one wall inversion of [Section 4.2](https://arxiv.org/pdf/2301.08066#page=28). Positions outside the geometric range of a given presentation remain open even with every curve input, as on X8.
+
 ## Files and reproduction
+
+The comparison tables for [X5](../../../data/X5/modular/dual_gv_compare.csv), [X6](../../../data/X6/modular/dual_gv_compare.csv) and [X8](../../../data/X8/modular/dual_gv_compare.csv) count common numerical positions, nonzero entries in that overlap, differences, additions using GV and positions still open. They compare both the integer and rational indices.
 
 The two prefixes are `dual` for the geometric calculation and `dual_gv` for the optional specialization. The [reader](read_dual.py) uses the published folder for the selected model.
 
