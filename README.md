@@ -55,6 +55,21 @@ This repository collects Maldacena–Strominger–Witten (MSW) indices, Gopakuma
 
 </details>
 
+### Modular ambiguity at fixed anomaly
+
+The [direct D4 tables](#higher-rank-d4-indices) give part of the polar spectrum at each rank. Once the lower-rank series, anomaly, multiplier and pole bound are fixed, any two solutions differ by a weakly holomorphic vector-valued modular form of weight −3/2. If there are *n* polar positions, *C* independent relations from dual cusp forms and *A* independent prescribed coefficients, the remaining dimension is **n − C − A**. This counts the freedom left by the D4 inputs alone, assuming a compatible solution exists. The [dimension formula](https://arxiv.org/pdf/2204.02207#page=27) counts relations among all polar positions. The rank of the prescribed coefficients requires a separate check.
+
+For [X10](data/X10/X10.csv) at rank 4, the 26 positions obey one relation. The ten computed coefficients impose ten independent conditions, leaving **15 parameters**, or **19** when the four coefficients requiring local weight assumptions are withheld. At rank 50 the 6,618 recorded positions leave 130,638 of 137,256 parameters. The counts include computed zeros and assume the matrix prescription throughout. The flags on the inputs carry over to any reconstruction that uses them.
+
+At rank 2 the direct tables leave **3 parameters on [X5](data/X5/X5.csv)** and **none on [X6](data/X6/X6.csv) or [X8](data/X8/X8.csv)**. Zero remaining dimension gives uniqueness conditional on the inputs and anomaly. The [extended reconstructions](#x5-x6-and-x8-modular-reconstruction) use additional information.
+
+<details>
+<summary>How the independence of the inputs is checked</summary>
+
+The recorded grades form an initial segment in each independent charge sector. At a fixed Fourier order, successive Serre derivatives of the theta vector give monic polynomials in the distinct leading exponents of its components. After normalizing the leading coefficients, the resulting Vandermonde matrices allow the prescribed terms to be fixed in order, starting with the vanishing of all forbidden poles. Direct row reduction covers the last blocks where fewer scalar forms are available, at rank 1 on X6 and X8 and rank 2 on X5, X6 and X8. This checks all 80 combinations of rank and hypersurface in the direct tables. Independent Fourier expansions give the same dimensions through rank 5 on X10 and rank 3 on X5, X6 and X8.
+
+</details>
+
 ### X5, X6 and X8 through rank 10
 
 [First three terms](code/python/fixed_msw/FIRST_TERMS.md) · [Coverage by rank and degree](code/python/fixed_msw/COVERAGE.md) · [Calculation notes](code/python/fixed_msw/CALCULATION.md) · [Rank-two constraints](code/python/fixed_msw/RANK_TWO.md)
