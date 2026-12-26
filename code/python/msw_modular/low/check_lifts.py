@@ -43,7 +43,19 @@ def check(k, grade):
             "third_equal",
             "third_equal_gv",
         ),
-        3: ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
+        3: (
+            "fixed",
+            "gv",
+            "dual",
+            "frame",
+            "frame_gv",
+            "extended",
+            "extended_gv",
+            "sextic_pencil_open",
+            "sextic_pencil_open_gv",
+            "sextic_pencil_restored",
+            "sextic_pencil_restored_gv",
+        ),
         2: (
             "fixed",
             "dual",
@@ -59,7 +71,7 @@ def check(k, grade):
             "middle_gv",
         ),
     }[k]:
-        if mode in (
+        if mode.startswith("sextic_pencil_") or mode in (
             "dual",
             "frame",
             "frame_gv",
@@ -90,6 +102,7 @@ def check(k, grade):
             if mode.startswith(
                 (
                     "extended",
+                    "sextic_pencil_",
                     "point",
                     "alternating",
                     "two_curve",
@@ -105,6 +118,8 @@ def check(k, grade):
                 case = "degree_four" if k == 5 else "degree_two"
                 extra.extend(v.read(src / f"{frame}.csv"))
                 extra.extend(v.read(src / f"{case}{suffix}.csv"))
+                if mode.startswith("sextic_pencil_"):
+                    extra.extend(v.read(src / f"{mode}.csv"))
                 if mode.startswith(("graph_mark", "quotients", "middle")):
                     extra.extend(v.read(src / f"graph_mark{suffix}.csv"))
                 if mode.startswith(("quotients", "middle")):

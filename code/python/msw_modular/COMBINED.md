@@ -2,6 +2,8 @@
 
 [Generator](combined.py) · [Reader](read_dual.py) · [Two orientations](DUAL.md) · [Extra X5 cubic](QUINTIC_TWO.md) · [Extra X6 and X8 cubics](FRAMED_THREE.md) · [Degree four on X5](CUBIC_DEGREE_FOUR.md) · [Degree two on X5](CUBIC_COMMUTING.md) · [One point on the X5 pencil](PENCIL_POINT.md) · [Alternating forms on X5](ALTERNATING.md) · [Two points on the pencil](TWO_POINTS.md) · [Further degree-two frames on X5](TWO_CURVE_FRAMES.md) · [Marked graph on X8](GRAPH_MARK.md) · [Line and conic quotients on X8](OCTIC_QUOTIENTS.md) · [Degree three on X5](THIRD_EQUAL.md) · [Degree-two tests](CUBIC_DEGREE_TWO.md) · [Neutral extensions](NEUTRAL_FRAMES.md) · [Charged extensions](CHARGED.md) · [Line lifts](LINE_AXES.md) · [Higher quotient degrees](FURTHER_AXES.md) · [Modular reconstruction](README.md)
 
+An [exploratory X6 calculation](SEXTIC_PENCIL.md) tests two possible values at rank three, degree three and grade seven. The tables here keep that coordinate free because its boundary weight remains open.
+
 The [X8 revision log](OCTIC_GLOBAL.md) records three changes from counting cubic supports on several planes and their induced cover terms.
 
 The geometric interpretation of these files is conditional on the signed incidence and support assumptions in the linked notes. Each table contains **all positions**, with a status distinguishing numbers, equations and gaps. The GV option uses no wall-crossing formula.
