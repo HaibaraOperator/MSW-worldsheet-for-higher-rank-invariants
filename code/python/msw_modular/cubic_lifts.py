@@ -68,7 +68,7 @@ def nonsplit(k, d, i, ordinary, marked, high_width):
     return admissible * N, deleted * N
 
 
-def charge(k, d, i, B):
+def charge(k, d, i, B, *, before_marked_correction=False):
     """Return the independent terms and the coefficient of a missing top factor."""
     D = 3 * k - d
     H = F(3 * k - 2 * d, 3)
@@ -122,7 +122,11 @@ def charge(k, d, i, B):
         assert 2 * avoid_any(k, b, residual_limit) < 3 * b, (k, d, i, b)
     ordinary = high * z
     exceptional = restored = 0
-    if (k, d) == (5, 1):
+    if before_marked_correction:
+        assert (k, d, i) == (5, 1, 5)
+        # The caller must replace the overcounted marked pencil locus.
+        extra = ordinary
+    elif (k, d) == (5, 1):
         if i == 4:
             exceptional, restored = nonsplit(k, d, i, ordinary, z, U - i)
         else:

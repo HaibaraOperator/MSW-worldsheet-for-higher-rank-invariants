@@ -11,7 +11,7 @@ from restricted import folder
 from shared import curve
 
 
-def append_extensions(k, src, out, T, gv):
+def append_extensions(k, src, out, T, gv, pencil=True):
     model = name(k)
     extra = []
     neutral = "neutral_gv" if gv else "neutral"
@@ -53,6 +53,9 @@ def append_extensions(k, src, out, T, gv):
     if k == 5:
         case = "commuting_cubic" + ("_gv" if gv else "")
         additional.extend((t, "commuting_cubic") for t in read(src / f"{case}.csv"))
+        if pencil:
+            case = "pencil_point" + ("_gv" if gv else "")
+            additional.extend((t, "pencil_point") for t in read(src / f"{case}.csv"))
     for t, tag in additional:
         insert(t, tag)
         if not t["Omega"]:
@@ -99,14 +102,14 @@ def covered(k, T):
     return changed
 
 
-def analyze(k, src, out, gv):
+def analyze(k, src, out, gv, pencil=True):
     model = name(k)
     suffix = "_gv" if gv else ""
     base = "dual" + suffix
     dest = "combined" + suffix
     T = {key(t): t for t in read(src / f"{base}_polar.csv")}
     assert list(T) == [(r, *v) for r in range(1, 11) for v in polar(k, r)]
-    append_extensions(k, src, out, T, gv)
+    append_extensions(k, src, out, T, gv, pencil)
     changed = covered(k, T)
     write(
         out / f"{dest}_polar.csv",
@@ -221,17 +224,17 @@ def verify(src, out, gv):
     return full
 
 
-def run(k, out, gv, check):
+def run(k, out, gv, check, pencil=True):
     src = folder(name(k))
     if out is None:
         out = src
     else:
         out = out / name(k)
-    A = analyze(k, src, out, False)
+    A = analyze(k, src, out, False, pencil)
     if check:
         verify(src, out, False)
     if gv:
-        B = analyze(k, src, out, True)
+        B = analyze(k, src, out, True, pencil)
         values = verify(src, out, True) if check else None
         for u, z in A.items():
             if z["Omega"]:
@@ -263,6 +266,11 @@ if __name__ == "__main__":
     p.add_argument("--dest", type=Path)
     p.add_argument("--gv", action="store_true")
     p.add_argument("--verify", action="store_true")
+    p.add_argument(
+        "--without-pencil",
+        action="store_true",
+        help="Omit the additional one-point pencil hypothesis on X5",
+    )
     args = p.parse_args()
     for k in args.k:
-        run(k, args.dest, args.gv, args.verify)
+        run(k, args.dest, args.gv, args.verify, not args.without_pencil)

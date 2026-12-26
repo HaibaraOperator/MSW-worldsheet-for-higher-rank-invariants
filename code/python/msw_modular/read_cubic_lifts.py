@@ -15,7 +15,17 @@ from restricted import folder
 
 def choices(model):
     return {
-        "X5": ("fixed", "fibre", "gv", "dual", "frame", "extended", "extended_gv"),
+        "X5": (
+            "fixed",
+            "fibre",
+            "gv",
+            "dual",
+            "frame",
+            "extended",
+            "extended_gv",
+            "point",
+            "point_gv",
+        ),
         "X6": ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
         "X8": ("fixed", "dual", "frame", "frame_gv", "extended", "extended_gv"),
     }[model]
@@ -25,7 +35,14 @@ def replacements(src, model, mode):
     if mode not in choices(model):
         raise ValueError((model, mode))
     replace = {a: (b, "", 0) for a, b in specialization(src).items()}
-    if mode in ("extended", "extended_gv"):
+    if mode in ("point", "point_gv"):
+        suffix = mode[len("point") :]
+        replace = replacements(src, model, "extended" + suffix)
+        (row,) = read(src / f"pencil_point{suffix}.csv")
+        p = row["parameter"]
+        assert p not in replace
+        replace[p] = (int(row["constant"]), row["curve"], int(row["multiplier"]))
+    elif mode in ("extended", "extended_gv"):
         suffix = mode[len("extended") :]
         replace = replacements(
             src, model, "frame" if model == "X5" else "frame" + suffix
@@ -110,6 +127,8 @@ def check(k, mode, out):
         "X5": {
             "extended": 31,
             "extended_gv": 29,
+            "point": 31,
+            "point_gv": 28,
             "dual": 32,
             "frame": 31,
             "gv": 32,
@@ -202,6 +221,8 @@ def main():
             "frame_gv",
             "extended",
             "extended_gv",
+            "point",
+            "point_gv",
         ),
         default="fixed",
     )

@@ -4,7 +4,7 @@
 
 At $(r,d,j)=(3,2,8)$ the power is $q^{-449/120}$. There is no multicover. The new equation uses the same fixed-polynomial signed incidence and restoration hypotheses as [the lower losses](CUBIC_LIFTS.md#geometric-scope), including proper images, singular supports and coincident finite defects. No wall-crossing formula is used.
 
-| Inputs | Integer index $\Omega$ | Current rank-three family |
+| Inputs | Integer index $\Omega$ | Rank-three family before the [marked pencil](PENCIL_POINT.md) |
 |---|---|---|
 | Geometry | [$13B_{13}(4)-2\,605\,300\,234\,891\,458\,625$](../../../data/X5/modular/commuting_cubic.csv) | [29 index directions and two shared curve factors](../../../data/X5/modular/modular_form_r3_extended.csv) |
 | Optional GV | [−885,494,741,698,750](../../../data/X5/modular/commuting_cubic_gv.csv) | [29 index directions](../../../data/X5/modular/modular_form_r3_extended_gv.csv) |
