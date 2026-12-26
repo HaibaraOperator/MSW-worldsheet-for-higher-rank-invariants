@@ -1,10 +1,12 @@
 # MSW reconstruction on X5, X6 and X8
 
-[Further polar data from surface restrictions](BOUNDARY.md) · [Earlier polar coverage](COVERAGE.md) · [Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Rank 6](SIX.md) · [Rank 7](SEVEN.md) · [Rank 8 on X6 and X8](EIGHT.md) · [Extra orders at ranks 4–6](CONTINUE.md) · [Additional geometry](INCIDENCE.md) · [Combined conditions](RESTRICTED.md) · [Lifted sections and remaining inputs](LIFT.md) · [Successive ranks](RESPONSE.md) · [Ranks 8–10](UPPER.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
+[Surface restrictions](BOUNDARY.md) · [Optional GV inputs and differences](GV_RECURSION.md) · [Earlier polar coverage](COVERAGE.md) · [Rank 1–3 formulas](low/README.md) · [Rank 4](FOUR.md) · [Rank 5](FIVE.md) · [Rank 6](SIX.md) · [Rank 7](SEVEN.md) · [Rank 8 on X6 and X8](EIGHT.md) · [Extra orders at ranks 4–6](CONTINUE.md) · [Additional geometry](INCIDENCE.md) · [Combined conditions](RESTRICTED.md) · [Lifted sections and remaining inputs](LIFT.md) · [Successive ranks](RESPONSE.md) · [Ranks 8–10](UPPER.md) · [Higher-rank periods](PERIODS.md) · [Direct geometry](../fixed_msw/CALCULATION.md)
+
+**Optional GV branch.** The [separate tables](GV_RECURSION.md) use GV inputs for the curve factors. They give 3,073 additional conditional nonzero positions. The [X5 differences](../../../data/X5/modular/gv_differences.csv) include the degree-six discrepancy and two support signs.
 
 **Review note for X5.** The [support sign comparison](SUPPORT_SIGN.md) lists nine entries at degrees 13 and 17 where the stored and direct fibre conventions differ. The main reconstruction uses the stored values. The optional [degree-six calculation](QUINTIC_SIX.md) contributes 29 candidates at ranks 6–10. The optional [degree-nine](NINE.md) and [degree-ten](QUINTIC_TEN.md) calculations each contribute four candidates at ranks 7–10.
 
-These files use the fixed-polynomial D4 calculation, additional local geometry and the MSW modular completion. They use **no GV or PT index data and no formula for a change of stability chamber**. The completion is additional theoretical input. No derivation of it from the compact worldsheet is assumed to have been proved here.
+The independent branch and the original modular files use the fixed-polynomial D4 calculation, additional local geometry and the MSW modular completion. They use **no GV or PT index data and no formula for a change of stability chamber**. The completion is additional theoretical input. No derivation of it from the compact worldsheet is assumed to have been proved here.
 
 | Model | Polar positions through rank 10 | Counts | Exact expressions at ranks 1–3 | Expansions |
 |---|---|---|---|---|

@@ -3,9 +3,19 @@
 import argparse
 from fractions import Fraction
 
-from common import key, read
+from common import covers, key, read
 from incidence import evaluate
 from restricted import folder
+
+
+def cover_value(k, u, integers):
+    """Only fill a rational correction when each proper divisor is known."""
+    result = Fraction(0)
+    for z, n in covers(k, *u):
+        if z not in integers:
+            return ""
+        result += Fraction(integers[z], n * n)
+    return str(result)
 
 
 def coordinates(src, r=10, prefix="boundary"):
@@ -36,7 +46,8 @@ def inputs(src, values, r=10, prefix="boundary"):
         if a.startswith("b_"):
             B[tuple(map(int, a.split("_")[1:]))] = v
     pairs = {}
-    for t in read(src / f"{prefix}_pairs.csv"):
+    data = read(src / f"{prefix}_pairs.csv") if prefix != "gv" else []
+    for t in data:
         if int(t["r"]) <= r:
             pairs.setdefault(key(t), []).append(
                 ("full", int(t["x"]), int(t["y"]), int(t["cost"]), 0)
@@ -62,12 +73,26 @@ def inputs(src, values, r=10, prefix="boundary"):
     return result
 
 
+def fixed_shifts(src, r=10):
+    """Changes of fixed integer values in the GV branch. These also affect lower-rank periods."""
+    fixed = {
+        key(v): v
+        for v in read(src / "boundary_polar.csv")
+        if not v["parameter"] and v["Omega"] and int(v["r"]) <= r
+    }
+    return {
+        key(t): int(t["Omega"]) - int(fixed[key(t)]["Omega"])
+        for t in read(src / "gv_polar.csv")
+        if key(t) in fixed and t["Omega"] != fixed[key(t)]["Omega"]
+    }
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("model", choices=["X5", "X6", "X8"])
     p.add_argument("rank", type=int, choices=range(1, 11))
     p.add_argument("--degree", type=int)
-    p.add_argument("--prefix", default="boundary")
+    p.add_argument("--prefix", default="boundary", choices=["boundary", "gv"])
     p.add_argument("--numeric", action="store_true")
     p.add_argument(
         "--sample",
@@ -81,6 +106,13 @@ def main():
             z: (7 * j * j + 19 * j + 5) % 79 - 39
             for j, z in enumerate(sorted(coordinates(src, a.rank, a.prefix)))
         }
+        if a.prefix == "gv" and fixed_shifts(src, a.rank):
+            import sys
+
+            print(
+                "This vector also requires the fixed-index shifts listed in gv_differences.csv.",
+                file=sys.stderr,
+            )
         print("parameter,sample")
         for z, u in sorted(inputs(src, v, a.rank, a.prefix).items()):
             print(z, u, sep=",")

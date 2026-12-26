@@ -9,7 +9,7 @@ from common import F, covers, key, lead, name, read, write
 from incidence import evaluate, sign, start, support
 from lift import lift, schema
 from minimal_surface import genus_checks
-from read_boundary import coordinates, inputs
+from read_boundary import coordinates, cover_value, inputs
 from restricted import folder
 from sextic_six import apply as sextic_apply
 from sextic_six import inputs as sextic_inputs
@@ -130,7 +130,7 @@ def rows(k, src, B, added, raw):
     return families, pivots, pairs, ranges, sorted(signs), checked, needed
 
 
-def check_values(k, src, out, prefix, old, known, added):
+def check_values(k, src, out, prefix, old, known):
     """Expand two signed integer assignments and compare with the prior modular family."""
     previous = sextic_apply if k == 3 else lift
     current = coordinates(out, 10, prefix)
@@ -174,17 +174,14 @@ def check_values(k, src, out, prefix, old, known, added):
         )
 
 
-def build(k, out, extra=None):
+def build(k, out):
     model = name(k)
     src = folder(model)
     out.mkdir(exist_ok=True, parents=True)
     genus_checks(k)
     old = sextic_inputs(src) if k == 3 else schema(src)
-    prefix = "boundary" if extra is None else "gv"
-    known, added = compute(k, out if extra is None else None)
-    new = {} if extra is None else extra(k, known, out)
-    assert not new.keys() & known.keys()
-    known.update(new)
+    prefix = "boundary"
+    known, added = compute(k, out)
     raw = {key(t): t for t in read(src / "combined_polar.csv")}
     if k == 3:
         for t in read(src / "sextic_six.csv"):
@@ -200,6 +197,7 @@ def build(k, out, extra=None):
         k, src, known, added, raw
     )
     coeff = []
+    integers = {}
     coords = []
     summary = []
     tally = {r: Counter() for r in range(1, 11)}
@@ -220,9 +218,7 @@ def build(k, out, extra=None):
             status = "dependent"
             source = "modularity"
         elif u in classes:
-            source, val, used = classes[u]
-            if used.intersection(new):
-                source = "gv_curve"
+            source, val, _ = classes[u]
             if p in old:
                 cnt["new_tests"] += 1
             if val is None:
@@ -237,7 +233,11 @@ def build(k, out, extra=None):
             source = "unresolved"
             coords.append([model, *u, p, "index", 1])
         cnt[status] += 1
+        corrected = cover_value(k, u, integers)
+        assert not cover or str(cover) == corrected
+        cover = corrected
         if status == "numeric":
+            integers[u] = int(value)
             assert (
                 F(bar) == int(value) + F(cover) and F(v["q_power"]) == lead(k, r, d) + j
             )
@@ -338,7 +338,7 @@ def build(k, out, extra=None):
                 model,
                 *z,
                 known[z],
-                "gv_curve" if z in new else "hyperplane" if z in added else "previous",
+                "hyperplane" if z in added else "previous",
             )
             for z in sorted(needed & known.keys())
         ),
@@ -346,7 +346,7 @@ def build(k, out, extra=None):
     put("witness", "X r d j equation parameter delta_Omega", witness)
     if signs:
         put("fibre_delta", "X r d j left right delta_Omega scope", signs)
-    check_values(k, src, out, prefix, old, known, added)
+    check_values(k, src, out, prefix, old, known)
     print(
         model,
         prefix,
