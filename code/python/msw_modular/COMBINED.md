@@ -46,6 +46,8 @@ The `j` column is an integer grade within the charge sector. `q_power` includes 
 * `input` is a free integer in the system through that rank.
 * `dependent` is a modular pivot. Its `witness` file gives a same-rank input with nonzero response. Each pivot therefore still depends on an unresolved index.
 
+The [assignment reader and fixed X5 corrections](FIXED_DELTA.md) evaluate the available expanded families, with multicover and input checks.
+
 The `coordinates` files give raw variables. To use a reduced basis through rank `r` take all index coordinates up to that rank plus exactly the rows of `basis` with `through=r`. The code checks the elimination at each truncation. For the X5 modular origin include the nine fixed shifts in `read_dual.shifts` as described in [the sign notes](DUAL.md#scope-and-signs). Unchanged polynomial terms and shifts are shared with the earlier files in the same directory.
 
 Run in `code/python/msw_modular` with the earlier tables installed. The first two commands read data. The third recomputes both tables from the saved individual calculations, checks simultaneous substitution and verifies the coordinate systems.
