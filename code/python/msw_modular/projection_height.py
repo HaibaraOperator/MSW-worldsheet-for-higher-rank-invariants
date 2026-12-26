@@ -171,9 +171,11 @@ def excluded_by_commutation(k, a, n, h):
     return all(L[1:3] == (2, 3) for L in first_layers(a, n, h))
 
 
-def possible(k, a, n, b, target, *, rank_three=False, commuting=False, unit=False):
+def possible(
+    k, a, n, b, target, *, rank_three=False, commuting=False, unit=False, one_only=False
+):
     """Keep every possible list until one passes both no-section tests."""
-    single = (
+    single = one_only or (
         unit
         and k == 5
         and a == 4

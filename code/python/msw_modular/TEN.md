@@ -29,7 +29,7 @@ python -B read_combined.py X8 10 --gv --sample
 python -B read_combined.py X8 10 --gv --values chosen.csv --output evaluated.csv
 ```
 
-For X8 the combined reader now evaluates all 3,182 polar positions for any complete assignment. The two bases contain 1,892 and 1,747 independent coordinates, respectively. With lower ranks held fixed, rank ten alone needs 704 or 662 additional inputs. Of its 1,121 positions, 287 or 456 are numerical before any assignment.
+For X8 the combined reader now evaluates all 3,182 polar positions for any complete assignment. The two bases contain 1,891 and 1,747 independent coordinates, respectively. With lower ranks held fixed, rank ten alone needs 704 or 662 additional inputs. Of its 1,121 positions, 287 or 456 are numerical before any assignment.
 
 ## Calculation and accuracy
 

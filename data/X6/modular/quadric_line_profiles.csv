@@ -1,0 +1,13 @@
+X,degree,loss,a,twist,upper,method,rejected
+X6,22,32,4,1,60,profiles,0
+X6,22,32,5,1,62,profiles,0
+X6,25,42,4,2,73,profiles,0
+X6,25,42,5,1,75,profiles,0
+X6,25,43,4,2,73,profiles,0
+X6,25,43,5,2,75,profiles,0
+X6,28,55,5,2,91,profiles,0
+X6,28,56,5,2,91,profiles,0
+X6,28,57,5,2,91,profiles,0
+X6,28,57,6,1,83,sections,
+X6,29,61,5,2,97,profiles,0
+X6,29,61,6,2,92,profiles,0

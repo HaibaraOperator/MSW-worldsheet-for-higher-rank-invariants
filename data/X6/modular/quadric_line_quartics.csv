@@ -1,0 +1,5 @@
+X,degree,loss,part,gain,required,primitive_bound,required_sections,upper,method
+X6,22,32,3,0,0,2,9,8,sections
+X6,22,32,3,1,4,4,9,7,sections
+X6,22,32,3,2,6,3,7,4,energy
+X6,22,32,3,3,6,4,5,3,energy

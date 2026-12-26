@@ -1,0 +1,14 @@
+X,degree,first,second_residual,first_untested,reason
+X5,36,50,53,51,equation_4
+X5,37,54,55,55,second_residual
+X5,38,58,59,59,second_residual
+X5,40,66,70,68,equation_5
+X5,41,66,70,70,second_residual
+X5,42,71,72,72,second_residual
+X5,43,76,78,78,second_residual
+X5,44,81,84,83,equation_5
+X5,45,86,90,90,second_residual
+X5,46,87,92,92,second_residual
+X5,47,92,94,94,second_residual
+X5,48,97,100,100,second_residual
+X5,49,102,106,106,second_residual

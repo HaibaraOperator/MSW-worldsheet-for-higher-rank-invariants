@@ -1,0 +1,17 @@
+X,r,d,j,source,status
+X6,8,2,40,charged,polynomial
+X6,8,2,41,charged,polynomial
+X6,9,2,51,charged,polynomial
+X6,9,2,52,charged,polynomial
+X6,9,2,53,charged,polynomial
+X6,9,5,49,charged,polynomial
+X6,9,5,50,charged,polynomial
+X6,9,5,51,line_axes,polynomial
+X6,10,2,65,charged,polynomial
+X6,10,2,66,charged,polynomial
+X6,10,5,62,charged,polynomial
+X6,10,5,63,charged,polynomial
+X6,10,5,64,line_axes,polynomial
+X6,10,5,65,further_axes,polynomial
+X6,10,8,60,charged,polynomial
+X6,10,8,61,charged,polynomial

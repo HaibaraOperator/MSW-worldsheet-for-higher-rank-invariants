@@ -1,0 +1,5 @@
+X,degree,loss,a,b,c,x,original,first_possible,method,upper
+X8,17,30,3,1,2,1,49,6,quadric,
+X8,17,30,3,2,1,9,49,6,two_planes,46
+X8,19,39,3,1,2,1,59,6,quadric,
+X8,19,39,3,2,1,9,59,6,two_planes,56

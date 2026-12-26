@@ -6,7 +6,7 @@ from math import ceil
 from pathlib import Path
 
 from charged import load
-from common import F, read, write
+from common import F, name, read, write
 from dual_curves import hyp, lin_sum
 from incidence import P
 from lift import m, tail
@@ -21,24 +21,24 @@ K = 5
 
 
 @cache
-def quadratic_limit(n, v):
+def quadratic_limit(n, v, k=K, e=None, through=0):
     """First positive residual which our bound on a quadric cut cannot exclude."""
-    e = (n - K - 1) // 2
-    for t in range(1, e + 1):
-        cap = P(K, t) + 2 * t + avoid(K, n - t, 2, e - t)
+    if e is None:
+        e = (n - k - 1) // 2
+    for t in range(through + 1, e + 1):
+        cap = P(k, t) + 2 * t + avoid(k, n - t, 2, e - t)
         if cap >= v:
             return t
     return e + 1
 
 
-def splits(n, a, v, detail):
-    e = (n - K - 1) // 2
-    q = quadratic_limit(n, v)
+def splits(n, a, v, detail, k, e, through):
+    q = quadratic_limit(n, v, k, e, through)
     for b in range(1, a):
         c = a - b
-        for x in range(1, ceil(F(b * n, a) - F(K * b * c, 2))):
-            left = avoid(K, x, b, max(-1, e - n + x))
-            right = avoid(K, n - x, c, max(-1, e - x))
+        for x in range(1, ceil(F(b * n, a) - F(k * b * c, 2))):
+            left = avoid(k, x, b, max(-1, e - n + x))
+            right = avoid(k, n - x, c, max(-1, e - x))
             start = left + c * x + right
             if start < v:
                 continue
@@ -47,47 +47,75 @@ def splits(n, a, v, detail):
                 # Compose the quotient plane with each plane on the kernel.
                 method = "two_planes"
                 if x >= q:
-                    upper = min(left, avoid(K, x, b, q - 1)) + c * x + right
+                    upper = min(left, avoid(k, x, b, q - 1)) + c * x + right
             elif c == 2 and x < q:
                 method = "quadric"
             elif (
                 c >= 3
-                and e - x == (n - x - K - 1) // 2
-                and exclude(n - x, v - left - c * x, c, [], [])
+                and e - x >= 0
+                and exclude(
+                    n - x,
+                    v - left - c * x,
+                    c,
+                    [],
+                    [],
+                    k=k,
+                    e=e - x,
+                    through=max(0, through - x),
+                )
             ):
-                # The quotient inherits the full required plane cutoff.
+                # Subtract the kernel degree from both inherited cutoffs.
                 # Both its degree and its first equation degree are smaller.
                 method = "repeat"
             else:
                 return False
-            detail.append(("X5", n, P(K, n) - v, a, b, c, x, start, q, method, upper))
+            detail.append(
+                (name(k), n, P(k, n) - v, a, b, c, x, start, q, method, upper)
+            )
             if upper != "" and upper >= v:
                 return False
     return True
 
 
-def exclude(n, v, a, detail, planes):
-    e = (n - K - 1) // 2
-    if avoid(K, n, a, e) < v:
+def exclude(n, v, a, detail, planes, *, k=K, e=None, through=0, quartic=None):
+    if e is None:
+        e = (n - k - 1) // 2
+    if avoid(k, n, a, e) < v:
         return True
-    if not splits(n, a, v, detail):
+    if not splits(n, a, v, detail, k, e, through):
         return False
-    if semistable(K, n, a) < v:
+    if semistable(k, n, a) < v:
         return True
-    b = next(s for s in range(1, a + 5) if no_section(K, a, n, v, s))
-    upper = semistable(K, n, a)
+    b = next(s for s in range(1, a + 5) if no_section(k, a, n, v, s))
+    one_only = False
+    if a == 4 and quartic is not None and b > 1:
+        b, one_only = quartic(k, n, v, b)
+    upper = semistable(k, n, a)
     if b == 1:
         upper = min(
             upper,
-            (a - 1) * n - m(K, a - 1) - m(K, 1) + sections(K, a, n, no_section_twist=1),
+            (a - 1) * n - m(k, a - 1) - m(k, 1) + sections(k, a, n, no_section_twist=1),
         )
         if upper < v:
-            planes.append(("X5", n, P(K, n) - v, a, b, upper, "sections", ""))
+            planes.append((name(k), n, P(k, n) - v, a, b, upper, "sections", ""))
             return True
     if a > 6:
         return False
-    ok, rejected = possible(K, a, n, b, v, rank_three=True, commuting=True, unit=True)
-    planes.append(("X5", n, P(K, n) - v, a, b, upper, "profiles", rejected))
+    ok, rejected = possible(
+        k, a, n, b, v, rank_three=True, commuting=True, unit=True, one_only=one_only
+    )
+    planes.append(
+        (
+            name(k),
+            n,
+            P(k, n) - v,
+            a,
+            b,
+            upper,
+            "one_section" if one_only else "profiles",
+            rejected,
+        )
+    )
     return not ok
 
 

@@ -1,4 +1,2 @@
 X,through,step,r,d,j,coordinate,method,pivot,diagonal
-X6,10,1,10,2,65,b_28_55,triangular,b_28_55,-343
-X6,10,2,10,2,66,b_28_56,triangular,b_28_56,-342
-X6,10,3,10,3,66,b_27_54,triangular,b_27_54,-346
+X6,10,1,10,3,66,b_27_54,triangular,b_27_54,-346
