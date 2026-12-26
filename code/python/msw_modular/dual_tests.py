@@ -52,7 +52,24 @@ def slice_bound(k, r, d, a, x, y, loss):
     return None
 
 
-def inspect(k, r, d, i, *, quadric_neutral=False, slices=False):
+def primitive_line(k, A, loss):
+    """At the first failure of the extension bound allow a ground line quotient."""
+    if A <= 2 or loss < 1:
+        return False
+    E = start(k, 1, A % k) + loss
+    h = min((A + k) % (2 * k), -(A + k) % (2 * k))
+    if E + F(k, 4) - F(A * A, 4 * k) >= start(k, 2, h):
+        return False
+    possible = [
+        (x, start(k, 1, x % k) + start(k, 1, (A - x) % k) + F(x * (A - x), k))
+        for x in range(1, ceil(F(A, 2)))
+    ]
+    return [(x, q) for x, q in possible if q <= E] == [(1, E)]
+
+
+def inspect(k, r, d, i, *, quadric_neutral=False, slices=False, line=False):
+    if line:
+        assert slices and d > 0 and not quadric_neutral
     if quadric_neutral:
         assert d == 0 and 4 <= r <= 10 and i >= P(k, k * r) - k * r - cap2(k, k * r)
     H = F((r - 1) * (k * r - 2 * d), 2 * r)
@@ -149,20 +166,25 @@ def inspect(k, r, d, i, *, quadric_neutral=False, slices=False):
                     if not y:
                         cert.append(("complement", x, y, cost, loss, "", ""))
                         continue
-                    z = residual(k, x, loss, h)
+                    if line and y == 1:
+                        cert.append(("line_complement", x, y, cost, loss, h + 1, ""))
+                        continue
+                    z = residual(k, x, loss, h + int(line))
                     if z is None:
                         return [], [], f"twist_pair{y}"
                     cert.append(("twist_low", x, y, cost, loss, z, ""))
                 elif x <= h:
                     cert.append(("low", x, y, cost, loss, "", ""))
+                elif line and x == h + 1:
+                    cert.append(("next_low", x, y, cost, loss, 0, ""))
                 else:
-                    if residual(k, y, loss, 0) is None:
+                    if residual(k, y, loss, int(line)) is None:
                         if quadric_neutral and residual(k, x, loss // 2, 0) is not None:
                             assert x == y
                             cert.append(("either_hyperplane", x, y, cost, loss, 0, ""))
                             continue
                         return [], [], f"full_pair{x}"
-                    cert.append(("full_high", x, y, cost, loss, 0, ""))
+                    cert.append(("full_high", x, y, cost, loss, int(line), ""))
         else:
             for x in range(floor(left) + 1):
                 for y in range((floor(right) if t else x) + 1):
@@ -189,7 +211,8 @@ def inspect(k, r, d, i, *, quadric_neutral=False, slices=False):
                             tag = "kernel_high"
                         elif not x and proper_lift(k, delta, loss):
                             tag = "kernel_low"
-
+                        elif line and not x and primitive_line(k, -delta, loss):
+                            tag = "kernel_line"
                         else:
                             return [], [], f"kernel{x}_{y}"
                     else:
@@ -199,6 +222,12 @@ def inspect(k, r, d, i, *, quadric_neutral=False, slices=False):
                             not loss or proper_lift(k, k * (2 - r) - delta, loss)
                         ):
                             tag = "proper_high"
+                        elif (
+                            line
+                            and not y
+                            and primitive_line(k, delta - k * (2 - r), loss)
+                        ):
+                            tag = "proper_line"
                         else:
                             return [], [], f"proper{x}_{y}"
                     cert.append((tag, x, y, int(low), loss, "", delta))

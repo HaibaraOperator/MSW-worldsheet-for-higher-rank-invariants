@@ -84,8 +84,8 @@ python -B alternating.py --gv
 python -B read_cubic_lifts.py X5 --mode alternating --check-and-export-form rebuilt/X5
 python -B read_cubic_lifts.py X5 --mode alternating_gv --check-and-export-form rebuilt/X5
 python -B low/check_lifts.py --grade 42
-python -B combined.py --k 5 --gv --verify
-python -B combined.py --k 5 --gv --verify --without-alternating --dest preceding
+python -B combined.py --k 5 --gv --verify --without-line
+python -B combined.py --k 5 --gv --verify --without-line --without-alternating --dest preceding
 ```
 
 For the preceding rank-three families use `point` or `point_gv`. Both include the [marked pencil](PENCIL_POINT.md), which can also be omitted independently in the combined calculation.

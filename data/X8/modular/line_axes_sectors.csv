@@ -1,0 +1,6 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,reason
+X8,7,5,18,18,7,8,proper2_0
+X8,9,5,33,33,17,18,proper4_0
+X8,9,6,33,33,17,18,proper3_0
+X8,9,7,28,28,10,11,proper2_0
+X8,9,8,27,27,10,11,proper1_0

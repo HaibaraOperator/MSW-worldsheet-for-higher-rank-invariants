@@ -51,8 +51,8 @@ python -B pencil_point.py --gv
 python -B read_cubic_lifts.py X5 --mode point --check-and-export-form rebuilt/X5
 python -B read_cubic_lifts.py X5 --mode point_gv --check-and-export-form rebuilt/X5
 python -B low/check_lifts.py --grade 42
-python -B combined.py --k 5 --gv --verify --without-alternating
-python -B combined.py --k 5 --gv --verify --without-pencil --without-alternating --dest unmarked
+python -B combined.py --k 5 --gv --verify --without-line --without-alternating
+python -B combined.py --k 5 --gv --verify --without-line --without-pencil --without-alternating --dest unmarked
 ```
 
 The last command restores the preceding X5 tables with 7,234 numerical GV positions. Use `extended` or `extended_gv` in the cubic reader for that choice. Both versions check the modular substitution through grade 1,000. In the geometric calculation the new curve factor already appears at rank six, so the cumulative dimension first drops there.

@@ -6,12 +6,62 @@ from pathlib import Path
 
 from common import F, covers, key, lead, name, polar, read, write
 from dual_rank import calculate, witness
-from read_dual import coordinates, inputs, pieces
+from read_dual import coordinates, inputs, pieces, term_rows
 from restricted import folder
 from shared import curve
 
 
-def append_extensions(k, src, out, T, gv, pencil=True, alternating=True):
+def substitute_height(src, out, T, extra, active):
+    """Replace just the polynomials affected by the three extra quintic curve values."""
+    path = out / "combined_replaced.csv"
+    if not active:
+        if path.exists():
+            write(path, "X r d j source status", [])
+        return extra
+    values = {
+        curve(int(t["degree"]), int(t["loss"])): int(t["B"])
+        for t in read(src / "line_axes_height.csv")
+    }
+    assert len(values) == 3
+    changed = set()
+    for t in term_rows(src / "dual_terms.csv", 10):
+        if t["left"] in values or t["right"] in values:
+            changed.add(key(t))
+    changed.update(u[1:4] for u in extra if u[4] in values or u[5] in values)
+    rows = defaultdict(Counter)
+
+    def fold(u, a, b, c):
+        z = tuple(t for t in (a, b) if t and t not in values)
+        rows[u][z] += int(c) * values.get(a, 1) * values.get(b, 1)
+
+    for t in term_rows(src / "dual_terms.csv", 10):
+        if key(t) in changed:
+            fold(key(t), t["left"], t["right"], t["coefficient"])
+    result = []
+    for entry in extra:
+        if entry[1:4] in changed:
+            fold(entry[1:4], *entry[4:])
+        else:
+            result.append(entry)
+    replaced = []
+    assert rows.keys() == changed
+    for u in sorted(changed):
+        t = T[u]
+        assert t["status"] == "polynomial"
+        f = {z: v for z, v in rows[u].items() if v}
+        if any(f):
+            for z, v in f.items():
+                result.append(("X5", *u, *z, *([""] * (2 - len(z))), v))
+        else:
+            t["Omega"] = str(f.get((), 0))
+            t["status"] = "numeric"
+        replaced.append(("X5", *u, t["source"], t["status"]))
+        t["source"] = "line_axes_height"
+    write(path, "X r d j source status", replaced)
+    return result
+
+
+def append_extensions(k, src, out, T, gv, pencil=True, alternating=True, axes=True):
     model = name(k)
     extra = []
     neutral = "neutral_gv" if gv else "neutral"
@@ -32,7 +82,7 @@ def append_extensions(k, src, out, T, gv, pencil=True, alternating=True):
             z["Omega"] = row["Omega"]
             z["status"] = "numeric"
         else:
-            assert tag == "charged" or not gv
+            assert tag in ("charged", "line_axes") or not gv
             z["status"] = "polynomial"
 
     for t in read(src / f"{neutral}_polar.csv"):
@@ -44,6 +94,17 @@ def append_extensions(k, src, out, T, gv, pencil=True, alternating=True):
         for t in read(src / f"{charged}_terms.csv"):
             assert (
                 T[key(t)]["status"] == "polynomial" and T[key(t)]["source"] == "charged"
+            )
+            extra.append((model, *key(t), t["left"], t["right"], int(t["coefficient"])))
+    if axes:
+        label = "line_axes_gv" if gv else "line_axes"
+        for t in read(src / f"{label}_polar.csv"):
+            if t["status"] != "check":
+                insert(t, "line_axes")
+        for t in read(src / f"{label}_terms.csv"):
+            assert (
+                T[key(t)]["status"] == "polynomial"
+                and T[key(t)]["source"] == "line_axes"
             )
             extra.append((model, *key(t), t["left"], t["right"], int(t["coefficient"])))
     additional = [(t, "cubic_frame") for t in read(src / f"{frame}.csv")]
@@ -75,6 +136,8 @@ def append_extensions(k, src, out, T, gv, pencil=True, alternating=True):
                 extra.append(
                     (model, *key(t), t["left"], t["right"], int(t["coefficient"]))
                 )
+    if k == 5 and not gv:
+        extra = substitute_height(src, out, T, extra, axes)
     write(
         out / f"{prefix}_extra_terms.csv",
         "X r d j left right coefficient",
@@ -105,14 +168,14 @@ def covered(k, T):
     return changed
 
 
-def analyze(k, src, out, gv, pencil=True, alternating=True):
+def analyze(k, src, out, gv, pencil=True, alternating=True, axes=True):
     model = name(k)
     suffix = "_gv" if gv else ""
     base = "dual" + suffix
     dest = "combined" + suffix
     T = {key(t): t for t in read(src / f"{base}_polar.csv")}
     assert list(T) == [(r, *v) for r in range(1, 11) for v in polar(k, r)]
-    append_extensions(k, src, out, T, gv, pencil, alternating)
+    append_extensions(k, src, out, T, gv, pencil, alternating, axes)
     changed = covered(k, T)
     write(
         out / f"{dest}_polar.csv",
@@ -210,6 +273,13 @@ def verify(src, out, gv):
     values = sample(out, dest)
     full = inputs(out, values, 10, dest, True, base=src)
     old = coordinates(src, 10, older, True)
+    if set(old) - (full.keys() | values.keys()):
+        values.update(
+            {
+                curve(int(t["degree"]), int(t["loss"])): int(t["B"])
+                for t in read(src / "line_axes_height.csv")
+            }
+        )
     test = {p: full[p] if p.startswith("u_") else values[p] for p in old}
     assert inputs(src, test, 10, older, True) == full
     for r in range(1, 11):
@@ -227,17 +297,17 @@ def verify(src, out, gv):
     return full
 
 
-def run(k, out, gv, check, pencil=True, alternating=True):
+def run(k, out, gv, check, pencil=True, alternating=True, axes=True):
     src = folder(name(k))
     if out is None:
         out = src
     else:
         out = out / name(k)
-    A = analyze(k, src, out, False, pencil, alternating)
+    A = analyze(k, src, out, False, pencil, alternating, axes)
     if check:
         verify(src, out, False)
     if gv:
-        B = analyze(k, src, out, True, pencil, alternating)
+        B = analyze(k, src, out, True, pencil, alternating, axes)
         values = verify(src, out, True) if check else None
         for u, z in A.items():
             if z["Omega"]:
@@ -279,6 +349,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the additional alternating-matrix hypothesis on X5",
     )
+    p.add_argument(
+        "--without-line",
+        action="store_true",
+        help="Omit the shifted line pairs and their additional degree-28 test",
+    )
     args = p.parse_args()
     for k in args.k:
         run(
@@ -288,4 +363,5 @@ if __name__ == "__main__":
             args.verify,
             not args.without_pencil,
             not args.without_alternating,
+            not args.without_line,
         )
