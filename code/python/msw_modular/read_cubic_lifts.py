@@ -46,6 +46,8 @@ def choices(model):
             "graph_mark_gv",
             "quotients",
             "quotients_gv",
+            "middle",
+            "middle_gv",
         ),
     }[model]
 
@@ -60,13 +62,16 @@ def replacements(src, model, mode):
         "third_equal": ("two_points", "third_equal"),
         "graph_mark": ("extended", "graph_mark"),
         "quotients": ("graph_mark", "octic_quotients"),
+        "middle": ("quotients", "octic_middle"),
     }
     choice = mode.removesuffix("_gv")
     if choice in frames:
         suffix = mode[len(choice) :]
         previous, file = frames[choice]
         replace = replacements(src, model, previous + suffix)
-        (t,) = read(src / f"{file}{suffix}.csv")
+        (t,) = read(
+            src / (f"{file}.csv" if choice == "middle" else f"{file}{suffix}.csv")
+        )
         assert t["parameter"] not in replace
         replace[t["parameter"]] = (
             int(t["constant"]),
@@ -214,6 +219,8 @@ def check(k, mode, out):
             "graph_mark_gv": 7,
             "quotients": 10,
             "quotients_gv": 6,
+            "middle": 9,
+            "middle_gv": 5,
             "frame": 10,
             "frame_gv": 9,
             "fixed": 10,
@@ -301,6 +308,8 @@ def main():
             "graph_mark_gv",
             "quotients",
             "quotients_gv",
+            "middle",
+            "middle_gv",
         ),
         default="fixed",
     )

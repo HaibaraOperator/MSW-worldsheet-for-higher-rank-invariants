@@ -55,6 +55,8 @@ def check(k, grade):
             "graph_mark_gv",
             "quotients",
             "quotients_gv",
+            "middle",
+            "middle_gv",
         ),
     }[k]:
         if mode in (
@@ -77,6 +79,8 @@ def check(k, grade):
             "graph_mark_gv",
             "quotients",
             "quotients_gv",
+            "middle",
+            "middle_gv",
         ):
             extra = [
                 t | {"curve": ""}
@@ -93,6 +97,7 @@ def check(k, grade):
                     "third_equal",
                     "graph_mark",
                     "quotients",
+                    "middle",
                 )
             ):
                 suffix = "_gv" if mode.endswith("_gv") else ""
@@ -100,10 +105,12 @@ def check(k, grade):
                 case = "degree_four" if k == 5 else "degree_two"
                 extra.extend(v.read(src / f"{frame}.csv"))
                 extra.extend(v.read(src / f"{case}{suffix}.csv"))
-                if mode.startswith(("graph_mark", "quotients")):
+                if mode.startswith(("graph_mark", "quotients", "middle")):
                     extra.extend(v.read(src / f"graph_mark{suffix}.csv"))
-                if mode.startswith("quotients"):
+                if mode.startswith(("quotients", "middle")):
                     extra.extend(v.read(src / f"octic_quotients{suffix}.csv"))
+                if mode.startswith("middle"):
+                    extra.extend(v.read(src / "octic_middle.csv"))
                 if k == 5:
                     extra.extend(v.read(src / f"commuting_cubic{suffix}.csv"))
                     if mode.startswith(

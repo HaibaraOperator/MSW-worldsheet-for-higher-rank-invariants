@@ -76,6 +76,7 @@ def append_extensions(
     graph_mark=True,
     quotients=True,
     third_equal=True,
+    octic_middle=True,
 ):
     model = name(k)
     extra = []
@@ -150,6 +151,8 @@ def append_extensions(
     if k == 2 and quotients:
         case = "octic_quotients" + ("_gv" if gv else "")
         additional.extend((t, "octic_quotients") for t in read(src / f"{case}.csv"))
+    if k == 2 and octic_middle:
+        additional.extend((t, "octic_middle") for t in read(src / "octic_middle.csv"))
     if k == 5 and third_equal:
         case = "third_equal" + ("_gv" if gv else "")
         additional.extend((t, "third_equal") for t in read(src / f"{case}.csv"))
@@ -217,6 +220,7 @@ def analyze(
     graph_mark=True,
     quotients=True,
     third_equal=True,
+    octic_middle=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -239,6 +243,7 @@ def analyze(
         graph_mark,
         quotients,
         third_equal,
+        octic_middle,
     )
     changed = covered(k, T)
     write(
@@ -375,6 +380,7 @@ def run(
     graph_mark=True,
     quotients=True,
     third_equal=True,
+    octic_middle=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -395,6 +401,7 @@ def run(
         graph_mark,
         quotients,
         third_equal,
+        octic_middle,
     )
     if check:
         verify(src, out, False)
@@ -413,6 +420,7 @@ def run(
             graph_mark,
             quotients,
             third_equal,
+            octic_middle,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -486,6 +494,11 @@ if __name__ == "__main__":
         help="Omit the degree-two quotient term on X8",
     )
     p.add_argument(
+        "--without-octic-middle",
+        action="store_true",
+        help="Omit the third loss in the octic middle charge",
+    )
+    p.add_argument(
         "--without-third-equal",
         action="store_true",
         help="Omit the extra equal-width degree-three equation on X5",
@@ -506,4 +519,5 @@ if __name__ == "__main__":
             not args.without_graph_mark,
             not args.without_quotients,
             not args.without_third_equal,
+            not args.without_octic_middle,
         )

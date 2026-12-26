@@ -7,12 +7,12 @@ from pathlib import Path
 
 # isort: off
 from common import F, key, lead, covers, read, write
-from geometry import P, m
+from incidence import P, start, support
+from geometry import m
 from restricted import folder
 from projection import profiles, reverse, sections
 from projection_height import excluded_by_commutation
 from two_end import pieces, line_map, section_gap
-from incidence import start, support
 from surface_flags import threshold
 from neutral_frames import factors
 from dual_curves import hyp
