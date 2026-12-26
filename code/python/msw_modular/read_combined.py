@@ -4,11 +4,11 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
+import read_nine
+import read_ten
 from common import F, covers, key, lead, polar, read, write
 from read_dual import coordinates, inputs, shifts
-from read_nine import corrections
 from read_nine import evaluate as newton
-from read_nine import load as ninth
 from read_six import evaluate, locate
 
 K = {"X5": 5, "X6": 3, "X8": 2}
@@ -45,10 +45,11 @@ def section(src, model, r, vals, extended):
             if F(q) < 0 or extended:
                 yield (a, d, j), num, bar
         return
-    if r == 9:
-        names, polys = ninth(src)
+    if r in (9, 10):
+        reader = read_nine if r == 9 else read_ten
+        names, polys = reader.load(src)
         assert names.keys() == vals.keys()
-        cover = corrections(src, polys, names)
+        cover = reader.corrections(src, polys, names)
         for u, row in polys.items():
             v = newton(row, vals)
             yield u, v, v + newton(cover[u], vals)
@@ -60,7 +61,7 @@ def assignment(src, model, top, values, gv=False, extended=False):
     """All polar slots with divisor check. Every free coordinate must be supplied."""
     prefix = "combined_gv" if gv else "combined"
     k = K[model]
-    if top < 1 or top > 9 or model == "X5" and top > 7:
+    if top < 1 or top > {"X5": 7, "X6": 9, "X8": 10}[model]:
         raise ValueError("Unsupported terminal rank for the expanded family")
     vals = inputs(src, values, top, prefix)
     basis = {
