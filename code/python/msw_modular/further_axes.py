@@ -101,12 +101,14 @@ def discovery(k, src, out):
     return results
 
 
-def earlier(src, suffix, *, further=False):
+def earlier(src, suffix, *, further=False, restriction=False):
     old = {}
     prev = defaultdict(dict)
     stems = ["dual", "charged", "line_axes"]
     if further:
         stems.append("further_axes")
+    if restriction:
+        stems.append("restriction_axes")
     for stem in stems:
         flag = stem + suffix
         for row in read(src / f"{flag}_polar.csv"):
@@ -126,17 +128,28 @@ def earlier(src, suffix, *, further=False):
     return old, prev
 
 
-def compute(k, src, out, records, gv, prior=None, *, restriction=False):
+def compute(k, src, out, records, gv, prior=None, *, restriction=False, forced=None):
     suffix = "_gv" if gv else ""
     tag = ("restriction_axes" if restriction else "further_axes") + suffix
+    if forced is not None:
+        assert restriction
+        tag = "forced_axes" + suffix
     X = name(k)
     B, rules = load(k, src, gv)
     extra_height(k, rules, gv, out)
-    old, prev = earlier(src, suffix, further=restriction)
+    old, prev = earlier(
+        src, suffix, further=restriction, restriction=forced is not None
+    )
     equations = {}
     data = []
     rows = []
     coeff = []
+
+    def summand(r, d, loss, side, q, x, v, log):
+        if forced is not None:
+            return forced(k, r, d, loss, side, q, x, v, rules, gv, log)
+        return axis(k, r, q, loss, x, v, rules)
+
     for u, i, E, depth, initial, is_test in records:
         r, d, _ = u
         t = old[u]
@@ -146,14 +159,19 @@ def compute(k, src, out, records, gv, prior=None, *, restriction=False):
         left, right, total = dual(k, r, d, i, E, B, rules)
         other = []
         for pos, (side, q, x, v) in enumerate(extra(k, r, d, depth)):
-            p, detail = axis(k, r, q, i, x, v, rules)
+            p, detail = summand(r, d, i, side, q, x, v, True)
             level = pos // 2 + 1
             if level > initial:
                 assert not p, (X, u, i, side, level, initial, len(p))
                 if is_test:
                     # The later orientations do not affect any previously accepted grade.
                     for m in range(i):
-                        assert not axis(k, r, q, m, x, v, rules)[0], (u, m, side, level)
+                        assert not summand(r, d, m, side, q, x, v, False)[0], (
+                            u,
+                            m,
+                            side,
+                            level,
+                        )
             data.append(
                 (X, *u, i, level, side, *detail, p.get((), 0), len(p.keys() - {()}))
             )

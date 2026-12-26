@@ -68,7 +68,7 @@ The [reader](read_nine.py) checks the 149,817 terms involving at least one varia
 
 The [reference checks](../../../data/X5/modular/r9_origin_check.csv) cover the six constants and two further grades per sector, 52 values in total. The worst discrepancies were below $1.9\times10^{-21}$ and $1.9\times10^{-42}$. The checks measure numerical agreement under the period and integrality assumptions. They do not provide rigorous truncation bounds. No extra physical input is fixed by the sample assignments.
 
-Use the [combined reader](read_combined.py) to impose the updated geometry, including the [fixed-pole changes](FIXED_DELTA.md). It evaluates all 9,850 polar positions through rank nine given the remaining integer inputs. With ranks one to eight specified, rank nine still needs 2,309 independent coordinates from geometry alone or 2,072 after the optional GV substitution.
+Use the [combined reader](read_combined.py) to impose the updated geometry, including the [fixed-pole changes](FIXED_DELTA.md). It evaluates all 9,850 polar positions through rank nine given the remaining integer inputs. With ranks one to eight specified, rank nine still needs 2,304 independent coordinates from geometry alone or 2,064 after the optional GV substitution.
 
 ```sh
 python -B read_nine.py X5 --sample --rational

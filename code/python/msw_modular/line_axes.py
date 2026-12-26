@@ -30,40 +30,50 @@ def extra(k, r, d, depth=1):
     ]
 
 
-def inspect_line(k, r, d, i, depth=None, *, restriction=None):
+def check_pair(k, r, q, i, x, v, label, H):
+    """Check a single orientation before taking the flag difference."""
+    n = q + x
+    loss = i - r * x - P(k, q) + P(k, n) + P(k, x)
+    if loss < 0:
+        return "ok"
+    if n > 13 * k:
+        return "degree"
+    if 2 * v >= n - k:
+        return "two_cuts_" + label
+    if support(k, r, q) - r * x <= i:
+        return "width_" + label
+    for s in range(1, r):
+        max_pole = n - (v + 1 if s == 1 else 0)
+        margin = k * r * s * (r - s) - 2 * (r * max_pole - s * q)
+        if margin < 0 or (
+            margin == 0
+            and not (label == "complement" and s == 1 and H.denominator == 1)
+        ):
+            return "support_" + label
+    for b in range(1, n + 1):
+        if 2 * P(k, b) < r * b:
+            continue
+        bound = v - n + b
+        if bound < 0 or 2 * avoid_any(k, b, bound) >= r * b:
+            return "pole_" + label
+    for b in range(v + 1):
+        f = threshold(k, n, b)
+        if f <= loss and m(k, 1) + P(k, n - b) - n - loss + f <= 0:
+            return "flag_" + label
+    return "ok"
+
+
+def inspect_line(k, r, d, i, depth=None, *, restriction=None, empty=None):
     """Sufficient charge, support, genus and width tests for the extra two summands."""
     H = F((r - 1) * (k * r - 2 * d), 2 * r)
     if H <= 0 or d <= 1:
         return [], [], "outside"
     for label, q, x, v in extra(k, r, d, depth or 1):
-        n = q + x
-        loss = i - r * x - P(k, q) + P(k, n) + P(k, x)
-        if loss < 0:
-            continue
-        if n > 13 * k:
-            return [], [], "degree"
-        if 2 * v >= n - k:
-            return [], [], "two_cuts_" + label
-        if support(k, r, q) - r * x <= i:
-            return [], [], "width_" + label
-        for s in range(1, r):
-            max_pole = n - (v + 1 if s == 1 else 0)
-            margin = k * r * s * (r - s) - 2 * (r * max_pole - s * q)
-            if margin < 0 or (
-                margin == 0
-                and not (label == "complement" and s == 1 and H.denominator == 1)
-            ):
-                return [], [], "support_" + label
-        for b in range(1, n + 1):
-            if 2 * P(k, b) < r * b:
-                continue
-            bound = v - n + b
-            if bound < 0 or 2 * avoid_any(k, b, bound) >= r * b:
-                return [], [], "pole_" + label
-        for b in range(v + 1):
-            f = threshold(k, n, b)
-            if f <= loss and m(k, 1) + P(k, n - b) - n - loss + f <= 0:
-                return [], [], "flag_" + label
+        reason = check_pair(k, r, q, i, x, v, label, H)
+        if reason != "ok" and (
+            empty is None or not empty(k, r, d, i, label, q, x, v, reason)
+        ):
+            return [], [], reason
     return inspect(
         k, r, d, i, slices=True, line=True, depth=depth, restriction=restriction
     )

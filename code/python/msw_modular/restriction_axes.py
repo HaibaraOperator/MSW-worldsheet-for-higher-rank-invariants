@@ -68,20 +68,22 @@ def frontier(k, src):
         yield r, d, j, *used.get((r, d), (i, depth))
 
 
-def discovery(k, src, out):
+def discovery(k, src, out, *, tagname="restriction_axes", start=frontier, empty=None):
     model = name(k)
     records = []
     tests = []
     shifts = []
     sectors = []
-    for r, d, j, first, old in frontier(k, src):
+    for r, d, j, first, old in start(k, src):
         scans = []
         current = max(old, 1)
         stop = "end"
         for i in range(first, ceil(-lead(k, r, d)) - j):
             attempts = []
             for depth in range(current, 13):
-                E, L, why = inspect_line(k, r, d, i, depth, restriction=transfer)
+                E, L, why = inspect_line(
+                    k, r, d, i, depth, restriction=transfer, empty=empty
+                )
                 if why == "ok":
                     break
                 attempts.append(f"{depth}={why}")
@@ -109,7 +111,9 @@ def discovery(k, src, out):
             )
         )
         for i, min_depth in [(first - 1, old), *scans]:
-            E, L, why = inspect_line(k, r, d, i, current, restriction=transfer)
+            E, L, why = inspect_line(
+                k, r, d, i, current, restriction=transfer, empty=empty
+            )
             assert why == "ok" and i >= 0, (model, r, d, i, current, why)
             u = (r, d, i + j)
             check = i < first
@@ -143,17 +147,17 @@ def discovery(k, src, out):
                     )
                     shifts.append((model, *u, i, tag, x, y, cap, ss, b, z, a, slack))
     write(
-        out / "restriction_axes_sectors.csv",
+        out / f"{tagname}_sectors.csv",
         "X r d first_j last_j first_loss first_untested_loss layers stops",
         sectors,
     )
     write(
-        out / "restriction_axes_tests.csv",
+        out / f"{tagname}_tests.csv",
         "X r d j loss test x y cost budget residual bound",
         tests,
     )
     write(
-        out / "restriction_axes_choices.csv",
+        out / f"{tagname}_choices.csv",
         "X r d j loss test x y cutoff semistable_slack b z degree slack",
         shifts,
     )

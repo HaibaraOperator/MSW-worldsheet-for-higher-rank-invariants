@@ -1,0 +1,5 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X8,7,3,20,20,12,13,3,3=other1_-1_3_0
+X8,7,4,20,20,12,13,4,4=other1_-1_3_0
+X8,9,3,35,36,24,26,3,3=kernel0_1 4=kernel0_1 5=kernel0_1 6=kernel0_1 7=kernel0_1 8=two_cuts_ordinary
+X8,9,4,36,37,24,26,4,4=proper6_0 5=proper6_0 6=proper6_0 7=proper6_0 8=two_cuts_ordinary

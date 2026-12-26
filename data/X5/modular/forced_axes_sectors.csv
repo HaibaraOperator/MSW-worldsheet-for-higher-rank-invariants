@@ -1,0 +1,16 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X5,7,6,46,47,30,32,6,6=support_complement
+X5,7,8,48,49,28,30,6,6=two_cuts_complement
+X5,8,2,66,66,57,58,5,5=support_complement
+X5,8,3,67,68,55,57,9,9=support_complement
+X5,8,4,67,67,53,54,9,9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X5,9,2,86,86,76,77,6,6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=support_ordinary
+X5,9,3,86,86,73,74,6,6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X5,9,4,86,87,70,72,6,6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X5,9,5,84,86,67,70,6,6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X5,9,6,82,85,60,64,6,6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X5,9,7,84,86,58,61,7,7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X5,10,2,107,108,96,98,5,5=support_complement
+X5,10,3,108,109,93,95,6,6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X5,10,4,108,108,90,91,4,4=kernel0_1 5=kernel0_1 6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X5,10,5,107,107,87,88,4,4=kernel0_1 5=kernel0_1 6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1

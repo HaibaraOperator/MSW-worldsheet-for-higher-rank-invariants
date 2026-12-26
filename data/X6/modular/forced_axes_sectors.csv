@@ -1,0 +1,12 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X6,7,4,29,30,18,20,4,4=support_complement
+X6,7,5,31,32,18,20,5,5=other1_-1_2_1
+X6,7,6,30,30,18,19,6,6=other1_-1_3_0
+X6,8,6,41,41,26,27,5,5=proper6_0 6=proper6_0 7=proper6_0 8=proper6_0 9=proper6_0 10=two_cuts_ordinary
+X6,9,2,54,54,45,46,4,4=support_ordinary
+X6,9,3,53,54,43,45,4,4=support_ordinary
+X6,9,4,51,53,36,39,4,4=kernel0_1 5=kernel0_1 6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=two_cuts_ordinary
+X6,9,5,52,53,35,37,5,5=kernel0_1 6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=two_cuts_ordinary
+X6,10,2,67,67,57,58,4,4=support_complement
+X6,10,3,67,67,55,56,3,3=kernel0_1 4=kernel0_1 5=kernel0_1 6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X6,10,5,66,66,46,47,4,4=kernel0_1 5=kernel0_1 6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
