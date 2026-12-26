@@ -1,0 +1,11 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X8,7,5,19,19,8,9,2,2=proper2_0 3=proper2_0 4=support_complement
+X8,7,6,18,19,8,10,2,2=other1_-1_2_1
+X8,8,4,26,27,16,18,2,2=proper4_0 3=support_complement
+X8,8,5,26,27,13,15,2,2=other1_-1_0_3
+X8,8,6,23,24,10,12,2,2=proper2_0 3=proper2_0 4=proper2_0 5=support_complement
+X8,8,7,22,23,7,9,2,2=proper1_0 3=proper1_0 4=proper1_0 5=proper1_0 6=support_complement
+X8,9,6,35,35,19,20,2,2=proper3_0 3=proper4_0 4=proper4_0 5=support_complement
+X8,9,7,31,31,13,14,3,3=proper2_0 4=proper2_0 5=proper2_0 6=support_complement
+X8,9,8,30,30,13,14,3,3=proper1_0 4=proper1_0 5=proper1_0 6=proper1_0 7=support_complement
+X8,10,9,35,35,11,12,2,2=proper1_0 3=proper1_0 4=proper1_0 5=proper1_0 6=proper1_0 7=proper1_0 8=support_complement

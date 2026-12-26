@@ -1,0 +1,26 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X6,7,7,27,27,12,13,3,3=proper3_0 4=proper3_0 5=support_complement
+X6,7,8,28,29,12,14,4,4=other1_-1_3_0
+X6,7,9,27,29,12,15,3,3=other1_-1_0_3
+X6,7,10,25,27,8,11,3,3=proper1_0 4=proper1_0 5=proper1_0 6=proper1_0 7=proper1_0 8=support_ordinary
+X6,8,5,41,41,26,27,3,3=kernel0_1 4=support_ordinary
+X6,8,6,39,40,24,26,4,4=kernel6_1 5=support_ordinary
+X6,8,7,38,40,19,22,3,3=kernel0_1 4=kernel0_1 5=kernel0_1 6=support_ordinary
+X6,8,8,38,40,18,21,3,3=proper4_0 4=proper4_0 5=proper4_0 6=support_complement
+X6,8,9,34,36,15,18,3,3=proper3_0 4=proper3_0 5=proper3_0 6=proper3_0 7=support_complement
+X6,8,10,33,35,11,14,3,3=kernel0_1 4=kernel0_1 5=kernel0_1 6=kernel0_1 7=kernel0_1 8=support_complement
+X6,8,11,31,33,9,12,3,3=proper1_0 4=proper1_0 5=proper1_0 6=proper1_0 7=proper1_0 8=proper1_0 9=support_complement
+X6,9,6,52,52,34,35,4,4=kernel0_1 5=support_complement
+X6,9,8,49,51,25,28,4,4=kernel0_1 5=kernel0_1 6=kernel0_1 7=support_complement
+X6,9,9,49,51,25,28,4,4=proper4_0 5=proper4_0 6=proper4_0 7=support_complement
+X6,9,10,46,48,20,23,3,3=kernel0_1 4=kernel0_1 5=kernel0_1 6=kernel0_1 7=kernel0_1 8=support_ordinary
+X6,9,11,46,47,19,21,5,5=proper3_0 6=proper3_0 7=proper3_0 8=proper3_0 9=support_ordinary
+X6,9,12,42,46,16,21,5,5=proper2_0 6=proper2_0 7=proper2_0 8=proper2_0 9=proper2_0 10=support_ordinary
+X6,9,13,40,42,12,15,3,3=proper1_0 4=proper1_0 5=kernel0_1 6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=support_ordinary
+X6,10,6,65,65,44,45,4,4=degree
+X6,10,7,62,63,37,39,2,2=degree
+X6,10,10,57,57,26,27,2,2=degree
+X6,10,11,57,58,24,26,3,3=degree
+X6,10,12,54,55,22,24,3,3=proper3_0 4=proper3_0 5=proper3_0 6=proper3_0 7=proper3_0 8=proper3_0 9=proper3_0 10=support_complement
+X6,10,13,49,53,15,20,3,3=proper2_0 4=proper2_0 5=proper2_0 6=proper2_0 7=proper2_0 8=proper2_0 9=proper2_0 10=proper2_0 11=support_complement
+X6,10,14,48,50,13,16,3,3=proper1_0 4=proper1_0 5=proper1_0 6=proper1_0 7=proper1_0 8=proper1_0 9=proper1_0 10=proper1_0 11=proper1_0 12=support_complement

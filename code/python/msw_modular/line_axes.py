@@ -30,7 +30,7 @@ def extra(k, r, d, depth=1):
     ]
 
 
-def inspect_line(k, r, d, i, depth=None):
+def inspect_line(k, r, d, i, depth=None, *, restriction=None):
     """Sufficient charge, support, genus and width tests for the extra two summands."""
     H = F((r - 1) * (k * r - 2 * d), 2 * r)
     if H <= 0 or d <= 1:
@@ -64,7 +64,9 @@ def inspect_line(k, r, d, i, depth=None):
             f = threshold(k, n, b)
             if f <= loss and m(k, 1) + P(k, n - b) - n - loss + f <= 0:
                 return [], [], "flag_" + label
-    return inspect(k, r, d, i, slices=True, line=True, depth=depth)
+    return inspect(
+        k, r, d, i, slices=True, line=True, depth=depth, restriction=restriction
+    )
 
 
 def front(k, src):

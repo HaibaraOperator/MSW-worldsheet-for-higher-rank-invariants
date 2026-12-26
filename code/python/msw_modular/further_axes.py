@@ -101,10 +101,13 @@ def discovery(k, src, out):
     return results
 
 
-def earlier(src, suffix):
+def earlier(src, suffix, *, further=False):
     old = {}
     prev = defaultdict(dict)
-    for stem in ("dual", "charged", "line_axes"):
+    stems = ["dual", "charged", "line_axes"]
+    if further:
+        stems.append("further_axes")
+    for stem in stems:
         flag = stem + suffix
         for row in read(src / f"{flag}_polar.csv"):
             if row["status"] != "check":
@@ -123,13 +126,13 @@ def earlier(src, suffix):
     return old, prev
 
 
-def compute(k, src, out, records, gv, prior=None):
+def compute(k, src, out, records, gv, prior=None, *, restriction=False):
     suffix = "_gv" if gv else ""
-    tag = "further_axes" + suffix
+    tag = ("restriction_axes" if restriction else "further_axes") + suffix
     X = name(k)
     B, rules = load(k, src, gv)
     extra_height(k, rules, gv, out)
-    old, prev = earlier(src, suffix)
+    old, prev = earlier(src, suffix, further=restriction)
     equations = {}
     data = []
     rows = []

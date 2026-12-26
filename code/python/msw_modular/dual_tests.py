@@ -89,7 +89,18 @@ def quotient_bound(k, A, loss, depth):
     return bool(feasible) and max(x for x, d in feasible) <= depth
 
 
-def inspect(k, r, d, i, *, quadric_neutral=False, slices=False, line=False, depth=None):
+def inspect(
+    k,
+    r,
+    d,
+    i,
+    *,
+    quadric_neutral=False,
+    slices=False,
+    line=False,
+    depth=None,
+    restriction=None,
+):
     new = depth is not None
     if new:
         assert line and isinstance(depth, int) and depth >= 1
@@ -262,6 +273,8 @@ def inspect(k, r, d, i, *, quadric_neutral=False, slices=False, line=False, dept
                             tag = "kernel_line"
                         elif new and not x and quotient_bound(k, -delta, loss, depth):
                             tag = "kernel_lift"
+                        elif restriction and restriction(k, r, d, i, x, y, t, depth):
+                            tag = "kernel_restriction"
                         else:
                             return [], [], f"kernel{x}_{y}"
                     else:
@@ -283,6 +296,8 @@ def inspect(k, r, d, i, *, quadric_neutral=False, slices=False, line=False, dept
                             and quotient_bound(k, delta - k * (2 - r), loss, depth)
                         ):
                             tag = "proper_lift"
+                        elif restriction and restriction(k, r, d, i, x, y, t, depth):
+                            tag = "proper_restriction"
                         else:
                             return [], [], f"proper{x}_{y}"
                     cert.append((tag, x, y, int(low), loss, "", delta))

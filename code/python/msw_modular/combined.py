@@ -77,6 +77,7 @@ def append_extensions(
     quotients=True,
     third_equal=True,
     octic_middle=True,
+    restriction=True,
 ):
     model = name(k)
     extra = []
@@ -98,7 +99,10 @@ def append_extensions(
             z["Omega"] = row["Omega"]
             z["status"] = "numeric"
         else:
-            assert tag in ("charged", "line_axes", "further_axes") or not gv
+            assert (
+                tag in ("charged", "line_axes", "further_axes", "restriction_axes")
+                or not gv
+            )
             z["status"] = "polynomial"
 
     for t in read(src / f"{neutral}_polar.csv"):
@@ -113,7 +117,12 @@ def append_extensions(
             )
             extra.append((model, *key(t), t["left"], t["right"], int(t["coefficient"])))
     if axes:
-        for family in ["line_axes", "further_axes"] if further else ["line_axes"]:
+        families = ["line_axes"]
+        if further:
+            families.append("further_axes")
+            if restriction:
+                families.append("restriction_axes")
+        for family in families:
             label = family + ("_gv" if gv else "")
             for t in read(src / f"{label}_polar.csv"):
                 if t["status"] != "check":
@@ -221,6 +230,7 @@ def analyze(
     quotients=True,
     third_equal=True,
     octic_middle=True,
+    restriction=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -244,6 +254,7 @@ def analyze(
         quotients,
         third_equal,
         octic_middle,
+        restriction,
     )
     changed = covered(k, T)
     write(
@@ -381,6 +392,7 @@ def run(
     quotients=True,
     third_equal=True,
     octic_middle=True,
+    restriction=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -402,6 +414,7 @@ def run(
         quotients,
         third_equal,
         octic_middle,
+        restriction,
     )
     if check:
         verify(src, out, False)
@@ -421,6 +434,7 @@ def run(
             quotients,
             third_equal,
             octic_middle,
+            restriction,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -503,6 +517,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the extra equal-width degree-three equation on X5",
     )
+    p.add_argument(
+        "--without-restriction-axes",
+        action="store_true",
+        help="Omit the extra hyperplane restriction calculation",
+    )
     args = p.parse_args()
     for k in args.k:
         run(
@@ -520,4 +539,5 @@ if __name__ == "__main__":
             not args.without_quotients,
             not args.without_third_equal,
             not args.without_octic_middle,
+            not args.without_restriction_axes,
         )
