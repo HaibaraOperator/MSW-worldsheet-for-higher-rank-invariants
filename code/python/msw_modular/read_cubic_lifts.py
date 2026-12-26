@@ -42,6 +42,8 @@ def choices(model):
             "extended_gv",
             "graph_mark",
             "graph_mark_gv",
+            "quotients",
+            "quotients_gv",
         ),
     }[model]
 
@@ -54,6 +56,7 @@ def replacements(src, model, mode):
         "two_curve": ("alternating", "two_curve_frames"),
         "two_points": ("two_curve", "two_points"),
         "graph_mark": ("extended", "graph_mark"),
+        "quotients": ("graph_mark", "octic_quotients"),
     }
     choice = mode.removesuffix("_gv")
     if choice in frames:
@@ -204,6 +207,8 @@ def check(k, mode, out):
             "extended_gv": 8,
             "graph_mark": 10,
             "graph_mark_gv": 7,
+            "quotients": 10,
+            "quotients_gv": 6,
             "frame": 10,
             "frame_gv": 9,
             "fixed": 10,
@@ -287,6 +292,8 @@ def main():
             "two_points_gv",
             "graph_mark",
             "graph_mark_gv",
+            "quotients",
+            "quotients_gv",
         ),
         default="fixed",
     )

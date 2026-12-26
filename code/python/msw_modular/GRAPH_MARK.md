@@ -62,5 +62,5 @@ python -B graph_mark.py --gv
 python -B read_cubic_lifts.py X8 --mode graph_mark --degree 1 --grade 6
 python -B read_cubic_lifts.py X8 --mode graph_mark_gv --degree 1 --grade 6
 python -B low/check_lifts.py
-python -B combined.py --k 2 --gv --verify
+python -B combined.py --without-quotients --k 2 --gv --verify
 ```

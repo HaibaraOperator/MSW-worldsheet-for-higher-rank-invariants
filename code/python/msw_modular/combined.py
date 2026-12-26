@@ -74,6 +74,7 @@ def append_extensions(
     two_points=True,
     further=True,
     graph_mark=True,
+    quotients=True,
 ):
     model = name(k)
     extra = []
@@ -145,6 +146,9 @@ def append_extensions(
     if k == 2 and graph_mark:
         case = "graph_mark" + ("_gv" if gv else "")
         additional.extend((t, "graph_mark") for t in read(src / f"{case}.csv"))
+    if k == 2 and quotients:
+        case = "octic_quotients" + ("_gv" if gv else "")
+        additional.extend((t, "octic_quotients") for t in read(src / f"{case}.csv"))
     for t, tag in additional:
         insert(t, tag)
         if not t["Omega"]:
@@ -207,6 +211,7 @@ def analyze(
     two_points=True,
     further=True,
     graph_mark=True,
+    quotients=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -227,6 +232,7 @@ def analyze(
         two_points,
         further,
         graph_mark,
+        quotients,
     )
     changed = covered(k, T)
     write(
@@ -361,6 +367,7 @@ def run(
     two_points=True,
     further=True,
     graph_mark=True,
+    quotients=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -379,6 +386,7 @@ def run(
         two_points,
         further,
         graph_mark,
+        quotients,
     )
     if check:
         verify(src, out, False)
@@ -395,6 +403,7 @@ def run(
             two_points,
             further,
             graph_mark,
+            quotients,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -462,6 +471,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the additional marked graph term on X8",
     )
+    p.add_argument(
+        "--without-quotients",
+        action="store_true",
+        help="Omit the degree-two quotient term on X8",
+    )
     args = p.parse_args()
     for k in args.k:
         run(
@@ -476,4 +490,5 @@ if __name__ == "__main__":
             not args.without_two_points,
             not args.without_further_axes,
             not args.without_graph_mark,
+            not args.without_quotients,
         )

@@ -39,7 +39,7 @@ X8,3,2,2,4,-65/12,1,numeric,main,,39960,0,39960
 X8,3,2,3,4,-53/12,2,numeric,main,,-7900828,0,-7900828
 X8,3,2,4,4,-41/12,3,numeric,main,,2658034728,0,2658034728
 X8,3,2,5,4,-29/12,4,polynomial,degree_two,u_2_5,,0,
-X8,3,2,6,4,-17/12,5,input,unresolved,u_2_6,,0,
+X8,3,2,6,4,-17/12,5,polynomial,octic_quotients,u_2_6,,0,
 X8,3,2,7,4,-5/12,6,input,unresolved,u_2_7,,0,
 X8,3,3,0,3,-15/2,-3,numeric,main,,0,0,0
 X8,3,3,1,3,-13/2,-2,numeric,main,,0,0,0
