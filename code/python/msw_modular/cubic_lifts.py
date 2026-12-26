@@ -32,7 +32,7 @@ def projection(k, d, i):
             assert evaluation(k, 3, d, i, 5 if d == 5 else 4)
             reason = "kernel"
         else:
-            assert k == 5 and d in (2, 3)
+            assert k == 5 and d in (2, 3, 4)
             assert A[:2] == ((4, -4), (3, -6)) and u - reverse_cost == 1 and needed == 3
             assert evaluation(k, 3, d, i, 4) and line_map(d, i)
             # Kernel of the evaluation on three independent sections must

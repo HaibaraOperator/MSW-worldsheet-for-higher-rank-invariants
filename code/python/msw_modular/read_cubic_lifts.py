@@ -15,7 +15,7 @@ from restricted import folder
 
 def choices(model):
     return {
-        "X5": ("fixed", "fibre", "gv", "dual", "frame"),
+        "X5": ("fixed", "fibre", "gv", "dual", "frame", "extended", "extended_gv"),
         "X6": ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
         "X8": ("fixed", "dual", "frame", "frame_gv", "extended", "extended_gv"),
     }[model]
@@ -27,8 +27,11 @@ def replacements(src, model, mode):
     replace = {a: (b, "", 0) for a, b in specialization(src).items()}
     if mode in ("extended", "extended_gv"):
         suffix = mode[len("extended") :]
-        replace = replacements(src, model, "frame" + suffix)
-        for row in read(src / f"degree_two{suffix}.csv"):
+        replace = replacements(
+            src, model, "frame" if model == "X5" else "frame" + suffix
+        )
+        case = "degree_four" if model == "X5" else "degree_two"
+        for row in read(src / f"{case}{suffix}.csv"):
             p = row["parameter"]
             assert p not in replace
             replace[p] = (int(row["constant"]), row["curve"], int(row["multiplier"]))
@@ -104,7 +107,15 @@ def check(k, mode, out):
     src = folder(model)
     names = expressions(model, mode, out)
     expected = {
-        "X5": {"dual": 32, "frame": 31, "gv": 32, "fixed": 33, "fibre": 33},
+        "X5": {
+            "extended": 31,
+            "extended_gv": 30,
+            "dual": 32,
+            "frame": 31,
+            "gv": 32,
+            "fixed": 33,
+            "fibre": 33,
+        },
         "X6": {
             "extended": 12,
             "extended_gv": 10,

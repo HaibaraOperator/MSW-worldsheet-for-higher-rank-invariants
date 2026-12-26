@@ -36,9 +36,9 @@ def append_extensions(k, src, out, T, gv):
     for t in read(src / f"{neutral}_polar.csv"):
         insert(t, "neutral")
     additional = [(t, "cubic_frame") for t in read(src / f"{frame}.csv")]
-    if k != 5:
-        category = "degree_two_gv" if gv else "degree_two"
-        additional.extend((t, "degree_two") for t in read(src / f"{category}.csv"))
+    tag = "degree_four" if k == 5 else "degree_two"
+    category = tag + ("_gv" if gv else "")
+    additional.extend((t, tag) for t in read(src / f"{category}.csv"))
     for t, tag in additional:
         insert(t, tag)
         if not t["Omega"]:

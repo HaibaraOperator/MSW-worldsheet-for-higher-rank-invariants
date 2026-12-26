@@ -24,7 +24,7 @@ def check(k, grade):
         if t["r"] == "3" and t["parameter"] and t["status"] == "numeric"
     ]
     for mode in {
-        5: ("fixed", "fibre", "gv", "dual", "frame"),
+        5: ("fixed", "fibre", "gv", "dual", "frame", "extended", "extended_gv"),
         3: ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
         2: ("fixed", "dual", "frame", "frame_gv", "extended", "extended_gv"),
     }[k]:
@@ -36,8 +36,10 @@ def check(k, grade):
             ]
             if mode.startswith("extended"):
                 suffix = mode[len("extended") :]
-                extra.extend(v.read(src / f"frame{suffix}.csv"))
-                extra.extend(v.read(src / f"degree_two{suffix}.csv"))
+                frame = "frame" if k == 5 else f"frame{suffix}"
+                case = "degree_four" if k == 5 else "degree_two"
+                extra.extend(v.read(src / f"{frame}.csv"))
+                extra.extend(v.read(src / f"{case}{suffix}.csv"))
             elif mode != "dual":
                 extra.extend(v.read(src / f"{mode}.csv"))
         else:
