@@ -1,0 +1,59 @@
+# Polar coefficients through rank ten
+
+[Generator](combined.py) · [Reader](read_dual.py) · [Two orientations](DUAL.md) · [Extra X5 cubic](QUINTIC_TWO.md) · [Extra X6 and X8 cubics](FRAMED_THREE.md) · [Neutral extensions](NEUTRAL_FRAMES.md) · [Modular reconstruction](README.md)
+
+The geometric interpretation of these files is conditional on the signed incidence and support assumptions in the linked notes. Each table contains **all positions**, with a status distinguishing numbers, equations and gaps. The GV option uses no wall-crossing formula.
+
+| Threefold | Geometry only | With GV | Rank summaries | Rank-three family without GV | Rank-three family with GV |
+|---|---:|---:|---|---|---|
+| X5 | [4,424](../../../data/X5/modular/combined_polar.csv) | [7,109](../../../data/X5/modular/combined_gv_polar.csv) | [Geometry](../../../data/X5/modular/combined_summary.csv) · [GV](../../../data/X5/modular/combined_gv_summary.csv) | [31 inputs](../../../data/X5/modular/modular_form_r3_frame.csv) | [Same 31](../../../data/X5/modular/modular_form_r3_frame.csv) |
+| X6 | [1,788](../../../data/X6/modular/combined_polar.csv) | [2,767](../../../data/X6/modular/combined_gv_polar.csv) | [Geometry](../../../data/X6/modular/combined_summary.csv) · [GV](../../../data/X6/modular/combined_gv_summary.csv) | [12 inputs](../../../data/X6/modular/modular_form_r3_frame.csv) | [11 inputs](../../../data/X6/modular/modular_form_r3_frame_gv.csv) |
+| X8 | [1,017](../../../data/X8/modular/combined_polar.csv) | [1,363](../../../data/X8/modular/combined_gv_polar.csv) | [Geometry](../../../data/X8/modular/combined_summary.csv) · [GV](../../../data/X8/modular/combined_gv_summary.csv) | [10 inputs](../../../data/X8/modular/modular_form_r3_frame.csv) | [9 inputs](../../../data/X8/modular/modular_form_r3_frame_gv.csv) |
+
+## Coverage and ambiguity
+
+The first three data columns show **numerical from geometry / numerical with GV / total polar positions**. The other columns give the number of new independent inputs at that rank, **geometry / with GV**, after accounting for the earlier ranks. All counts use folded charge and strictly negative powers of $q$.
+
+| Rank | X5 | X6 | X8 | X5 inputs | X6 inputs | X8 inputs |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 7/7/7 | 4/4/4 | 4/4/4 | 0/0 | 0/0 | 0/0 |
+| 2 | 36/36/36 | 19/19/19 | 14/14/14 | 0/0 | 0/0 | 0/0 |
+| 3 | 64/64/96 | 31/32/44 | 21/22/32 | 31/31 | 12/11 | 10/9 |
+| 4 | 125/125/241 | 53/53/105 | 31/31/65 | 113/113 | 52/52 | 33/33 |
+| 5 | 237/274/475 | 95/105/197 | 50/52/117 | 234/199 | 100/90 | 66/64 |
+| 6 | 372/507/923 | 159/200/378 | 88/96/203 | 491/412 | 201/175 | 113/107 |
+| 7 | 515/800/1549 | 210/310/608 | 128/155/333 | 848/745 | 338/295 | 192/176 |
+| 8 | 746/1220/2595 | 303/477/1014 | 171/228/519 | 1496/1369 | 585/537 | 309/288 |
+| 9 | 983/1702/3928 | 384/652/1497 | 223/321/774 | 2399/2220 | 904/842 | 479/450 |
+| 10 | 1339/2374/5961 | 530/915/2283 | 287/440/1121 | 3820/3582 | 1446/1364 | 718/678 |
+
+Geometry gives **7,229** numerical positions, of which 2,663 are nonzero. With GV the counts are **11,239** and 6,673. The same 4,566 positions are zero. Of 25,142 positions, the latter tables still have 13,842 independent index inputs and 61 dependent modular positions. The geometric tables alone have 14,990 independent inputs, including the shared curve directions. These are dimensions for the implemented conditions over the rationals. Additional geometry could impose more equations.
+
+The [rank-one and rank-two functions](low/README.md) give all orders subject to the earlier hypotheses. Rank three is the first obstruction on all three hypersurfaces. Each exact rank-three family includes the mock modular completion. Choosing an arbitrary origin for it would give numerical Fourier coefficients without determining the physical indices. The files retain the free variables.
+
+## What the recursion contributes
+
+The inversion in [Alexandrov, Feyzbakhsh, Klemm, Pioline and Schimannek, Section 4.2](https://arxiv.org/pdf/2301.08066#page=28) uses wall crossing and treats the rank-one problem. It is excluded here. The [GV series calculation](GV_RECURSION.md#which-recursion-is-used) instead uses logarithmic differentiation and an independent product check. It specializes the curve factors of the fixed-polynomial equations. See [the input ranges](DUAL.md#optional-gv-series) for the first missing connected terms, excluded source rows and inferred inputs. In the range of accepted surface equations every required factor is available. Another coefficient of the same curve series would require an additional surface equation to constrain more independent MSW indices.
+
+All geometric entries survive the GV substitution unchanged, including the [revised X5 conventions](DUAL.md#scope-and-signs). The two calculations share inputs and assumptions. Agreement is a consistency check.
+
+## Using the files
+
+The `j` column is an integer grade within the charge sector. `q_power` includes the rational shift. `Omega` is the integer index, `multicover` the contribution from proper divisors and `bar_Omega` their sum. A blank is unknown. Some multicover columns can be filled before the corresponding index is known.
+
+* `numeric` gives the actual number under the indicated assumptions.
+* `polynomial` uses a shared curve factor. The original terms are in `dual_terms.csv`. The added equations are in `combined_extra_terms.csv`. No such row remains in the GV specialization.
+* `input` is a free integer in the system through that rank.
+* `dependent` is a modular pivot. Its `witness` file gives a same-rank input with nonzero response. Each pivot therefore still depends on an unresolved index.
+
+The `coordinates` files give raw variables. To use a reduced basis through rank `r` take all index coordinates up to that rank plus exactly the rows of `basis` with `through=r`. The code checks the elimination at each truncation. For the X5 modular origin include the nine fixed shifts in `read_dual.shifts` as described in [the sign notes](DUAL.md#scope-and-signs). Unchanged polynomial terms and shifts are shared with the earlier files in the same directory.
+
+Run in `code/python/msw_modular` with the earlier tables installed. The first two commands read data. The third recomputes both tables, checks simultaneous substitution and verifies the coordinate systems.
+
+```sh
+python -B read_dual.py X6 10 --combined --degree 0 --numeric
+python -B read_dual.py X5 3 --combined --gv --basis
+python -B combined.py --gv --verify
+```
+
+Omit `--gv` to use the geometric inputs alone. The optional `--dest` places regenerated files under a fresh directory. When using that output separately, pass the original table directory as `base` to `read_dual.inputs`.

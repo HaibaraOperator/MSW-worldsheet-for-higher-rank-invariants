@@ -9,7 +9,12 @@ from restricted import folder
 
 def coordinates(src, r=10, prefix="dual", raw=False):
     """Coordinate system for the indicated terminal rank."""
-    if r not in range(1, 11) or prefix not in ("dual", "dual_gv"):
+    if r not in range(1, 11) or prefix not in (
+        "dual",
+        "dual_gv",
+        "combined",
+        "combined_gv",
+    ):
         raise ValueError((r, prefix))
     keys = {
         t["coordinate"]: key(t)
@@ -33,7 +38,15 @@ def term_rows(path, r):
             yield t
 
 
-def inputs(src, values, r=10, prefix="dual", raw=False):
+def pieces(src, r, prefix, base=None):
+    if prefix == "combined":
+        yield from term_rows((base or src) / "dual_terms.csv", r)
+        yield from term_rows(src / "combined_extra_terms.csv", r)
+    elif prefix != "combined_gv":
+        yield from term_rows(src / f"{prefix}_terms.csv", r)
+
+
+def inputs(src, values, r=10, prefix="dual", raw=False, *, base=None):
     """Free integer indices of the original modular system, without fixed-index shifts."""
     expected = coordinates(src, r, prefix, raw)
     if values.keys() != expected.keys() or not all(
@@ -58,7 +71,7 @@ def inputs(src, values, r=10, prefix="dual", raw=False):
             pending[key(t)] = z
     if not pending:
         return result
-    for t in term_rows(src / f"{prefix}_terms.csv", r):
+    for t in pieces(src, r, prefix, base):
         u = key(t)
         if u not in pending:
             continue
@@ -74,7 +87,7 @@ def shifts(src, r=10, prefix="dual"):
     """Fixed changes against the main calculation. Apply them to periods as well."""
     return {
         key(t): int(t["difference"])
-        for t in read(src / f"{prefix}_revisions.csv")
+        for t in read(src / f"{prefix.replace('combined', 'dual')}_revisions.csv")
         if t["scope"] == "fixed" and int(t["r"]) <= r
     }
 
@@ -85,12 +98,17 @@ def main():
     p.add_argument("rank", type=int, choices=range(1, 11))
     p.add_argument("--degree", type=int)
     p.add_argument("--gv", action="store_true")
+    p.add_argument(
+        "--combined",
+        action="store_true",
+        help="include additional geometric hypotheses in COMBINED.md",
+    )
     p.add_argument("--numeric", action="store_true")
     p.add_argument("--basis", action="store_true")
     p.add_argument("--raw", action="store_true")
     a = p.parse_args()
     src = folder(a.model)
-    prefix = "dual_gv" if a.gv else "dual"
+    prefix = ("combined" if a.combined else "dual") + ("_gv" if a.gv else "")
     if a.basis:
         print("coordinate,r,d,j")
         for z, u in sorted(coordinates(src, a.rank, prefix, a.raw).items()):

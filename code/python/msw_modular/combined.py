@@ -1,0 +1,243 @@
+"""Combine the optional fixed-polynomial tests and recompute ranks. See COMBINED.md."""
+
+import argparse
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from common import F, covers, key, lead, name, polar, read, write
+from dual_rank import calculate, witness
+from read_dual import coordinates, inputs, pieces
+from restricted import folder
+from shared import curve
+
+
+def append_extensions(k, src, out, T, gv):
+    model = name(k)
+    extra = []
+    neutral = "neutral_gv" if gv else "neutral"
+    frame = "frame_gv" if gv and k != 5 else "frame"
+
+    def insert(row, tag):
+        u = key(row)
+        z = T[u]
+        assert row["q_power"] == z["q_power"] and row["parameter"] == z["parameter"]
+        if row.get("status") == "check":
+            assert row["Omega"] == z["Omega"] and row["bar_Omega"] == z["bar_Omega"]
+            return
+        assert z["status"] == "input" and z["parameter"] and z["Omega"] == ""
+        z["source"] = tag
+        if row["Omega"]:
+            z["Omega"] = row["Omega"]
+            z["status"] = "numeric"
+        else:
+            assert not gv
+            z["status"] = "polynomial"
+
+    for t in read(src / f"{neutral}_polar.csv"):
+        insert(t, "neutral")
+    for t in read(src / f"{frame}.csv"):
+        insert(t, "cubic_frame")
+        if not t["Omega"]:
+            assert t["curve"]
+            extra.extend(
+                [
+                    (model, *key(t), "", "", int(t["constant"])),
+                    (model, *key(t), t["curve"], "", int(t["multiplier"])),
+                ]
+            )
+    if not gv:
+        for t in read(src / "neutral_terms.csv"):
+            if T[key(t)]["status"] == "polynomial":
+                extra.append(
+                    (model, *key(t), t["left"], t["right"], int(t["coefficient"]))
+                )
+        write(
+            out / "combined_extra_terms.csv",
+            "X r d j left right coefficient",
+            sorted(extra),
+        )
+
+
+def covered(k, T):
+    changed = []
+    for u, z in T.items():
+        pairs = list(covers(k, *u))
+        assert all(v in T and v[0] < u[0] for v, _ in pairs)
+        if all(T[v]["Omega"] for v, n in pairs):
+            c = sum((F(int(T[v]["Omega"]), n * n) for v, n in pairs), F(0))
+            if z["multicover"]:
+                assert F(z["multicover"]) == c, (u, z, c)
+            else:
+                changed.append(u)
+            z["multicover"] = str(c)
+            if z["Omega"]:
+                b = F(z["Omega"]) + c
+                assert not z["bar_Omega"] or F(z["bar_Omega"]) == b
+                z["bar_Omega"] = str(b)
+        else:
+            assert not z["multicover"] and not z["Omega"]
+        assert bool(z["Omega"]) == bool(z["bar_Omega"]) == (z["status"] == "numeric")
+        assert F(z["q_power"]) == lead(k, *u[:2]) + u[2] < 0
+    return changed
+
+
+def analyze(k, src, out, gv):
+    model = name(k)
+    suffix = "_gv" if gv else ""
+    base = "dual" + suffix
+    dest = "combined" + suffix
+    T = {key(t): t for t in read(src / f"{base}_polar.csv")}
+    assert list(T) == [(r, *v) for r in range(1, 11) for v in polar(k, r)]
+    append_extensions(k, src, out, T, gv)
+    changed = covered(k, T)
+    write(
+        out / f"{dest}_polar.csv",
+        list(next(iter(T.values()))),
+        (z.values() for z in T.values()),
+    )
+    # Build polynomials only at unresolved positions. Numeric entries have been folded.
+    first = {}
+    equations = defaultdict(dict)
+    for t in pieces(out, 10, dest, src):
+        u = key(t)
+        mon = tuple(
+            tuple(map(int, z.split("_")[1:])) for z in [t["left"], t["right"]] if z
+        )
+        assert mon not in equations[u] and int(t["coefficient"])
+        equations[u][mon] = int(t["coefficient"])
+        for v in mon:
+            first[v] = min(u, first.get(v, u))
+    assert set(equations) == {u for u, z in T.items() if z["status"] == "polynomial"}
+    direct = {t["parameter"]: u for u, t in T.items() if t["status"] == "input"}
+    raw_rows = [(model, *v, p, "index") for p, v in direct.items()] + [
+        (model, *v, curve(*p), "curve") for p, v in first.items()
+    ]
+    write(out / f"{dest}_coordinates.csv", "X r d j coordinate kind", sorted(raw_rows))
+    proof = []
+    summary = []
+    previous = 0
+    for r in range(1, 11):
+        current = [z for u, z in T.items() if u[0] == r]
+        counts = Counter(z["status"] for z in current)
+        nz = sum(bool(z["Omega"]) and int(z["Omega"]) != 0 for z in current)
+        basis = calculate(model, r, equations, T)
+        proof.extend(basis)
+        size = len(basis) + sum(u[0] <= r for u in direct.values())
+        assert size >= previous
+        summary.append(
+            (
+                model,
+                r,
+                len(current),
+                counts["numeric"],
+                nz,
+                counts["numeric"] - nz,
+                counts["polynomial"],
+                counts["dependent"],
+                counts["input"],
+                len(basis),
+                size - previous,
+                size,
+                sum(u[0] == r for u in changed),
+            )
+        )
+        previous = size
+    write(
+        out / f"{dest}_basis.csv",
+        "X through step r d j coordinate method pivot diagonal",
+        proof,
+    )
+    write(
+        out / f"{dest}_summary.csv",
+        "X r polar numeric nonzero zeros polynomial dependent index_inputs cumulative_curve_rank remaining cumulative additional_covers",
+        summary,
+    )
+    w = list(witness(model, src, direct))
+    assert {row[1:4] for row in w} == {
+        u for u, t in T.items() if t["status"] == "dependent"
+    }
+    write(out / f"{dest}_witness.csv", "X r d j equation parameter delta_Omega", w)
+    print(
+        model,
+        dest,
+        "numeric",
+        sum(t[3] for t in summary),
+        "nonzero",
+        sum(t[4] for t in summary),
+        "inputs",
+        previous,
+        "extra covers",
+        len(changed),
+        flush=True,
+    )
+    return T
+
+
+def verify(src, out, gv):
+    """Test the parametrization at every terminal rank and under projection to the base."""
+    suffix = "_gv" if gv else ""
+    older = "dual" + suffix
+    dest = "combined" + suffix
+    raw = coordinates(out, 10, dest, True)
+    values = {
+        p: (7 * i * i + 11 * i + 17) % 197 - 98 for i, p in enumerate(sorted(raw))
+    }
+    full = inputs(out, values, 10, dest, True, base=src)
+    old = coordinates(src, 10, older, True)
+    test = {p: full[p] if p.startswith("u_") else values[p] for p in old}
+    assert inputs(src, test, 10, older, True) == full
+    for r in range(1, 11):
+        coords = coordinates(out, r, dest)
+        table = read(out / f"{dest}_summary.csv")
+        assert len(coords) == int(table[r - 1]["cumulative"])
+        reduced = {p: full[p] if p.startswith("u_") else values[p] for p in coords}
+        ans = inputs(out, reduced, r, dest, base=src)
+        expect = {
+            z["parameter"]: full[z["parameter"]]
+            for z in read(out / f"{dest}_polar.csv")
+            if int(z["r"]) <= r and z["parameter"]
+        }
+        assert ans == expect
+    return full
+
+
+def run(k, out, gv, check):
+    src = folder(name(k))
+    if out is None:
+        out = src
+    else:
+        out = out / name(k)
+    A = analyze(k, src, out, False)
+    if check:
+        verify(src, out, False)
+    if gv:
+        B = analyze(k, src, out, True)
+        values = verify(src, out, True) if check else None
+        for u, z in A.items():
+            if z["Omega"]:
+                assert (z["Omega"], z["bar_Omega"]) == (
+                    B[u]["Omega"],
+                    B[u]["bar_Omega"],
+                )
+        if check:
+            factors = {
+                curve(int(t["degree"]), int(t["loss"])): int(t["B"])
+                for t in read(src / "dual_gv_curves.csv")
+            }
+            original = coordinates(out, 10, "combined", True)
+            chosen = {
+                a: values[a] if a.startswith("u_") else factors[a] for a in original
+            }
+            assert inputs(out, chosen, 10, "combined", True, base=src) == values
+            print(name(k), "GV and geometric equations agree", flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--k", type=int, nargs="+", choices=(2, 3, 5), default=[5, 3, 2])
+    p.add_argument("--dest", type=Path)
+    p.add_argument("--gv", action="store_true")
+    p.add_argument("--verify", action="store_true")
+    args = p.parse_args()
+    for k in args.k:
+        run(k, args.dest, args.gv, args.verify)
