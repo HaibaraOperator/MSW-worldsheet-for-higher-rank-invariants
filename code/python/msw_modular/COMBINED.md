@@ -10,7 +10,7 @@ The geometric interpretation of these files is conditional on the signed inciden
 
 | Threefold | Geometry only | With GV | Rank summaries | Rank-three family without GV | Rank-three family with GV |
 |---|---:|---:|---|---|---|
-| X5 | [4,437](../../../data/X5/modular/combined_polar.csv) | [7,541](../../../data/X5/modular/combined_gv_polar.csv) | [Geometry](../../../data/X5/modular/combined_summary.csv) · [GV](../../../data/X5/modular/combined_gv_summary.csv) | [31 inputs](../../../data/X5/modular/modular_form_r3_third_equal.csv) | [24 inputs](../../../data/X5/modular/modular_form_r3_third_equal_gv.csv) |
+| X5 | [4,437](../../../data/X5/modular/combined_polar.csv) | [7,559](../../../data/X5/modular/combined_gv_polar.csv) | [Geometry](../../../data/X5/modular/combined_summary.csv) · [GV](../../../data/X5/modular/combined_gv_summary.csv) | [31 inputs](../../../data/X5/modular/modular_form_r3_third_equal.csv) | [24 inputs](../../../data/X5/modular/modular_form_r3_third_equal_gv.csv) |
 | X6 | [1,788](../../../data/X6/modular/combined_polar.csv) | [2,926](../../../data/X6/modular/combined_gv_polar.csv) | [Geometry](../../../data/X6/modular/combined_summary.csv) · [GV](../../../data/X6/modular/combined_gv_summary.csv) | [12 inputs](../../../data/X6/modular/modular_form_r3_extended.csv) | [10 inputs](../../../data/X6/modular/modular_form_r3_extended_gv.csv) |
 | X8 | [1,018](../../../data/X8/modular/combined_polar.csv) | [1,421](../../../data/X8/modular/combined_gv_polar.csv) | [Geometry](../../../data/X8/modular/combined_summary.csv) · [GV](../../../data/X8/modular/combined_gv_summary.csv) | [9 inputs](../../../data/X8/modular/modular_form_r3_middle.csv) | [5 inputs](../../../data/X8/modular/modular_form_r3_middle_gv.csv) |
 
