@@ -2,12 +2,12 @@
 
 [Program](cubic_degree_two.py) · [Orientation formula](CUBIC_LIFTS.md) · [Degree one](FRAMED_THREE.md) · [Modular reader](read_cubic_lifts.py) · [Combined results](COMBINED.md)
 
-The following two equations use the fixed-polynomial section test. The optional GV expansion supplies each remaining curve coefficient. The section-free contribution is zero on X6 and $-12$ on X8. These are conditional results. They assume the same signed restoration for proper maps, common flags, finite defects and singular supports as [the previous calculation](CUBIC_LIFTS.md#geometric-scope), now at the indicated losses. There is no change-of-chamber formula.
+The following two equations use the fixed-polynomial section test. The optional GV expansion supplies each remaining curve coefficient. The section-free contribution is zero on X6 and $-180$ on X8. These are conditional results. They assume the same signed restoration for proper maps, common flags, finite defects and singular supports as [the previous calculation](CUBIC_LIFTS.md#geometric-scope), now at the indicated losses. There is no change-of-chamber formula.
 
 | Model | Grade and power | Independent equation for $\Omega$ | Optional GV value | Remaining rank-three inputs with GV |
 |---|---|---|---:|---:|
 | X6 | $j=6$, $q^{-173/72}$ | [$10B_7(3)-69\,739\,535\,158\,956$](../../../data/X6/modular/degree_two.csv) | [2,021,319,780,444](../../../data/X6/modular/degree_two_gv.csv) | 10 |
-| X8 | $j=5$, $q^{-29/12}$ | [$-10B_4(4)-2\,283\,495\,475\,580$](../../../data/X8/modular/degree_two.csv) | [−558,769,415,380](../../../data/X8/modular/degree_two_gv.csv) | 8 |
+| X8 | $j=5$, $q^{-29/12}$ | [$-10B_4(4)-2\,283\,495\,475\,748$](../../../data/X8/modular/degree_two.csv) | [−558,769,415,548](../../../data/X8/modular/degree_two_gv.csv) | 8 |
 
 Neither has a multicover. Without GV these equations share factors already occurring in higher ranks. They remove one independent input by rank five on X6 and one by rank six on X8. The reader mode `extended` includes the degree-one hypotheses and these equations. Use `extended_gv` for their numerical specialization. Both modes retain the free directions in the modular expansion.
 
@@ -62,7 +62,7 @@ $$
 
 The chart dimension is $2+17=19$. Its deformation complex on the ordinary three-space is given by $\mathcal End(E)\to\mathcal End(E)(1)$ with commutator differential. Thus $\operatorname{Ext}^2(M,M)=0$ by the last vanishing and stability. The extra first-order deformation space on the cover is the dual of this group by Serre duality. We use the smooth chart sign $-1$.
 
-Finally take the ordinary diagonal torus **on the parameter space of $M$**. No torus action on a generic branch hypersurface is needed. The support of a fixed $M$ is a union of at most three coordinate planes. At least one coordinate point is therefore off it. Project from that point. Scaling the remaining coordinate rescales the endomorphism and $E$ is simple, so it must vanish at a fixed point. The support is a single coordinate plane with multiplicity three. There are four such planes and three invariant choices of $L$ on each plane. The Euler contribution is therefore $-4\cdot 3=-12$.
+Use the [global presentation](OCTIC_GLOBAL.md#bundle-with-first-chern-class-one) to count ordinary modules $M$. The intrinsic quotient by the sections determines a line in three-space. For each line the transpose square has 30 proper fixed triples. The Euler number is $6\cdot30=180$, so the signed term is $-180$. A coordinate point outside the support need not exist for a torus-fixed cubic.
 
 ## Reproduction
 

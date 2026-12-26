@@ -7,6 +7,7 @@ from math import comb, floor
 from pathlib import Path
 
 # isort: off
+from octic_global import line_bundle, marked_bundle
 from common import covers, key, lead, read, write
 from geometry import lines, m, MODELS
 from restricted import folder
@@ -149,7 +150,7 @@ def chart(out):
         ("skew", N * (N - 2), *result["skew"], 11),
         ("conjugate", N, hot, total, 15),
         ("repeated", N, hot + ext, total, 11),
-        ("bundle", e, 4 * 3 * 3 * 3 // 4, 27, 21),
+        ("bundle", e, marked_bundle(), marked_bundle(), 21),
     ]
     vals = []
     for tag, count, a, b, dim in locs:
@@ -179,7 +180,7 @@ def solve(src, out, gv, correction):
         entries = [("full", 0, 2, threshold(k, 4, 0), 0)]
         L, R, Y = dual(k, 3, d, i, entries, B, rules)
         assert set(Y) <= {(), u, v} and set(L) == {()}
-        w = -12 if i == 4 else opened + deleted if i == 5 else 0
+        w = -line_bundle() if i == 4 else opened + deleted if i == 5 else 0
         val = Y[()] + w
         if i < 4:
             assert not any(Y) and val == int(t[3, d, i + 1]["Omega"])

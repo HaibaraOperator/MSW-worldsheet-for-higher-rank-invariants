@@ -1,0 +1,7 @@
+X,r,d,j,q_power,specialization,source,quantity,earlier,revised,delta
+X8,3,2,5,-29/12,geometry,degree_two.csv,constant,-2283495475580,-2283495475748,-168
+X8,3,1,6,-7/6,geometry,graph_mark.csv,constant,21795171592456064,21795171589505664,-2950400
+X8,3,2,6,-17/12,geometry,octic_quotients.csv,constant,424301420630120,424301420736680,106560
+X8,3,2,5,-29/12,GV,degree_two_gv.csv,Omega,-558769415380,-558769415548,-168
+X8,3,1,6,-7/6,GV,graph_mark_gv.csv,Omega,-79585301952128,-79585304902528,-2950400
+X8,3,2,6,-17/12,GV,octic_quotients_gv.csv,Omega,71050405788752,71050405895312,106560

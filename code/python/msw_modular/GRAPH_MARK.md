@@ -6,8 +6,8 @@ The candidate for $(r,d,j)=(3,1,6)$ on X8 has exponent $-7/6$ and no cover. It i
 
 | Inputs | Two orientations | Including open presentations | Including proposed restoration |
 |---|---:|---:|---:|
-| [Geometry, constant part](../../../data/X8/modular/graph_mark.csv) | 21,795,170,681,077,504 | 21,795,171,193,384,960 | 21,795,171,592,456,064 |
-| [With GV](../../../data/X8/modular/graph_mark_gv.csv) | −79,586,213,330,688 | −79,585,701,023,232 | −79,585,301,952,128 |
+| [Geometry, constant part](../../../data/X8/modular/graph_mark.csv) | 21,795,170,681,077,504 | 21,795,171,190,434,560 | 21,795,171,589,505,664 |
+| [With GV](../../../data/X8/modular/graph_mark_gv.csv) | −79,586,213,330,688 | −79,585,703,973,632 | −79,585,304,902,528 |
 
 Add $-8 B_5(4)+2368 B_5(3)$ in all three columns of the first row. The [optional GV expansion](GV_RECURSION.md) gives $-581\,916\,393\,521\,216$ and $-11\,203\,584\,477\,440$ respectively. With geometry alone the new equation trades one index for a curve parameter shared with higher ranks. The rank-three dimension stays ten. With GV the dimension drops from eight to seven.
 
@@ -35,6 +35,7 @@ For a kernel of dimension $a$ the flags give $a\binom72$. The [flag table](../..
 | Branch on $R$ | 4 | 5 | 51 | 105 |
 
 With no mark and $c=0$, the three generating sections form a base-free hyperplane in binary cubics. Its Euler number is $4-2=2$ after deleting the evaluation curve. Multiplication by linear forms spans the quartics, so the column space has dimension seven. The two torus-fixed hyperplanes omit one of the inner monomials. Each retains one adjacent linear syzygy. Of the [70 coordinate triples](../../../data/X8/modular/graph_mark_cubic.csv), 32 have nonzero determinant.
+
 ## The bundle case
 
 For $c=1$ use the [plane bundle identification](CUBIC_CHARTS.md#the-bundle-on-x8) on the transposed side. Write $E^\vee=\mathcal O\oplus U_P$, with $0\to\mathcal O\to U_P\to I_P\to0$ nonsplit. Denote the two sections by $a,b$, with $b$ vanishing at $P$. The map $\lambda:E^\vee|_L\to\mathcal O_L(1)$ is an isomorphism on sections of $E^\vee$ over the plane. The ordinary coordinate action $A:E^\vee\to E^\vee(1)$ obeys $\lambda A|_L=0$ when the coordinate vanishes on $L$. The target of this linear constraint has dimension nine. It is reached using maps to the two sections, since $H^1(E)=0$ and the splitting on $L$ is trivial or $(0,1,-1)$. The expected local dimension is therefore
@@ -43,17 +44,15 @@ $$
 $$
 Here the dimensions come from $P$, the line map, bundle automorphisms and the remaining action. The endomorphism dimension in twist one is as in the unframed bundle calculation.
 
-Use the torus preserving the coordinate line $L$ on the ordinary presentation. At a fixed object project from a coordinate point outside the support. The projection has to admit the same bundle description. The automorphisms of the pair $(E^\vee,\lambda)$ are trivial. Indeed, their difference from the identity kills both sections, so factors through $I_P$. Every such map to the bundle extends from the unit and vanishes by the section test. Scaling the remaining coordinate thus forces $A=0$. There are two possible coordinate planes containing $L$. This localization assumes the stated presentation and its identifications under change of projection, including on the nonreduced plane.
-
-For each plane, if $P\notin L$ the line spanned by $\lambda b$ is arbitrary. The triangular action on the two sections followed by the translations of the remaining generator leaves a pencil. If $P\in L$ this line is forced by $P$ and an affine line of maps remains. Equivalently, over a field with $q$ elements, the frames number $(q^2-1)(q^2-q)q^2$ and $(q-1)(q^2-q)q^3$ respectively. The automorphism number is $(q-1)^2q^3$. This gives total Euler number $2(1\cdot2+2\cdot1)=8$.
+The automorphisms of the pair $(E^\vee,\lambda)$ are trivial. Their difference from the identity kills both sections, so factors through $I_P$. Every such map to the bundle extends from the unit and vanishes by the section test. For localization over the ordinary coordinate line use the [global minimal complex](OCTIC_GLOBAL.md#bundle-with-a-line-frame). It gives 108 proper fixed objects including 100 with support on several planes. For a single plane the projected count gives a check. The line of $\lambda b$ moves in a pencil if $P\notin L$, and is prescribed if $P\in L$, leaving an affine family. For two planes to choose from this accounts for $2(1\cdot2+2\cdot1)=8$ of the 108 objects.
 
 ## Local hypotheses and checks
 
 The [separate strata](../../../data/X8/modular/graph_mark_strata.csv) use a negative weight from the dimensions 15 for the cubic system and the bundle, and 17 on the generic one-point incidence. These signs are hypotheses across the singular and branch strata. We also assume the missing loci of the signed incidence restore the deleted determinants with these same weights and no further terms. Neither localization nor the finite counts establish these identifications. The restored contribution per graph line is
 $$
- -\left(5(-296)\binom72+2\binom83+2\binom73+8\right)=30\,890 .
+ -\left(5(-296)\binom72+2\binom83+2\binom73+108\right)=30\,790 .
 $$
-Multiplying by the [geometric line count](../fixed_msw/geometry.py) of 29,504 gives 911,378,560 including the open contribution. Use `--without-graph-mark` in `combined.py` or the `extended` and `extended_gv` families to omit this prediction.
+Multiplying by the [geometric line count](../fixed_msw/geometry.py) of 29,504 gives 908,428,160 including the open contribution. Use `--without-graph-mark` in `combined.py` or the `extended` and `extended_gv` families to omit this prediction.
 
 Run in `code/python/msw_modular`. The reader verifies the affine substitutions through grade 1,000. The separate solver checks the homogeneous modular coefficients again from the specialized polar equations.
 

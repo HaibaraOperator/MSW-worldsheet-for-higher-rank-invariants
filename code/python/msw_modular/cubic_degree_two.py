@@ -1,10 +1,11 @@
 """A section test on X6 and a pulled-back bundle on X8. See CUBIC_DEGREE_TWO.md."""
 
 import argparse
-from math import comb, floor
+from math import floor
 from pathlib import Path
 
 # isort: off
+from octic_global import line_bundle
 from common import F, covers, key, lead, name, read, write
 from cubic_lifts import charge
 from incidence import P, start, support
@@ -90,10 +91,7 @@ def octic(surv):
     assert 2 + w == 19
     for r in range(3):
         assert F(3 - 11 * r, 3 * (3 + r)) > F(-5, 3)
-    # Each of the four coordinate planes contains three coordinate lines.
-    fixed = sum(1 for i in range(4) for j in range(4) if i != j)
-    assert fixed == 4 * comb(3, 2) == 12
-    return -fixed
+    return -line_bundle()
 
 
 def solve(k, gv, out):

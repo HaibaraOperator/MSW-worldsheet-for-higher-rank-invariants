@@ -6,6 +6,7 @@ from math import comb, floor
 from pathlib import Path
 
 # isort: off
+from octic_global import framed
 from common import covers, key, lead, read, write
 from geometry import lines, m, MODELS
 from restricted import folder
@@ -87,10 +88,10 @@ def flags(out):
     assert len(other) == 2 * comb(7, 3)
     a = sum(t[-1] for t in other)
     rows.append(("cubic_system", 1, a, len(other) - a, len(other)))
-    # The plane bundle quotient has two choices of support. For p away
-    # from L there is a pencil. Over p on L there is an affine line.
-    for label, z, f in [("bundle_away", 1, 2), ("bundle_on", 2, 1)]:
-        rows.append((label, 2 * z, f, 0, f))
+    # Count all supports using the global minimal resolution.
+    bundle = framed(out)
+    rows.append(("framed_bundle", 1, bundle, 0, bundle))
+    # Local checks in a chart with a projection centre off the support.
     for on in (False, True):
         split = (0, 1, -1) if on else (0, 0, 0)
         assert sum(2 - a for a in split) == 6 and sum(3 - a for a in split) == 9
@@ -112,7 +113,7 @@ def flags(out):
         [(*r, *(-N * r[1] * v for v in r[2:])) for r in rows],
     )
     opened, deleted = [-N * sum(r[1] * r[i] for r in rows) for i in (2, 3)]
-    assert opened + deleted == -N * (5 * e * comb(7, 2) + 2 * 56 + 2 * 35 + 8)
+    assert opened + deleted == -N * (5 * e * comb(7, 2) + 2 * 56 + 2 * 35 + bundle)
     return opened, deleted
 
 
