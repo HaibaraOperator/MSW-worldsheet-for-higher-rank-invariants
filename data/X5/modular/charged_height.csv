@@ -1,6 +1,9 @@
 X,degree,loss,residual,quadric_loss,extra_loss,first_residual_loss,residual_degree,method,correction,unresolved,B
+X5,34,45,14,42,3,4,1,commuting,198609155307750,37,
 X5,35,49,14,45,4,5,1,rank_three,-135632654522300,42,
 X5,37,53,15,51,2,3,1,rank_three,-26630489780750,62,
+X5,38,57,16,54,3,4,1,single_section,-480687470893625,77,
+X5,39,61,16,57,4,5,1,single_section,-515712654515250,86,
 X5,45,82,19,80,2,6,1,sixth,804385500,153,
 X5,45,83,19,80,3,6,1,sixth,-19964536750,164,
 X5,45,84,19,80,4,6,1,sixth,435255613665050,175,

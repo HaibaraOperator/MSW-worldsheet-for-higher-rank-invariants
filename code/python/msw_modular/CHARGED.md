@@ -1,12 +1,12 @@
 # Charged polar coefficients from hyperplane restrictions
 
-[Combined spectra](COMBINED.md) · [Two orientations](DUAL.md) · [Auxiliary tests](dual_tests.py) · [Calculator](charged.py) · [Additional X5 height tests](CHARGED_HEIGHT.md)
+[Combined spectra](COMBINED.md) · [Two orientations](DUAL.md) · [Auxiliary tests](dual_tests.py) · [Calculator](charged.py) · [Additional X5 height tests](CHARGED_HEIGHT.md) · [Projection bounds](COMMUTING.md)
 
 The extra equations use the fixed surface polynomial and the same signed incidence assumptions as the earlier two orientations. They are conditional predictions. The optional GV step evaluates shared curve factors using [the separate series calculation](GV_RECURSION.md). No wall-crossing formula enters either step.
 
 | Threefold | Previous endpoints checked | New equations | New numbers with GV | Equations still symbolic with GV | Distinct factors still needed |
 |---|---:|---:|---:|---:|---:|
-| [X5](../../../data/X5/modular/charged_gv_polar.csv) | 50 | 165 | 121 | 44 | 31 |
+| [X5](../../../data/X5/modular/charged_gv_polar.csv) | 50 | 165 | 123 | 42 | 29 |
 | [X6](../../../data/X6/modular/charged_gv_polar.csv) | 25 | 63 | 60 | 3 | 3 |
 | [X8](../../../data/X8/modular/charged_gv_polar.csv) | 14 | 23 | 23 | 0 | 0 |
 
@@ -15,8 +15,8 @@ The extra equations use the fixed surface polynomial and the same signed inciden
 | 6 | 5 / 5 | 0 / 0 | 0 / 0 |
 | 7 | 14 / 14 | 4 / 4 | 1 / 1 |
 | 8 | 25 / 20 | 13 / 13 | 4 / 4 |
-| 9 | 52 / 36 | 19 / 19 | 8 / 8 |
-| 10 | 69 / 46 | 27 / 24 | 10 / 10 |
+| 9 | 52 / 37 | 19 / 19 | 8 / 8 |
+| 10 | 69 / 47 | 27 / 24 | 10 / 10 |
 
 ## Necessary slope conditions
 

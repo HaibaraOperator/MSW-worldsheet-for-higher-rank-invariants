@@ -17,8 +17,10 @@ def ceil_div(x, y):
     return -((-x) // y)
 
 
-def no_section(k, a, n, v, b):
-    """Sufficient for D_C(-b) to have no sections if g(C)-1 >= v."""
+def no_section(k, a, n, v, b, *, allow_unit=False):
+    """Exclude sections, or all except a primitive complement with unit image."""
+    if allow_unit:
+        assert (k, a, b) == (5, 4, 1) and n in (38, 39)
     g = n - k * a * b
     if g < 0:
         return True
@@ -49,6 +51,8 @@ def no_section(k, a, n, v, b):
             continue
         if x:
             return False
+        if allow_unit:
+            continue
         t = s - (b + 1)
         if t < 0 or chi + (m(k, t) if t else 1) <= upper:
             return False
@@ -123,8 +127,60 @@ def half_graph(k, a, d, t):
     return scores, edges, Layers(k, a, d)
 
 
-def possible(k, a, n, b, target, *, rank_three=False):
+@cache
+def layers_without_pruning(s, g, n):
+    """All sums of g allowed cyclic vectors. Retain even the dominated ones."""
+    from projection import cyclic_quotients
+
+    if g == 1:
+        return frozenset(cyclic_quotients(5, s).get(n, ()))
+    return frozenset(
+        tuple(x + y for x, y in zip(L, M, strict=True))
+        for j in range(1, n - g + 2)
+        for L in layers_without_pruning(s, 1, j)
+        for M in layers_without_pruning(s, g - 1, n - j)
+    )
+
+
+def first_layers(a, n, h):
+    """Unpruned layer constraints for a first term on X5. See COMMUTING.md."""
+    from itertools import accumulate
+
+    g, p = h[0]
+    alpha = F(p, g)
+    mu = F(n, 5 * a) - F(a + 3, 2)
+    for s in range(ceil(F(g, 5)), a + 1):
+        for L in sorted(layers_without_pruning(s, g, 5 * s)):
+            if (
+                p + sum(ceil(alpha * v) - j * v for j, v in enumerate(L) if j)
+                > mu * 5 * s
+            ):
+                continue
+            if any(
+                size > sum(b for b, u in h if F(u, b) >= alpha - j)
+                for j, size in enumerate(accumulate(L))
+            ):
+                continue
+            yield L
+
+
+def excluded_by_commutation(k, a, n, h):
+    """A nonzero invariant space of plane rank below five is impossible."""
+    if k != 5 or not 2 <= h[0][0] <= 4 or a > 5:
+        return False
+    return all(L[1:3] == (2, 3) for L in first_layers(a, n, h))
+
+
+def possible(k, a, n, b, target, *, rank_three=False, commuting=False, unit=False):
     """Keep every possible list until one passes both no-section tests."""
+    single = (
+        unit
+        and k == 5
+        and a == 4
+        and n in (38, 39)
+        and b == 2
+        and no_section(k, a, n, target, 1, allow_unit=True)
+    )
     A, E, o = half_graph(k, a, n, -b)
     B, D, y = half_graph(k, a, -n, a - 1)
     L = a + 3
@@ -169,12 +225,20 @@ def possible(k, a, n, b, target, *, rank_three=False):
                     assert F(2, 5) > F(n, 20) - F(7, 2)
                     excluded += 1
                     continue
+                # A first term of slope one has at least rank minus unused cost
+                # sections after twisting by -1. See COMMUTING.md.
+                if single and h[0][0] == h[0][1] and h[0][0] - v // 8 >= 2:
+                    excluded += 1
+                    continue
+                if commuting and excluded_by_commutation(k, a, n, h):
+                    excluded += 1
+                    continue
                 return True, excluded
     return False, excluded
 
 
 @cache
-def test(k, n, v, cutoff=None, *, rank_three=False):
+def test(k, n, v, cutoff=None, *, rank_three=False, commuting=False, unit=False):
     """No curve with g-1 >= v that avoids the large hyperplane cut can start at a >= 3."""
     e = ceil(F(n - k, 2)) - 1 if cutoff is None else cutoff
     if 10 * n - m(k, 10) + tail(k, n, 11, n) >= v:
@@ -197,7 +261,9 @@ def test(k, n, v, cutoff=None, *, rank_three=False):
         if top >= v or a > 5:
             return False, audit
         cut = next(b for b in range(1, a + 5) if no_section(k, a, n, v, b))
-        survives, removed = possible(k, a, n, cut, v, rank_three=rank_three)
+        survives, removed = possible(
+            k, a, n, cut, v, rank_three=rank_three, commuting=commuting, unit=unit
+        )
         audit.append((n, v, a, old, top, cut, removed, int(survives)))
         if survives:
             return False, audit

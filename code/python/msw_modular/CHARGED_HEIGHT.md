@@ -1,13 +1,16 @@
-# Two stronger tests on X5
+# Additional height tests on X5
 
 [Charged extensions](CHARGED.md) · [Height calculator](charged_height.py) · [Plane test](projection_height.py) · [Geometry](../../../data/X5/modular/charged_height.csv) · [GV specialization](../../../data/X5/modular/charged_gv_height.csv)
 
-These tests provide 17 additional curve equations. After the optional GV substitution they give 19 further nonzero indices on X5, two each at ranks eight and nine and fifteen at rank ten. The procedure retains the [hyperplane and quadric section assumptions](QUADRIC_FRAMES.md), including those about the signs and singular supports. It uses the same strict bound on a positive residual and the same reverse tests below the first quadric. All degree and slope tests precede the GV substitution.
+These tests and the [commuting coordinate and section bounds](COMMUTING.md) provide 20 additional curve equations. After the optional GV substitution they give 21 further nonzero indices on X5, two at rank eight, three at rank nine and sixteen at rank ten. The procedure retains the [hyperplane and quadric section assumptions](QUADRIC_FRAMES.md), including those about the signs and singular supports. It uses the same strict bound on a positive residual and the same reverse tests below the first quadric. All degree and slope tests precede the GV substitution.
 
 | Curve degree | Losses added | Additional exclusion |
 |---:|---|---|
+| 34 | 45 | Commuting operators |
 | 35 | 49 | Rank-three prefix |
 | 37 | 53 | Rank-three prefix |
+| 38 | 57 | At most one section |
+| 39 | 61 | At most one section |
 | 45 | 82–84 | First equation of degree six |
 | 46 | 84–86 | First equation of degree six |
 | 47 | 87 | First equation of degree six |
@@ -26,7 +29,7 @@ If the vectors are independent, let $K=\ker\ell$. Both variables send $K$ into $
 
 If the vectors are dependent, change coordinates so $w$ preserves the first block. The successive images generated from $A(1)$ by $u$ add at most one rank at each step, because the first new image has rank one and multiplication surjects onto each new layer. At the point of the centre where $w$ vanishes, at least one of the defining equations of degrees four and five is nonzero. Its leading coefficient as a polynomial in $u$ is then a nonzero constant. It expresses all higher powers in terms of the first four or five, since $w$ preserves the initial block and commutes with $u$. Thus the generated module has plane rank between three and seven, necessarily five. Its first two new layers have rank one. As image quotients of $A(1-i)$ at $i=1,2$ they have degree at least $0,-1$ respectively. Torsion of dimension one can only increase the degree. The resulting subsheaf has plane slope at least $(3-1)/5=2/5$, strictly above $n/20-7/2$. This contradicts semistability on $S$ by comparing the linear terms of the reduced Hilbert polynomials.
 
-The two other surviving prefixes at degree 34 and loss 45 have fractional slopes. This argument does not exclude them.
+The two other surviving prefixes at degree 34 and loss 45 have fractional slopes. The [commutativity argument](COMMUTING.md#commutativity-in-degree-34) excludes both.
 
 ## First equation of degree six
 

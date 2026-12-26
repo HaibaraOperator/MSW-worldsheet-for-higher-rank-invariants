@@ -17,6 +17,10 @@ def stronger(k, n, v):
         return "sixth" if not test(k, n, v)[0] else "existing"
     if test(k, n, v, rank_three=True)[0]:
         return "rank_three"
+    if test(k, n, v, rank_three=True, commuting=True)[0]:
+        return "commuting"
+    if test(k, n, v, rank_three=True, commuting=True, unit=True)[0]:
+        return "single_section"
     return None
 
 

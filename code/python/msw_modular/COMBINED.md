@@ -6,7 +6,7 @@ The geometric interpretation of these files is conditional on the signed inciden
 
 | Threefold | Geometry only | With GV | Rank summaries | Rank-three family without GV | Rank-three family with GV |
 |---|---:|---:|---|---|---|
-| X5 | [4,424](../../../data/X5/modular/combined_polar.csv) | [7,231](../../../data/X5/modular/combined_gv_polar.csv) | [Geometry](../../../data/X5/modular/combined_summary.csv) · [GV](../../../data/X5/modular/combined_gv_summary.csv) | [31 inputs](../../../data/X5/modular/modular_form_r3_extended.csv) | [30 inputs](../../../data/X5/modular/modular_form_r3_extended_gv.csv) |
+| X5 | [4,424](../../../data/X5/modular/combined_polar.csv) | [7,233](../../../data/X5/modular/combined_gv_polar.csv) | [Geometry](../../../data/X5/modular/combined_summary.csv) · [GV](../../../data/X5/modular/combined_gv_summary.csv) | [31 inputs](../../../data/X5/modular/modular_form_r3_extended.csv) | [30 inputs](../../../data/X5/modular/modular_form_r3_extended_gv.csv) |
 | X6 | [1,788](../../../data/X6/modular/combined_polar.csv) | [2,828](../../../data/X6/modular/combined_gv_polar.csv) | [Geometry](../../../data/X6/modular/combined_summary.csv) · [GV](../../../data/X6/modular/combined_gv_summary.csv) | [12 inputs](../../../data/X6/modular/modular_form_r3_extended.csv) | [10 inputs](../../../data/X6/modular/modular_form_r3_extended_gv.csv) |
 | X8 | [1,017](../../../data/X8/modular/combined_polar.csv) | [1,387](../../../data/X8/modular/combined_gv_polar.csv) | [Geometry](../../../data/X8/modular/combined_summary.csv) · [GV](../../../data/X8/modular/combined_gv_summary.csv) | [10 inputs](../../../data/X8/modular/modular_form_r3_extended.csv) | [8 inputs](../../../data/X8/modular/modular_form_r3_extended_gv.csv) |
 
@@ -24,16 +24,16 @@ The first three data columns show **numerical from geometry / numerical with GV 
 | 6 | 372/512/923 | 159/200/378 | 88/96/203 | 491/407 | 201/175 | 112/107 |
 | 7 | 515/814/1549 | 210/314/608 | 128/156/333 | 846/731 | 337/291 | 192/175 |
 | 8 | 746/1240/2595 | 303/490/1014 | 171/232/519 | 1485/1349 | 585/524 | 309/284 |
-| 9 | 983/1738/3928 | 384/671/1497 | 223/329/774 | 2372/2182 | 891/823 | 477/442 |
-| 10 | 1339/2420/5961 | 530/939/2283 | 287/450/1121 | 3777/3525 | 1429/1340 | 713/668 |
+| 9 | 983/1739/3928 | 384/671/1497 | 223/329/774 | 2372/2181 | 891/823 | 477/442 |
+| 10 | 1339/2421/5961 | 530/939/2283 | 287/450/1121 | 3776/3524 | 1429/1340 | 713/668 |
 
-Geometry gives **7,229** numerical positions, of which 2,663 are nonzero. With GV the counts are **11,446** and 6,880. The same 4,566 positions are zero. Of 25,142 positions, the latter tables still have 13,622 independent inputs (13,588 index coordinates and 34 curve directions) and 61 dependent modular positions. The geometric tables alone have 14,866 independent inputs, including the shared curve directions. These are dimensions for the implemented conditions over the rationals. Additional geometry could impose more equations.
+Geometry gives **7,229** numerical positions, of which 2,663 are nonzero. With GV the counts are **11,448** and 6,882. The same 4,566 positions are zero. Of 25,142 positions, the latter tables still have 13,620 independent inputs (13,588 index coordinates and 32 curve directions) and 61 dependent modular positions. The geometric tables alone have 14,865 independent inputs, including the shared curve directions. These are dimensions for the implemented conditions over the rationals. Additional geometry could impose more equations.
 
 The [rank-one and rank-two functions](low/README.md) give all orders subject to the earlier hypotheses. Rank three is the first obstruction on all three hypersurfaces. Each exact rank-three family includes the mock modular completion. Choosing an arbitrary origin for it would give numerical Fourier coefficients without determining the physical indices. The files retain the free variables.
 
 ## What the recursion contributes
 
-The inversion in [Alexandrov, Feyzbakhsh, Klemm, Pioline and Schimannek, Section 4.2](https://arxiv.org/pdf/2301.08066#page=28) uses wall crossing and treats the rank-one problem. It is excluded here. The [GV series calculation](GV_RECURSION.md#which-recursion-is-used) instead uses logarithmic differentiation and an independent product check. It specializes the curve factors of the fixed-polynomial equations. See [the input ranges](DUAL.md#optional-gv-series) for the first missing connected terms, excluded source rows and inferred inputs. The [charged extensions](CHARGED.md) add 251 equations. GV inputs give 204 further numerical entries using [two additional height tests](CHARGED_HEIGHT.md). The other 47 equations involve 31 curve factors on X5 and three on X6. Supplying those would still leave 13,588 free index coordinates in this system.
+The inversion in [Alexandrov, Feyzbakhsh, Klemm, Pioline and Schimannek, Section 4.2](https://arxiv.org/pdf/2301.08066#page=28) uses wall crossing and treats the rank-one problem. It is excluded here. The [GV series calculation](GV_RECURSION.md#which-recursion-is-used) instead uses logarithmic differentiation and an independent product check. It specializes the curve factors of the fixed-polynomial equations. See [the input ranges](DUAL.md#optional-gv-series) for the first missing connected terms, excluded source rows and inferred inputs. The [charged extensions](CHARGED.md) add 251 equations. GV inputs give 206 further numerical entries using the [height tests](CHARGED_HEIGHT.md) and [additional projection bounds](COMMUTING.md). The other 45 equations involve 29 curve factors on X5 and three on X6. Supplying those would still leave 13,588 free index coordinates in this system.
 
 All geometric entries survive the GV substitution unchanged, including the [revised X5 conventions](DUAL.md#scope-and-signs). The two calculations share inputs and assumptions. Agreement is a consistency check.
 
