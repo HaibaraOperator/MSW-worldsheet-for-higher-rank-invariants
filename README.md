@@ -67,7 +67,7 @@ This repository collects Maldacena–Strominger–Witten (MSW) indices, Gopakuma
 
 ### X5, X6 and X8 modular reconstruction
 
-[Guide and generator](code/python/msw_modular) · [Rank 1–3 formulas](code/python/msw_modular/low) · [Rank 4](code/python/msw_modular/FOUR.md) · [Rank 5](code/python/msw_modular/FIVE.md) · [Rank 6](code/python/msw_modular/SIX.md) · [Additional geometry](code/python/msw_modular/INCIDENCE.md) · [Ranks 8–10](code/python/msw_modular/UPPER.md) · [Conditional X5 inputs](code/python/msw_modular#quintic-at-rank-two)
+[Guide and generator](code/python/msw_modular) · [Rank 1–3 formulas](code/python/msw_modular/low) · [Conditional rank 3 updates](code/python/msw_modular/CUBIC_LIFTS.md) · [Rank 4](code/python/msw_modular/FOUR.md) · [Rank 5](code/python/msw_modular/FIVE.md) · [Rank 6](code/python/msw_modular/SIX.md) · [Additional geometry](code/python/msw_modular/INCIDENCE.md) · [Ranks 8–10](code/python/msw_modular/UPPER.md) · [Conditional X5 inputs](code/python/msw_modular#quintic-at-rank-two)
 
 | Model | Polar status, ranks 1–10 | Ranks 1 and 2 through grade 1,000 | Rank 3 [through grade 1,000](code/python/msw_modular/low#rank-three-through-grade-1000) | Rank 1–3 expressions | Rank 4 family | Rank 5 family | Rank 6 family |
 |---|---|---|---|---|---|---|---|
