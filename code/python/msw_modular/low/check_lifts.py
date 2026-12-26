@@ -5,8 +5,9 @@ from pathlib import Path
 
 import long_three as fast
 import reconstruct as a
-import verify as v
 from readback import low_family
+
+import verify as v
 
 
 def check(k, grade):
@@ -22,8 +23,19 @@ def check(k, grade):
         for t in v.read(src / "boundary_polar.csv")
         if t["r"] == "3" and t["parameter"] and t["status"] == "numeric"
     ]
-    for mode in {5: ("fixed", "fibre", "gv"), 3: ("fixed", "gv"), 2: ("fixed",)}[k]:
-        extra = v.read(src / f"cubic_{mode}.csv") if k != 2 else []
+    for mode in {
+        5: ("fixed", "fibre", "gv", "dual"),
+        3: ("fixed", "gv", "dual"),
+        2: ("fixed", "dual"),
+    }[k]:
+        if mode == "dual":
+            extra = [
+                t | {"curve": ""}
+                for t in v.read(src / "dual_polar.csv")
+                if t["source"] == "cubic" and t["r"] == "3"
+            ]
+        else:
+            extra = v.read(src / f"cubic_{mode}.csv") if k != 2 else []
         curve = {t["curve"] for t in extra if t["curve"]}
         assert len(curve) <= 1
         sols = v.expressions(src / f"modular_form_r3_{mode}.csv", k, 3)

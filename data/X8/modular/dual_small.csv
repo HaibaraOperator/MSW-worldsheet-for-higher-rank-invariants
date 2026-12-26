@@ -1,0 +1,5 @@
+X,degree,loss,residual,method,previous,B
+X8,4,0,0,check,24,24
+X8,4,1,0,check,-4440,-4440
+X8,5,0,1,check,354048,354048
+X8,5,1,1,check,-42485760,-42485760

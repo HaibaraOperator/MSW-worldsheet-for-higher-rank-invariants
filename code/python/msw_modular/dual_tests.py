@@ -1,0 +1,158 @@
+"""Necessary tests for the two fixed-polynomial orientations. See DUAL.md."""
+
+from functools import partial
+from math import ceil, floor
+
+# isort: off
+from common import F, lead
+from incidence import P, start, support
+from bounds import middle
+from geometry import m
+from lift import proper_lift, raw_maps, primitive_bound
+from minimal_surface import avoid_any, residual
+from surface_test import ceiling, negative, removed
+from hyperplane_rank2 import upper
+from surface_flags import threshold
+
+strong = partial(ceiling, cap=upper)
+
+
+def limit(k, r, d):
+    return max(0, ceil(F((r - 1) * (k * r - 2 * d), 2 * r)) - 1)
+
+
+def inspect(k, r, d, i):
+    H = F((r - 1) * (k * r - 2 * d), 2 * r)
+    h = limit(k, r, d)
+    if d == 0:
+        return [], [], "neutral"
+    if not middle(k, r, d, i):
+        return [], [], "middle"
+    D = k * r - d
+    if 2 * h >= D - k:
+        return [], [], "intersect"
+    cert = []
+    if min(support(k, r, d), support(k, r, D)) <= i:
+        return [], [], "width0"
+    if any(2 * P(k, b) >= r * b for b in range(1, d + h + 1)):
+        return [], [], "lowuniq"
+    for b in range(1, D + 1):
+        if 2 * P(k, b) >= r * b and (
+            h < D - b or 2 * avoid_any(k, b, h - D + b) >= r * b
+        ):
+            return [], [], "dualuniq"
+    for n, a, t, s, left, right in raw_maps(k, r, d, i, F(0)):
+        if max(left, right) >= 13 * k + 1:
+            return [], [], "degree"
+        if n == 1 and a == -1 and t + r - s <= 2:
+            for item in negative(k, r, d, i, t, s, left, right, strong):
+                tag, x, y, cost, loss, _, _ = item
+                if tag == "block":
+                    if (
+                        H == 0
+                        and t == r - s == 0
+                        and residual(k, y, loss, d) is not None
+                    ):
+                        cert.append(("divide0", x, y, cost, loss, 0, ""))
+                        continue
+                    return [], [], f"negative_{t}_{r - s}"
+                cert.append(item)
+            continue
+        if n != 1 or (a, t, r - s) not in ((0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)):
+            return [], [], f"other{n}_{a}_{t}_{r - s}"
+        if not t and s == r:
+            e = d - k * r * a
+            for x in range(max(-e, 0), min(floor(left), floor(right) - e) + 1):
+                y = x + e
+                cost = r * min(x, y) + P(k, abs(e)) - P(k, x) - P(k, y)
+                if cost > i:
+                    continue
+                loss = i - cost
+                if a:
+                    if not y:
+                        cert.append(("complement", x, y, cost, loss, "", ""))
+                        continue
+                    z = residual(k, x, loss, h)
+                    if z is None:
+                        return [], [], f"twist_pair{y}"
+                    cert.append(("twist_low", x, y, cost, loss, z, ""))
+                elif x <= h:
+                    cert.append(("low", x, y, cost, loss, "", ""))
+                else:
+                    if residual(k, y, loss, 0) is None:
+                        return [], [], f"full_pair{x}"
+                    cert.append(("full_high", x, y, cost, loss, 0, ""))
+        else:
+            for x in range(floor(left) + 1):
+                for y in range((floor(right) if t else x) + 1):
+                    if not t and x - y < H:
+                        continue
+                    delta = d - k * (r - 1) + x - y
+                    low = (
+                        support(k, r, d)
+                        - m(k, r - 1)
+                        - P(k, x)
+                        - P(k, y)
+                        + (r - 1) * y
+                        - primitive_bound(k, delta)
+                    )
+                    assert low.denominator == 1
+                    if low > i or removed(k, r, d, i, x, y, t, strong):
+                        continue
+                    loss = i - int(low)
+                    if t:
+                        if not y:
+                            tag = "kernel_high"
+                        elif not x and proper_lift(k, delta, loss):
+                            tag = "kernel_low"
+                        else:
+                            return [], [], f"kernel{x}_{y}"
+                    else:
+                        if not x:
+                            tag = "proper_low"
+                        elif not y and (
+                            not loss or proper_lift(k, k * (2 - r) - delta, loss)
+                        ):
+                            tag = "proper_high"
+                        else:
+                            return [], [], f"proper{x}_{y}"
+                    cert.append((tag, x, y, int(low), loss, "", delta))
+    present = {v[1] for v in cert if v[0] == "low"}
+    if 0 not in present:
+        return [], [], "no_map"
+    entries = []
+    for x in range(h + 1):
+        y = d + x
+        cost = r * x + P(k, d) - P(k, x) - P(k, y)
+        assert cost == threshold(k, D, x)
+        if cost > i:
+            continue
+        if m(k, 1) + P(k, D - x) - D - i + cost <= 0:
+            return [], [], "flagwidth"
+        if (x and cost <= 0) or support(k, r, d) <= i + r * x:
+            return [], [], "lowwidth"
+        if x not in present:
+            return [], [], "unlisted"
+        if H and any(
+            2 * max(y * r - b * d, x * r + b * d) >= k * b * r * (r - b)
+            for b in range(1, r)
+        ):
+            return [], [], "support"
+        entries.append(("full", x, y, cost, 0))
+    return entries, cert, "ok"
+
+
+def sectors(k):
+    """One consecutive tested interval per folded positive charge."""
+    for r in range(4, 11):
+        for d in range(1, k * r // 2 + 1):
+            j0 = floor(start(k, r, d))
+            for j in range(j0, ceil(-lead(k, r, d))):
+                i = j - j0
+                E, L, why = inspect(k, r, d, i)
+                yield (r, d, j), i, E, L, why
+                if why != "ok":
+                    break
+            else:
+                j = ceil(-lead(k, r, d))
+                yield (r, d, j), j - j0, [], [], "end"

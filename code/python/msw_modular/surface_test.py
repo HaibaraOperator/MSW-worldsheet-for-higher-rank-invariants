@@ -13,7 +13,7 @@ from surface_flags import cap2
 
 
 @cache
-def ceiling(k, r, d, x, y, strict=True):
+def ceiling(k, r, d, x, y, strict=True, cap=cap2):
     """Euler bound for the rank-one extension via its pure restriction."""
     D = k * r - d + y
     h = F((r - 1) * (k * r - 2 * d), 2 * r)
@@ -26,7 +26,7 @@ def ceiling(k, r, d, x, y, strict=True):
         delta = y - F(d * (r - 2), r)
         if b < delta or strict and b == delta:
             continue
-        v = 2 * m(k, 1) + cap2(k, u)
+        v = 2 * m(k, 1) + cap(k, u)
         lo = floor(h + y - b) + 1 if strict else ceil(h + y - b)
         for z in range(max(x - b, lo), ceil(F(u - k, 2))):
             v = max(v, 2 * m(k, 1) + P(k, z) + P(k, u - z) - (u - z))
@@ -34,7 +34,7 @@ def ceiling(k, r, d, x, y, strict=True):
     return best
 
 
-def removed(k, r, d, i, x, y, kernel):
+def removed(k, r, d, i, x, y, kernel, ceiling=ceiling):
     if kernel:
         return (
             m(k, r - 1) + P(k, y) - (r - 1) * y + ceiling(k, r, d, x, y)
@@ -73,7 +73,7 @@ def torsion(k, t, beta, u):
     return best
 
 
-def negative(k, r, d, i, t, s, left, right):
+def negative(k, r, d, i, t, s, left, right, ceiling=ceiling):
     """All rank-one maps of twist -1 with at most two missing surface units."""
     e = d + k * r
     beta = F(e, k * r) - F(r, 2)
