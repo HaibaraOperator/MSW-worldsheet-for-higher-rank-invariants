@@ -53,11 +53,24 @@ def empty(k, r, d, i, label, q, x, v, reason):
     return certificate(k, n, b, v) is not None
 
 
-def run(k, dest, gv):
+def run(
+    k,
+    dest,
+    gv,
+    *,
+    title="forced_axes",
+    extra_sources=(),
+    front=start,
+    allowed=empty,
+    check=certificate,
+    discard=None,
+):
     src = folder(name(k))
     out = src if dest is None else dest / name(k)
     out.mkdir(exist_ok=True, parents=True)
-    records = discovery(k, src, out, tagname="forced_axes", start=start, empty=empty)
+    records = discovery(
+        k, src, out, tagname=title, start=front, empty=allowed, discard=discard
+    )
     checks = []
     tested = set()
 
@@ -69,7 +82,7 @@ def run(k, dest, gv):
         n = q + x
         f = r * x + P(k, q) - P(k, n) - P(k, x)
         b = i - f
-        u, target, cap, w = certificate(k, n, b, v)
+        u, target, cap, w = check(k, n, b, v)
         assert 0 <= u <= v and 2 * u < n - k and cap < target
         assert all(reverse(k, n, j, u, ideal=True) for j in range(b + 1))
         equal = 0
@@ -115,20 +128,42 @@ def run(k, dest, gv):
             )
         return {}, (q, x, n, v, f, b, sign(width + b - 1) * width, "", 0)
 
-    prev = compute(k, src, out, records, False, restriction=True, forced=summand)
+    prev = compute(
+        k,
+        src,
+        out,
+        records,
+        False,
+        restriction=True,
+        forced=summand,
+        title=title,
+        extra_sources=extra_sources,
+    )
     write(
-        out / "forced_axes_cuts.csv",
+        out / f"{title}_cuts.csv",
         "X r d loss side orientation x cut failure degree budget unique_cut target upper min_flag_width width known",
         checks,
     )
     if gv:
         checks.clear()
-        compute(k, src, out, records, True, prev, restriction=True, forced=summand)
+        compute(
+            k,
+            src,
+            out,
+            records,
+            True,
+            prev,
+            restriction=True,
+            forced=summand,
+            title=title,
+            extra_sources=extra_sources,
+        )
         write(
-            out / "forced_axes_gv_cuts.csv",
+            out / f"{title}_gv_cuts.csv",
             "X r d loss side orientation x cut failure degree budget unique_cut target upper min_flag_width width known",
             checks,
         )
+    return records
 
 
 if __name__ == "__main__":

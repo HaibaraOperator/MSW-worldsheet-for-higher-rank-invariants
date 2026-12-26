@@ -55,7 +55,7 @@ Run from `code/python/msw_modular` with the earlier tables installed.
 
 ```sh
 python -B forced_axes.py --gv
-python -B combined.py --gv --verify
+python -B combined.py --gv --verify --without-filtered-axes --dest cuts
 python -B combined.py --gv --verify --without-forced-axes --dest earlier
 ```
 

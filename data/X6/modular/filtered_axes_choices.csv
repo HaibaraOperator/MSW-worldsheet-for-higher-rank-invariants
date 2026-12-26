@@ -1,0 +1,4 @@
+X,r,d,j,loss,test,x,y,cutoff,semistable_slack,b,z,degree,slack
+X6,7,4,31,20,proper_restriction,6,0,4,-1,0,1,1,2
+X6,7,4,31,20,proper_restriction,6,0,4,-1,0,3,3,0
+X6,7,4,31,20,kernel_restriction,6,1,9,-1,6,3,9,2

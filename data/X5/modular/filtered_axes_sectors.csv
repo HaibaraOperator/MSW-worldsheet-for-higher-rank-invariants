@@ -1,0 +1,12 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X5,4,9,12,12,3,4,1,1=no_map
+X5,5,2,23,23,17,18,1,1=proper10_0 2=support_ordinary
+X5,5,3,22,22,15,16,1,1=other2_-2_0_0
+X5,5,4,22,22,14,15,1,1=other2_-2_0_0
+X5,5,5,22,22,14,15,1,1=proper10_0 2=proper10_0 3=proper10_0 4=proper10_0 5=support_ordinary
+X5,5,7,21,21,9,10,1,1=proper5_0 2=kernel4_1 3=kernel4_1 4=kernel4_1 5=kernel4_1 6=kernel4_1 7=kernel4_1 8=kernel4_1 9=two_cuts_ordinary
+X5,7,3,50,50,40,41,6,6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=two_cuts_ordinary
+X5,7,4,50,51,38,40,6,6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X5,7,5,48,50,36,39,6,6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X5,7,6,48,49,32,34,6,6=kernel0_1 7=kernel0_1 8=kernel0_1 9=kernel0_1 10=kernel0_1 11=kernel0_1 12=kernel0_1
+X5,7,7,48,49,29,31,7,7=kernel10_1 8=kernel10_1 9=kernel10_1 10=kernel10_1 11=kernel10_1 12=kernel10_1

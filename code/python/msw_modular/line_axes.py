@@ -63,7 +63,7 @@ def check_pair(k, r, q, i, x, v, label, H):
     return "ok"
 
 
-def inspect_line(k, r, d, i, depth=None, *, restriction=None, empty=None):
+def inspect_line(k, r, d, i, depth=None, *, restriction=None, empty=None, discard=None):
     """Sufficient charge, support, genus and width tests for the extra two summands."""
     H = F((r - 1) * (k * r - 2 * d), 2 * r)
     if H <= 0 or d <= 1:
@@ -75,7 +75,15 @@ def inspect_line(k, r, d, i, depth=None, *, restriction=None, empty=None):
         ):
             return [], [], reason
     return inspect(
-        k, r, d, i, slices=True, line=True, depth=depth, restriction=restriction
+        k,
+        r,
+        d,
+        i,
+        slices=True,
+        line=True,
+        depth=depth,
+        restriction=restriction,
+        discard=discard,
     )
 
 

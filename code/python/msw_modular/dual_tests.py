@@ -100,6 +100,7 @@ def inspect(
     line=False,
     depth=None,
     restriction=None,
+    discard=None,
 ):
     new = depth is not None
     if new:
@@ -138,6 +139,9 @@ def inspect(
                 continue
             return [], [], "dualuniq"
     for n, a, t, s, left, right in raw_maps(k, r, d, i, F(0)):
+        if discard is not None and discard(k, r, d, i, n, a, t, s, left, right):
+            cert.append(("filtered", n, a, i, 0, t, r - s))
+            continue
         if max(left, right) >= 13 * k + 1:
             return [], [], "degree"
         if quadric_neutral and r == 4 and n > 1:

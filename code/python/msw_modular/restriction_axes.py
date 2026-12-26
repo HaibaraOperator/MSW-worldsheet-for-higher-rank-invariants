@@ -68,7 +68,9 @@ def frontier(k, src):
         yield r, d, j, *used.get((r, d), (i, depth))
 
 
-def discovery(k, src, out, *, tagname="restriction_axes", start=frontier, empty=None):
+def discovery(
+    k, src, out, *, tagname="restriction_axes", start=frontier, empty=None, discard=None
+):
     model = name(k)
     records = []
     tests = []
@@ -82,7 +84,14 @@ def discovery(k, src, out, *, tagname="restriction_axes", start=frontier, empty=
             attempts = []
             for depth in range(current, 13):
                 E, L, why = inspect_line(
-                    k, r, d, i, depth, restriction=transfer, empty=empty
+                    k,
+                    r,
+                    d,
+                    i,
+                    depth,
+                    restriction=transfer,
+                    empty=empty,
+                    discard=discard,
                 )
                 if why == "ok":
                     break
@@ -112,7 +121,7 @@ def discovery(k, src, out, *, tagname="restriction_axes", start=frontier, empty=
         )
         for i, min_depth in [(first - 1, old), *scans]:
             E, L, why = inspect_line(
-                k, r, d, i, current, restriction=transfer, empty=empty
+                k, r, d, i, current, restriction=transfer, empty=empty, discard=discard
             )
             assert why == "ok" and i >= 0, (model, r, d, i, current, why)
             u = (r, d, i + j)

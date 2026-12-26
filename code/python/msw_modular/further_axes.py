@@ -101,7 +101,7 @@ def discovery(k, src, out):
     return results
 
 
-def earlier(src, suffix, *, further=False, restriction=False):
+def earlier(src, suffix, *, further=False, restriction=False, extra_sources=()):
     old = {}
     prev = defaultdict(dict)
     stems = ["dual", "charged", "line_axes"]
@@ -109,7 +109,7 @@ def earlier(src, suffix, *, further=False, restriction=False):
         stems.append("further_axes")
     if restriction:
         stems.append("restriction_axes")
-    for stem in stems:
+    for stem in [*stems, *extra_sources]:
         flag = stem + suffix
         for row in read(src / f"{flag}_polar.csv"):
             if row["status"] != "check":
@@ -128,17 +128,33 @@ def earlier(src, suffix, *, further=False, restriction=False):
     return old, prev
 
 
-def compute(k, src, out, records, gv, prior=None, *, restriction=False, forced=None):
+def compute(
+    k,
+    src,
+    out,
+    records,
+    gv,
+    prior=None,
+    *,
+    restriction=False,
+    forced=None,
+    title="forced_axes",
+    extra_sources=(),
+):
     suffix = "_gv" if gv else ""
     tag = ("restriction_axes" if restriction else "further_axes") + suffix
     if forced is not None:
         assert restriction
-        tag = "forced_axes" + suffix
+        tag = title + suffix
     X = name(k)
     B, rules = load(k, src, gv)
     extra_height(k, rules, gv, out)
     old, prev = earlier(
-        src, suffix, further=restriction, restriction=forced is not None
+        src,
+        suffix,
+        further=restriction,
+        restriction=forced is not None,
+        extra_sources=extra_sources,
     )
     equations = {}
     data = []

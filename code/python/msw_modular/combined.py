@@ -127,6 +127,7 @@ def append_extensions(
     near=True,
     residual=True,
     forced=True,
+    filtered=True,
 ):
     model = name(k)
     extra = []
@@ -156,6 +157,7 @@ def append_extensions(
                     "further_axes",
                     "restriction_axes",
                     "forced_axes",
+                    "filtered_axes",
                 )
                 or not gv
             )
@@ -180,6 +182,8 @@ def append_extensions(
                 families.append("restriction_axes")
                 if forced:
                     families.append("forced_axes")
+                    if filtered and k in (3, 5):
+                        families.append("filtered_axes")
         for family in families:
             label = family + ("_gv" if gv else "")
             for t in read(src / f"{label}_polar.csv"):
@@ -293,6 +297,7 @@ def analyze(
     near=True,
     residual=True,
     forced=True,
+    filtered=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -320,6 +325,7 @@ def analyze(
         near,
         residual,
         forced,
+        filtered,
     )
     changed = covered(k, T)
     write(
@@ -465,6 +471,7 @@ def run(
     near=True,
     residual=True,
     forced=True,
+    filtered=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -490,6 +497,7 @@ def run(
         near,
         residual,
         forced,
+        filtered,
     )
     if check:
         verify(src, out, False)
@@ -513,6 +521,7 @@ def run(
             near,
             residual,
             forced,
+            filtered,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -615,6 +624,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit extra grades requiring a forced hyperplane cut",
     )
+    p.add_argument(
+        "--without-filtered-axes",
+        action="store_true",
+        help="Omit the refined Chern and projected curve tests",
+    )
     args = p.parse_args()
     for k in args.k:
         run(
@@ -636,4 +650,5 @@ if __name__ == "__main__":
             not args.without_near_quadric,
             not args.without_quadric_line,
             not args.without_forced_axes,
+            not args.without_filtered_axes,
         )
