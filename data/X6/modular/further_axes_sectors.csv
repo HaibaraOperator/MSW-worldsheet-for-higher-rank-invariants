@@ -1,0 +1,13 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X6,7,6,29,29,17,18,1,1=proper4_0 2=proper4_0 3=proper4_0
+X6,7,7,26,26,11,12,1,1=proper3_0 2=proper3_0 3=proper3_0
+X6,7,8,27,27,11,12,2,2=proper3_0 3=proper3_0
+X6,9,6,51,51,33,34,1,1=kernel0_1 2=kernel0_1 3=kernel0_1
+X6,9,7,48,49,26,28,1,1=kernel0_1 2=kernel0_1 3=kernel0_1
+X6,9,8,48,48,24,25,1,1=kernel0_1 2=kernel0_1 3=kernel0_1
+X6,9,9,46,48,22,25,1,1=proper4_0 2=proper4_0 3=proper5_1
+X6,9,11,43,45,16,19,3,3=kernel0_1
+X6,9,13,39,39,11,12,2,2=kernel0_1 3=kernel1_1
+X6,10,5,65,65,45,46,2,2=kernel0_1 3=kernel0_1
+X6,10,12,52,53,20,22,3,3=kernel0_1
+X6,10,14,47,47,12,13,1,1=proper1_0 2=proper1_0 3=kernel1_1

@@ -1,0 +1,17 @@
+X,r,d,j,loss,source,x,y,A,extension_loss,quotient_degree,slack
+X8,9,5,34,18,proper_lift,4,0,7,4,1,1
+X8,9,6,34,18,proper_lift,3,0,7,4,1,1
+X8,9,6,34,18,proper_lift,4,0,8,6,2,0
+X8,9,7,29,11,proper_lift,2,0,7,4,1,1
+X8,9,7,30,12,proper_lift,2,0,7,5,1,2
+X8,9,7,30,12,proper_lift,2,0,7,5,2,0
+X8,9,8,28,11,proper_lift,1,0,7,4,1,1
+X8,9,8,29,12,proper_lift,1,0,7,5,1,2
+X8,9,8,29,12,proper_lift,1,0,7,5,2,0
+X8,9,8,29,12,proper_lift,2,0,8,6,2,0
+X8,10,4,44,30,proper_lift,6,0,8,6,2,0
+X8,10,6,40,22,proper_lift,4,0,8,6,2,0
+X8,10,8,35,14,proper_lift,2,0,8,6,2,0
+X8,10,8,36,15,proper_lift,2,0,8,7,1,0
+X8,10,8,36,15,proper_lift,2,0,8,7,2,1
+X8,10,9,34,10,proper_lift,1,0,8,6,2,0

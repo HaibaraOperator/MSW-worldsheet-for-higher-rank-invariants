@@ -67,7 +67,34 @@ def primitive_line(k, A, loss):
     return [(x, q) for x, q in possible if q <= E] == [(1, E)]
 
 
-def inspect(k, r, d, i, *, quadric_neutral=False, slices=False, line=False):
+def quotients(k, A, loss):
+    """List every quotient not ruled out and the energy slack at that degree."""
+    if A <= 2 or loss < 1:
+        return ()
+    E = start(k, 1, A % k) + loss
+    h = min((A + k) % (2 * k), -(A + k) % (2 * k))
+    if E + F(k, 4) - F(A * A, 4 * k) >= start(k, 2, h):
+        return ()
+    result = []
+    for b in range(1, ceil(F(A, 2))):
+        z = E - start(k, 1, b % k) - start(k, 1, (A - b) % k) - F(b * (A - b), k)
+        if z >= 0:
+            assert z.denominator == 1
+            result.append((b, int(z)))
+    return tuple(result)
+
+
+def quotient_bound(k, A, loss, depth):
+    feasible = quotients(k, A, loss)
+    return bool(feasible) and max(x for x, d in feasible) <= depth
+
+
+def inspect(k, r, d, i, *, quadric_neutral=False, slices=False, line=False, depth=None):
+    new = depth is not None
+    if new:
+        assert line and isinstance(depth, int) and depth >= 1
+    else:
+        depth = int(line)
     if line:
         assert slices and d > 0 and not quadric_neutral
     if quadric_neutral:
@@ -166,25 +193,45 @@ def inspect(k, r, d, i, *, quadric_neutral=False, slices=False, line=False):
                     if not y:
                         cert.append(("complement", x, y, cost, loss, "", ""))
                         continue
-                    if line and y == 1:
-                        cert.append(("line_complement", x, y, cost, loss, h + 1, ""))
+                    if y <= depth:
+                        cert.append(
+                            (
+                                "line_complement" if y == 1 else "extra_complement",
+                                x,
+                                y,
+                                cost,
+                                loss,
+                                h + y,
+                                "",
+                            )
+                        )
                         continue
-                    z = residual(k, x, loss, h + int(line))
+                    z = residual(k, x, loss, h + depth)
                     if z is None:
                         return [], [], f"twist_pair{y}"
                     cert.append(("twist_low", x, y, cost, loss, z, ""))
                 elif x <= h:
                     cert.append(("low", x, y, cost, loss, "", ""))
-                elif line and x == h + 1:
-                    cert.append(("next_low", x, y, cost, loss, 0, ""))
+                elif x <= h + depth:
+                    cert.append(
+                        (
+                            "next_low" if x == h + 1 else "extra_low",
+                            x,
+                            y,
+                            cost,
+                            loss,
+                            x - h - 1,
+                            "",
+                        )
+                    )
                 else:
-                    if residual(k, y, loss, int(line)) is None:
+                    if residual(k, y, loss, depth) is None:
                         if quadric_neutral and residual(k, x, loss // 2, 0) is not None:
                             assert x == y
                             cert.append(("either_hyperplane", x, y, cost, loss, 0, ""))
                             continue
                         return [], [], f"full_pair{x}"
-                    cert.append(("full_high", x, y, cost, loss, int(line), ""))
+                    cert.append(("full_high", x, y, cost, loss, depth, ""))
         else:
             for x in range(floor(left) + 1):
                 for y in range((floor(right) if t else x) + 1):
@@ -213,6 +260,8 @@ def inspect(k, r, d, i, *, quadric_neutral=False, slices=False, line=False):
                             tag = "kernel_low"
                         elif line and not x and primitive_line(k, -delta, loss):
                             tag = "kernel_line"
+                        elif new and not x and quotient_bound(k, -delta, loss, depth):
+                            tag = "kernel_lift"
                         else:
                             return [], [], f"kernel{x}_{y}"
                     else:
@@ -228,6 +277,12 @@ def inspect(k, r, d, i, *, quadric_neutral=False, slices=False, line=False):
                             and primitive_line(k, delta - k * (2 - r), loss)
                         ):
                             tag = "proper_line"
+                        elif (
+                            new
+                            and not y
+                            and quotient_bound(k, delta - k * (2 - r), loss, depth)
+                        ):
+                            tag = "proper_lift"
                         else:
                             return [], [], f"proper{x}_{y}"
                     cert.append((tag, x, y, int(low), loss, "", delta))

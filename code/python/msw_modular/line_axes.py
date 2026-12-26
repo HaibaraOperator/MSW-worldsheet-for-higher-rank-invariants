@@ -19,19 +19,23 @@ from restricted import folder
 from surface_flags import threshold
 
 
-def extra(k, r, d):
+def extra(k, r, d, depth=1):
     H = F((r - 1) * (k * r - 2 * d), 2 * r)
     assert H > 0
-    x = ceil(H)
-    return [("ordinary", d, x, 0), ("complement", k * r - d, 1, x)]
+    h = ceil(H) - 1
+    return [
+        v
+        for t in range(1, depth + 1)
+        for v in [("ordinary", d, h + t, t - 1), ("complement", k * r - d, t, h + t)]
+    ]
 
 
-def inspect_line(k, r, d, i):
+def inspect_line(k, r, d, i, depth=None):
     """Sufficient charge, support, genus and width tests for the extra two summands."""
     H = F((r - 1) * (k * r - 2 * d), 2 * r)
     if H <= 0 or d <= 1:
         return [], [], "outside"
-    for label, q, x, v in extra(k, r, d):
+    for label, q, x, v in extra(k, r, d, depth or 1):
         n = q + x
         loss = i - r * x - P(k, q) + P(k, n) + P(k, x)
         if loss < 0:
@@ -60,7 +64,7 @@ def inspect_line(k, r, d, i):
             f = threshold(k, n, b)
             if f <= loss and m(k, 1) + P(k, n - b) - n - loss + f <= 0:
                 return [], [], "flag_" + label
-    return inspect(k, r, d, i, slices=True, line=True)
+    return inspect(k, r, d, i, slices=True, line=True, depth=depth)
 
 
 def front(k, src):

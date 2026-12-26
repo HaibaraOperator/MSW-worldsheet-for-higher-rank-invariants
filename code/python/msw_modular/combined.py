@@ -72,6 +72,7 @@ def append_extensions(
     axes=True,
     two_curve=True,
     two_points=True,
+    further=True,
 ):
     model = name(k)
     extra = []
@@ -93,7 +94,7 @@ def append_extensions(
             z["Omega"] = row["Omega"]
             z["status"] = "numeric"
         else:
-            assert tag in ("charged", "line_axes") or not gv
+            assert tag in ("charged", "line_axes", "further_axes") or not gv
             z["status"] = "polynomial"
 
     for t in read(src / f"{neutral}_polar.csv"):
@@ -108,16 +109,19 @@ def append_extensions(
             )
             extra.append((model, *key(t), t["left"], t["right"], int(t["coefficient"])))
     if axes:
-        label = "line_axes_gv" if gv else "line_axes"
-        for t in read(src / f"{label}_polar.csv"):
-            if t["status"] != "check":
-                insert(t, "line_axes")
-        for t in read(src / f"{label}_terms.csv"):
-            assert (
-                T[key(t)]["status"] == "polynomial"
-                and T[key(t)]["source"] == "line_axes"
-            )
-            extra.append((model, *key(t), t["left"], t["right"], int(t["coefficient"])))
+        for family in ["line_axes", "further_axes"] if further else ["line_axes"]:
+            label = family + ("_gv" if gv else "")
+            for t in read(src / f"{label}_polar.csv"):
+                if t["status"] != "check":
+                    insert(t, family)
+            for t in read(src / f"{label}_terms.csv"):
+                assert (
+                    T[key(t)]["status"] == "polynomial"
+                    and T[key(t)]["source"] == family
+                )
+                extra.append(
+                    (model, *key(t), t["left"], t["right"], int(t["coefficient"]))
+                )
     additional = [(t, "cubic_frame") for t in read(src / f"{frame}.csv")]
     tag = "degree_four" if k == 5 else "degree_two"
     category = tag + ("_gv" if gv else "")
@@ -197,6 +201,7 @@ def analyze(
     axes=True,
     two_curve=True,
     two_points=True,
+    further=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -205,7 +210,7 @@ def analyze(
     T = {key(t): t for t in read(src / f"{base}_polar.csv")}
     assert list(T) == [(r, *v) for r in range(1, 11) for v in polar(k, r)]
     append_extensions(
-        k, src, out, T, gv, pencil, alternating, axes, two_curve, two_points
+        k, src, out, T, gv, pencil, alternating, axes, two_curve, two_points, further
     )
     changed = covered(k, T)
     write(
@@ -338,17 +343,22 @@ def run(
     axes=True,
     two_curve=True,
     two_points=True,
+    further=True,
 ):
     src = folder(name(k))
     if out is None:
         out = src
     else:
         out = out / name(k)
-    A = analyze(k, src, out, False, pencil, alternating, axes, two_curve, two_points)
+    A = analyze(
+        k, src, out, False, pencil, alternating, axes, two_curve, two_points, further
+    )
     if check:
         verify(src, out, False)
     if gv:
-        B = analyze(k, src, out, True, pencil, alternating, axes, two_curve, two_points)
+        B = analyze(
+            k, src, out, True, pencil, alternating, axes, two_curve, two_points, further
+        )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
             if z["Omega"]:
@@ -405,6 +415,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the second marked-pencil and degree-one frame hypothesis on X5",
     )
+    p.add_argument(
+        "--without-further-axes",
+        action="store_true",
+        help="Omit the positive-degree lifts beyond the original line test",
+    )
     args = p.parse_args()
     for k in args.k:
         run(
@@ -417,4 +432,5 @@ if __name__ == "__main__":
             not args.without_line,
             not args.without_two_curve,
             not args.without_two_points,
+            not args.without_further_axes,
         )
