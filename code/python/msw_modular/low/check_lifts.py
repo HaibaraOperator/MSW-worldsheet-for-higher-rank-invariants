@@ -36,6 +36,8 @@ def check(k, grade):
             "point_gv",
             "alternating",
             "alternating_gv",
+            "two_curve",
+            "two_curve_gv",
         ),
         3: ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
         2: ("fixed", "dual", "frame", "frame_gv", "extended", "extended_gv"),
@@ -50,13 +52,15 @@ def check(k, grade):
             "point_gv",
             "alternating",
             "alternating_gv",
+            "two_curve",
+            "two_curve_gv",
         ):
             extra = [
                 t | {"curve": ""}
                 for t in v.read(src / "dual_polar.csv")
                 if t["source"] == "cubic" and t["r"] == "3"
             ]
-            if mode.startswith(("extended", "point", "alternating")):
+            if mode.startswith(("extended", "point", "alternating", "two_curve")):
                 suffix = "_gv" if mode.endswith("_gv") else ""
                 frame = "frame" if k == 5 else f"frame{suffix}"
                 case = "degree_four" if k == 5 else "degree_two"
@@ -64,15 +68,17 @@ def check(k, grade):
                 extra.extend(v.read(src / f"{case}{suffix}.csv"))
                 if k == 5:
                     extra.extend(v.read(src / f"commuting_cubic{suffix}.csv"))
-                    if mode.startswith(("point", "alternating")):
+                    if mode.startswith(("point", "alternating", "two_curve")):
                         extra.extend(v.read(src / f"pencil_point{suffix}.csv"))
-                    if mode.startswith("alternating"):
+                    if mode.startswith(("alternating", "two_curve")):
                         extra.extend(v.read(src / f"alternating{suffix}.csv"))
+                    if mode.startswith("two_curve"):
+                        extra.extend(v.read(src / f"two_curve_frames{suffix}.csv"))
             elif mode != "dual":
                 extra.extend(v.read(src / f"{mode}.csv"))
         else:
             extra = v.read(src / f"cubic_{mode}.csv") if k != 2 else []
-        curve = {t["curve"] for t in extra if t["curve"]}
+        curve = {t[z] for t in extra for z in ("curve", "curve_2") if t.get(z)}
         sols = v.expressions(src / f"modular_form_r3_{mode}.csv", k, 3)
         for active in [None, *sorted(curve)]:
             x = {c: (-7 if c == active else 0) for c in curve}
@@ -88,8 +94,10 @@ def check(k, grade):
                     known[u] = v.Q(t["bar_Omega"])
                 else:
                     assert t["Omega"] == "" or t["constant"] == t["Omega"]
-                    known[u] = v.Q(t["constant"]) + v.Q(t["multiplier"]) * x.get(
-                        t["curve"], 0
+                    known[u] = (
+                        v.Q(t["constant"])
+                        + v.Q(t["multiplier"]) * x.get(t["curve"], 0)
+                        + v.Q(t.get("multiplier_2", "0")) * x.get(t.get("curve_2"), 0)
                     )
             _, computed, _ = v.rank_three.affine(
                 k, grade, h, low, (M, inv, known, free, dep, C), dirs

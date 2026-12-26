@@ -1,0 +1,34 @@
+type,space,dimension,entries,cross_terms,open_euler
+distinct,0,2,"0,0 1,3",1,0
+distinct,1,2,"0,1 1,4",1,0
+distinct,2,2,"0,2 1,5",1,0
+distinct,3,1,"0,3",0,0
+distinct,4,1,"0,4",0,0
+distinct,5,1,"0,5",0,0
+distinct,6,2,"0,6 2,5",1,0
+distinct,7,1,"1,0",0,0
+distinct,8,1,"1,1",0,0
+distinct,9,1,"1,2",0,0
+distinct,10,2,"1,6 2,2",1,0
+distinct,11,1,"2,0",0,0
+distinct,12,1,"2,1",0,0
+distinct,13,1,"2,3",0,0
+distinct,14,1,"2,4",0,0
+distinct,15,1,"2,6",0,0
+repeated,0,3,"0,0 1,1 2,2",0,0
+repeated,1,1,"0,1",0,0
+repeated,2,1,"0,2",0,0
+repeated,3,3,"0,3 1,4 2,5",0,0
+repeated,4,1,"0,4",0,0
+repeated,5,1,"0,5",0,0
+repeated,6,1,"0,6",0,0
+repeated,7,1,"1,0",0,0
+repeated,8,1,"1,2",0,0
+repeated,9,1,"1,3",0,0
+repeated,10,1,"1,5",0,0
+repeated,11,1,"1,6",0,0
+repeated,12,1,"2,0",0,0
+repeated,13,1,"2,1",0,0
+repeated,14,1,"2,3",0,0
+repeated,15,1,"2,4",0,0
+repeated,16,1,"2,6",0,0

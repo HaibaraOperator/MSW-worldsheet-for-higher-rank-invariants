@@ -61,7 +61,9 @@ def substitute_height(src, out, T, extra, active):
     return result
 
 
-def append_extensions(k, src, out, T, gv, pencil=True, alternating=True, axes=True):
+def append_extensions(
+    k, src, out, T, gv, pencil=True, alternating=True, axes=True, two_curve=True
+):
     model = name(k)
     extra = []
     neutral = "neutral_gv" if gv else "neutral"
@@ -120,6 +122,9 @@ def append_extensions(k, src, out, T, gv, pencil=True, alternating=True, axes=Tr
         if alternating:
             case = "alternating" + ("_gv" if gv else "")
             additional.extend((t, "alternating") for t in read(src / f"{case}.csv"))
+        if two_curve:
+            case = "two_curve_frames" + ("_gv" if gv else "")
+            additional.extend((t, "two_curve") for t in read(src / f"{case}.csv"))
     for t, tag in additional:
         insert(t, tag)
         if not t["Omega"]:
@@ -130,6 +135,8 @@ def append_extensions(k, src, out, T, gv, pencil=True, alternating=True, axes=Tr
                     (model, *key(t), t["curve"], "", int(t["multiplier"])),
                 ]
             )
+            if t.get("curve_2"):
+                extra.append((model, *key(t), t["curve_2"], "", int(t["multiplier_2"])))
     if not gv:
         for t in read(src / "neutral_terms.csv"):
             if T[key(t)]["status"] == "polynomial":
@@ -168,14 +175,14 @@ def covered(k, T):
     return changed
 
 
-def analyze(k, src, out, gv, pencil=True, alternating=True, axes=True):
+def analyze(k, src, out, gv, pencil=True, alternating=True, axes=True, two_curve=True):
     model = name(k)
     suffix = "_gv" if gv else ""
     base = "dual" + suffix
     dest = "combined" + suffix
     T = {key(t): t for t in read(src / f"{base}_polar.csv")}
     assert list(T) == [(r, *v) for r in range(1, 11) for v in polar(k, r)]
-    append_extensions(k, src, out, T, gv, pencil, alternating, axes)
+    append_extensions(k, src, out, T, gv, pencil, alternating, axes, two_curve)
     changed = covered(k, T)
     write(
         out / f"{dest}_polar.csv",
@@ -297,17 +304,17 @@ def verify(src, out, gv):
     return full
 
 
-def run(k, out, gv, check, pencil=True, alternating=True, axes=True):
+def run(k, out, gv, check, pencil=True, alternating=True, axes=True, two_curve=True):
     src = folder(name(k))
     if out is None:
         out = src
     else:
         out = out / name(k)
-    A = analyze(k, src, out, False, pencil, alternating, axes)
+    A = analyze(k, src, out, False, pencil, alternating, axes, two_curve)
     if check:
         verify(src, out, False)
     if gv:
-        B = analyze(k, src, out, True, pencil, alternating, axes)
+        B = analyze(k, src, out, True, pencil, alternating, axes, two_curve)
         values = verify(src, out, True) if check else None
         for u, z in A.items():
             if z["Omega"]:
@@ -354,6 +361,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the shifted line pairs and their additional degree-28 test",
     )
+    p.add_argument(
+        "--without-two-curve",
+        action="store_true",
+        help="Omit the extra rank-three degree-two frame hypothesis on X5",
+    )
     args = p.parse_args()
     for k in args.k:
         run(
@@ -364,4 +376,5 @@ if __name__ == "__main__":
             not args.without_pencil,
             not args.without_alternating,
             not args.without_line,
+            not args.without_two_curve,
         )

@@ -1,0 +1,14 @@
+type,index,stratum,total_euler,open_euler,deleted_euler
+conic,0,middle,56,30,26
+conic,1,middle,56,29,27
+conic,2,middle,8,8,0
+distinct,0,split,21,0,21
+distinct,1,split,252,171,81
+repeated,0,split,19,0,19
+repeated,1,split,210,156,54
+repeated,0,rank3,-1,-1,0
+repeated,1,rank3_syzygy,-3,-3,0
+repeated,1,rank3_normal,-18,-10,-8
+repeated,0,rank2,3,3,0
+repeated,1,rank2_syzygy,9,9,0
+repeated,1,rank2_normal,54,36,18

@@ -27,6 +27,8 @@ def choices(model):
             "point_gv",
             "alternating",
             "alternating_gv",
+            "two_curve",
+            "two_curve_gv",
         ),
         "X6": ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
         "X8": ("fixed", "dual", "frame", "frame_gv", "extended", "extended_gv"),
@@ -37,7 +39,19 @@ def replacements(src, model, mode):
     if mode not in choices(model):
         raise ValueError((model, mode))
     replace = {a: (b, "", 0) for a, b in specialization(src).items()}
-    if mode in ("alternating", "alternating_gv"):
+    if mode in ("two_curve", "two_curve_gv"):
+        suffix = mode[len("two_curve") :]
+        replace = replacements(src, model, "alternating" + suffix)
+        (t,) = read(src / f"two_curve_frames{suffix}.csv")
+        assert t["parameter"] not in replace
+        replace[t["parameter"]] = (
+            int(t["constant"]),
+            t["curve"],
+            int(t["multiplier"]),
+            t["curve_2"],
+            int(t["multiplier_2"]),
+        )
+    elif mode in ("alternating", "alternating_gv"):
         suffix = mode[len("alternating") :]
         replace = replacements(src, model, "point" + suffix)
         (row,) = read(src / f"alternating{suffix}.csv")
@@ -81,12 +95,21 @@ def replacements(src, model, mode):
     return replace
 
 
+def linear_terms(replacement):
+    """Curve variables need not occur in just one fixed index."""
+    return {
+        a: b
+        for a, b in zip(replacement[1::2], replacement[2::2], strict=True)
+        if a and b
+    }
+
+
 def substitute(row, replace):
     constant = 0
-    for a, (n, b, q) in replace.items():
+    for a, expression in replace.items():
         v = int(row.pop(a))
-        constant += v * n
-        if b:
+        constant += v * expression[0]
+        for b, q in linear_terms(expression).items():
             row[b] = int(row.get(b, 0)) + v * q
     row["bar_Omega_constant"] = str(Fraction(row["bar_Omega_constant"]) + constant)
     row["Omega_constant"] = str(int(row["Omega_constant"]) + constant)
@@ -114,9 +137,8 @@ def expressions(model, mode, out):
         a = t["parameter"]
         v = Fraction(t["coefficient"])
         if a in changes:
-            val, other, q = changes[a]
-            terms["constant", order] += v * val
-            if q:
+            terms["constant", order] += v * changes[a][0]
+            for other, q in linear_terms(changes[a]).items():
                 terms[other, order] += v * q
         else:
             terms[a, order] += v
@@ -140,6 +162,8 @@ def check(k, mode, out):
             "point_gv": 28,
             "alternating": 31,
             "alternating_gv": 27,
+            "two_curve": 31,
+            "two_curve_gv": 26,
             "dual": 32,
             "frame": 31,
             "gv": 32,
@@ -192,8 +216,7 @@ def check(k, mode, out):
         base = t0[u]
         a = base["parameter"]
         if a in replace:
-            v, b, q = replace[a]
-            assert v == n and live == ({b: q} if b else {})
+            assert replace[a][0] == n and live == linear_terms(replace[a])
         elif base["status"] == "numeric":
             assert not live and n == int(base["Omega"])
         elif base["status"] == "input":
@@ -236,6 +259,8 @@ def main():
             "point_gv",
             "alternating",
             "alternating_gv",
+            "two_curve",
+            "two_curve_gv",
         ),
         default="fixed",
     )

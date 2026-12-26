@@ -1,0 +1,4 @@
+type,multiplicity,sign,full_euler,open_euler,deleted_euler,signed_open,signed_deleted,signed_full
+conic,609250,-1,120,67,53,-40819750,-32290250,-73110000
+distinct,8262750,1,273,171,102,1412930250,842800500,2255730750
+repeated,2875,1,273,190,83,546250,238625,784875
