@@ -1,6 +1,5 @@
 """Necessary tests for the two fixed-polynomial orientations. See DUAL.md."""
 
-from functools import partial
 from math import ceil, floor
 
 # isort: off
@@ -11,11 +10,16 @@ from geometry import m
 from lift import proper_lift, raw_maps, primitive_bound
 from minimal_surface import avoid_any
 from projection_height import better as residual
-from surface_test import ceiling, negative, removed
-from hyperplane_rank2 import upper, bound
+from surface_test import negative, removed
+from hyperplane_rank2 import bound
 from surface_flags import threshold, cap2, reverse
 
-strong = partial(ceiling, cap=upper)
+
+def strong(k, r, d, x, y, strict=True):
+    beta = F(d, k * r) - F(r, 2)
+    p = F((r - 1) * (k * r - 2 * d), 2 * r) + y
+    assert k * (F(1, 2) - beta) + p == k * r - d + y
+    return bound(k, beta, x, p, strict)
 
 
 def limit(k, r, d):

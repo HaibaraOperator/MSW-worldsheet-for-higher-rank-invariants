@@ -1,0 +1,9 @@
+X,degree,first_residual_loss,residual,last_extension,next_loss,reason
+X8,12,2,2,1,2,residual
+X8,13,1,1,0,1,residual
+X8,14,2,2,1,2,residual
+X8,15,2,1,1,2,residual
+X8,16,4,2,3,4,residual
+X8,17,2,1,1,2,residual
+X8,18,4,2,3,4,residual
+X8,19,3,1,2,3,residual

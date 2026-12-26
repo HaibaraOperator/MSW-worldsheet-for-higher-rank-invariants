@@ -1,0 +1,17 @@
+X,degree,first_residual_loss,residual,last_extension,next_loss,reason
+X5,30,5,1,1,2,height
+X5,31,1,1,0,1,residual
+X5,32,2,1,0,1,height
+X5,33,3,1,1,2,height
+X5,34,4,1,2,3,height
+X5,35,5,1,3,4,height
+X5,36,2,1,1,2,residual
+X5,37,3,1,1,2,height
+X5,38,4,1,2,3,height
+X5,39,5,1,3,4,height
+X5,40,6,1,4,5,height
+X5,41,2,1,1,2,residual
+X5,42,3,1,1,2,height
+X5,43,4,1,1,2,height
+X5,44,5,1,1,2,height
+X5,45,6,1,1,2,height

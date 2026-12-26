@@ -11,6 +11,7 @@ from geometry import m
 from lift import energy
 from hyperplane_rank2 import restriction_check, short_test
 from projection_height import above_quadric
+from quadric_frames import section, through
 from restricted import folder
 from surface_flags import cap2, primitive, reverse, test, threshold
 
@@ -43,9 +44,11 @@ def quadric(k, n):
     ), "split"
 
 
-def height(k, out):
+def height(k, out, *, higher=True):
     """Only the genus ceiling is tested here. The fixed-flag identity is additional."""
     heights = []
+    failures = []
+    quadrics, stops = [], []
     detail = []
     data = {}
     for n in range(4 * k + 1, 10 * k):
@@ -53,15 +56,40 @@ def height(k, out):
         cut = ceil(F(n - k, 2)) - 1
         f = P(k, n) - top
         v, cert = above_quadric(k, n)
-        i = next(j for j in range(f + 1) if not reverse(k, n, j, cut))
+        cert = list(cert)
+        for i in range(f + 1):
+            excluded = []
+            if not reverse(k, n, i, cut, ideal=True, excluded=excluded):
+                break
+            failures.extend(excluded)
+        else:
+            raise AssertionError((k, n, f))
         extra, method = quadric(k, n)
         limit = min(i - 1, P(k, n) - v) if v is not None else -1
         if i == f and v == top:
             limit = f
+            if higher:
+                limit += through(k, n, extra, quadrics, stops, cert)
         data[n] = limit, cut, f, extra, method
         heights.append((name(k), n, cut, top, v or "", f, i, limit, method, extra))
         detail.extend((name(k), *row) for row in cert)
     if out is not None:
+        if higher:
+            write(
+                out / "dual_quadric_frames.csv",
+                "X degree ground_loss extra_loss folded_degree grade width rank_two projective primitive_degree pair_loss primitive_frames pairs total",
+                quadrics,
+            )
+            write(
+                out / "dual_quadric_limits.csv",
+                "X degree first_residual_loss residual last_extension next_loss reason",
+                stops,
+            )
+        write(
+            out / "dual_kernel_bound.csv",
+            "X degree loss cutoff x b y ideal_degree first_possible_loss",
+            failures,
+        )
         write(
             out / "dual_heights.csv",
             "X degree residual quadric_top tested_minimum quadric_loss first_reverse_failure last_extended_loss framing candidate_correction",
@@ -154,6 +182,9 @@ def extend(k, original, heights, out=None):
                 if i == f:
                     why = method
                     add = extra
+                if i > f:
+                    why = "quadric_frame"
+                    add = section(k, n, i - f)[0]
             row = hyp(k, n, i, a, rules)
             if add:
                 row = lin_sum([(1, row), (add, {None: 1})])

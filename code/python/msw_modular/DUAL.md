@@ -6,8 +6,8 @@
 
 | Model | Geometric polar table | With optional GV | Exact rank-three family | Counts | With GV |
 |---|---:|---:|---|---|---|
-| X5 | [4,420](../../../data/X5/modular/dual_polar.csv) | [7,058](../../../data/X5/modular/dual_gv_polar.csv) | [32 directions](../../../data/X5/modular/modular_form_r3_dual.csv) | [By rank](../../../data/X5/modular/dual_summary.csv) | [By rank](../../../data/X5/modular/dual_gv_summary.csv) |
-| X6 | [1,783](../../../data/X6/modular/dual_polar.csv) | [2,736](../../../data/X6/modular/dual_gv_polar.csv) | [12 directions](../../../data/X6/modular/modular_form_r3_dual.csv) | [By rank](../../../data/X6/modular/dual_summary.csv) | [By rank](../../../data/X6/modular/dual_gv_summary.csv) |
+| X5 | [4,420](../../../data/X5/modular/dual_polar.csv) | [7,086](../../../data/X5/modular/dual_gv_polar.csv) | [32 directions](../../../data/X5/modular/modular_form_r3_dual.csv) | [By rank](../../../data/X5/modular/dual_summary.csv) | [By rank](../../../data/X5/modular/dual_gv_summary.csv) |
+| X6 | [1,783](../../../data/X6/modular/dual_polar.csv) | [2,742](../../../data/X6/modular/dual_gv_polar.csv) | [12 directions](../../../data/X6/modular/modular_form_r3_dual.csv) | [By rank](../../../data/X6/modular/dual_summary.csv) | [By rank](../../../data/X6/modular/dual_gv_summary.csv) |
 | X8 | [1,012](../../../data/X8/modular/dual_polar.csv) | [1,343](../../../data/X8/modular/dual_gv_polar.csv) | [10 directions](../../../data/X8/modular/modular_form_r3_dual.csv) | [By rank](../../../data/X8/modular/dual_summary.csv) | [By rank](../../../data/X8/modular/dual_gv_summary.csv) |
 
 In each model column read **geometric / with GV / total** polar positions. Numerical positions include zeros. The last three columns give the additional independent inputs when extending the system by one rank, **geometric / with GV**. These are dimensions over the rationals for the indicated equations and assumptions.
@@ -19,13 +19,13 @@ In each model column read **geometric / with GV / total** polar positions. Numer
 | 3 | 63 / 63 / 96 | 31 / 31 / 44 | 21 / 21 / 32 | 32 / 32 | 12 / 12 | 10 / 10 |
 | 4 | 123 / 123 / 241 | 52 / 52 / 105 | 31 / 31 / 65 | 115 / 115 | 53 / 53 | 33 / 33 |
 | 5 | 236 / 273 / 475 | 94 / 104 / 197 | 49 / 51 / 117 | 235 / 200 | 101 / 91 | 67 / 65 |
-| 6 | 372 / 503 / 923 | 156 / 197 / 378 | 86 / 94 / 203 | 493 / 416 | 204 / 178 | 116 / 109 |
-| 7 | 515 / 794 / 1,549 | 210 / 307 / 608 | 126 / 153 / 333 | 855 / 751 | 344 / 298 | 195 / 178 |
-| 8 | 746 / 1,207 / 2,595 | 303 / 471 / 1,014 | 171 / 224 / 519 | 1,503 / 1,381 | 595 / 543 | 315 / 292 |
-| 9 | 983 / 1,690 / 3,928 | 384 / 644 / 1,497 | 223 / 317 / 774 | 2,408 / 2,229 | 914 / 850 | 486 / 454 |
-| 10 | 1,339 / 2,362 / 5,961 | 530 / 907 / 2,283 | 287 / 434 / 1,121 | 3,828 / 3,591 | 1,452 / 1,370 | 727 / 684 |
+| 6 | 372 / 505 / 923 | 156 / 197 / 378 | 86 / 94 / 203 | 493 / 414 | 204 / 178 | 116 / 109 |
+| 7 | 515 / 796 / 1,549 | 210 / 307 / 608 | 126 / 153 / 333 | 852 / 749 | 342 / 298 | 194 / 178 |
+| 8 | 746 / 1,215 / 2,595 | 303 / 471 / 1,014 | 171 / 224 / 519 | 1,501 / 1,374 | 591 / 543 | 313 / 292 |
+| 9 | 983 / 1,698 / 3,928 | 384 / 646 / 1,497 | 223 / 317 / 774 | 2,403 / 2,224 | 910 / 848 | 483 / 454 |
+| 10 | 1,339 / 2,370 / 5,961 | 530 / 911 / 2,283 | 287 / 434 / 1,121 | 3,824 / 3,586 | 1,450 / 1,368 | 724 / 684 |
 
-Relative to the earlier `boundary_` and `gv_` tables the additions are 101 and 950 numerical values. These include the six [cubic predictions](CUBIC_LIFTS.md). Every added number is nonzero. With both orientations the GV option gives another 3,922 numerical entries compared with geometry alone. Of 25,142 positions, 7,215 or 11,137 respectively are numerical. The corresponding nonzero counts are 2,649 and 6,571. No zero is assigned to a missing parameter.
+Relative to the earlier `boundary_` and `gv_` tables the additions are 101 and 984 numerical values. These include the six [cubic predictions](CUBIC_LIFTS.md). Every added number is nonzero. With both orientations the GV option gives another 3,956 numerical entries compared with geometry alone. Of 25,142 positions, 7,215 or 11,171 respectively are numerical. The corresponding nonzero counts are 2,649 and 6,605. No zero is assigned to a missing parameter.
 
 ## Scope and signs
 
@@ -33,7 +33,7 @@ Use the assumptions of the [fixed calculation](../fixed_msw/CALCULATION.md), [su
 
 The new X5 table uses the [direct fibre convention](SUPPORT_SIGN.md) for degrees 13 and 17. The two hyperplane calculations recover both signs. This resolves six overlaps which would otherwise disagree, including three polynomial identities. The original tables keep the earlier convention. The direct sign changes 15 previously numerical entries. Nine are fixed indices of the original modular family. Use `read_dual.shifts` and the corresponding period changes for rank six and above. Substituting free variables alone misses these shifts.
 
-The [degree-six calculation at loss three](SIX_CONTACT.md) now includes a moving conic, collinear incidence on the graph and a matching first derivative. This changes [42 values](../../../data/X5/modular/dual_six_revisions.csv) and [1,493 equations in all](../../../data/X5/modular/dual_six_delta.csv) relative to the first two-orientation calculation. Of the 42 values, 39 were already numerical in the earlier `boundary_` table. Including the sign choices above, both the [geometric branch](../../../data/X5/modular/dual_revisions.csv) and [GV specialization](../../../data/X5/modular/dual_gv_revisions.csv) have 54 changes relative to that earlier table. Agreement of the common entries is a consistency check. The two branches share rank-one and other geometric inputs.
+The [degree-six calculation at loss three](SIX_CONTACT.md) now includes a moving conic, collinear incidence on the graph and a matching first derivative. This changes [42 values](../../../data/X5/modular/dual_six_revisions.csv) and [1,501 equations in the current range](../../../data/X5/modular/dual_six_delta.csv) relative to the first two-orientation calculation. Of the 42 values, 39 were already numerical in the earlier `boundary_` table. Including the sign choices above, both the [geometric branch](../../../data/X5/modular/dual_revisions.csv) and [GV specialization](../../../data/X5/modular/dual_gv_revisions.csv) have 54 changes relative to that earlier table. Agreement of the common entries is a consistency check. The two branches share rank-one and other geometric inputs.
 
 ## Restriction to one hyperplane
 
@@ -69,7 +69,7 @@ where $p$ is the free point series. The test requires $D-2h>k$ and positive widt
 * For a proper section or kernel, use the restriction exclusion before assigning a lift. A retained kernel with $y=0$ must lift on the complementary side. For a nonzero $y$ the ordinary primitive lift needs $x=0$. A proper image must have $x-y\ge H$. When $x>0$ the test requires $y=0$ and either a ground primitive quotient or its reflected lift test.
 * As in [the rank-three calculation](CUBIC_LIFTS.md), assume these surviving charts exhaust the signed integral. We require the assigned lift on singular or nonreduced supports, including the proper ground case, and restoration of the deleted presentations with the stated projective weights. When $H$ is a positive integer and $f_H\le i$, the equal axis must give the same weighted sum under the two presentations after including the proper images. `equal_axis` and `proper_high` flag these extra assumptions. These are local hypotheses at one polynomial. They are stronger than a list of slope inequalities.
 
-All 5,463 previous incidences in the accepted ranges agree, including the identities of polynomials after the fibre correction. There are 968 additional equations. The program checks each multicover against its proper divisors, including an X5 rank-four case whose divisor is zero. All 61 modular pivots still vary with free indices, as certified by the same-rank witnesses.
+All 5,463 previous incidences in the accepted ranges agree, including the identities of polynomials after the fibre correction. There are 978 additional equations. The program checks each multicover against its proper divisors, including an X5 rank-four case whose divisor is zero. All 61 modular pivots still vary with free indices, as certified by the same-rank witnesses.
 
 ### Paired restrictions and the neutral range
 
@@ -102,7 +102,7 @@ For $d\ne k$ use a single framed ground object with weight $(-1)^{f+L-1}L\bar h_
 $$
  (-1)^f\left[\binom{s}{2}w^2+s\binom{w}{2}+s(s-1)^2w\right] .
 $$
-The first two terms count distinct and repeated split units. For an ordered nonsplit extension the projectivized extension contributes $s-2$ on distinct units and $s-1$ for coincident ones. The frame has nonzero restriction on the distinguished unit, leaving affine choices over $\mathbb P^{w-1}$. The third term sums these two parts. We assume the stable open part of the two-by-two linear presentations has zero signed integral, as suggested by scaling the arrows independently, and the split and nonsplit parts have their smooth normalization. No higher quadric contribution is inferred by extrapolating this expression.
+The first two terms count distinct and repeated split units. For an ordered nonsplit extension the projectivized extension contributes $s-2$ on distinct units and $s-1$ for coincident ones. The frame has nonzero restriction on the distinguished unit, leaving affine choices over $\mathbb P^{w-1}$. The third term sums these two parts. We assume the stable open part of the two-by-two linear presentations has zero signed integral, as suggested by scaling the arrows independently, and the split and nonsplit parts have their smooth normalization. For the higher grades we use the [fixed section calculation](QUADRIC_FRAMES.md) with its separate tests and signed incidence hypotheses. The improved ideal bound in that note also applies to the two primitive restrictions.
 
 ### Optional GV series
 
@@ -110,9 +110,11 @@ The first two terms count distinct and repeated split units. For an ordered nons
 
 | Model | Degrees | Raw GV | Inferred top entries | Other comparisons | First missing degree, loss, genus |
 |---|---:|---:|---:|---:|---|
-| [X5](../../../data/X5/modular/dual_gv_sources.csv) | 1–32 | 1,209 | 211 | 713 match | 33, 38, 86 |
-| [X6](../../../data/X6/modular/dual_gv_sources.csv) | 1–24 | 828 | 160 | 524 match | 25, 39, 77 |
-| [X8](../../../data/X8/modular/dual_gv_sources.csv) | 1–19 | 733 | 0 | 510 match | none needed through rank ten |
+| [X5](../../../data/X5/modular/dual_gv_sources.csv) | 1–33 | 1,293 | 252 | 714 match | 34, 45, 87 |
+| [X6](../../../data/X6/modular/dual_gv_sources.csv) | 1–26 | 983 | 248 | 538 match | 27, 54, 82 |
+| [X8](../../../data/X8/modular/dual_gv_sources.csv) | 1–19 | 733 | 0 | 522 match | none needed through rank ten |
+
+Every curve coordinate used in the accepted two-orientation equations is numerical after specialization. This still leaves 8,694, 3,391 and 1,825 free integer indices, respectively, through rank ten, plus the 61 modular pivots that depend on them. The geometric calculation without GV leaves 9,455, 3,663 and 1,940 independent inputs. The [extra cubic hypothesis](FRAMED_THREE.md) is separate from both totals.
 
 Only the GV column is used, skipping records tagged `wall` before their value is parsed. [The archive provenance warning](GV_RECURSION.md#input-provenance) applies. Nothing here uses the rank-one wall inversion of [Section 4.2](https://arxiv.org/pdf/2301.08066#page=28). Positions outside the geometric range of a given presentation remain open even with every curve input, as on X8.
 

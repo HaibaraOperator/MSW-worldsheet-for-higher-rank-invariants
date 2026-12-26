@@ -438,11 +438,11 @@ def check_high(k, r, d, i, B, D):
     return sign(U - 1) * (U - i) * z
 
 
-def generate(k, out, gv_root=None):
+def generate(k, out, gv_root=None, *, higher=True):
     src = folder(name(k))
     out.mkdir(exist_ok=True, parents=True)
     A, signs = fixed(k, src, out)
-    h = height(k, out)
+    h = height(k, out, higher=higher)
     sec = list(sectors(k))
     test_table(k, sec, out)
     contacts = {}
@@ -475,6 +475,13 @@ if __name__ == "__main__":
     p.add_argument("--dest", type=Path, default=ROOT / "basis")
     p.add_argument("--k", type=int, nargs="+", choices=[5, 3, 2], default=[5, 3, 2])
     p.add_argument("--gv-root", type=Path)
+    p.add_argument(
+        "--ground-only",
+        action="store_true",
+        help="Omit all quadric frames above the ground grade.",
+    )
     args = p.parse_args()
     for k in args.k:
-        generate(k, args.dest / name(k), gv_root=args.gv_root)
+        generate(
+            k, args.dest / name(k), gv_root=args.gv_root, higher=not args.ground_only
+        )

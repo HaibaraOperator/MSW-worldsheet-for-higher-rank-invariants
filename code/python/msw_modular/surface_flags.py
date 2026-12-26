@@ -38,7 +38,7 @@ def cap2(k, d):
     return F(d * d, 4 * k) - energy(k, 2, d)
 
 
-def reverse(k, d, i, a, boundary=False):
+def reverse(k, d, i, a, boundary=False, *, ideal=False, excluded=None):
     """Check the reverse extension at all possible residual degrees."""
     for x in range(a + 1):
         if threshold(k, d, x) > i or (boundary and x == k):
@@ -49,6 +49,24 @@ def reverse(k, d, i, a, boundary=False):
                 return False
             for y in range(max(a + 1 - b, x - b), ceil(F(d - k - b, 2))):
                 if e <= P(k, y) + P(k, d - b - y) - d + b + y:
+                    # A -> K -> minimum quotient has a rank-one ideal kernel.
+                    # Its degree b+y must be feasible at the same polynomial.
+                    if ideal and threshold(k, d, b + y) > i:
+                        if excluded is not None:
+                            excluded.append(
+                                (
+                                    name(k),
+                                    d,
+                                    i,
+                                    a,
+                                    x,
+                                    b,
+                                    y,
+                                    b + y,
+                                    threshold(k, d, b + y),
+                                )
+                            )
+                        continue
                     return False
     return True
 

@@ -163,6 +163,9 @@ def bound(k, beta, x, p, strict):
         v = 2 * m(k, 1) + upper(k, u)
         lo = floor(p - b) + 1 if strict else ceil(p - b)
         for z in range(max(x - b, lo), ceil(F(u - k, 2))):
-            v = max(v, 2 * m(k, 1) + P(k, z) + P(k, u - z) - (u - z))
+            # The ideal kernel of the minimum quotient has degree b+z.
+            # A second bound on its characteristic can be strictly stronger.
+            g = min(P(k, z), P(k, z + b) - P(k, b) - b)
+            v = max(v, 2 * m(k, 1) + g + P(k, u - z) - (u - z))
         best = max(best, v - m(k, 1) + P(k, b) + b)
     return best
