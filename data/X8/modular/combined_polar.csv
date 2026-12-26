@@ -31,7 +31,7 @@ X8,3,1,2,5,-31/6,0,numeric,main,,-472064,0,-472064
 X8,3,1,3,5,-25/6,1,numeric,main,,127988352,0,127988352
 X8,3,1,4,5,-19/6,2,numeric,main,,-16688465536,0,-16688465536
 X8,3,1,5,5,-13/6,3,polynomial,cubic_frame,u_1_5,,0,
-X8,3,1,6,5,-7/6,4,input,unresolved,u_1_6,,0,
+X8,3,1,6,5,-7/6,4,polynomial,graph_mark,u_1_6,,0,
 X8,3,1,7,5,-1/6,5,dependent,modularity,,,0,
 X8,3,2,0,4,-89/12,-1,numeric,main,,0,0,0
 X8,3,2,1,4,-77/12,0,numeric,main,,-96,0,-96

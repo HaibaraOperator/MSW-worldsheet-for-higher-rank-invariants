@@ -33,7 +33,16 @@ def choices(model):
             "two_points_gv",
         ),
         "X6": ("fixed", "gv", "dual", "frame", "frame_gv", "extended", "extended_gv"),
-        "X8": ("fixed", "dual", "frame", "frame_gv", "extended", "extended_gv"),
+        "X8": (
+            "fixed",
+            "dual",
+            "frame",
+            "frame_gv",
+            "extended",
+            "extended_gv",
+            "graph_mark",
+            "graph_mark_gv",
+        ),
     }[model]
 
 
@@ -44,6 +53,7 @@ def replacements(src, model, mode):
     frames = {
         "two_curve": ("alternating", "two_curve_frames"),
         "two_points": ("two_curve", "two_points"),
+        "graph_mark": ("extended", "graph_mark"),
     }
     choice = mode.removesuffix("_gv")
     if choice in frames:
@@ -192,6 +202,8 @@ def check(k, mode, out):
         "X8": {
             "extended": 10,
             "extended_gv": 8,
+            "graph_mark": 10,
+            "graph_mark_gv": 7,
             "frame": 10,
             "frame_gv": 9,
             "fixed": 10,
@@ -273,6 +285,8 @@ def main():
             "two_curve_gv",
             "two_points",
             "two_points_gv",
+            "graph_mark",
+            "graph_mark_gv",
         ),
         default="fixed",
     )

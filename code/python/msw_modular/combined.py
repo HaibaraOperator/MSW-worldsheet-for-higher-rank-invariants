@@ -73,6 +73,7 @@ def append_extensions(
     two_curve=True,
     two_points=True,
     further=True,
+    graph_mark=True,
 ):
     model = name(k)
     extra = []
@@ -141,6 +142,9 @@ def append_extensions(
         if two_points:
             case = "two_points" + ("_gv" if gv else "")
             additional.extend((t, "two_points") for t in read(src / f"{case}.csv"))
+    if k == 2 and graph_mark:
+        case = "graph_mark" + ("_gv" if gv else "")
+        additional.extend((t, "graph_mark") for t in read(src / f"{case}.csv"))
     for t, tag in additional:
         insert(t, tag)
         if not t["Omega"]:
@@ -202,6 +206,7 @@ def analyze(
     two_curve=True,
     two_points=True,
     further=True,
+    graph_mark=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -210,7 +215,18 @@ def analyze(
     T = {key(t): t for t in read(src / f"{base}_polar.csv")}
     assert list(T) == [(r, *v) for r in range(1, 11) for v in polar(k, r)]
     append_extensions(
-        k, src, out, T, gv, pencil, alternating, axes, two_curve, two_points, further
+        k,
+        src,
+        out,
+        T,
+        gv,
+        pencil,
+        alternating,
+        axes,
+        two_curve,
+        two_points,
+        further,
+        graph_mark,
     )
     changed = covered(k, T)
     write(
@@ -344,6 +360,7 @@ def run(
     two_curve=True,
     two_points=True,
     further=True,
+    graph_mark=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -351,13 +368,33 @@ def run(
     else:
         out = out / name(k)
     A = analyze(
-        k, src, out, False, pencil, alternating, axes, two_curve, two_points, further
+        k,
+        src,
+        out,
+        False,
+        pencil,
+        alternating,
+        axes,
+        two_curve,
+        two_points,
+        further,
+        graph_mark,
     )
     if check:
         verify(src, out, False)
     if gv:
         B = analyze(
-            k, src, out, True, pencil, alternating, axes, two_curve, two_points, further
+            k,
+            src,
+            out,
+            True,
+            pencil,
+            alternating,
+            axes,
+            two_curve,
+            two_points,
+            further,
+            graph_mark,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -420,6 +457,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the positive-degree lifts beyond the original line test",
     )
+    p.add_argument(
+        "--without-graph-mark",
+        action="store_true",
+        help="Omit the additional marked graph term on X8",
+    )
     args = p.parse_args()
     for k in args.k:
         run(
@@ -433,4 +475,5 @@ if __name__ == "__main__":
             not args.without_two_curve,
             not args.without_two_points,
             not args.without_further_axes,
+            not args.without_graph_mark,
         )
