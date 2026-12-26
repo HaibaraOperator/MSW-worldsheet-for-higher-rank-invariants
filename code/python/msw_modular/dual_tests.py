@@ -101,6 +101,7 @@ def inspect(
     depth=None,
     restriction=None,
     discard=None,
+    either_slice=False,
 ):
     new = depth is not None
     if new:
@@ -245,6 +246,14 @@ def inspect(
                             assert x == y
                             cert.append(("either_hyperplane", x, y, cost, loss, 0, ""))
                             continue
+                        if quadric_neutral and either_slice:
+                            # At d=0 the two losses sum to at most loss.
+                            assert x == y and x > h
+                            z = residual(k, x, loss // 2, x - h - 1)
+                            if z is not None:
+                                assert 0 < z and x - z >= H
+                                cert.append(("either_slice", x, y, cost, loss, z, H))
+                                continue
                         return [], [], f"full_pair{x}"
                     cert.append(("full_high", x, y, cost, loss, depth, ""))
         else:

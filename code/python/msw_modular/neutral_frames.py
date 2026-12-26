@@ -189,9 +189,9 @@ def verify_curve(k, n, i, high, B):
     return "match"
 
 
-def solve(k, src, out, cases, gv, original=None):
+def solve(k, src, out, cases, gv, original=None, *, prefix="neutral"):
     model = name(k)
-    mode = "neutral_gv" if gv else "neutral"
+    mode = prefix + ("_gv" if gv else "")
     B = factors(k, src, gv)
     suffix = "dual_gv" if gv else "dual"
     T = {key(row): row for row in read(src / f"{suffix}_polar.csv")}
@@ -266,7 +266,9 @@ def solve(k, src, out, cases, gv, original=None):
         rows,
     )
     if not gv:
-        write(out / "neutral_terms.csv", "X r d j left right coefficient", polynomials)
+        write(
+            out / f"{prefix}_terms.csv", "X r d j left right coefficient", polynomials
+        )
     print(
         model,
         mode,

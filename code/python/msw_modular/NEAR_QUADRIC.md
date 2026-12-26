@@ -55,6 +55,6 @@ Run in `code/python/msw_modular` with earlier data installed. The generator chec
 
 ```sh
 python -B near_quadric.py --gv
-python -B combined.py --k 5 --gv --verify
-python -B combined.py --k 5 --gv --verify --without-near-quadric --without-quadric-line --without-forced-axes --dest before
+python -B combined.py --k 5 --gv --verify --without-neutral-cuts
+python -B combined.py --k 5 --gv --verify --without-neutral-cuts --without-near-quadric --without-quadric-line --without-forced-axes --dest before
 ```

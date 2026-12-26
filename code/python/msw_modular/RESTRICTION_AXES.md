@@ -64,8 +64,8 @@ With the earlier tables in place, run from `code/python/msw_modular`.
 
 ```sh
 python -B restriction_axes.py --gv
-python -B combined.py --gv --verify
-python -B combined.py --gv --verify --without-restriction-axes --without-near-quadric --without-quadric-line --dest earlier
+python -B combined.py --gv --verify --without-neutral-cuts
+python -B combined.py --gv --verify --without-neutral-cuts --without-restriction-axes --without-near-quadric --without-quadric-line --dest earlier
 ```
 
 Omit `--gv` for the geometric step alone. The final command recovers the previous coverage of 7,238 and 11,580 numerical positions.

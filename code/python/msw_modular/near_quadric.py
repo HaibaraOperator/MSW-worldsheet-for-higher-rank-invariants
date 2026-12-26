@@ -77,7 +77,9 @@ def splits(n, a, v, detail, k, e, through):
     return True
 
 
-def exclude(n, v, a, detail, planes, *, k=K, e=None, through=0, quartic=None):
+def exclude(
+    n, v, a, detail, planes, *, k=K, e=None, through=0, quartic=None, kernel=None
+):
     if e is None:
         e = (n - k - 1) // 2
     if avoid(k, n, a, e) < v:
@@ -102,7 +104,16 @@ def exclude(n, v, a, detail, planes, *, k=K, e=None, through=0, quartic=None):
     if a > 6:
         return False
     ok, rejected = possible(
-        k, a, n, b, v, rank_three=True, commuting=True, unit=True, one_only=one_only
+        k,
+        a,
+        n,
+        b,
+        v,
+        rank_three=True,
+        commuting=True,
+        unit=True,
+        one_only=one_only,
+        kernel=kernel,
     )
     planes.append(
         (

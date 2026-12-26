@@ -11,7 +11,7 @@ from restricted import folder
 from shared import curve
 
 
-def height_rules(src, axes, near, gv, residual=False):
+def height_rules(src, axes, near, gv, residual=False, neutral=False):
     """Linear expressions in unreduced curve variables."""
     values = {}
     if axes and not gv:
@@ -32,16 +32,25 @@ def height_rules(src, axes, near, gv, residual=False):
             row = values.setdefault(name, {})
             assert w not in row
             row[w] = int(t["coefficient"])
+    if neutral and not gv:
+        for t in read(src / "neutral_cuts_height_terms.csv"):
+            name = curve(int(t["degree"]), int(t["loss"]))
+            w = t["factor"] or None
+            row = values.setdefault(name, {})
+            assert w not in row
+            row[w] = int(t["coefficient"])
     assert not any(w in values for row in values.values() for w in row)
     return values
 
 
-def substitute_height(src, out, T, extra, axes, near, gv, residual, model):
+def substitute_height(
+    src, out, T, extra, axes, near, gv, residual, model, neutral=False
+):
     """Substitute in both multipliers of every affected polar polynomial."""
     from dual_poly import expand
 
     path = out / "combined_replaced.csv"
-    values = height_rules(src, axes, near, gv, residual)
+    values = height_rules(src, axes, near, gv, residual, neutral)
     if not values:
         if not gv and path.exists():
             write(path, "X r d j source status", [])
@@ -49,6 +58,8 @@ def substitute_height(src, out, T, extra, axes, near, gv, residual, model):
     changed = set()
     second = set()
     third = set()
+    fourth = set()
+    old = height_rules(src, axes, near, gv, residual)
     base = height_rules(src, axes, near, gv)
     first = height_rules(src, axes, False, gv)
 
@@ -56,6 +67,8 @@ def substitute_height(src, out, T, extra, axes, near, gv, residual, model):
         for z in (a, b):
             if z in values:
                 changed.add(u)
+                if z not in old:
+                    fourth.add(u)
                 if z not in first:
                     second.add(u)
                 if z not in base:
@@ -96,7 +109,9 @@ def substitute_height(src, out, T, extra, axes, near, gv, residual, model):
             t["status"] = "numeric"
         replaced.append((model, *u, t["source"], t["status"]))
         t["source"] = (
-            "quadric_line"
+            "neutral_cuts_height"
+            if u in fourth
+            else "quadric_line"
             if u in third
             else "near_quadric"
             if u in second
@@ -128,6 +143,7 @@ def append_extensions(
     residual=True,
     forced=True,
     filtered=True,
+    neutral_cuts=True,
 ):
     model = name(k)
     extra = []
@@ -165,6 +181,16 @@ def append_extensions(
 
     for t in read(src / f"{neutral}_polar.csv"):
         insert(t, "neutral")
+    if neutral_cuts and k in (3, 5):
+        label = "neutral_cuts" + ("_gv" if gv else "")
+        for t in read(src / f"{label}_polar.csv"):
+            insert(t, "neutral_cuts")
+        if not gv:
+            for t in read(src / "neutral_cuts_terms.csv"):
+                if T[key(t)]["status"] == "polynomial":
+                    extra.append(
+                        (model, *key(t), t["left"], t["right"], int(t["coefficient"]))
+                    )
     records = read(src / f"{charged}_polar.csv")
     for t in records:
         insert(t, "charged")
@@ -246,7 +272,16 @@ def append_extensions(
                     (model, *key(t), t["left"], t["right"], int(t["coefficient"]))
                 )
     extra = substitute_height(
-        src, out, T, extra, axes and k == 5, near and k == 5, gv, residual, model
+        src,
+        out,
+        T,
+        extra,
+        axes and k == 5,
+        near and k == 5,
+        gv,
+        residual,
+        model,
+        neutral_cuts and k == 5,
     )
     write(
         out / f"{prefix}_extra_terms.csv",
@@ -298,6 +333,7 @@ def analyze(
     residual=True,
     forced=True,
     filtered=True,
+    neutral_cuts=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -326,6 +362,7 @@ def analyze(
         residual,
         forced,
         filtered,
+        neutral_cuts,
     )
     changed = covered(k, T)
     write(
@@ -432,6 +469,7 @@ def verify(src, out, gv):
             "near_quadric" in active,
             gv,
             "quadric_line" in active,
+            "neutral_cuts_height" in active,
         )
         for p in set(old) - (full.keys() | values.keys()):
             values[p] = sum(c * (values[w] if w else 1) for w, c in rules[p].items())
@@ -472,6 +510,7 @@ def run(
     residual=True,
     forced=True,
     filtered=True,
+    neutral_cuts=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -498,6 +537,7 @@ def run(
         residual,
         forced,
         filtered,
+        neutral_cuts,
     )
     if check:
         verify(src, out, False)
@@ -522,6 +562,7 @@ def run(
             residual,
             forced,
             filtered,
+            neutral_cuts,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -629,6 +670,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the refined Chern and projected curve tests",
     )
+    p.add_argument(
+        "--without-neutral-cuts",
+        action="store_true",
+        help="Omit the additional neutral slice and profile tests",
+    )
     args = p.parse_args()
     for k in args.k:
         run(
@@ -651,4 +697,5 @@ if __name__ == "__main__":
             not args.without_quadric_line,
             not args.without_forced_axes,
             not args.without_filtered_axes,
+            not args.without_neutral_cuts,
         )

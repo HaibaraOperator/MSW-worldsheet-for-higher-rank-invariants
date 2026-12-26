@@ -1,0 +1,6 @@
+X,r,first_quadric,first_j,stop_j,first_residual,reason
+X5,6,30,32,35,35,positive_residual
+X5,7,45,49,50,50,positive_residual
+X5,8,60,65,66,66,positive_residual
+X5,9,80,84,86,86,positive_residual
+X5,10,100,104,107,107,positive_residual

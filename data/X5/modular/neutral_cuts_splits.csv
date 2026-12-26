@@ -1,0 +1,5 @@
+X,degree,loss,a,b,c,x,original,first_possible,method,upper
+X5,40,65,3,2,1,21,115,14,two_planes,106
+X5,45,85,4,3,1,25,140,15,two_planes,129
+X5,50,106,3,2,1,26,169,18,two_planes,151
+X5,50,106,3,2,1,28,169,18,two_planes,149

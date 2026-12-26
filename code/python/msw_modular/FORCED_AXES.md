@@ -55,8 +55,8 @@ Run from `code/python/msw_modular` with the earlier tables installed.
 
 ```sh
 python -B forced_axes.py --gv
-python -B combined.py --gv --verify --without-filtered-axes --dest cuts
-python -B combined.py --gv --verify --without-forced-axes --dest earlier
+python -B combined.py --gv --verify --without-neutral-cuts --without-filtered-axes --dest cuts
+python -B combined.py --gv --verify --without-neutral-cuts --without-forced-axes --dest earlier
 ```
 
 Omit `--gv` for geometry alone. The final command reproduces the 7,243 and 11,935 numerical positions of the preceding calculation.

@@ -172,7 +172,17 @@ def excluded_by_commutation(k, a, n, h):
 
 
 def possible(
-    k, a, n, b, target, *, rank_three=False, commuting=False, unit=False, one_only=False
+    k,
+    a,
+    n,
+    b,
+    target,
+    *,
+    rank_three=False,
+    commuting=False,
+    unit=False,
+    one_only=False,
+    kernel=None,
 ):
     """Keep every possible list until one passes both no-section tests."""
     single = one_only or (
@@ -233,6 +243,9 @@ def possible(
                     excluded += 1
                     continue
                 if commuting and excluded_by_commutation(k, a, n, h):
+                    excluded += 1
+                    continue
+                if kernel is not None and kernel(k, a, n, h, v):
                     excluded += 1
                     continue
                 return True, excluded

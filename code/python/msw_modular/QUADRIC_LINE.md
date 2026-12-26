@@ -73,6 +73,6 @@ Run from `code/python/msw_modular`. Remove `--gv` to use geometry alone. The las
 
 ```sh
 python -B quadric_line.py --gv
-python -B combined.py --gv --verify
-python -B combined.py --gv --verify --without-quadric-line --without-forced-axes --dest before
+python -B combined.py --gv --verify --without-neutral-cuts
+python -B combined.py --gv --verify --without-neutral-cuts --without-quadric-line --without-forced-axes --dest before
 ```

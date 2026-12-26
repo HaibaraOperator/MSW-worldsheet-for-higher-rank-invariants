@@ -62,6 +62,6 @@ Run with the prior tables in place from `code/python/msw_modular`. Omit `--gv` f
 ```sh
 python -B filtered_axes.py --gv
 python -B verify_filtered.py
-python -B combined.py --gv --verify
-python -B combined.py --gv --verify --without-filtered-axes --dest earlier
+python -B combined.py --gv --verify --without-neutral-cuts
+python -B combined.py --gv --verify --without-neutral-cuts --without-filtered-axes --dest earlier
 ```
