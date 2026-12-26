@@ -1,4 +1,4 @@
-# Rank eight on X6 and X8
+# Rank eight on X5, X6 and X8
 
 [Guide](README.md) · [Previous rank](SEVEN.md) · [General prescription](UPPER.md) · [Reader](read_moments.py)
 
@@ -6,23 +6,33 @@ The series here give integer indices as quadratic polynomials in independent pol
 
 | Model | Polar positions | Nonnegative orders per sector | All rows | Dependent polar positions | Raw moments |
 |---|---:|---:|---:|---:|---|
+| X5 | 2,595 | 5 | [2,700](../../../data/X5/modular/X5_r8_first5.csv) | 6 | [44 functionals](../../../data/X5/modular/r8_raw_dual.csv) |
 | X6 | 1,014 | 3 | [1,053](../../../data/X6/modular/X6_r8_first3.csv) | 0 | [10](../../../data/X6/modular/r8_raw_moments.csv) |
 | X8 | 519 | 2 | [537](../../../data/X8/modular/X8_r8_first2.csv) | 3 | [10](../../../data/X8/modular/r8_raw_moments.csv) |
 
-For each `(d,j)`, use the constant and linear columns of the series file and the corresponding terms of `r8_products.csv`. Repeated inputs mean $\binom{x}{2}$. The rational index adds the displayed multicover constant and the linear correction in `r8_covers.csv`. See [the evaluation conventions](SIX.md). The `r8_anomaly.csv` file records the reference assignment at dependent poles and at the displayed nonnegative orders.
+For each `(d,j)`, use the constant and linear columns of the series file and the corresponding product terms. X6 and X8 use `r8_products.csv`. For X5 combine the files for degrees [0–3](../../../data/X5/modular/r8_products_d00-03.csv), [4–7](../../../data/X5/modular/r8_products_d04-07.csv), [8–11](../../../data/X5/modular/r8_products_d08-11.csv), [12–15](../../../data/X5/modular/r8_products_d12-15.csv) and [16–20](../../../data/X5/modular/r8_products_d16-20.csv). Repeated inputs mean $\binom{x}{2}$. The rational index adds the displayed multicover constant and the linear correction in `r8_covers.csv`. See [the evaluation conventions](SIX.md). The `r8_anomaly.csv` file records the reference assignment at dependent poles and at the displayed nonnegative orders.
 
 The raw moments encode the finite part of the period computation needed for these orders. For a chosen assignment the reader recovers the polynomial in $J$, checks the moments, checks the obstructions and expands the polynomial back to the tabulated orders. Use the full [period prescription](PERIODS.md) beyond the listed range.
 
 ```sh
+python read_moments.py 5 8 --sample
 python read_moments.py 3 8 --sample
 python read_moments.py 2 8 --sample
-python verify_steps.py --k 2 3 --r 8
-python verify_extensions.py --k 2 3 --stop 8
+python verify_steps.py --k 2 3 5 --r 8
+python verify_extensions.py --k 2 3 5 --stop 8
 ```
 
 Omit `--sample` for the reference assignment. Use `--set u_0_4=2` on X8 to supply an individual input, with unspecified inputs zero. Add `--output result.csv` to save the recovered polynomial in a new file.
 
-These checks use exact arithmetic on the exported coefficients. Identification of integers from numerical period integrals is conditional. Independent resolutions of the integration agree, without a rigorous bound on the full truncation error. The readers validate the release without repeating the numerical integrations. The X5 data at this rank are still given by [the general prescription](UPPER.md).
+These checks use exact arithmetic on the exported coefficients. Identification of integers from numerical period integrals is conditional. Independent resolutions of the integration agree, without a rigorous bound on the full truncation error. The readers validate the release without repeating the numerical integrations.
+
+### Numerical checks on X5
+
+The 2,595 negative powers comprise 2,589 independent polar positions before geometric constraints and six dependent positions. The 105 further entries are five orders in each of 21 folded sectors. Their 111 polynomials, including the six poles, have 2,524,908 nonzero quadratic terms. Two choices of auxiliary lattice give identical quadratic terms and the same linear responses to inputs of ranks five through seven. At the six dependent poles [the independent response check](verify_steps.py) tests 6,420, 3,474 and 61,788 terms at rank differences one, two and three respectively.
+
+The [17,649 remaining linear coefficients](../../../data/X5/modular/r8_linear_check.csv) were reconstructed by adding the integrated response to the rational quantity in `partial`. Both grids select the same integers. The coarse grid (235 arc nodes, 89 vertical nodes per panel) had a largest distance of 0.016131, above the original $10^{-9}$ target. The finer grid (306 and 127 nodes) gave a largest distance below $1.66\times10^{-44}$. For the [reference constants](../../../data/X5/modular/r8_anomaly.csv), both estimates including finite arithmetic radii are within $7\times10^{-29}$, or $1.24\times10^{-44}$ at the poles. The midpoint deviations alone are below $5.2\times10^{-47}$. The reported distances do not bound the remaining quadrature error.
+
+For X5 the reader evaluates the 44 linear functionals on the rational coefficients. The [combined reader](read_combined.py) also applies the fixed-pole changes and can restrict the independent inputs using the optional GV branch. For example, run `python read_combined.py X5 8 --sample --extended` with or without `--gv`.
 
 ## Rank nine on X8
 

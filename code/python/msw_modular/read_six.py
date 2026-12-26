@@ -26,10 +26,15 @@ def columns(path, model, rank, extended=False):
         5: "first7",
         6: "first4",
         7: "first4",
-        8: {"X8": "first2", "X6": "first3", "X5": "leading"}[model],
+        8: {"X8": "first2", "X6": "first3", "X5": "first5"}[model],
     }[rank]
     files = [path / f"{stem}{tail}.csv"]
     products = [path / f"r{rank}_products.csv"] if rank >= 6 else []
+    if model == "X5" and rank == 8:
+        products = [
+            path / f"r8_products_d{a:02d}-{b:02d}.csv"
+            for a, b in ((0, 3), (4, 7), (8, 11), (12, 15), (16, 20))
+        ]
     covers = [path / f"r{rank}_covers.csv"] if rank in (6, 8) else []
     if extended:
         if rank not in (3, 4, 5, 6, 7):
@@ -45,10 +50,6 @@ def columns(path, model, rank, extended=False):
 def evaluate(folder, model, inputs, rank=6, extended=False):
     path = Path(folder)
     files, products, covers = columns(path, model, rank, extended)
-    if rank == 8 and model == "X5" and not files[0].is_file():
-        raise ValueError(
-            "The X5 rank-eight leading coefficients have not been expanded here"
-        )
     first = next(records([files[0]]))
     cols = [a for a in first if a.startswith("u_")]
     unknown = set(inputs) - set(cols)

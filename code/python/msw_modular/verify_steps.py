@@ -3,10 +3,10 @@
 import argparse
 import csv
 from collections import Counter
+from decimal import Decimal
 
 from common import key, name
-
-from read_six import locate
+from read_six import columns, locate, records
 
 
 def label(r, d, j):
@@ -38,6 +38,22 @@ def test(k, r):
             )
             assert (u, z, q) not in expected
             expected[u, z, q] = int(x["coefficient"])
+    if k == 5 and r == 8:
+        checked = {}
+        for row in stream(p / "r8_linear_check.csv"):
+            u = (r, int(row["d"]), int(row["j"]))
+            z = row["parameter"]
+            assert (u, z) not in checked
+            checked[u, z] = int(row["linear"])
+            for field, bound in (
+                ("trial_distance", "0.03125"),
+                ("fine_distance", "1e-40"),
+            ):
+                value = row[field].strip("[]").split(" +/- ")
+                assert sum(abs(Decimal(v)) for v in value) < Decimal(bound)
+        assert len(checked) == 111 * 159
+    else:
+        checked = {}
     powers = set(expected)
     targets = {key(x) for x in stream(p / "pivots.csv") if int(x["r"]) == r}
     assert {u for u, z, q in powers} == targets
@@ -45,15 +61,19 @@ def test(k, r):
     def high(z):
         return z.count("_") == 3 and r - 3 <= int(z.split("_")[1]) < r
 
-    tail = "first4" if r == 7 else {2: "first2", 3: "first3", 5: "leading"}[k]
+    tail = "first4" if r == 7 else {2: "first2", 3: "first3", 5: "first5"}[k]
     for x in stream(src / f"{model}_r{r}_{tail}.csv"):
         u = key(x)
+        if checked:
+            for z in x:
+                if (u, z) in checked:
+                    assert int(x[z]) == checked.pop((u, z))
         if u not in targets:
             continue
         for z, v in x.items():
             if high(z) and v != "0":
                 assert expected.pop((u, z, "")) == int(v), (u, z)
-    for x in stream(src / f"r{r}_products.csv"):
+    for x in records(columns(src, model, r)[1]):
         u = key(x)
         if u not in targets:
             continue
@@ -63,6 +83,7 @@ def test(k, r):
         if high(a):
             assert not high(b) and b.count("_") == 2 and x["factor"] == "product"
             assert expected.pop((u, a, b)) == int(x["coefficient"]), (u, a, b)
+    assert not checked
     assert not expected, (len(expected), list(expected)[:2])
     counts = Counter(r - int(z.split("_")[1]) for u, z, v in powers)
     print(

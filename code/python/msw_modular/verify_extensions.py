@@ -80,22 +80,14 @@ def check(k, stop):
             5: 25,
             6: 15 if k == 5 else 11,
             7: {2: 6, 3: 7, 5: 9}[k],
-            8: {2: 2, 3: 3, 5: None}[k],
+            8: {2: 2, 3: 3, 5: 5}[k],
         }[r]
         assert {u for u in info if u[0] == r} <= seen
-        if r != 8 or k != 5:
-            assert seen == {
-                (r, d, j)
-                for d in sectors(k, r)
-                for j in range(201 if r == 3 else ceil(-lead(k, r, d)) + count)
-            }
-        else:
-            assert sum(extra.values()) == 38
-            assert seen == {
-                (r, d, j)
-                for d in sectors(k, r)
-                for j in range(ceil(-lead(k, r, d)) + extra[d])
-            }
+        assert seen == {
+            (r, d, j)
+            for d in sectors(k, r)
+            for j in range(201 if r == 3 else ceil(-lead(k, r, d)) + count)
+        }
         print(
             model,
             r,
