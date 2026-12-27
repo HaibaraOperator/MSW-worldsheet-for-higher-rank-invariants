@@ -10,6 +10,8 @@ X8,8,3,29,section_axes,polynomial
 X8,8,3,30,split_axes,polynomial
 X8,8,5,30,paired_axes,polynomial
 X8,9,1,35,charged,polynomial
+X8,9,2,35,charged,polynomial
+X8,9,2,36,charged,polynomial
 X8,9,3,34,charged,polynomial
 X8,9,3,35,forced_axes,polynomial
 X8,9,3,36,forced_axes,polynomial
@@ -42,6 +44,12 @@ X8,10,3,44,charged,polynomial
 X8,10,3,45,section_axes,polynomial
 X8,10,3,46,section_axes,polynomial
 X8,10,3,47,section_axes,polynomial
+X8,10,4,42,two_orientations,polynomial
+X8,10,4,43,charged,polynomial
+X8,10,4,44,further_axes,polynomial
+X8,10,4,45,outer_axes,polynomial
+X8,10,4,46,outer_axes,polynomial
+X8,10,4,47,outer_axes,polynomial
 X8,10,4,48,outer_axes,polynomial
 X8,10,5,41,charged,polynomial
 X8,10,5,42,charged,polynomial

@@ -95,6 +95,25 @@ def review(src, stem):
         assert len(records[trial]) == int(t["admissible"])
         assert set(records[trial]) == set(classify(h, i)), t
     assert set(records) == seen
+    if stem == "linked_cubic":
+        h = ((3, 3), (4, 0), (3, -3), (4, -8), (4, -12), (2, -8))
+        L = set(classify(h, 1))
+        assert len(L) == 7
+        for row in read(src / "linked_cubic_line.csv"):
+            assert (int(row["degree"]), int(row["loss"]), int(row["a"])) == (42, 78, 4)
+            assert (
+                tuple(tuple(map(int, x.split("/"))) for x in row["rank_degree"].split())
+                == h
+            )
+            v = tuple(map(int, row["growth"].split()))
+            L.remove(v)
+            if row["exclusion"] == "full":
+                assert v[:3] == (3, 3, 4) and sum(v) == 20
+            else:
+                assert row["exclusion"] == "invariant" and (
+                    v[1:3] == (2, 3) or (v[2:4] == (3, 4) and (v[0] + v[1] - 3) % 5)
+                )
+        assert not L
     print(
         "Recomputed",
         len(seen),

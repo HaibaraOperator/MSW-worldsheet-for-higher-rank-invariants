@@ -50,6 +50,6 @@ Run in `code/python/msw_modular`. Omit `--gv` from the first command for the geo
 python -B prefix_cuts.py --gv
 python -B gv_upper.py --prefix-cuts
 python -B combined.py --gv --verify --without-prefix-cuts --dest before
-python -B combined.py --gv --verify --dest after
+python -B combined.py --gv --verify --without-linked-cubic --dest after
 python -B prefix_check.py --before before --after after
 ```

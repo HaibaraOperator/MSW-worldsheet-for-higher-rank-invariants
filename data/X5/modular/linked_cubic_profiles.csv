@@ -1,0 +1,12 @@
+X,degree,loss,a,twist,upper,method,rejected
+X5,40,70,4,2,120,one_section,233
+X5,40,70,5,1,120,profiles,30
+X5,41,74,4,2,121,one_section,528
+X5,41,74,5,1,123,profiles,495
+X5,41,74,6,1,113,profiles,0
+X5,42,78,4,2,123,one_section,587
+X5,42,78,5,1,127,profiles,598
+X5,42,78,6,1,120,profiles,0
+X5,44,86,4,2,130,one_section,85
+X5,44,86,5,2,138,one_section,1031
+X5,44,86,6,1,133,profiles,0

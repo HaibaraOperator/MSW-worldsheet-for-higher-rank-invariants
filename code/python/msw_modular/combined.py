@@ -24,6 +24,7 @@ def height_rules(
     cap=False,
     mixed=False,
     growth=False,
+    linked=False,
 ):
     """Linear expressions in unreduced curve variables."""
     values = {}
@@ -42,6 +43,7 @@ def height_rules(
         ("cubic_cap", cap),
         ("mixed_cubic", mixed),
         ("prefix_cuts", growth),
+        ("linked_cubic", linked),
     ):
         if not enabled:
             continue
@@ -103,6 +105,7 @@ def substitute_height(
     cap=False,
     mixed=False,
     growth=False,
+    linked=False,
 ):
     """Substitute in both multipliers of every affected polar polynomial."""
     from dual_poly import expand
@@ -111,6 +114,7 @@ def substitute_height(
     upper = upper and cuts and affine and gv
     cap = cap and cuts
     mixed = mixed and cap
+    linked = linked and growth and mixed
     growth = growth and mixed and model != "X8"
     before = height_rules(src, axes, near, gv, residual, neutral, affine, cuts, upper)
     baseline = (
@@ -125,7 +129,7 @@ def substitute_height(
         if mixed
         else baseline
     )
-    values = (
+    refined = (
         height_rules(
             src,
             axes,
@@ -143,6 +147,25 @@ def substitute_height(
         if growth
         else compact
     )
+    values = (
+        height_rules(
+            src,
+            axes,
+            near,
+            gv,
+            residual,
+            neutral,
+            affine,
+            cuts,
+            upper,
+            cap,
+            mixed,
+            growth,
+            linked,
+        )
+        if linked
+        else refined
+    )
     if not values:
         if not gv and path.exists():
             write(path, "X r d j source status", [])
@@ -152,6 +175,7 @@ def substitute_height(
     third = set()
     mixed_rows = set()
     growth_rows = set()
+    link_rows = set()
     seventh = set()
     sixth = set()
     upper_values = height_rules(src, False, False, gv, upper=upper)
@@ -168,6 +192,8 @@ def substitute_height(
         for z in (a, b):
             if z in values:
                 changed.add(u)
+                if refined.get(z) != values[z]:
+                    link_rows.add(u)
                 if compact.get(z) != values[z]:
                     growth_rows.add(u)
                 if baseline.get(z) != values[z]:
@@ -220,7 +246,9 @@ def substitute_height(
             t["status"] = "numeric"
         replaced.append((model, *u, t["source"], t["status"]))
         t["source"] = (
-            "prefix_cuts"
+            "linked_cubic"
+            if u in link_rows
+            else "prefix_cuts"
             if u in growth_rows
             else "mixed_cubic"
             if u in mixed_rows
@@ -280,6 +308,7 @@ def append_extensions(
     terminal=True,
     mixed=True,
     growth=True,
+    linked=True,
 ):
     model = name(k)
     extra = []
@@ -466,6 +495,7 @@ def append_extensions(
         cap,
         mixed,
         growth,
+        linked,
     )
     write(
         out / f"{prefix}_extra_terms.csv",
@@ -602,6 +632,7 @@ def analyze(
     terminal=True,
     mixed=True,
     growth=True,
+    linked=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -644,6 +675,7 @@ def analyze(
         terminal and corrected,
         mixed and corrected,
         growth and corrected,
+        linked and corrected,
     )
     if corrected:
         screen(k, src, out, T, gv, septics)
@@ -759,6 +791,7 @@ def verify(src, out, gv):
             "cubic_cap" in active,
             "mixed_cubic" in active,
             "prefix_cuts" in active,
+            "linked_cubic" in active,
         )
         for p in set(old) - (full.keys() | values.keys()):
             values[p] = sum(c * (values[w] if w else 1) for w, c in rules[p].items())
@@ -822,6 +855,7 @@ def run(
     terminal=True,
     mixed=True,
     growth=True,
+    linked=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -864,6 +898,7 @@ def run(
         terminal,
         mixed,
         growth,
+        linked,
     )
     if check:
         verify(src, out, False)
@@ -904,6 +939,7 @@ def run(
             terminal,
             mixed,
             growth,
+            linked,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -927,7 +963,14 @@ def run(
             original = coordinates(out, 10, "combined", True)
             if any(
                 t["source"]
-                in ("gv_affine", "gv_upper", "cubic_cap", "mixed_cubic", "prefix_cuts")
+                in (
+                    "gv_affine",
+                    "gv_upper",
+                    "cubic_cap",
+                    "mixed_cubic",
+                    "prefix_cuts",
+                    "linked_cubic",
+                )
                 for t in B.values()
             ):
                 expressions = height_rules(
@@ -939,14 +982,20 @@ def run(
                     affine=affine and k in (3, 5),
                     upper=affine and upper and cuts and k in (3, 5),
                     cap=any(
-                        t["source"] in ("cubic_cap", "mixed_cubic", "prefix_cuts")
+                        t["source"]
+                        in ("cubic_cap", "mixed_cubic", "prefix_cuts", "linked_cubic")
                         for t in B.values()
                     ),
                     mixed=any(
-                        t["source"] in ("mixed_cubic", "prefix_cuts")
+                        t["source"] in ("mixed_cubic", "prefix_cuts", "linked_cubic")
                         for t in B.values()
                     ),
-                    growth=any(t["source"] == "prefix_cuts" for t in B.values()),
+                    growth=k != 2
+                    and any(
+                        t["source"] in ("prefix_cuts", "linked_cubic")
+                        for t in B.values()
+                    ),
+                    linked=any(t["source"] == "linked_cubic" for t in B.values()),
                 )
                 for var in original:
                     if var in expressions:
@@ -1050,6 +1099,11 @@ if __name__ == "__main__":
         "--without-quadric-cuts",
         action="store_true",
         help="Omit the short residual quadric equations",
+    )
+    p.add_argument(
+        "--without-linked-cubic",
+        action="store_true",
+        help="Omit the residual cubic pencil and its plane stratum",
     )
     p.add_argument(
         "--without-prefix-cuts",
@@ -1159,4 +1213,5 @@ if __name__ == "__main__":
             not args.without_terminal_axes,
             not args.without_mixed_cubic,
             not args.without_prefix_cuts,
+            not args.without_linked_cubic,
         )

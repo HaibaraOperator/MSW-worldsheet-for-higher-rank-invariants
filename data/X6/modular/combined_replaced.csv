@@ -28,6 +28,9 @@ X6,9,2,51,charged,polynomial
 X6,9,2,52,charged,polynomial
 X6,9,2,53,charged,polynomial
 X6,9,2,54,forced_axes,polynomial
+X6,9,3,52,charged,polynomial
+X6,9,3,53,forced_axes,polynomial
+X6,9,3,54,forced_axes,polynomial
 X6,9,4,51,forced_axes,polynomial
 X6,9,4,52,forced_axes,polynomial
 X6,9,4,53,forced_axes,polynomial
@@ -110,6 +113,10 @@ X6,10,5,64,line_axes,polynomial
 X6,10,5,65,further_axes,polynomial
 X6,10,5,66,forced_axes,polynomial
 X6,10,5,67,section_axes,polynomial
+X6,10,6,63,charged,polynomial
+X6,10,6,64,line_axes,polynomial
+X6,10,6,65,restriction_axes,polynomial
+X6,10,6,66,outer_axes,polynomial
 X6,10,6,67,outer_axes,polynomial
 X6,10,6,68,outer_axes,polynomial
 X6,10,7,61,charged,polynomial

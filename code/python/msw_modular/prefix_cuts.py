@@ -60,7 +60,7 @@ def refine(k, n, v, b, x, q, right, log):
     return required - 1
 
 
-def support(k, n, i, logs, *, linked=False):
+def support(k, n, i, logs, *, linked=False, extra_test=None):
     v = P(k, n) - i
     e = (n - k - 1) // 2
     xs = entered(k, n, i)
@@ -113,7 +113,9 @@ def support(k, n, i, logs, *, linked=False):
     def prune(k, a, n, h, w):
         if relations(k, a, n, h, w, logs["layers"], i):
             return True
-        return kernel(k, a, n, h, w, logs, i)
+        if kernel(k, a, n, h, w, logs, i):
+            return True
+        return extra_test is not None and extra_test(k, a, n, h, w, logs, i)
 
     def improve(k, n, v, b, x, q, right):
         return refine(k, n, v, b, x, q, right, logs["kernel"])

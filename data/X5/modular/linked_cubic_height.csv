@@ -1,0 +1,6 @@
+X,degree,loss,genus_minus_one,plane_cut,min_residual,residuals,status
+X5,40,70,110,17,10,0 1 2 5,passed
+X5,41,74,113,17,10,0 1 2 3 5,passed
+X5,42,78,117,18,10,0 1 2 3 4 5,passed
+X5,43,82,122,18,9,0 1 2 3 4 5,first_4
+X5,44,86,128,19,10,0 1 2 3 4 5,passed
