@@ -90,10 +90,16 @@ def height_rules(
     return values
 
 
-GEOMETRY_STEPS = ("quadric_interval", "quadric_overlap", "residual_nets")
+GEOMETRY_STEPS = (
+    "quadric_interval",
+    "quadric_overlap",
+    "residual_nets",
+    "octic_fourth",
+)
+STEP_MODELS = {"octic_fourth": ("X8",)}
 
 
-def additional_geometry(src, base, steps):
+def additional_geometry(src, base, steps, model):
     """Extend only the branch without the optional GV series."""
     from dual_curves import lin_sum
 
@@ -116,6 +122,8 @@ def additional_geometry(src, base, steps):
     latest = {}
     values = base
     for label in steps:
+        if label in STEP_MODELS and model not in STEP_MODELS[label]:
+            continue
         raw = defaultdict(dict)
         for t in read(src / (label + "_terms.csv")):
             v = curve(int(t["degree"]), int(t["loss"]))
@@ -231,7 +239,7 @@ def substitute_height(
         else linked_values
     )
     values, latest = additional_geometry(
-        src, values, steps if not gv and pencils else ()
+        src, values, steps if not gv and pencils else (), model
     )
     if applied is not None:
         applied.update(values)

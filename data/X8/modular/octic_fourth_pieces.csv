@@ -1,0 +1,11 @@
+X,degree,loss,locus,base,weight,contribution
+X8,4,4,plane_regular,-86849300500,2,-173698601000
+X8,4,4,one_vertical,432768,1,432768
+X8,4,4,two_vertical_same_base,24,1,24
+X8,4,4,separated_collinear,-444764,2,-889528
+X8,4,4,plane_conic,128648224,-2,-257296448
+X8,4,4,skew_marks_same,43076,1,43076
+X8,4,4,skew_marks_different,88512,1,88512
+X8,4,4,transverse_conic,128648224,-2,-257296448
+X8,4,4,skew_graphs,435213504,4,1740854016
+X8,4,4,one_projected_line,14752,4,59008
