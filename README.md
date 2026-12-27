@@ -116,6 +116,12 @@ The [combined tables](code/python/msw_modular/COMBINED.md) cover 25,142 polar po
 | [X8](data/X8/modular/cusp_forms_check.csv) | [Geo](data/X8/modular/cusp_low_combined.csv) / [GV](data/X8/modular/cusp_low_combined_gv.csv) | [Geo](data/X8/modular/modular_form_r7_combined.csv) / [GV](data/X8/modular/modular_form_r7_combined_gv.csv) | [Geo](data/X8/modular/modular_form_r8_combined.csv) / [GV](data/X8/modular/modular_form_r8_combined_gv.csv) | [Geo](data/X8/modular/modular_form_r9_combined.csv) / [GV](data/X8/modular/modular_form_r9_combined_gv.csv) | [Geo](data/X8/modular/modular_form_r10_combined.csv) / [GV](data/X8/modular/modular_form_r10_combined_gv.csv) | [Basis and inverse](data/X8/modular/cusp_basis.csv) |
 | [Reader](code/python/msw_modular/read_cusp.py) | [Files](code/python/msw_modular/CUSP.md#files) | [Checks](code/python/msw_modular/CUSP.md#reproduction) | [Coefficients](code/python/msw_modular/cusp_series.py) | [Generator](code/python/msw_modular/cusp_forms.py) | [Periods](code/python/msw_modular/PERIODS.md) | [Construction](code/python/msw_modular/cusp_basis.py) |
 
+| [Orders needed at fixed lower ranks](code/python/msw_modular/ORDER_RANK.md) | Rank 3 | Rank 4 | Rank 5 | Rank 6 | Rank 7 | Rank 8 | Rank 9 | Rank 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [X5, geometry / GV](data/X5/modular/order_curves.csv) | 3 / 3 | 10 / 10 | 18 / 14 | 29 / 23 | 45 / 34 | 67 / 55 | 96 / 80 | 135 / 117 |
+| [X6, geometry / GV](data/X6/modular/order_curves.csv) | 2 / 2 | 8 / 8 | 12 / 11 | 20 / 17 | 30 / 23 | 44 / 36 | 60 / 50 | 84 / 73 |
+| [X8, geometry / GV](data/X8/modular/order_curves.csv) | 2 / 2 | 7 / 7 | 11 / 11 | 16 / 15 | 24 / 21 | 34 / 29 | 47 / 40 | 62 / 55 |
+
 ### X10 modular forms
 
 [Rank 1–3 formulas](data/X10/modular_form_X10.csv) · [5,005 coefficients through grade 1,000](data/X10/X10_coefficients_j1000.csv) · [Python generator](data/X10/modular_form_X10.py) · [Reconstruction notes](data/X10/README.md)

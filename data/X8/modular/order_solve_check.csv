@@ -1,0 +1,9 @@
+X,r,mode,solved,denominator,pivots,polar_positions,test_scale
+X8,3,combined,6,1,1,32,1
+X8,3,combined_gv,5,1,1,32,1
+X8,4,combined,32,1,1,65,1
+X8,4,combined_gv,32,1,1,65,1
+X8,5,combined,63,1,1,117,1
+X8,5,combined_gv,63,1,1,117,1
+X8,6,combined,108,1,0,203,1
+X8,6,combined_gv,104,1,0,203,1
