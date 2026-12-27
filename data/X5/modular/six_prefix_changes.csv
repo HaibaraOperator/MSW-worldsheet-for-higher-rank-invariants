@@ -1,0 +1,7 @@
+X,r,d,j,q_power,branch,outcome,Omega,multicover
+X5,3,6,8,-147/40,combined,index,28126285594375,0
+X5,6,3,50,-147/20,combined,multicover,,28126285594375/4
+X5,9,18,159,-441/40,combined,multicover,,28126285594375/9
+X5,3,6,8,-147/40,combined_gv,index,28126285594375,0
+X5,6,3,50,-147/20,combined_gv,multicover,,28126285594375/4
+X5,9,18,159,-441/40,combined_gv,multicover,,28126285594375/9

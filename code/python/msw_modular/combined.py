@@ -103,8 +103,11 @@ GEOMETRY_STEPS = (
     "thirteen_mark",
     "graph_pair_mark",
     "outer_graph",
+    "six_prefix",
 )
+INDEX_STEPS = {"six_prefix"}
 STEP_MODELS = {
+    "six_prefix": ("X5",),
     "graph_pair_mark": (
         "X6",
         "X8",
@@ -141,6 +144,8 @@ def additional_geometry(src, base, steps, model):
     latest = {}
     values = base
     for label in steps:
+        if label in INDEX_STEPS:
+            continue
         if label in STEP_MODELS and model not in STEP_MODELS[label]:
             continue
         raw = defaultdict(dict)
@@ -549,6 +554,9 @@ def append_extensions(
     if k == 5 and third_equal:
         case = "third_equal" + ("_gv" if gv else "")
         additional.extend((t, "third_equal") for t in read(src / f"{case}.csv"))
+    for label in steps:
+        if label in INDEX_STEPS and model in STEP_MODELS[label]:
+            additional.extend((t, label) for t in read(src / f"{label}.csv"))
     for t, tag in additional:
         insert(t, tag)
         if not t["Omega"]:
@@ -1242,7 +1250,7 @@ if __name__ == "__main__":
         p.add_argument(
             "--without-" + label.replace("_", "-"),
             action="store_true",
-            help="Stop before " + label + " in geometry",
+            help="Omit this step and later entries in the ordered list",
         )
     p.add_argument(
         "--without-residual-pencils",
