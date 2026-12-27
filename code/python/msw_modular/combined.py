@@ -99,8 +99,10 @@ GEOMETRY_STEPS = (
     "marked_nets",
     "vertical_nets",
     "quintic_fourteen",
+    "ten_point",
 )
 STEP_MODELS = {
+    "ten_point": ("X5",),
     "quintic_fourteen": ("X5",),
     "octic_fourth": ("X8",),
     "octic_fifth": ("X8",),

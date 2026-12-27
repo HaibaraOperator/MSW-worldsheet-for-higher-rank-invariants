@@ -1,0 +1,6 @@
+X,degree,loss,locus,base,weight,contribution
+X5,10,4,on,-200,15,3000
+X5,10,5,on_separate,40200,15,-603000
+X5,10,5,on_centre_column,-200,15,3000
+X5,10,5,on_centre_local,-200,15,3000
+X5,10,5,outside,205,15,-3075
