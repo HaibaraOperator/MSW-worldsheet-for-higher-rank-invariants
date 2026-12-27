@@ -26,10 +26,10 @@ The row key `(r,d)` uses charge conjugation, so `(3,1)` covers both nonzero resi
 
 Even with lower ranks fixed, the [modular constraints](https://arxiv.org/pdf/2204.02207#page=28) leave the following freedom. Grade ranges list all missing direct polar entries, including those related by a constraint.
 
-| Rank | Polar entries | Direct entries | Modular constraints | Independent inputs still needed | Missing grades by degree |
-|---:|---:|---:|---:|---:|---|
-| 4 | 26 | 10 | 1 | 15 | `d=0` 4–8, `d=1` 3–8, `d=2` 3–7 |
-| 5 | 37 | 13 | 0 | 24 | `d=0` 5–12, `d=1,2` 4–11 |
-| 6 | 71 | 21 | 1 | 49 | `d=0` 6–17, `d=1,2` 5–17, `d=3` 5–16 |
+| Rank | Polar entries | Direct entries | Modular constraints | Direct inputs still needed | Missing direct grades by degree | [Geometry](fixed/extended_poles.csv) | [With GV](fixed/gv_poles.csv) | [Free with GV](fixed/RESULTS.md) |
+|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| 4 | 26 | 10 | 1 | 15 | `d=0` 4–8, `d=1` 3–8, `d=2` 3–7 | 19 | 22 | [2](fixed/BOUNDARY.md) |
+| 5 | 37 | 13 | 0 | 24 | `d=0` 5–12, `d=1,2` 4–11 | 18 | 18 | 19 |
+| 6 | 71 | 21 | 1 | 49 | `d=0` 6–17, `d=1,2` 5–17, `d=3` 5–16 | 31 | 31 | 39 |
 
 At ranks 4 and 6 the single constraint can fix the last neutral pole once the other missing poles and the lower ranks are known. For example, at rank 4 the allowed addition $E_4^{11}E_6\,\eta^{-104}\sum_{k\in\mathbb Z}q^{(4k+\mu)^2/8}$ preserves the ten direct entries and changes the neutral coefficient at grade 4.

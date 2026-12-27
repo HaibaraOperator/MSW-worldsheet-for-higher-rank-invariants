@@ -1,0 +1,232 @@
+"""Independent checks of the published X10 data. Python 3.10+, standard library."""
+from argparse import ArgumentParser
+from collections import Counter, defaultdict
+from fractions import Fraction as F
+from math import gcd
+import csv
+import gzip
+import json
+from coefficients import DATA, rows, key, factors, leading, template, specialize
+
+
+def csv_rows(name):
+    with (DATA / f'{name}.csv').open(encoding='utf-8-sig', newline='') as handle:
+        return list(csv.DictReader(handle))
+
+
+def numeric(p):
+    return not set(p) - {'1'}
+
+
+def put(t, name, value):
+    if value:
+        t[name] = t.get(name,0) + value
+        if not t[name]:
+            del t[name]
+
+
+def inspect_branch(branch, stem):
+    inputs = template(branch)
+    seen = set()
+    table = csv_rows(stem+'_poles')
+    poles = {key(t):t for t in table}
+    assert len(poles) == len(table) == 970
+    stats = Counter()
+    fixed = Counter()
+    retained = {}
+    pivots = {}
+    for row in rows(branch):
+        r,d,j = k = key(row)
+        assert 1 <= r <= 10 and 0 <= d <= r//2 and 0 <= j <= 64 and k not in seen
+        seen.add(k)
+        power = leading(r,d)+j
+        assert F(row['q_power']) == power and (k in poles) == (power < 0)
+        # Recompute Euler characteristic, quotient flux and rational covers
+        # from the divided D4, D2 and Euler charges, independently of charge.py.
+        c = F(r*r,2)-d
+        charge = int(c-F(r,2))
+        euler = F(r**3+17*r,6)-F(r*d,2)+F(d*d,2*r)-power-F(r**3+34*r,24)
+        assert euler.denominator == 1
+        omega = {k:int(v) for k,v in row['Omega'].items()}
+        bar = {k:F(v) for k,v in row['bar_Omega'].items()}
+        if omega=={'1':0}: omega.clear()
+        if bar=={'1':0}: bar.clear()
+        assert all(omega.values()) and all(bar.values())
+        for term in omega:
+            parts = factors(term)
+            assert sum(e for _,_,e in parts)<=2
+            assert all(z in inputs for _,z,_ in parts)
+            inputs_seen = {n for _,n,_ in parts}
+            assert all(int(name.split('_')[1])<=r for name in inputs_seen)
+        if r<=5:
+            retained[k] = omega
+        check = omega.copy()
+        for m in range(2,r+1):
+            if gcd(r,charge,int(euler)) % m:
+                continue
+            a = r//m
+            b = (a*(a-1)//2 - charge//m) % a
+            b = min(b,a-b)
+            j0 = power/m-leading(a,b)
+            assert j0.denominator == 1
+            if j0 >= 0:
+                for tag,n in retained[a,b,int(j0)].items():
+                    put(check, tag, F(n,m*m))
+        assert check == bar, k
+        fixed[r] += numeric(omega)
+        if power >= 0:
+            assert row['state']=='ordinary'
+            continue
+        t = poles[k]
+        assert int(t['mu']) == -d % r and int(t['chi']) == euler
+        assert F(t['q_power']) == power and F(t['q1']) == c
+        assert F(t['E']) == power + F(r**3+34*r,24)
+        if numeric(omega):
+            assert numeric(bar) and row['state']==t['state']=='input'
+            assert F(t['bar_Omega']) == bar.get('1',0)
+            assert int(t['Omega']) == omega.get('1',0)
+            assert F(t['bar_Omega'])-int(t['Omega']) == F(t['known_cover'])
+            stats[r,'known'] += 1
+            stats[r,'zero'] += int(t['Omega']) == 0
+            if j < (r-1)*d*(r-d)//(2*r):
+                assert int(t['Omega'])==0
+        else:
+            assert not t['Omega'] and not t['bar_Omega']
+            if row['state']=='free':
+                assert t['state']=='free' and omega=={f'Omega_{r}_{d}_{j}':1}
+                assert t['measurement'] in inputs
+            elif row['state']=='dependent':
+                assert t['state']=='dependent' and r not in pivots
+                pivots[r] = k
+            else:
+                assert branch=='gv' and row['state']=='affine' and k in ((4,2,6),(4,2,7))
+        stats[r,'polar'] += 1
+    assert len(seen)==2275 and len(poles)==970
+    assert set(pivots)=={4,6,7,8,9,10}
+    rank_table = csv_rows('constrained_ranks' if branch=='gv' else 'extended_ranks')
+    assert len(rank_table)==10
+    for t in rank_table:
+        r = int(t['r'])
+        assert int(t['polar'])==stats[r,'polar']
+        assert int(t['free'])==sum(int(z.split('_')[1])==r for z in inputs)
+        if branch=='gv':
+            assert int(t['numerical'])==stats[r,'known'] and int(t['fixed_to64'])==fixed[r]
+        else:
+            assert int(t['known'])==stats[r,'known'] and int(t['zero'])==stats[r,'zero']
+    for t in csv_rows(stem+'_ranges'):
+        r,d = int(t['r']),int(t['d'])
+        last = max(j for a,b,j in poles if (a,b)==(r,d))
+        holes = [j for j in range(last+1) if not poles[r,d,j]['Omega']]
+        first = min(holes,default=last+1)
+        assert (int(t['last_polar_j']),int(t['through_j'])) == (last,first-1)
+        assert t['first_unknown_j']==(str(first) if holes else '')
+        assert t['further_known']==','.join(str(j) for j in range(first,last+1) if j not in holes)
+    counts = tuple(sum(stats[r,name] for r in range(1,11)) for name in ('known','zero'))
+    print(branch, *counts, 'known and zero,', len(inputs), 'free,', sum(fixed.values()), 'fixed through grade 64')
+    return poles
+
+
+def compare(geom, gv):
+    changes = {key(t):t for t in csv_rows('new_poles')}
+    counts = Counter()
+    for k,g in geom.items():
+        v = gv[k]
+        if k not in changes:
+            assert g['Omega']==v['Omega']
+            counts['inherited'] += bool(g['Omega'])
+            continue
+        t = changes[k]
+        assert g['Omega']==t['geometric_Omega'] and v['Omega']==t['GV_Omega']
+        assert v['bar_Omega']==t['GV_bar_Omega'] and v['Omega']
+        comparison = ('same' if g['Omega']==v['Omega'] else 'different' if g['Omega'] else 'GV only')
+        assert t['comparison']==comparison
+        counts[comparison]+=1
+    assert counts['inherited']==299
+    for t in csv_rows('pieces'):
+        k = key(t)
+        assert sum(F(v) for v in t['GV_parts'].split(','))==int(gv[k]['Omega'])
+        if t['geometric_parts']:
+            assert sum(F(v) for v in t['geometric_parts'].split(','))==int(geom[k]['Omega'])
+    curves = csv_rows('curve_check')
+    assert len(curves)==163 and sum(int(t['difference'])!=0 for t in curves)==6
+    print('Common start and additional predictions', dict(counts))
+
+
+def check_rank_four(gv):
+    for D in (24,25,26):
+        cases = csv_rows(f'pencil_{D}_solve')
+        for row in cases:
+            j,d = int(row['j']),int(row['d'])
+            assert D==int(row['D']) and int(row['lowest_genus'])+int(row['loss'])==D*(D+1)//2+1
+            low,same,aux,k = (F(row[z]) for z in ('lower','same','auxiliary','diagonal'))
+            value = (low-same-aux)/k
+            assert value==F(row['residue'])
+            assert (-1)**(d+1)*value==F(row['bar_Omega'])==F(row['cover'])+F(row['Omega'])
+            if gv[4,d,j]['Omega']:
+                assert F(row['Omega'])==int(gv[4,d,j]['Omega'])
+            elif D==26:
+                scenario = int(row['scenario_x'])
+                if j==6:
+                    assert F(row['Omega'])==scenario
+                else:
+                    assert j==7 and 47*F(row['Omega'])+12480*scenario==-983275511095444505
+    for row in csv_rows('pencil_23_25'):
+        assert F(row['recovered'])==int(gv[4,1,int(row['j'])]['Omega'])
+    assert [x for x in range(47) if (983275511095444505+12480*x)%47==0]==[31]
+    terms = {key(t):t['Omega'] for t in rows('gv') if t['r']==4 and F(t['q_power'])<0}
+    for a,t in [(0,0), (17,-7), (-2,11)]:
+        values = {'Omega_4_0_8':a,'t_4_2_6':t}
+        def at(d,j):
+            p = specialize(terms[4,d,j],values)
+            assert numeric(p)
+            return p.get('1',0)
+        x,y = at(2,6),at(2,7)
+        assert x==31+47*t and 12480*x+47*y==-983275511095444505
+        assert at(1,8)+2*at(0,8)+16*x-4*y==-215998260217575856
+    print('Rank-four pencils and the two remaining integral coordinates verified.')
+
+
+def check_inverse():
+    """Check the published sparse left inverse by exact forward multiplication."""
+    matrices = defaultdict(lambda:defaultdict(Counter))
+    labels = defaultdict(dict)
+    for t in csv_rows('inversion_matrix'):
+        r,i,j = int(t['r']),int(t['row']),int(t['column'])
+        assert j<=i
+        labels[r][i] = f"{t['d']}_{t['j']}"
+        matrices[r][i][j] += int(t['signed_coefficient'])
+    n = 0
+    with gzip.open(DATA/'inversion_inverse.jsonl.gz','rt') as handle:
+        inverse = {}
+        for line in handle:
+            z = json.loads(line)
+            inverse[z['r'],f"{z['d']}_{z['j']}"] = {k:F(v) for k,v in z['from_B'].items()}
+    for r,block in matrices.items():
+        for i,row in block.items():
+            assert abs(row[i])>=12
+            result = {}
+            for j,v in row.items():
+                for label,c in inverse[r,labels[r][j]].items():
+                    put(result,label,c*v)
+            assert result=={labels[r][i]:1}, (r,i)
+            n+=1
+    assert n==len(inverse)==859
+    print('All 859 rows of the square inverse verified.')
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--matrix',action='store_true',help='Also multiply out all ten rational block inverses')
+    a = parser.parse_args()
+    if not __debug__:
+        parser.error('Enable Python assertions.')
+    g = inspect_branch('geometric','extended')
+    v = inspect_branch('gv','gv')
+    compare(g,v)
+    check_rank_four(v)
+    if a.matrix:
+        check_inverse()
+
+
+if __name__ == '__main__':
+    main()

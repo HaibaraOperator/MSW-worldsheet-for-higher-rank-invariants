@@ -1,0 +1,17 @@
+file,external_reads
+X10_geometric_j1000.csv,5
+X10_inputs.json,2
+X10_polar.csv,446
+early_affine_64.csv,1
+fixed_requests.csv,2
+polar_catalogue.csv,1
+q4_incidence_profiles.csv,1
+q4_mixed.csv,1
+quartic6_conics.csv,1
+rank10_polynomial_64.csv,1
+rank4_adjacent_exact_64.csv,1
+rank5_affine_64.csv,1
+rank6_polynomial_64.csv,1
+rank7_polynomial_73.csv,1
+rank8_polynomial_64.csv,1
+rank9_polynomial_64.csv,1

@@ -19,6 +19,7 @@ This repository collects Maldacena–Strominger–Witten (MSW) indices, Gopakuma
 | [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,582 | 1,084 | 498 | 4,567 | [CSV](data/X6/X6_coverage.csv) |
 | [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 849 | 510 | 339 | 2,333 | [CSV](data/X8/X8_coverage.csv) |
 | [X10 · decantic](data/X10/X10.csv) | 1 | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](data/X10/X10_coverage.csv) |
+| [X10 · fixed geometry](data/X10/fixed/extended_poles.csv) (conditional snapshot) | 1 | 1–10 | 35 | 419 | 111 | 308 | 551 | [Ranges](data/X10/fixed/extended_ranges.csv) · [Assumptions](data/X10/fixed/METHOD.md) |
 
 ### Reading the indices
 
@@ -110,11 +111,11 @@ The separate rank-3 reconstruction uses PT data and wall crossing. It leaves the
 <details>
 <summary>Missing inputs for X10 ranks 4–6</summary>
 
-| Rank | Polar entries | Direct entries | Modular constraints | Independent inputs still needed | Missing grades by degree |
-|---:|---:|---:|---:|---:|---|
-| 4 | 26 | 10 | 1 | 15 | `d=0` 4–8, `d=1` 3–8, `d=2` 3–7 |
-| 5 | 37 | 13 | 0 | 24 | `d=0` 5–12, `d=1,2` 4–11 |
-| 6 | 71 | 21 | 1 | 49 | `d=0` 6–17, `d=1,2` 5–17, `d=3` 5–16 |
+| Rank | Polar entries | Direct entries | Modular constraints | Direct inputs still needed | Missing direct grades by degree | [Geometry](data/X10/fixed/extended_poles.csv) | [With GV](data/X10/fixed/gv_poles.csv) | [Free with GV](data/X10/fixed/RESULTS.md) |
+|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| 4 | 26 | 10 | 1 | 15 | `d=0` 4–8, `d=1` 3–8, `d=2` 3–7 | 19 | 22 | [2](data/X10/fixed/BOUNDARY.md) |
+| 5 | 37 | 13 | 0 | 24 | `d=0` 5–12, `d=1,2` 4–11 | 18 | 18 | 19 |
+| 6 | 71 | 21 | 1 | 49 | `d=0` 6–17, `d=1,2` 5–17, `d=3` 5–16 | 31 | 31 | 39 |
 
 </details>
 
@@ -128,6 +129,7 @@ The separate rank-3 reconstruction uses PT data and wall crossing. It leaves the
 | X6 | [3,917](data/GV%26PT/X6/GV_X6.csv) | [1–27](data/GV%26PT/X6/PT_X6.json) | [311](data/GV%26PT/X6/boundary_X6.csv) | [Genus 0–84](data/GV%26PT/X6/integrated_X6.json.gz) |
 | X8 | [3,505](data/GV%26PT/X8/GV_X8.csv) | [1–28](data/GV%26PT/X8/PT_X8.json) | [453](data/GV%26PT/X8/boundary_X8.csv) | CYCLOPS input, genus 0–108 |
 | X10 | [5,440](data/GV%26PT/X10/GV_X10.csv) | [1–22](data/GV%26PT/X10/PT_X10.json) | [834](data/GV%26PT/X10/boundary_X10.csv) | [Genus 0–109](data/GV%26PT/X10/integrated_X10.json.gz) |
+| X10 · fixed flags | [3,406](data/X10/fixed/period130.csv) | — | None used | [Genus 0–130, conditional](data/X10/fixed/METHOD.md) |
 
 ## Worldsheet comparison
 
@@ -138,6 +140,8 @@ The separate rank-3 reconstruction uses PT data and wall crossing. It leaves the
 | [Primitive MSW coefficients](data/GV%26PT/worldsheet/primitive.csv) | 1,813 coefficients through grade 36. We expanded four hypersurface traces directly and reconstructed ten other models by modularity. Polar data guided the choice of traces and supplied the reconstruction inputs. |
 | [PT and GV pairs](data/GV%26PT/worldsheet/curves.csv) | 27,153 pairs satisfying the strict one-wall inequalities, with degree ≤ 120 and grade ≤ 36. Join to the primitive table on `(model, mu, grade)`. |
 | [X10 examples](data/GV%26PT/worldsheet/high_genus.csv) | 63 of those pairs at degrees 3–15, including the primitive coefficient `H_j`. |
+| [X10 fixed-polarization results](data/X10/fixed/RESULTS.md) | Ranks 1–10, 419 of 970 poles with geometric inputs and [572 with GV](data/X10/fixed/gv_poles.csv). No wall-crossing formula. [Comparison](data/X10/fixed/extended_changes.csv) · [391 free parameters](data/X10/fixed/constrained_inputs.json). |
+| [X10 coefficient reader](code/python/x10_fixed/REPRODUCE.md) | Primitive and rational formulas through grade 64. [Geometry](data/X10/fixed/extended_through64.jsonl.gz) · [With GV](data/X10/fixed/constrained_through64.jsonl.gz) · [Rebuild archive](code/python/x10_fixed/calculation.zip). |
 | [GV comparison](data/GV%26PT/worldsheet/gv_comparison.csv) · [Reference values](data/GV%26PT/worldsheet/gv_reference.csv) | 290 CYCLOPS checks through genus 111 cover 59 MSW coefficients. Of these checks, 175 use a nonpolar coefficient. |
 
 ## Lean code
