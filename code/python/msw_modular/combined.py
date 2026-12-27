@@ -90,6 +90,44 @@ def height_rules(
     return values
 
 
+GEOMETRY_STEPS = ("quadric_interval",)
+
+
+def additional_geometry(src, base, steps):
+    """Extend only the branch without the optional GV series."""
+    from dual_curves import lin_sum
+
+    def compose(expressions):
+        resolved = {}
+        active = set()
+
+        def expand(v):
+            if v not in expressions:
+                return {v: 1}
+            if v not in resolved:
+                assert v not in active
+                active.add(v)
+                resolved[v] = lin_sum((c, expand(w)) for w, c in expressions[v].items())
+                active.remove(v)
+            return resolved[v]
+
+        return {v: expand(v) for v in expressions}
+
+    latest = {}
+    values = base
+    for label in steps:
+        raw = defaultdict(dict)
+        for t in read(src / (label + "_terms.csv")):
+            v = curve(int(t["degree"]), int(t["loss"]))
+            var = t["factor"] or None
+            assert v not in values and var not in raw[v]
+            raw[v][var] = int(t["coefficient"])
+        updated = compose(values | raw)
+        latest.update((v, label) for v in updated if updated[v] != values.get(v))
+        values = updated
+    return values, latest
+
+
 def substitute_height(
     src,
     out,
@@ -109,6 +147,7 @@ def substitute_height(
     growth=False,
     linked=False,
     pencils=False,
+    steps=(),
 ):
     """Substitute in both multipliers of every affected polar polynomial."""
     from dual_poly import expand
@@ -190,6 +229,10 @@ def substitute_height(
         if pencils
         else linked_values
     )
+    values, latest = additional_geometry(
+        src, values, steps if not gv and pencils else ()
+    )
+    extended = {}
     if not values:
         if not gv and path.exists():
             write(path, "X r d j source status", [])
@@ -217,6 +260,9 @@ def substitute_height(
         for z in (a, b):
             if z in values:
                 changed.add(u)
+                if z in latest:
+                    step = steps.index(latest[z])
+                    extended[u] = max(extended.get(u, -1), step)
                 if linked_values.get(z) != values[z]:
                     pencil_rows.add(u)
                 if refined.get(z) != values[z]:
@@ -273,7 +319,9 @@ def substitute_height(
             t["status"] = "numeric"
         replaced.append((model, *u, t["source"], t["status"]))
         t["source"] = (
-            "residual_pencils"
+            steps[extended[u]]
+            if u in extended
+            else "residual_pencils"
             if u in pencil_rows
             else "linked_cubic"
             if u in link_rows
@@ -339,6 +387,7 @@ def append_extensions(
     growth=True,
     linked=True,
     pencils=True,
+    steps=GEOMETRY_STEPS,
 ):
     model = name(k)
     extra = []
@@ -527,6 +576,7 @@ def append_extensions(
         growth,
         linked,
         pencils,
+        steps,
     )
     write(
         out / f"{prefix}_extra_terms.csv",
@@ -553,7 +603,7 @@ def screen(k, src, out, T, gv, septics):
         selected.add(u)
         if u in frame:
             original = t["source"]
-            if not gv and original == "residual_pencils":
+            if not gv and original in ("residual_pencils", *GEOMETRY_STEPS):
                 original = next(
                     row["source"]
                     for row in read(out / "combined_replaced.csv")
@@ -670,6 +720,7 @@ def analyze(
     growth=True,
     linked=True,
     pencils=True,
+    steps=GEOMETRY_STEPS,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -714,6 +765,7 @@ def analyze(
         growth and corrected,
         linked and corrected,
         pencils and corrected,
+        steps,
     )
     if corrected:
         screen(k, src, out, T, gv, septics)
@@ -806,7 +858,7 @@ def sample(out, dest):
     return {p: (7 * i * i + 11 * i + 17) % 197 - 98 for i, p in enumerate(sorted(raw))}
 
 
-def verify(src, out, gv):
+def verify(src, out, gv, steps=()):
     """Test the parametrization at every terminal rank and under projection to the base."""
     suffix = "_gv" if gv else ""
     older = "dual" + suffix
@@ -832,6 +884,7 @@ def verify(src, out, gv):
             "linked_cubic" in active,
             "residual_pencils" in active,
         )
+        rules, _ = additional_geometry(src, rules, steps if not gv else ())
         for p in set(old) - (full.keys() | values.keys()):
             values[p] = sum(c * (values[w] if w else 1) for w, c in rules[p].items())
     test = {p: full[p] if p.startswith("u_") else values[p] for p in old}
@@ -896,6 +949,7 @@ def run(
     growth=True,
     linked=True,
     pencils=True,
+    steps=GEOMETRY_STEPS,
 ):
     src = folder(name(k))
     if out is None:
@@ -940,9 +994,15 @@ def run(
         growth,
         linked,
         pencils,
+        steps,
     )
     if check:
-        verify(src, out, False)
+        verify(
+            src,
+            out,
+            False,
+            steps if pencils and linked and growth and mixed and cap and cuts else (),
+        )
     if gv:
         B = analyze(
             k,
@@ -982,6 +1042,7 @@ def run(
             growth,
             linked,
             pencils,
+            steps,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -1160,6 +1221,12 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit the short residual quadric equations",
     )
+    for label in GEOMETRY_STEPS:
+        p.add_argument(
+            "--without-" + label.replace("_", "-"),
+            action="store_true",
+            help="Stop before " + label + " in geometry",
+        )
     p.add_argument(
         "--without-residual-pencils",
         action="store_true",
@@ -1280,4 +1347,14 @@ if __name__ == "__main__":
             not args.without_prefix_cuts,
             not args.without_linked_cubic,
             not args.without_residual_pencils,
+            GEOMETRY_STEPS[
+                : next(
+                    (
+                        i
+                        for i, tag in enumerate(GEOMETRY_STEPS)
+                        if getattr(args, "without_" + tag)
+                    ),
+                    len(GEOMETRY_STEPS),
+                )
+            ],
         )

@@ -89,9 +89,9 @@ def tables(src, path, prefix):
     return T, polys
 
 
-def substitutions(src, suffix):
+def substitutions(src, suffix, stem=STEM):
     raw = defaultdict(Counter)
-    for t in read(src / f"{STEM}{suffix}_terms.csv"):
+    for t in read(src / f"{stem}{suffix}_terms.csv"):
         z = "b_" + t["degree"] + "_" + t["loss"]
         raw[z][t["factor"]] += int(t["coefficient"])
     rules = {}
@@ -108,14 +108,14 @@ def substitutions(src, suffix):
     return rules
 
 
-def check(k, before, after, dest):
+def check(k, before, after, dest, stem=STEM, audit=weights):
     X = name(k)
     src = folder(X)
     out = dest / X if dest else src
     root = after / X if after else src
     if k == 5:
-        review(src, STEM)
-    weights(k, src)
+        review(src, stem)
+    audit(k, src)
     edits = []
     if before is None:
         return
@@ -123,7 +123,7 @@ def check(k, before, after, dest):
         A, P = tables(src, before / X, "combined" + suffix)
         B, Q = tables(src, root, "combined" + suffix)
         assert list(A) == list(B)
-        rules = substitutions(src, suffix)
+        rules = substitutions(src, suffix, stem)
         for z, t in B.items():
             a = A[z]
             assert all(t[w] == a[w] for w in ("parameter", "q_power", "mu", "loss"))
@@ -164,7 +164,7 @@ def check(k, before, after, dest):
             )
     print(X, Counter((x[5], x[6], x[1]) for x in edits), flush=True)
     write(
-        out / f"{STEM}_changes.csv",
+        out / f"{stem}_changes.csv",
         "X r d j q_power branch outcome old_source Omega multicover",
         edits,
     )

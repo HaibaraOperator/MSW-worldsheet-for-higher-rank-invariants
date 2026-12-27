@@ -1,0 +1,4 @@
+X,degree,loss,a,b,c,x,original,first_possible,method,upper
+X8,10,9,3,2,1,4,21,2,two_planes,20
+X8,11,11,3,1,2,1,23,2,quadric,
+X8,11,11,3,2,1,5,23,2,short_kernel,22

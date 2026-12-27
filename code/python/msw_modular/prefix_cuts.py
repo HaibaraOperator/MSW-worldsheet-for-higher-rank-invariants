@@ -149,9 +149,11 @@ def support(k, n, i, logs, *, linked=False, extra_test=None, kernel_bound=None):
     return "passed", q
 
 
-def weights(k, n, i, terms, flags):
+def weights(k, n, i, terms, flags, *, limit=None):
     X = name(k)
     xs = entered(k, n, i)
+    if limit is not None:
+        xs = tuple(x for x in xs if x <= limit)
     e = (n - k - 1) // 2
     flag(k, n, i, e)
     row = Counter()

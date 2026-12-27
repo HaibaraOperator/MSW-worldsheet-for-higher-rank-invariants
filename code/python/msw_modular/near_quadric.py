@@ -96,12 +96,13 @@ def exclude(
     kernel=None,
     section_test=None,
     refine=None,
+    split_test=None,
 ):
     if e is None:
         e = (n - k - 1) // 2
     if avoid(k, n, a, e) < v:
         return True
-    if not splits(n, a, v, detail, k, e, through, refine):
+    if not (split_test or splits)(n, a, v, detail, k, e, through, refine):
         return False
     if semistable(k, n, a) < v:
         return True

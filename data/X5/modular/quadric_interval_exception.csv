@@ -1,0 +1,10 @@
+X,degree,loss,a,twist,slack,rank_degree,exclusion
+X5,19,11,3,1,0,4/0 3/-3 3/-6 3/-9 2/-8,dual_pair
+X5,26,24,3,2,8,2/2 3/0 3/-3 3/-6 4/-12,linear_relation
+X5,26,25,3,2,16,2/2 3/0 3/-3 3/-6 4/-12,linear_relation
+X5,27,27,3,2,8,2/2 3/0 3/-3 4/-8 3/-9,linear_relation
+X5,27,27,3,2,0,1/1 5/0 2/-2 4/-8 3/-9,three_relations
+X5,27,27,4,1,0,4/0 4/-4 3/-6 3/-9 6/-24,four_sections
+X5,28,28,4,1,0,5/0 3/-3 3/-6 3/-9 6/-24,four_sections
+X5,28,29,3,2,8,2/2 4/0 2/-2 4/-8 3/-9,linear_relation
+X5,28,29,4,1,8,5/0 3/-3 3/-6 3/-9 6/-24,four_sections
