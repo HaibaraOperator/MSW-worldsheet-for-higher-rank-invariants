@@ -1,0 +1,11 @@
+X,r,sectors,system_size,max_A_degree,max_R_degree,matrix_entries,original_moment_slots,adapted_polar_moments,beta_entries_checked
+X6,1,2,3,1,1,8,1,0,0
+X6,2,4,6,1,1,32,2,1,2
+X6,3,5,8,1,1,41,2,1,2
+X6,4,7,12,1,1,80,2,0,0
+X6,5,8,15,2,2,131,9,2,18
+X6,6,10,30,3,2,310,10,3,30
+X6,7,11,34,3,2,420,10,3,30
+X6,8,13,42,3,2,611,10,0,0
+X6,9,14,47,4,3,799,23,3,69
+X6,10,16,56,4,3,1103,24,4,96
