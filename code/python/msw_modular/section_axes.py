@@ -43,7 +43,7 @@ def sections(k, u):
 
 
 @cache
-def trials(k, r, d, i, left, right, kernel):
+def trials(k, r, d, i, left, right, kernel, endpoint=False):
     x, y, c = (left, right, d) if kernel else (right, left, k * r - d)
     D = k * r - c + y
     p = F((r - 1) * (k * r - 2 * c), 2 * r) + y
@@ -54,11 +54,12 @@ def trials(k, r, d, i, left, right, kernel):
         if b < gap or (kernel and b == gap):
             continue
         v = D - b - k
-        if v < k or D > 13 * k:
+        if v < (0 if endpoint else k) or D > 13 * k:
             return None
         chi = M + m(k, 1) - b - P(k, b)
         candidates = []
-        for l in range(1, 1 + v // k):
+        twists = range(2 + v // k) if endpoint else range(1, 1 + v // k)
+        for l in twists:
             top = max(l * k, v + k * (1 - l))
             euler = chi - l * v + k * l * (l - 1)
             direct = sections(k, l * k - v + x)
@@ -68,13 +69,15 @@ def trials(k, r, d, i, left, right, kernel):
         if not candidates:
             return None
         up, l, euler, direct, dual = min(candidates)
-        assert up <= v
+        assert up <= v + (k if endpoint else 0)
         start = max(x - b, (floor(p - b) + 1 if kernel else ceil(p - b)))
         feasible = []
         for z in range(start, up + 1):
             a = b + z
             t = D - a
-            assert a >= x and t >= k and (a > p if kernel else a >= p)
+            assert (
+                a >= x and t >= (0 if endpoint else k) and (a > p if kernel else a >= p)
+            )
             slack = m(k, 1) + min(P(k, b) + b + P(k, z), P(k, a)) + P(k, t) - t - M
             if slack >= 0:
                 feasible.append((a, slack))
@@ -101,12 +104,13 @@ def run(
     filter_map=discard,
     more=(),
     depth=24,
+    endpoint=False,
 ):
     out = folder(name(k)) if dest is None else dest / name(k)
     proofs = []
 
     def check(k, r, d, i, x, y, kernel, depth, header):
-        c = trials(k, r, d, i, x, y, kernel)
+        c = trials(k, r, d, i, x, y, kernel, endpoint)
         if c is None:
             return False
         stop = depth + (limit(k, r, d) if kernel else 0)

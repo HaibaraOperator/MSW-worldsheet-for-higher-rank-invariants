@@ -158,6 +158,7 @@ def append_extensions(
     affine=True,
     outer_axes=True,
     paired=True,
+    endpoint=True,
 ):
     model = name(k)
     extra = []
@@ -192,6 +193,7 @@ def append_extensions(
                     "section_axes",
                     "outer_axes",
                     "paired_axes",
+                    "endpoint_axes",
                 )
                 or not gv
             )
@@ -236,6 +238,8 @@ def append_extensions(
                                 families.append("outer_axes")
                                 if paired:
                                     families.append("paired_axes")
+                                    if endpoint:
+                                        families.append("endpoint_axes")
         for family in families:
             label = family + ("_gv" if gv else "")
             for t in read(src / f"{label}_polar.csv"):
@@ -446,6 +450,7 @@ def analyze(
     corrected=True,
     septics=True,
     paired=True,
+    endpoint=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -480,6 +485,7 @@ def analyze(
         affine,
         outer_axes,
         paired and corrected,
+        endpoint and corrected,
     )
     if corrected:
         screen(k, src, out, T, gv, septics)
@@ -645,6 +651,7 @@ def run(
     corrected=True,
     septics=True,
     paired=True,
+    endpoint=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -679,6 +686,7 @@ def run(
         corrected,
         septics,
         paired,
+        endpoint,
     )
     if check:
         verify(src, out, False)
@@ -711,6 +719,7 @@ def run(
             corrected,
             septics,
             paired,
+            endpoint,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -823,6 +832,11 @@ if __name__ == "__main__":
         help="Omit extra grades requiring a forced hyperplane cut",
     )
     p.add_argument(
+        "--without-endpoint-axes",
+        action="store_true",
+        help="Omit endpoint twists on the hyperplane restriction",
+    )
+    p.add_argument(
         "--without-paired-axes",
         action="store_true",
         help="Omit the two determinant-zero source tests and their additional equations",
@@ -897,4 +911,5 @@ if __name__ == "__main__":
             not args.before_twist,
             not args.without_septic_frames,
             not args.without_paired_axes,
+            not args.without_endpoint_axes,
         )

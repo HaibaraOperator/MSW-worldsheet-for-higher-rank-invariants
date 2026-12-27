@@ -24,9 +24,9 @@ def record(t):
     return (*key(t), int(t["loss"]), int(t["a"]), int(t["t"]), int(t["v"]))
 
 
-def table(src, suffix, detail=False):
+def table(src, tag, suffix, detail=False):
     data = {}
-    for t in read(src / f"paired_axes_{suffix}.csv"):
+    for t in read(src / f"{tag}_{suffix}.csv"):
         u = record(t)
         if detail:
             u = (*u, int(t["x"]), int(t["y"]))
@@ -53,12 +53,12 @@ def cap(k, s, be, p, strict):
     return max(bounds)
 
 
-def inspect(k, src):
-    tests = table(src, "maps")
-    details = table(src, "tilt", True)
-    base = read(src / "paired_axes_polar.csv")
+def inspect(k, src, tag="paired_axes", totals=TOTAL):
+    tests = table(src, tag, "maps")
+    details = table(src, tag, "tilt", True)
+    base = read(src / f"{tag}_polar.csv")
     old = sum(t["status"] == "check" for t in base)
-    assert (old, len(base) - old, len(tests), len(details)) == TOTAL[k]
+    assert (old, len(base) - old, len(tests), len(details)) == totals[k]
     tally = Counter()
     for t in base:
         r, d, j = key(t)
@@ -148,7 +148,7 @@ def inspect(k, src):
             assert z["min_direct_gap"] == str(min(gaps, default=""))
             tally.update(nums)
     assert not tests and not details
-    print(name(k), TOTAL[k], tally, flush=True)
+    print(name(k), totals[k], tally, flush=True)
 
 
 def run(k, src):

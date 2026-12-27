@@ -1,0 +1,12 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X6,7,10,33,33,16,17,9,9=flagwidth
+X6,8,10,44,45,22,24,12,12=two_cuts_complement
+X6,8,11,41,45,19,24,12,12=two_cuts_complement
+X6,9,9,59,59,35,36,14,14=two_cuts_ordinary
+X6,9,11,57,59,30,33,13,13=proper3_0 14=two_cuts_ordinary
+X6,9,12,56,58,30,33,13,13=proper2_0 14=two_cuts_ordinary
+X6,9,13,53,55,25,28,12,12=proper1_0 13=proper1_0 14=kernel0_1 15=flagwidth
+X6,10,11,74,76,41,44,15,15=two_cuts_ordinary
+X6,10,12,69,73,37,42,16,16=two_cuts_ordinary
+X6,10,13,67,74,33,41,17,17=two_cuts_ordinary
+X6,10,14,64,71,29,37,15,15=proper2_1 16=flagwidth

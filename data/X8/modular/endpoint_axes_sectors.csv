@@ -1,0 +1,5 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X8,9,7,39,39,21,22,9,9=two_cuts_complement
+X8,9,8,38,38,21,22,8,8=kernel4_4 9=kernel4_4 10=two_cuts_ordinary
+X8,10,8,48,50,27,30,10,10=two_cuts_complement
+X8,10,9,47,50,23,27,10,10=flagwidth

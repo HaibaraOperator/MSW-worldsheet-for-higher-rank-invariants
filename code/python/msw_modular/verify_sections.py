@@ -11,7 +11,7 @@ from incidence import P, support
 from geometry import m, start
 from restricted import folder
 from verify_filtered import verify_side
-from bounds import refined_ch2
+from bounds import refined_ch2, primitive_bound
 
 
 def curve_bound(k, t):
@@ -32,7 +32,7 @@ def data(t):
     return (*key(t), int(t["loss"]), t["test"], int(t["x"]), int(t["y"]))
 
 
-def certify(k, block, rows, level):
+def certify(k, block, rows, level, endpoint=False):
     r, d, _j, i, kind, x0, y0 = block
     ker = kind == "kernel_restriction"
     assert ker or kind == "proper_restriction"
@@ -52,7 +52,8 @@ def certify(k, block, rows, level):
         ss.remove(b)
         v = D - b - k
         l = int(t["twist"])
-        assert k <= v and D <= 13 * k and 1 <= l <= v // k
+        end = 0 if endpoint else k
+        assert end <= v and D <= 13 * k and end <= l * k <= v + k - end
         chi = target + m(k, 1) - P(k, b) - b
         e = chi + l * (k * l - D + b)
         nontrans = [
@@ -72,14 +73,15 @@ def certify(k, block, rows, level):
         )
         assert int(t["min_z"]) == minimum - b
         cap = max(l * k, v + k - l * k)
-        assert cap == int(t["max_z"]) <= v
+        assert cap == int(t["max_z"]) <= v + k - end
         found = []
-        for a in range(x, D - k + 1):
+        for a in range(x, D - end + 1):
             z = a - b
             if a < minimum or (z > k * l and v - z < k * (l - 1)):
                 continue
             W = D - a
             L = m(k, 1) + P(k, W) - W
+            assert W >= end and L == primitive_bound(k, k - W)
             gap = min(L + P(k, a), L + P(k, b) + b + P(k, z)) - target
             if gap < 0:
                 continue
@@ -149,7 +151,7 @@ def check_chern(k, src, tag):
     return occ
 
 
-def main(k, src, tag="section_axes"):
+def main(k, src, tag="section_axes", endpoint=False):
     tests = read(src / f"{tag}_tests.csv")
     required = {data(t) for t in tests if t["test"].endswith("_restriction")}
     old = {data(t) for t in read(src / f"{tag}_choices.csv")}
@@ -162,7 +164,7 @@ def main(k, src, tag="section_axes"):
         for t in read(src / f"{tag}_sectors.csv")
     }
     for block, rows in new.items():
-        certify(k, block, rows, levels[block[:2]])
+        certify(k, block, rows, levels[block[:2]], endpoint)
     print(
         name(k),
         len(required),

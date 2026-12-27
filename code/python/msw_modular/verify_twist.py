@@ -263,7 +263,7 @@ def inspect(k, src):
     # Later sources record every twist in their own map tables. Match their
     # negative signatures here and recheck the inequalities in verify_paired.
     paired = {}
-    for tag in ("paired_axes",):
+    for tag in ("paired_axes", "endpoint_axes"):
         series = src / f"{tag}_polar.csv"
         if not series.is_file():
             continue

@@ -1,0 +1,26 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X5,7,13,53,53,27,28,15,15=kernel5_2 16=unresolved_1_1_0
+X5,7,14,52,53,26,28,16,16=kernel4_1 17=kernel5_2 18=two_cuts_ordinary
+X5,7,15,54,54,29,30,15,15=support_ordinary
+X5,7,16,52,52,25,26,15,15=kernel0_1 16=kernel0_1 17=kernel0_1 18=two_cuts_ordinary
+X5,7,17,49,53,21,26,19,19=two_cuts_ordinary
+X5,8,16,71,72,36,38,20,20=kernel4_1 21=two_cuts_ordinary
+X5,8,17,69,72,33,37,20,20=kernel3_1 21=two_cuts_ordinary
+X5,8,18,67,74,30,38,21,21=two_cuts_ordinary
+X5,8,19,63,72,27,37,21,21=flagwidth
+X5,9,12,92,92,55,56,21,21=two_cuts_ordinary
+X5,9,15,97,97,57,58,21,21=kernel9_3 22=kernel10_4 23=two_cuts_ordinary
+X5,9,16,93,94,51,53,20,20=kernel5_1 21=kernel5_1 22=kernel5_1 23=kernel5_1 24=two_cuts_ordinary
+X5,9,17,89,94,45,51,21,21=kernel5_1 22=kernel5_1 23=kernel5_1 24=kernel5_1 25=two_cuts_ordinary
+X5,9,18,88,94,43,50,25,25=two_cuts_complement
+X5,9,19,91,96,46,52,24,24=two_cuts_complement
+X5,9,20,89,97,45,54,24,24=proper5_0 25=two_cuts_ordinary
+X5,9,21,86,94,40,49,24,24=flagwidth
+X5,9,22,82,90,35,44,24,24=flagwidth
+X5,10,18,120,121,66,68,26,26=two_cuts_ordinary
+X5,10,19,117,122,63,69,26,26=two_cuts_ordinary
+X5,10,20,113,123,59,70,27,27=two_cuts_ordinary
+X5,10,21,111,124,55,69,28,28=two_cuts_ordinary
+X5,10,22,108,122,51,66,28,28=flagwidth
+X5,10,23,105,119,47,62,27,27=flagwidth
+X5,10,24,100,114,43,58,26,26=flagwidth

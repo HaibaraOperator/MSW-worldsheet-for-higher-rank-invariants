@@ -186,16 +186,26 @@ def filter_map(k, r, d, i, n, a, t, s, L, R):
     return True
 
 
-def run(k, dest=None, gv=False):
+def run(
+    k,
+    dest=None,
+    gv=False,
+    *,
+    tag="paired_axes",
+    source=frontier,
+    more=(),
+    endpoint=False,
+):
     out = folder(name(k)) if dest is None else dest / name(k)
     rows = build(
         k,
         dest,
         gv,
-        tag="paired_axes",
-        source=frontier,
+        tag=tag,
+        source=source,
         filter_map=filter_map,
-        more=("section_axes", "outer_axes"),
+        more=("section_axes", "outer_axes", *more),
+        endpoint=endpoint,
         depth=36,
     )
     summary = []
@@ -212,13 +222,13 @@ def run(k, dest=None, gv=False):
             tilt.extend((*head, *z) for z in needed)
     common = "X r d j loss a t v "
     write(
-        out / "paired_axes_maps.csv",
+        out / f"{tag}_maps.csv",
         common
         + "L R ell e h_positive h_reflected min_x max_x empty ordinary cut positive reflected min_direct_gap",
         summary,
     )
     write(
-        out / "paired_axes_tilt.csv",
+        out / f"{tag}_tilt.csv",
         common
         + "x y A B total side h s n M u Q rank_one max_one rank_two max_two sections result",
         tilt,
