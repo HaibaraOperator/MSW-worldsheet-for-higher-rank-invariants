@@ -17,9 +17,11 @@ from restricted import folder
 from shared import curve
 
 
-def initial(k, src, out):
+def initial(k, src, out, cap=False):
     B, _ = load(k, src, True)
-    for key, row in height_rules(src, True, k == 5, True, True, cuts=True).items():
+    for key, row in height_rules(
+        src, True, k == 5, True, True, cuts=True, cap=cap
+    ).items():
         assert not row.keys() - {None}
         d, i = map(int, key.split("_")[1:])
         v = row.get(None, 0)
@@ -45,7 +47,7 @@ def initial(k, src, out):
             if (d, i) not in B:
                 bridge.append((name(k), d, i, e, row.get(None, 0), extra, v))
             assert B.setdefault((d, i), v) == v
-    if bridge:
+    if bridge and not cap:
         write(
             out / "gv_upper_initial.csv",
             "X degree loss plane_cut plane quadric B",
@@ -106,13 +108,16 @@ def derivatives(k, last, depth, raw, free, base):
     return D, G
 
 
-def run(k, root, dest):
+def run(k, root, dest, cap=False):
     model = name(k)
     src = folder(model)
     out = src if dest is None else dest / model
     previous, last = (27, 30) if k == 3 else (35, 44)
     depth = P(k, last) + 1
-    before = initial(k, src, out)
+    before = initial(k, src, out, cap)
+    tag = "gv_cap" if cap else "gv_upper"
+    lo = 27 if k == 3 else 34
+    emit_from = lo if cap else previous + 1
     raw, counts, skipped = inputs(k, root, last)
     free = sorted(
         (d, P(k, d) + 1 - g)
@@ -120,7 +125,10 @@ def run(k, root, dest):
         for g in range(P(k, d) + 2)
         if (d, g) not in raw and (d, P(k, d) + 1 - g) not in before
     )
-    assert min(d for d, i in free) == (27 if k == 3 else 34)
+    if cap:
+        assert min(d for d, i in free) == (29 if k == 3 else 35)
+    else:
+        assert min(d for d, i in free) == lo
     zeros = dict.fromkeys(free, 0)
 
     def evaluate(data):
@@ -164,36 +172,49 @@ def run(k, root, dest):
         for key, a in sorted(deltas.get((d, j), {}).items()):
             yield (model, d, j, curve(*key), a)
 
-    old = defaultdict(dict)
-    for item in read(src / "gv_affine_terms.csv"):
-        z = int(item["degree"]), int(item["loss"])
-        old[z][item["factor"]] = int(item["coefficient"])
-    for d, i in old:
-        assert {t[3]: t[4] for t in rows(d, i, base, D)} == old[d, i]
-    print(model, "agrees with earlier affine rows", len(old), flush=True)
+    def compare(label, column, values, slopes):
+        old = defaultdict(Counter)
+        for item in read(src / (label + ".csv")):
+            z = int(item["degree"]), int(item[column])
+            v = int(item["coefficient"])
+            w = item["factor"]
+            if cap and w:
+                u = tuple(map(int, w.split("_")[1:]))
+                if u in before:
+                    w = ""
+                    v *= before[u]
+            old[z][w] += v
+        for z in old:
+            assert {t[3]: t[4] for t in rows(*z, values, slopes)} == dict(old[z]), z
+        print(model, "matches", label, len(old), flush=True)
+
+    for earlier in ("gv_affine", "gv_upper") if cap else ("gv_affine",):
+        compare(earlier + "_terms", "loss", base, D)
+        if cap:
+            compare(earlier + "_connected", "genus", C, H)
     write(
-        out / "gv_upper_seeds.csv",
+        out / f"{tag}_seeds.csv",
         "X degree loss missing_genus factor",
         ((model, d, i, P(k, d) + 1 - i, curve(d, i)) for d, i in free),
     )
     write(
-        out / "gv_upper_terms.csv",
+        out / f"{tag}_terms.csv",
         "X degree loss factor coefficient",
         (
             t
-            for d in range(previous + 1, last + 1)
+            for d in range(emit_from, last + 1)
             for i in range(P(k, d) + 2)
             if (d, i) not in before and (d, i) not in zeros
             for t in rows(d, i, base, D)
         ),
     )
     write(
-        out / "gv_upper_connected.csv",
+        out / f"{tag}_connected.csv",
         "X degree genus factor coefficient",
-        (t for d, g in sorted(C) if d > previous for t in rows(d, g, C, H)),
+        (t for d, g in sorted(C) if d >= emit_from for t in rows(d, g, C, H)),
     )
     write(
-        out / "gv_upper_sources.csv",
+        out / f"{tag}_sources.csv",
         "X degree genus_cap periods integration CYCLOPS bound wall_skipped inferred free",
         (
             (
@@ -218,6 +239,11 @@ if __name__ == "__main__":
     p.add_argument("--root", type=Path, default=ROOT.parents[2] / "data" / "GV&PT")
     p.add_argument("--k", type=int, nargs="+", choices=[3, 5], default=[3, 5])
     p.add_argument("--dest", type=Path)
+    p.add_argument(
+        "--cubic-cap",
+        action="store_true",
+        help="Incorporate the conditional ground cubic inputs and export gv_cap_*",
+    )
     a = p.parse_args()
     for k in a.k:
-        run(k, a.root, a.dest)
+        run(k, a.root, a.dest, a.cubic_cap)

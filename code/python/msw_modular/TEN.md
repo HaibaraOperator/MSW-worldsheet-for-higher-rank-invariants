@@ -35,9 +35,9 @@ python -B read_combined.py X8 10 --gv --sample
 python -B read_combined.py X8 10 --gv --values chosen.csv --output evaluated.csv
 ```
 
-For X6 the combined reader evaluates all 6,149 polar positions for any complete assignment. The geometric and GV-assisted bases use 3,448 and 2,893 independent coordinates. Rank ten alone adds 1,346 or 1,167 inputs. Of its 2,283 positions, 530 or 1,110 are numerical. The [partial GV recursion](GV_AFFINE.md) relates three more through one degree-27 input.
+For X6 the combined reader evaluates all 6,149 polar positions for any complete assignment. The geometric and GV-assisted bases use 3,445 and 2,892 independent coordinates. Rank ten alone adds 1,345 or 1,166 inputs. Of its 2,283 positions, 530 or 1,113 are numerical. The [cubic boundary](CUBIC_CAP.md) supplies the degree-27 input for the last three curve equations.
 
-For X8 the combined reader evaluates all 3,182 polar positions for any complete assignment. The two bases contain 1,860 and 1,624 independent coordinates, respectively. With lower ranks held fixed, rank ten alone needs 684 or 597 additional inputs. Of its 1,121 positions, 287 or 521 are numerical before any assignment.
+For X8 the combined reader evaluates all 3,182 polar positions for any complete assignment. The two bases contain 1,858 and 1,624 independent coordinates, respectively. With lower ranks held fixed, rank ten alone needs 683 or 597 additional inputs. Of its 1,121 positions, 287 or 521 are numerical before any assignment.
 
 ## Calculation and accuracy
 
