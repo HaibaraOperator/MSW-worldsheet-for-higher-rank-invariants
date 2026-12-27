@@ -99,18 +99,18 @@ def inspect_branch(branch, stem):
                 assert t['state']=='dependent' and r not in pivots
                 pivots[r] = k
             else:
-                assert branch in ('gv','gv130') and row['state']=='affine'
-                assert k in ((4,2,6),(4,2,7)) or (branch=='gv' and k==(4,0,8))
+                assert branch in ('gv_open','gv130') and row['state']=='affine'
+                assert k in ((4,2,6),(4,2,7)) or (branch=='gv_open' and k==(4,0,8))
         stats[r,'polar'] += 1
     assert len(seen)==2275 and len(poles)==970
-    assert set(pivots)=={4,6,7,8,9,10}
-    rank_table = csv_rows({'gv':'refined','gv130':'constrained','geometric':'extended','endpoint':'endpoint'}[branch]+'_ranks')
+    assert set(pivots)==({6,7,8,9,10} if branch=='gv' else {4,6,7,8,9,10})
+    rank_table = csv_rows({'gv':'fixedgv','fixedgeo':'fixedgeo','gv_open':'refined','gv130':'constrained','geometric':'extended','endpoint':'endpoint'}[branch]+'_ranks')
     assert len(rank_table)==10
     for t in rank_table:
         r = int(t['r'])
         assert int(t['polar'])==stats[r,'polar']
         assert int(t['free'])==sum(int(z.split('_')[1])==r for z in inputs)
-        if branch not in ('geometric','endpoint'):
+        if branch in ('gv_open','gv130'):
             assert int(t['numerical'])==stats[r,'known'] and int(t['fixed_to64'])==fixed[r]
         else:
             assert int(t['known'])==stats[r,'known'] and int(t['zero'])==stats[r,'zero']
@@ -282,10 +282,10 @@ def check_rank_four(gv):
     for row in csv_rows('degree26_next_tests'):
         A,t = int(row['A']),int(row['t'])
         assert int(row['calculated_W'])==h+a*A+b*t==w+int(row['minus_fixed'])
-    new = template('gv')
+    new = template('gv_open')
     assert new == (template('gv130')-{'Omega_4_0_8','t_4_2_6'}) | {'s_4_2_6'}
     count = 0
-    for left,right in zip(rows('gv130'),rows('gv'),strict=True):
+    for left,right in zip(rows('gv130'),rows('gv_open'),strict=True):
         assert key(left)==key(right)
         if left['Omega']==right['Omega'] and left['bar_Omega']==right['bar_Omega']:
             continue
@@ -331,6 +331,96 @@ def check_inverse():
     print('All 859 rows of the square inverse verified.')
 
 
+def closing(old,geo,gv):
+    from math import comb
+    traces=csv_rows('closure_comparison')
+    t0={key(t):t for t in traces}
+    known=lambda d:{k:int(t['Omega']) for k,t in d.items()if t['Omega']}
+    G,V,P=map(known,(geo,gv,old))
+    assert len(G)==466 and len(V)==584 and G.keys()<=V.keys()
+    assert len(t0)==len(G)-299 and len(traces)==len(t0)
+    assert {k for k,v in G.items()if V[k]!=v}=={k for k,t in t0.items()if int(t['difference'])}
+    for k,t in t0.items():
+        assert int(t['fixedgeo'])==G[k] and int(t['GV'])==V[k]
+        assert int(t['replace_cubic'])==V[k] and int(t['residual'])==0
+        assert int(t['difference'])==V[k]-G[k]==int(t['cubic_effect'])
+    diff={key(t):t for t in csv_rows('closure_updates')}
+    assert set(diff)=={k for k in V if V[k]!=P.get(k)}
+    assert all(V[k]==int(t['Omega'])and str(P.get(k,''))==t['previous']for k,t in diff.items())
+    assert int(diff[10,2,35]['difference'])==2442*int(diff[4,2,5]['difference'])
+    curves={(int(t['d']),int(t['i'])):int(t['Pplus'])for t in csv_rows('fixedgeo_curves')}
+    for t in csv_rows('closure_curve_check'):
+        d,i=int(t['d']),int(t['i'])
+        assert curves[d,i]==int(t['fixedgeo'])
+        assert int(t['GV'])-curves[d,i]==int(t['difference'])
+        if d==3 and 6<=i<=50:assert int(t['difference'])==1440*(i-6)
+        assert int(t['GV'])==int(t['replace_cubic'])and not int(t['residual'])
+    test={(int(t['D']),int(t['loss'])):int(t['via_period'])for t in csv_rows('closure_tests')}
+    for t in csv_rows('fixedgeo_ordinary'):
+        k=int(t['D']),int(t['i'])
+        assert test[k]==int(t['W']) and int(t['inverted'])==(k in curves)
+    p=defaultdict(dict)
+    for t in csv_rows('equal_next_basis'):
+        h,e,N,n=(int(t[k])for k in ('h','deficit','N','n'))
+        assert N==3*h-e
+        p[h,e][n]=F(t['multiplier'])
+    terms={}
+    for t in csv_rows('equal_next_ranks'):
+        h,e,N,r=(int(t[k])for k in ('h','deficit','N','R'))
+        y=sum(v*comb(N,n-r)for n,v in p[h,e].items() if 0<=n-r<=N)
+        assert y==F(t['polynomial'])==F(t['terminal'])+F(t['correction'])
+        terms[h,e,r]=F(t['terminal'])
+    for t in csv_rows('equal_next_curves'):
+        h,e,d,j=map(int,(t['h'],t['deficit'],t['D'],t['loss']))
+        assert terms[h,e,1]+F(t['short'])==test[d,j]==int(t['W'])
+    for t in csv_rows('equal_next_middle'):
+        k=key(t)
+        assert V[k]==G[k]==int(t['Omega'])
+        assert -(terms[4,int(t['deficit']),0]+F(t['short']))==F(t['bar_Omega'])==V[k]+F(t['cover'])
+    M,X,Y=[V[4,2,j]for j in (5,6,7)]
+    A,Z=V[4,0,8],V[4,1,8]
+    assert 12480*X+47*Y+1662521*(M-700207172341)==-983275511095444505
+    prev={int(t['g']):int(t['GV_at_x0'])for t in csv_rows('degree26_boundary_affine')}
+    period={(int(t['d']),int(t['g'])):int(t['GV'])for t in csv_rows('period130')}
+    for t in csv_rows('closure_middle'):
+        m,x=map(int,(t['M'],t['X']))
+        assert 12480*x+47*F(t['inverted_Y'])+1662521*(m-700207172341)==-983275511095444505
+        assert int(t['n130'])==period[26,130]
+        assert int(t['n131'])==prev[131]-12838*(m-700207172341)-48*x
+        assert int(t['n132'])==prev[132]+49*(m-700207172341)
+    for t in csv_rows('closure_gv'):
+        g=int(t['g'])
+        delta={132:49*(M-700207172341),131:-12838*(M-700207172341)-48*X}.get(g,0)
+        assert int(t['GV'])-prev[g]==int(t['delta'])==delta
+    for t in csv_rows('closure_26')+csv_rows('closure_crosscheck'):
+        d,j=int(t['d']),int(t['j'])
+        assert F(t['Omega'])==V[4,d,j] and F(t['bar_Omega'])==F(gv[4,d,j]['bar_Omega'])
+        assert F(t['lower'])-F(t['same'])-F(t['auxiliary'])==F(t['diagonal'])*F(t['residue'])
+    target=int(csv_rows('degree26_next_count')[0]['W'])
+    assert A*2+Z==-114567955439811576
+    assert -269120334225768902572-1012*A==target==14467428
+    for t in csv_rows('closure_adjacent'):
+        a=int(t['A'])
+        assert int(t['Z'])+2*a==2*A+Z
+        assert int(t['W223'])-target==int(t['residual'])==-1012*(a-A)
+        assert int(t['W224'])==-8191040766+281376*(a-A)
+    lookup={key(t):t for t in rows('gv') if int(t['r'])<=4}
+    checked=set()
+    with gzip.open(DATA/'closure_rank4_j256.csv.gz','rt',encoding='ascii')as f:
+        for t in csv.DictReader(f):
+            r,d,j=k=key(t)
+            assert k not in checked and r==4 and 0<=d<=2 and 0<=j<=256
+            checked.add(k)
+            y=F(t['bar_Omega']);x=int(t['Omega'])
+            assert F(t['q_power'])==leading(r,d)+j
+            assert y==x+F(t['cover'])==F(t['modular'])+F(t['mock'])
+            assert F(t['mock'])==sum(F(t['term_'+k])for k in ('13','22','112','1111'))
+            if j<=64:
+                assert y==F(lookup[k]['bar_Omega'].get('1',0)) and x==int(lookup[k]['Omega'].get('1',0))
+    assert len(checked)==771
+    print('Rank 4, all 26 poles and 771 Jacobi coefficients. Fixed and GV differ at',sum(G[k]!=V[k]for k in G),'poles.')
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--matrix',action='store_true',help='Also multiply out all ten rational block inverses')
@@ -339,11 +429,12 @@ def main():
         parser.error('Enable Python assertions.')
     g = inspect_branch('geometric','extended')
     prior = inspect_branch('gv130','gv')
-    v = inspect_branch('gv','gv')
+    v = inspect_branch('gv_open','gv')
     assert prior==v
     compare(g,v)
     check_endpoint(g,inspect_branch('endpoint','endpoint'),v)
     check_rank_four(v)
+    closing(v,inspect_branch('fixedgeo','fixedgeo'),inspect_branch('gv','fixedgv'))
     sections()
     if a.matrix:
         check_inverse()

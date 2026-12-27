@@ -1,5 +1,7 @@
 # An unsuccessful test of three further rank-four equations
 
+The discrepancy below applies to the previous middle coefficient. Both proposals agree with the [updated rank-four equations](CLOSURE.md).
+
 [Excluded trial solutions](frontier_excluded.csv) · [Closest integral tests](frontier_nearest.csv) · [Neutral terms](frontier_neutral.csv) · [Charged terms](quintic_six_candidate.csv) · [Kernel diagnostic](frontier_kernel.csv)
 
 **None of the estimates on this page is used as a coefficient input.** The calculation tests possible continuations of the fixed degree counts, under the same flag and modular conventions. There is no independent value for the last integer here. The file frontier_four.py can be run after the ordinary rebuild. It only writes diagnostic tables.

@@ -1,6 +1,8 @@
-# The four remaining rank-four poles depend on one integer
+# Earlier degree-26 reduction with the previous middle sector
 
-[Results](RESULTS.md) · [Method and assumptions](METHOD.md) · [Final formulas](refined_rank4.csv) · [First reduction](constrained_rank4.csv) · [Case notes and code](../../../code/python/x10_fixed/calculation.zip)
+This note preserves the calculation before revising the middle sector. The [current calculation](CLOSURE.md) gives numerical values for every rank-four pole under the updated assumptions.
+
+[Results](RESULTS.md) · [Method and assumptions](METHOD.md) · [Earlier formulas](refined_rank4.csv) · [First reduction](constrained_rank4.csv) · [Case notes and code](../../../code/python/x10_fixed/calculation.zip)
 
 The fixed-geometric calculation supplies 19 of the 26 rank-four polar values. Including GV terms gives 22. The four unfilled positions in the second branch satisfy a modular equation and, conditionally, two distinct degree-26 equations. The first two relations leave two independent integers. The additional marked count restricts them to a single integer.
 

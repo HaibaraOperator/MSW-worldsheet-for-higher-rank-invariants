@@ -1,34 +1,31 @@
 # Reproducing the X10 extension
 
-[Results and data](../../../data/X10/fixed/RESULTS.md) · [Mathematical conventions](../../../data/X10/fixed/METHOD.md) · [Complete source and case notes](calculation.zip)
+[Results](../../../data/X10/fixed/RESULTS.md) · [Middle charge](../../../data/X10/fixed/MIDDLE.md) · [Rank-four reconstruction](../../../data/X10/fixed/CLOSURE.md)
 
 ## Read a coefficient
 
-Run from the repository root using Python 3.10 or newer. The reader and checker use the standard library. The default branch is endpoint, the updated geometric calculation. The name geometric retains the preceding inputs. Branch gv incorporates both degree-26 equations.
+From the repository root use Python 3.10 or newer. The reader and checker require only the standard library. The arguments are rank, degree representative and grade. The default fixedgeo run uses the geometric section equations. The gv branch adds period data to the fixed-incidence calculation. Both choices are conditional.
 
 ~~~sh
-python code/python/x10_fixed/coefficients.py 4 1 5
-python code/python/x10_fixed/coefficients.py 4 1 5 --branch geometric
-python code/python/x10_fixed/coefficients.py 4 1 5 --branch gv
+python code/python/x10_fixed/coefficients.py 4 2 5
 python code/python/x10_fixed/coefficients.py 4 1 8 --branch gv
-python code/python/x10_fixed/coefficients.py 4 2 6 --branch gv130 --set t_4_2_6=-1
-python code/python/x10_fixed/coefficients.py 4 2 6 --branch gv --set s_4_2_6=0
+python code/python/x10_fixed/coefficients.py 4 2 256 --branch gv --rational
 python code/python/x10_fixed/coefficients.py 10 0 34 --branch gv --rational
 python code/python/x10_fixed/coefficients.py 10 5 64 --branch gv --summary
 python code/python/x10_fixed/verify.py --matrix
 ~~~
 
-The arguments are rank, charge-conjugation representative and absolute grade above the sector prefactor. The grade-five examples give 154401569088, 154401045614 and 154401569088. The [terminal count](../../../data/X10/fixed/ENDPOINT.md) explains the update. The grade-eight example returns a polynomial. In the intermediate two-parameter family $t=-1$ gives $X=-16$. With both degree-26 equations, $s=0$ gives $X=830$. These are illustration values only. No default value is assigned to an unknown.
+The first two commands give 700200232306 and 417290412595333424. Both branches support grades 0 through 64 at all ten ranks. With gv, rank four also supports grades 65 through 256.
 
-To supply several integers, copy the relevant template from [endpoint inputs](../../../data/X10/fixed/endpoint_inputs.json), [earlier geometric inputs](../../../data/X10/fixed/extended_inputs.json), [inputs with GV](../../../data/X10/fixed/refined_inputs.json) or [the first reduction](../../../data/X10/fixed/constrained_inputs.json), replace any subset of the nulls by JSON integers and append the option --inputs followed by the file path. Unknown names, attempts to override fixed coordinates and floating-point inputs are rejected.
+To specialize unknowns, copy [the geometric template](../../../data/X10/fixed/fixedgeo_inputs.json) or [the GV template](../../../data/X10/fixed/fixedgv_inputs.json). Replace any subset of the nulls by JSON integers and append --inputs followed by that path. Alternatively specify --set NAME=VALUE. Unknown names, attempts to override fixed coordinates and floating-point inputs are rejected.
 
 ## Data conventions
 
-The files endpoint_poles.csv, extended_poles.csv and gv_poles.csv list all 970 polar positions. State input means a conditional numerical value. State dependent marks a modular pivot. The remaining rows are marked free before the two degree-26 reductions. In the gv branch use refined_index64.csv, refined_rank4.csv and refined_inputs.json for the resulting coordinate system. The three affine entries replace the old free coordinates at rank 4, degree 2, grades 6 and 7, and degree 0, grade 8. In branch gv130 use the constrained files with two rank-four coordinates.
+The two current tables fixedgeo_poles.csv and fixedgv_poles.csv include all 970 positions. State input indicates a conditional numerical value, dependent indicates a modular pivot, and free indicates an integer coordinate. The files ending in through64.jsonl.gz contain one JSON object per line. The keys Omega and bar_Omega give the primitive and rational polynomials. The term 1 is constant, an empty sum is zero, products use an asterisk and binom2_x means $x(x-1)/2$. Coefficients are exact strings. The [rank-four CSV](../../../data/X10/fixed/closure_rank4_j256.csv.gz) includes the four constituent mock terms and the modular part.
 
-Each compressed coefficient file is newline-delimited JSON. The keys Omega and bar_Omega give the primitive and rational polynomials. The term 1 is constant, an empty sum is zero, products use an asterisk and binom2_x means $x(x-1)/2$. Coefficients are exact decimal integer or fractional strings. Names beginning with Omega represent primitive inputs. The name s_4_2_6 represents the final integer parameter, and t_4_2_6 is the earlier parameter in the [degree-26 lattice](../../../data/X10/fixed/BOUNDARY.md).
+The earlier branches geometric and endpoint use the extended and endpoint files. The earlier GV branches gv130 and gv_open use the constrained and refined files. The [older degree-26 parameter](../../../data/X10/fixed/BOUNDARY.md) only applies to those historical branches. The calculation with the corrected middle sector has no free rank-four coefficient.
 
-The checker verifies all sector keys and exponents, the Euler charges, integral primitive polynomials, multicover sums, branch totals, signed pieces, rank-four equations and both integral solutions. Three signed evaluations verify the polynomial substitution exactly for all terms of degree at most two. With --matrix it also checks the rational inverse of every rank block by exact multiplication. Assertions must be enabled.
+The checker verifies sector keys, exponents, Euler charges, primitive polynomials, covers, branch totals, signed terms, section identities, the effect of the degree-three curve tail, the degree-26 boundary response and the rank-four expansion. With --matrix it checks every block of the rational inverse by exact multiplication. Keep assertions enabled.
 
 ## Rebuild from the supplied inputs
 
@@ -36,6 +33,6 @@ Extract [calculation.zip](calculation.zip) into a fresh directory, then follow R
 
 The archive includes the earlier fixed polar ledger, modular basis tables, low-degree incidence profiles, the signed calculation scripts and case notes, and finite period tables. It treats those sources as inputs. Optional period regeneration requires considerably more time and disk space. The CYCLOPS routines are distributed with their MIT license in BCOV/LICENSE.
 
-For the separate [failed higher-loss test](../../../data/X10/fixed/FRONTIER.md) run frontier_four.py after the rebuild. It makes no changes to the coefficient tables.
+The supplied Jacobi kernels through grade 256 allow a direct second computation from the 26 polar entries. Run closure_four.py after the rebuild to regenerate this expansion separately. The earlier diagnostic frontier_four.py is already included in the rebuild. Its historical assumptions differ from those used in the final calculation.
 
-After rebuilding, compare CSV fields and decompressed JSON lines. The public geometric template filters out coordinates already assigned in the historical parameterization. The solve tables preserve intermediate signs and proper covers. For case details, look up the proof filename in new_poles.csv under X10-precise/fixed in the extracted archive.
+Compare CSV fields and decompressed records after rebuilding. The public templates retain only the null entries of the local parameterizations. Earlier case filenames are indexed in new_poles.csv. For the updated cases see equal-next.md, width-three-third.md and section-closure.md in X10-precise/fixed in the extracted archive.
