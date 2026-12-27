@@ -2,7 +2,7 @@
 
 [Combined data](COMBINED.md) · [Program](gv_upper.py) · [Earlier affine series](GV_AFFINE.md) · [Additional geometric inputs](QUADRIC_CUTS.md) · [GV convention and provenance](GV_RECURSION.md)
 
-The [later cubic equations](CUBIC_CAP.md) evaluate the degree-34 X5 and degree-27 X6 inputs. The files below retain the earlier free variables for comparison.
+The [later cubic equations](CUBIC_CAP.md) evaluate the degree-34 X5 and degree-27 X6 inputs. The [mixed cubic](MIXED_CUBIC.md) supplies the next X5 input at degree 35. The files below retain the earlier free variables for comparison.
 
 The GV branch uses the signed positive-degree exponential and the derivative identity from [the earlier calculation](GV_RECURSION.md#which-recursion-is-used). It never uses the wall-crossing inversion in [Section 4.2 of arXiv:2301.08066](https://arxiv.org/pdf/2301.08066#page=28). Archive rows marked `wall` are skipped before parsing their numerical values. The history of each integration constant in a published source has not been verified. The separate geometry branch reads no GV values.
 
@@ -32,5 +32,5 @@ Run in `code/python/msw_modular` after the [short quadric tests](QUADRIC_CUTS.md
 python -B quadric_check.py
 python -B gv_upper.py
 python -B combined.py --gv --verify
-python -B combined.py --gv --verify --without-gv-upper --dest earlier
+python -B combined.py --gv --verify --without-gv-upper --without-mixed-cubic --dest earlier
 ```

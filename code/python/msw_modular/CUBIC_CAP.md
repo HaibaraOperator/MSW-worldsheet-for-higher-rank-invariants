@@ -83,7 +83,7 @@ At this step the GV branch replaces $B_{34}(46)$ on X5 and $B_{27}(54)$ on X6 th
 | X5 | [Degrees 34–44](../../../data/X5/modular/gv_cap_terms.csv) | [CSV](../../../data/X5/modular/gv_cap_connected.csv) | [246](../../../data/X5/modular/gv_cap_seeds.csv) | [CSV](../../../data/X5/modular/gv_cap_sources.csv) |
 | X6 | [Degrees 27–30](../../../data/X6/modular/gv_cap_terms.csv) | [CSV](../../../data/X6/modular/gv_cap_connected.csv) | [15](../../../data/X6/modular/gv_cap_seeds.csv) | [CSV](../../../data/X6/modular/gv_cap_sources.csv) |
 
-The remaining curve inputs in these longer series need not enter the retained polar positions. At this stage only 82 independent curve directions enter the GV polar equations, all on X5. With all those specified, direct MSW inputs are still required at rank three and above.
+The remaining curve inputs in these longer series need not enter the retained polar positions. After the [mixed cubic](MIXED_CUBIC.md) 81 remain. At this stage only 82 independent curve directions enter the GV polar equations, all on X5. With all those specified, direct MSW inputs are still required at rank three and above.
 
 The logarithmic derivative and the Euler product agree at zero and two nonzero assignments on 9,720 series coefficients for X5 and 5,177 for X6. Substitution into the preceding expressions matches 946 and 337 full curve coefficients and 957 and 267 inferred connected coefficients. The polar check compares the polynomials coefficient by coefficient.
 
@@ -94,6 +94,7 @@ python -B pfaffian_cap.py
 python -B cubic_cap.py --gv
 python -B gv_upper.py --cubic-cap
 python -B combined.py --gv --verify
-python -B combined.py --gv --verify --without-cubic-cap --dest before
-python -B cubic_check.py --before before
+python -B combined.py --gv --verify --without-mixed-cubic --without-cubic-cap --dest before
+python -B combined.py --gv --verify --without-mixed-cubic --dest after
+python -B cubic_check.py --before before --after after
 ```

@@ -5,6 +5,9 @@ X6,7,2,31,charged,polynomial
 X6,7,6,30,septic_frame,polynomial
 X6,8,2,40,charged,polynomial
 X6,8,2,41,charged,polynomial
+X6,8,3,39,charged,polynomial
+X6,8,3,40,charged,polynomial
+X6,8,3,41,charged,polynomial
 X6,8,4,39,charged,polynomial
 X6,8,4,40,section_axes,polynomial
 X6,8,4,41,section_axes,polynomial
@@ -35,6 +38,12 @@ X6,9,5,52,forced_axes,polynomial
 X6,9,5,53,forced_axes,polynomial
 X6,9,5,54,section_axes,polynomial
 X6,9,5,55,section_axes,polynomial
+X6,9,6,48,charged,polynomial
+X6,9,6,49,charged,polynomial
+X6,9,6,50,line_axes,polynomial
+X6,9,6,51,further_axes,polynomial
+X6,9,6,52,restriction_axes,polynomial
+X6,9,6,53,section_axes,polynomial
 X6,9,6,54,section_axes,polynomial
 X6,9,6,55,section_axes,polynomial
 X6,9,6,56,section_axes,polynomial
@@ -126,6 +135,13 @@ X6,10,8,69,outer_axes,polynomial
 X6,10,8,70,outer_axes,polynomial
 X6,10,8,71,outer_axes,polynomial
 X6,10,8,72,paired_axes,polynomial
+X6,10,9,58,two_orientations,polynomial
+X6,10,9,59,line_axes,polynomial
+X6,10,9,60,outer_axes,polynomial
+X6,10,9,61,outer_axes,polynomial
+X6,10,9,62,outer_axes,polynomial
+X6,10,9,63,outer_axes,polynomial
+X6,10,9,64,outer_axes,polynomial
 X6,10,9,65,outer_axes,polynomial
 X6,10,9,66,outer_axes,polynomial
 X6,10,9,67,outer_axes,polynomial

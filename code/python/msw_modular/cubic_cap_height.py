@@ -41,7 +41,10 @@ def equality(k, n, v, e, q, log):
                 else:
                     why = "two_planes"
             log.append((name(k), n, P(k, n) - v, 3, b, c, x, total, q, why, bound))
-    if n == 9 * k:
+    if n == 7 * k:
+        assert e == 3 * k - 1 and q >= k + 1
+        assert survivors == [(2, 1, 3 * k, 5 * k, 10 * k)]
+    elif n == 9 * k:
         assert q == 2 * k and e == 4 * k - 1
         assert survivors == [(2, 1, 4 * k, 8 * k, 15 * k)]
         # A first quadric at this bound cannot have an unstable split.
@@ -57,12 +60,21 @@ def support(k, n, logs):
     e = (n - k - 1) // 2
     xs = entered(k, n, i)
     x = max(xs)
-    assert 0 in xs and x <= k and n - 2 * x > 4 * k and k + 2 * x <= e
+    assert 0 in xs and x <= k and n - 2 * x > 4 * k
+    if n == 7 * k:
+        # At this equality the two short quadrics can share a plane.
+        assert x == k and k + 2 * x == e + 1
+    else:
+        assert k + 2 * x <= e
     q = quadratic_limit(n, v, k, e, x)
     assert 10 * n - m(k, 10) + tail(k, n, 11, n) < v
     assert all(reverse(k, n, j, e, ideal=True) for j in range(onset(k, n, 0)))
     equality(k, n, v, e, q, logs["splits"])
-    if n == 9 * k:
+    if n == 7 * k:
+        assert (v, i) == (18 * k, 10 * k)
+        shift = 2
+        why = "mixed"
+    elif n == 9 * k:
         assert v == 27 * k and i == 18 * k
         shift = 3
         why = "pencils"

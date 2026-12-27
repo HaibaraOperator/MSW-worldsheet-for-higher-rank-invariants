@@ -1,6 +1,8 @@
 X,r,d,j,source,status
 X8,7,1,20,charged,polynomial
 X8,7,4,20,septic_frame,polynomial
+X8,8,2,26,two_orientations,polynomial
+X8,8,2,27,charged,polynomial
 X8,8,3,26,charged,polynomial
 X8,8,3,27,charged,polynomial
 X8,8,3,28,section_axes,polynomial
@@ -11,6 +13,12 @@ X8,9,1,35,charged,polynomial
 X8,9,3,34,charged,polynomial
 X8,9,3,35,forced_axes,polynomial
 X8,9,3,36,forced_axes,polynomial
+X8,9,4,32,two_orientations,polynomial
+X8,9,4,33,two_orientations,polynomial
+X8,9,4,34,charged,polynomial
+X8,9,4,35,charged,polynomial
+X8,9,4,36,forced_axes,polynomial
+X8,9,4,37,forced_axes,polynomial
 X8,9,5,32,two_orientations,polynomial
 X8,9,5,33,line_axes,polynomial
 X8,9,5,34,further_axes,polynomial
@@ -44,6 +52,14 @@ X8,10,5,46,outer_axes,polynomial
 X8,10,5,47,outer_axes,polynomial
 X8,10,5,48,paired_axes,polynomial
 X8,10,5,49,paired_axes,polynomial
+X8,10,6,38,two_orientations,polynomial
+X8,10,6,39,two_orientations,polynomial
+X8,10,6,40,further_axes,polynomial
+X8,10,6,41,outer_axes,polynomial
+X8,10,6,42,outer_axes,polynomial
+X8,10,6,43,outer_axes,polynomial
+X8,10,6,44,outer_axes,polynomial
+X8,10,6,45,outer_axes,polynomial
 X8,10,6,46,outer_axes,polynomial
 X8,10,6,47,paired_axes,polynomial
 X8,10,6,48,paired_axes,polynomial

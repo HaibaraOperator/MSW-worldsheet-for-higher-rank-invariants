@@ -1,0 +1,6 @@
+X,degree,loss,a,min_residual,part,cutoff_or_gain,required,bound,method
+X5,35,50,4,9,4,4,25,22,full
+X5,35,50,4,9,3,0,0,5,quadric
+X5,35,50,4,9,3,1,4,4,quadric
+X5,35,50,4,9,3,2,7,4,energy
+X5,35,50,4,9,3,3,9,5,energy

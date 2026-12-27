@@ -33,6 +33,9 @@ X5,8,4,64,charged,polynomial
 X5,8,4,65,charged,polynomial
 X5,8,4,66,charged,polynomial
 X5,8,4,67,forced_axes,polynomial
+X5,8,5,65,charged,polynomial
+X5,8,5,66,restriction_axes,polynomial
+X5,8,5,67,section_axes,polynomial
 X5,8,6,65,section_axes,polynomial
 X5,8,6,66,section_axes,polynomial
 X5,8,6,67,section_axes,polynomial
@@ -143,6 +146,10 @@ X5,9,9,86,section_axes,polynomial
 X5,9,9,87,section_axes,polynomial
 X5,9,9,88,section_axes,polynomial
 X5,9,9,89,section_axes,polynomial
+X5,9,10,81,charged,polynomial
+X5,9,10,82,charged,polynomial
+X5,9,10,83,restriction_axes,polynomial
+X5,9,10,84,section_axes,polynomial
 X5,9,10,85,section_axes,polynomial
 X5,9,10,86,section_axes,polynomial
 X5,9,10,87,section_axes,polynomial
@@ -453,6 +460,11 @@ X5,10,14,115,outer_axes,polynomial
 X5,10,14,116,outer_axes,polynomial
 X5,10,14,117,outer_axes,polynomial
 X5,10,14,118,paired_axes,polynomial
+X5,10,15,97,restriction_axes,polynomial
+X5,10,15,98,outer_axes,polynomial
+X5,10,15,99,outer_axes,polynomial
+X5,10,15,100,outer_axes,polynomial
+X5,10,15,101,outer_axes,polynomial
 X5,10,15,102,outer_axes,polynomial
 X5,10,15,103,outer_axes,polynomial
 X5,10,15,104,outer_axes,polynomial

@@ -17,10 +17,10 @@ from restricted import folder
 from shared import curve
 
 
-def initial(k, src, out, cap=False):
+def initial(k, src, out, cap=False, mixed=False):
     B, _ = load(k, src, True)
     for key, row in height_rules(
-        src, True, k == 5, True, True, cuts=True, cap=cap
+        src, True, k == 5, True, True, cuts=True, cap=cap, mixed=mixed
     ).items():
         assert not row.keys() - {None}
         d, i = map(int, key.split("_")[1:])
@@ -108,14 +108,17 @@ def derivatives(k, last, depth, raw, free, base):
     return D, G
 
 
-def run(k, root, dest, cap=False):
+def run(k, root, dest, cap=False, mixed=False):
+    if mixed:
+        assert k == 5
+        cap = True
     model = name(k)
     src = folder(model)
     out = src if dest is None else dest / model
     previous, last = (27, 30) if k == 3 else (35, 44)
     depth = P(k, last) + 1
-    before = initial(k, src, out, cap)
-    tag = "gv_cap" if cap else "gv_upper"
+    before = initial(k, src, out, cap, mixed)
+    tag = "gv_mixed" if mixed else "gv_cap" if cap else "gv_upper"
     lo = 27 if k == 3 else 34
     emit_from = lo if cap else previous + 1
     raw, counts, skipped = inputs(k, root, last)
@@ -129,6 +132,8 @@ def run(k, root, dest, cap=False):
         assert min(d for d, i in free) == (29 if k == 3 else 35)
     else:
         assert min(d for d, i in free) == lo
+    if mixed:
+        assert (35, 50) in before and (35, 51) in free
     zeros = dict.fromkeys(free, 0)
 
     def evaluate(data):
@@ -188,7 +193,13 @@ def run(k, root, dest, cap=False):
             assert {t[3]: t[4] for t in rows(*z, values, slopes)} == dict(old[z]), z
         print(model, "matches", label, len(old), flush=True)
 
-    for earlier in ("gv_affine", "gv_upper") if cap else ("gv_affine",):
+    for earlier in (
+        ("gv_affine", "gv_upper", "gv_cap")
+        if mixed
+        else ("gv_affine", "gv_upper")
+        if cap
+        else ("gv_affine",)
+    ):
         compare(earlier + "_terms", "loss", base, D)
         if cap:
             compare(earlier + "_connected", "genus", C, H)
@@ -244,6 +255,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Incorporate the conditional ground cubic inputs and export gv_cap_*",
     )
+    p.add_argument(
+        "--mixed-cubic",
+        action="store_true",
+        help="Include the degree 35 matrix contribution for X5 and export gv_mixed_*",
+    )
     a = p.parse_args()
     for k in a.k:
-        run(k, a.root, a.dest, a.cubic_cap)
+        run(k, a.root, a.dest, a.cubic_cap or a.mixed_cubic, a.mixed_cubic and k == 5)
