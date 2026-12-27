@@ -1,14 +1,14 @@
 """Read the X10 coefficient formulas in this repository. Python 3.10+, standard library.
 
     python coefficients.py 4 1 8 --branch gv
-    python coefficients.py 4 2 7 --branch gv --set t_4_2_6=-1
+    python coefficients.py 4 2 7 --branch gv --set s_4_2_6=-1
     python coefficients.py 10 0 34 --branch geometric --rational
     python coefficients.py 7 2 50 --inputs partial.json --summary
 
 Grade j is measured from q_lead of the representative d = min(mu, -mu mod r).
 The default is the conditional geometric calculation. Both branches share the
 MSW anomaly assumptions. The separate gv calculation assumes the fixed-flag
-identities and the additional degree-26 equation.
+identities and both degree-26 equations. Use gv130 for the first equation alone.
 """
 from argparse import ArgumentParser
 from fractions import Fraction as F
@@ -19,7 +19,7 @@ import json
 import re
 
 DATA = Path(__file__).resolve().parents[3] / 'data' / 'X10' / 'fixed'
-FILES = {'geometric': 'extended', 'gv': 'constrained'}
+FILES = {'geometric': 'extended', 'gv': 'refined', 'gv130': 'constrained'}
 
 
 def leading(r, d):
@@ -53,7 +53,7 @@ def factors(term):
         return ()
     parts = []
     for token in term.split('*'):
-        match = re.fullmatch(r'(binom2_)?((?:Omega|t)_\d+_\d+_\d+)', token)
+        match = re.fullmatch(r'(binom2_)?((?:Omega|t|s)_\d+_\d+_\d+)', token)
         if match is None:
             raise ValueError(f'Invalid factor {token!r}')
         parts.append((token, match.group(2), 2 if match.group(1) else 1))

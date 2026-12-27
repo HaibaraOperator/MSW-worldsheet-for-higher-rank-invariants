@@ -99,17 +99,18 @@ def inspect_branch(branch, stem):
                 assert t['state']=='dependent' and r not in pivots
                 pivots[r] = k
             else:
-                assert branch=='gv' and row['state']=='affine' and k in ((4,2,6),(4,2,7))
+                assert branch in ('gv','gv130') and row['state']=='affine'
+                assert k in ((4,2,6),(4,2,7)) or (branch=='gv' and k==(4,0,8))
         stats[r,'polar'] += 1
     assert len(seen)==2275 and len(poles)==970
     assert set(pivots)=={4,6,7,8,9,10}
-    rank_table = csv_rows('constrained_ranks' if branch=='gv' else 'extended_ranks')
+    rank_table = csv_rows({'gv':'refined','gv130':'constrained','geometric':'extended'}[branch]+'_ranks')
     assert len(rank_table)==10
     for t in rank_table:
         r = int(t['r'])
         assert int(t['polar'])==stats[r,'polar']
         assert int(t['free'])==sum(int(z.split('_')[1])==r for z in inputs)
-        if branch=='gv':
+        if branch!='geometric':
             assert int(t['numerical'])==stats[r,'known'] and int(t['fixed_to64'])==fixed[r]
         else:
             assert int(t['known'])==stats[r,'known'] and int(t['zero'])==stats[r,'zero']
@@ -173,7 +174,7 @@ def check_rank_four(gv):
     for row in csv_rows('pencil_23_25'):
         assert F(row['recovered'])==int(gv[4,1,int(row['j'])]['Omega'])
     assert [x for x in range(47) if (983275511095444505+12480*x)%47==0]==[31]
-    terms = {key(t):t['Omega'] for t in rows('gv') if t['r']==4 and F(t['q_power'])<0}
+    terms = {key(t):t['Omega'] for t in rows('gv130') if t['r']==4 and F(t['q_power'])<0}
     for a,t in [(0,0), (17,-7), (-2,11)]:
         values = {'Omega_4_0_8':a,'t_4_2_6':t}
         def at(d,j):
@@ -183,7 +184,34 @@ def check_rank_four(gv):
         x,y = at(2,6),at(2,7)
         assert x==31+47*t and 12480*x+47*y==-983275511095444505
         assert at(1,8)+2*at(0,8)+16*x-4*y==-215998260217575856
-    print('Rank-four pencils and the two remaining integral coordinates verified.')
+    B, = csv_rows('degree26_next_constraint')
+    h, a, b, w = (int(B[x]) for x in ('constant','coeff_A','coeff_t','W'))
+    assert (a,b,w)==(-1012,39238648,14467428)
+    assert gcd(-a,b)==4 and (h-w)%4==0
+    assert gcd(-a//4,b//4)==1
+    assert [t for t in range(253) if (w-h-b*t)%a==0]==[17]
+    for row in csv_rows('degree26_next_tests'):
+        A,t = int(row['A']),int(row['t'])
+        assert int(row['calculated_W'])==h+a*A+b*t==w+int(row['minus_fixed'])
+    new = template('gv')
+    assert new == (template('gv130')-{'Omega_4_0_8','t_4_2_6'}) | {'s_4_2_6'}
+    count = 0
+    for left,right in zip(rows('gv130'),rows('gv'),strict=True):
+        assert key(left)==key(right)
+        if left['Omega']==right['Omega'] and left['bar_Omega']==right['bar_Omega']:
+            continue
+        count += any('s_4_2_6' in term for term in right['Omega'])
+        # Degrees at most two, hence agreement at three points certifies the identity.
+        for s in (-3,0,2):
+            t=17+253*s
+            A=-124283798415507620+9809662*s
+            assert w==h+a*A+b*t
+            for field in ('Omega','bar_Omega'):
+                x = specialize(left[field], {'Omega_4_0_8':A,'t_4_2_6':t})
+                y = specialize(right[field], {'s_4_2_6':s})
+                assert x==y,(key(left),field,s)
+    assert count==sum(int(row['parameter_to64']) for row in csv_rows('refined_ranks'))
+    print('Rank-four equations and integral substitution verified in all',count,'affected formulas.')
 
 
 def check_inverse():
@@ -221,7 +249,9 @@ def main():
     if not __debug__:
         parser.error('Enable Python assertions.')
     g = inspect_branch('geometric','extended')
+    prior = inspect_branch('gv130','gv')
     v = inspect_branch('gv','gv')
+    assert prior==v
     compare(g,v)
     check_rank_four(v)
     if a.matrix:
