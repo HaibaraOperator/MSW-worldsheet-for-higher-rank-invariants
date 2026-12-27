@@ -108,6 +108,7 @@ GEOMETRY_STEPS = (
     "sextic_alternating",
     "quartic_prefix",
     "mixed_marks",
+    "linked_mark",
 )
 AFFINE_STEPS = {"seven_prefix", "sextic_alternating"}
 INDEX_STEPS = {"six_prefix", "quartic_prefix"} | AFFINE_STEPS
@@ -159,7 +160,7 @@ def additional_geometry(src, base, steps, model, gv=False):
             continue
         if label in STEP_MODELS and model not in STEP_MODELS[label]:
             continue
-        if gv and (label != "mixed_marks" or model != "X5"):
+        if gv and (label not in ("mixed_marks", "linked_mark") or model != "X5"):
             continue
         filename = label + ("_gv" if gv else "") + "_terms.csv"
         raw = defaultdict(dict)
@@ -1158,9 +1159,11 @@ def run(
                     ),
                     pencils=any(t["source"] == "residual_pencils" for t in B.values()),
                 )
-                if k == 5 and any(t["source"] == "mixed_marks" for t in B.values()):
+                if k == 5 and any(
+                    t["source"] in {"mixed_marks", "linked_mark"} for t in B.values()
+                ):
                     expressions, _ = additional_geometry(
-                        src, expressions, ("mixed_marks",), name(k), True
+                        src, expressions, steps, name(k), True
                     )
                     assert all(applied_gv[z] == v for z, v in expressions.items())
                 for var in original:

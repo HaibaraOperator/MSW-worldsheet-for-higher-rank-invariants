@@ -1,0 +1,9 @@
+X,r,mode,sectors,orders,polar,checked,extra
+X5,7,combined,18,10,1549,1729,0
+X5,8,combined,21,10,2595,2700,105
+X5,9,combined,23,10,3928,3928,230
+X5,10,combined,26,10,5961,5961,260
+X5,7,combined_gv,18,10,1549,1729,0
+X5,8,combined_gv,21,10,2595,2700,105
+X5,9,combined_gv,23,10,3928,3928,230
+X5,10,combined_gv,26,10,5961,5961,260

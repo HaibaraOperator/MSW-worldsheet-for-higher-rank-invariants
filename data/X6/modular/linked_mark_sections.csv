@@ -1,0 +1,11 @@
+X,degree,loss,a,min_residual,part,cutoff_or_gain,required,bound,method
+X6,24,43,4,6,4,2,23,22,full
+X6,24,43,4,6,2,0,10,11,one
+X6,24,43,4,6,3,0,-3,4,one
+X6,24,43,4,6,3,1,1,2,one
+X6,24,43,4,6,3,2,3,2,energy
+X6,24,43,4,6,3,3,3,4,one
+X6,24,43,4,6,3,4,6,3,energy
+X6,24,43,5,6,5,5,11,6,full
+X6,24,43,5,6,4,0,0,7,quadric
+X6,24,43,5,6,4,1,5,7,quadric

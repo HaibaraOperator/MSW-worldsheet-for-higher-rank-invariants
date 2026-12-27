@@ -18,7 +18,7 @@ The [mixed-cubic equations](MIXED_MARKS.md) lower the geometric threshold on X6 
 
 ## Which coefficients suffice?
 
-Take every sector in the first `before` orders, starting at zero. At order `before` take just the folded degrees in `last_sectors`. In terms of the CSV grade use $j=\lceil-\lambda_d\rceil+s$ with $\lambda_d$ the lead exponent from [common.py](common.py). The resulting $D$ coefficients determine the system. For example, on X5 at rank ten in the geometric branch take all 26 sectors in orders 0–133 and degrees 0–8 at order 134. This gives $3484+9=3493$ entries. In the optional GV branch the corresponding counts are $3016+25=3041$. At rank four on X8 use degrees **0 and 2** at order six. The exact matrix with degrees 0 and 1 instead has rank 31 out of 32.
+Take every sector in the first `before` orders, starting at zero. At order `before` take just the folded degrees in `last_sectors`. In terms of the CSV grade use $j=\lceil-\lambda_d\rceil+s$ with $\lambda_d$ the lead exponent from [common.py](common.py). The resulting $D$ coefficients determine the system. For example, on X5 at rank ten in the geometric branch take all 26 sectors in orders 0–133 and degrees 0–8 at order 134. This gives $3484+9=3493$ entries. In the optional GV branch the corresponding counts are $3016+24=3040$. At rank four on X8 use degrees **0 and 2** at order six. The exact matrix with degrees 0 and 1 instead has rank 31 out of 32.
 
 | Model | Geometry and GV, sector lists | Fixed curve factors | Separate orders 0–999 | Inverse checks |
 |---|---|---|---|---|

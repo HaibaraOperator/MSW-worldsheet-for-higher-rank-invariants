@@ -43,7 +43,7 @@ python -B read_combined.py X8 10 --gv --sample
 python -B read_combined.py X8 10 --gv --values chosen.csv --output evaluated.csv
 ```
 
-For X5 the combined reader now evaluates all 15,811 polar positions through rank ten, given 8,696 independent inputs from the geometric reduction or 7,284 with GV. At rank ten, 1,381 of 5,961 positions are numerical before GV, and 2,815 with GV. This rank adds 3,493 or 3,041 independent inputs. Each of the five equations still depends on at least one free variable. The [fixed corrections](FIXED_DELTA.md) apply only when imposing the combined inputs.
+For X5 the combined reader now evaluates all 15,811 polar positions through rank ten, given 8,696 independent inputs from the geometric reduction or 7,283 with GV. At rank ten, 1,381 of 5,961 positions are numerical before GV, and 2,816 with GV. This rank adds 3,493 or 3,040 independent inputs. Each of the five equations still depends on at least one free variable. The [fixed corrections](FIXED_DELTA.md) apply only when imposing the combined inputs.
 
 ```sh
 python -B read_ten.py X5 --rational --set u_10_0_228=1
@@ -53,9 +53,9 @@ python -B ten_check.py X5 X6 X8
 
 The [variation test](ten_check.py) perturbs several free rank-ten coordinates at once and recomputes every polar index under each branch. The new integers must differ by exactly the predicted same-rank responses, and the lower indices and divisor corrections must stay unchanged.
 
-For X6 the combined reader evaluates all 6,149 polar positions for any complete assignment. The geometric and GV-assisted bases use 3,412 and 2,889 independent coordinates. Rank ten alone adds 1,342 or 1,166 inputs. Of its 2,283 positions, 546 or 1,113 are numerical. The [cubic boundary](CUBIC_CAP.md) supplies the degree-27 input for the last three curve equations.
+For X6 the combined reader evaluates all 6,149 polar positions for any complete assignment. The geometric and GV-assisted bases use 3,411 and 2,889 independent coordinates. Rank ten alone adds 1,342 or 1,166 inputs. Of its 2,283 positions, 546 or 1,113 are numerical. The [cubic boundary](CUBIC_CAP.md) supplies the degree-27 input for the last three curve equations.
 
-For X8 the combined reader evaluates all 3,182 polar positions for any complete assignment. The two bases contain 1,837 and 1,616 independent coordinates, respectively. With lower ranks held fixed, rank ten alone needs 679 or 597 additional inputs. Of its 1,121 positions, 307 or 521 are numerical before any assignment.
+For X8 the combined reader evaluates all 3,182 polar positions for any complete assignment. The two bases contain 1,836 and 1,616 independent coordinates, respectively. With lower ranks held fixed, rank ten alone needs 679 or 597 additional inputs. Of its 1,121 positions, 307 or 521 are numerical before any assignment.
 
 ## Calculation and accuracy
 

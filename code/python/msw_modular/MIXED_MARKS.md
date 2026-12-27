@@ -65,7 +65,7 @@ The formula for the geometric branch uses only the preceding geometric curve equ
 ```sh
 python -B mixed_marks.py --gv
 python -B combined.py --gv --verify --without-mixed-marks --dest before
-python -B combined.py --gv --verify --dest after
+python -B combined.py --gv --verify --without-linked-mark --dest after
 python -B mixed_marks_check.py --before before --after after
 ```
 
