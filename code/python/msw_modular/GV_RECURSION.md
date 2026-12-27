@@ -2,7 +2,7 @@
 
 [Main data guide](README.md) · [Independent geometry](BOUNDARY.md) · [Series](gv_series.py) · [D4 evaluation](gv_specialize.py) · [Input archive and credits](../../../README.md#gv-and-pt-data)
 
-**The available GV series do not close the polar problem.** They give every missing curve factor in the tested incidences. Other polar coordinates remain independent, starting at rank three. These are conditional applications of the fixed-polynomial geometry. The original series and the separate `boundary_` results do not use these specializations.
+**The available GV series do not close the polar problem.** They give every missing curve factor in the tested incidences. Other polar coordinates remain independent, starting at rank three. These are conditional applications of the fixed-polynomial geometry. For the later extensions with gaps in genus, see [GV recursion with missing genera](GV_AFFINE.md). The original series and the separate `boundary_` results do not use these specializations.
 
 | Model | Numerical before GV | New | Changed | Numerical with GV | Nonzero | Remaining inputs | Curves |
 |---|---:|---:|---:|---:|---:|---:|---|
