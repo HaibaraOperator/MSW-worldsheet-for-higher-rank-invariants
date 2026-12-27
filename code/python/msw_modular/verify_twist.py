@@ -13,6 +13,9 @@ from geometry import m, MODELS
 from lift import raw_maps, energy, first, tail
 from restricted import folder
 from bounds import refined_ch2
+from projection import projection_test
+from twist_ideal import euler
+from section_axes import sections
 from minimal_surface import semistable
 
 
@@ -127,6 +130,116 @@ def check_sections(k, u, q, n, z, proof):
     )
 
 
+def cubic_checks(k, n, M, record, parts):
+    d = n - 5 * k
+    b = F(1, 2) + F(d, 5 * k)
+    g = -F(k, 2) - d
+    U = M + m(k, 3) - 3 * n
+    R = U + 1
+    assert integers(record, "n M target rank") == (n, M, U, R)
+    assert F(record["g"]) == g and F(record["b"]) == b
+    assert integers(record, "torsion_max") == (m(k, 2) - 3,) and m(k, 2) - 3 < U
+    for y in range(1 + floor(F(3 * d, 5))):
+        assert 0 < k - d + y < k
+        assert all(P(k, t) < t for t in range(1, k - d + y + 1))
+        assert all(2 * P(k, t) < t for t in range(1, y + 1))
+
+    def hn(r, H, lo, strict=False):
+        for a in range(1, r + 1):
+            v = F(a * a * k, 2)
+            for z in range(ceil(v + a * lo), floor(v + a * H / r) + 1):
+                h = z - v
+                if strict and h == lo * a:
+                    continue
+                if a == r:
+                    if h == H:
+                        yield (a,), euler(k, a, z)
+                    continue
+                if h * r >= H * a:
+                    continue
+                for fs, C in hn(r - a, H - h, h / a, True):
+                    yield (a, *fs), C + euler(k, a, z)
+
+    bad = [chi for p, chi in hn(3, g, -b * k) if len(p) > 1]
+    assert max(bad) == int(record["unstable"]) < U
+    s = int(record["allowance"])
+    assert s == euler(k, 3, 4 * k - d) - U >= 0
+    assert all(not projection_test(k, 3, k - d, i) for i in range(s + 1))
+
+    def top(n, deg):
+        return k * refined_ch2(k, n, deg)
+
+    assert top(R, 3) == F(record["semistable"]) < g
+    for j in (1, 2):
+        assert top(R, 3 - j) < F(record["torsion_" + str(j)]) == g + j * k * b
+    z, G, C = integers(record, "last_min generated surface")
+    assert z == R // 3 + 1 and z > G == m(k, 1) - 1 and z > C == sections(k, k)
+    assert 0 < F(k, 2) - floor(F(3 * d, 5)) and -k * b > -F(k, 2) - 1
+    assert all(top(t, 1) <= -F(k, 2) for t in range(z, R + 1))
+    allowed = []
+    for t in range(2 * R // 3 + 1, R):
+        a = R - t
+        cap = top(t, 2)
+        for i in range(ceil(g - top(a, 1)), floor(cap) + 1):
+            # Degree two has integral second Chern character.
+            D = g - i
+            assert D > max(-k * b, F(k, 2) - 2 * k * b)
+            assert a <= 3
+            for ell in range(3):
+                if ell and a == 1:
+                    continue
+                w = 2 - ell
+                for r, DK in (
+                    [(1, 0)]
+                    if ell == 0
+                    else [(2, F(k * ell * ell, 2))]
+                    + ([(3, top(2, -ell))] if a == 3 else [])
+                ):
+                    H = i + DK
+                    if H < -b * w * k:
+                        continue
+                    if r == 3:
+                        assert ell == 2 and DK == k and H == 0
+                    if w:
+                        assert not ell or H + b * k * w < 1
+                        V = max(y for _, y in hn(w, H, -b * k))
+                    else:
+                        V = P(k, int(H)) - ell * int(H)
+                    B = 0 if r == 1 else m(k, ell) if r == 2 else 2 * m(k, 1)
+                    p = 0
+                    while top(r + p + 1, 1) >= D:
+                        p += 1
+                        assert p < 10
+                    total = p + B + V
+                    assert total < U
+                    allowed.append(
+                        (a, D, i, ell, r, DK, w, H, p, B, V, total, U - total)
+                    )
+    assert len(parts) == len(allowed) == int(record["prefixes"])
+    assert record["maximum"] == str(max((z[-2] for z in allowed), default=""))
+    assert sorted(allowed) == sorted(
+        tuple(
+            F(t[col])
+            for col in [
+                "a",
+                "D",
+                "DT",
+                "ell",
+                "effective",
+                "DK",
+                "w",
+                "C",
+                "h2",
+                "negative",
+                "surface",
+                "upper",
+                "gap",
+            ]
+        )
+        for t in parts
+    )
+
+
 def inspect(k, src):
     T = {key(t): t for t in read(src / "twist_audit.csv")}
     A = {key(t): t for t in read(src / "combined_polar.csv")}
@@ -197,6 +310,10 @@ def inspect(k, src):
     section_proofs = {
         trial(row, "t v x"): row for row in read(src / "twist_sections.csv")
     }
+    cubes = {trial(t, "t v x"): t for t in read(src / "twist_cubic.csv")}
+    parts = defaultdict(list)
+    for row in read(src / "twist_filtration.csv"):
+        parts[trial(row, "t v x")].append(row)
     bad = set()
     one = two = cases = 0
     for row in read(src / "twist_ideal.csv"):
@@ -217,6 +334,10 @@ def inspect(k, src):
             assert str(maximum) == row[head]
             if maximum != "":
                 maxima.append(maximum)
+        if row["result"] == "cubic":
+            assert r == 5 and not x and not f and not s and q <= (u % 1) * (-u % 1)
+            cubic_checks(k, n, M, cubes.pop(uid), parts.pop(uid, []))
+            continue
         if row["result"] not in ("excluded", "sections"):
             bad.add(key(row))
         if row["result"] == "parameter":
@@ -277,6 +398,7 @@ def inspect(k, src):
                 assert not d2
                 primitive = 0
             assert Z == m(k, b) + P(k, y) - b * y + primitive and c + Z == V
+    assert not parts and not cubes
     assert not required and not direct and not other and not section_proofs and bad == W
     print(
         name(k),

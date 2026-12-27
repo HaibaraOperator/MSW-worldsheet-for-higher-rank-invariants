@@ -1,8 +1,4 @@
 X,r,d,j,source,status
-X5,5,2,23,twist_review,input
-X5,5,3,22,twist_review,input
-X5,5,3,23,twist_review,input
-X5,5,4,23,twist_review,input
 X5,6,2,30,two_orientations,polynomial
 X5,6,2,31,two_orientations,polynomial
 X5,6,2,32,two_orientations,polynomial

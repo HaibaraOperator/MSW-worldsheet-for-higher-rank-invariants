@@ -17,6 +17,7 @@ from projection_height import better
 from surface_test import negative, torsion
 from twist_ideal import certificate, curve_cap
 from twist_sections import section_tests
+from twist_cubic import cubic, test_fields, prefix_fields
 from restricted import folder
 
 
@@ -68,6 +69,8 @@ def inspect(k, proposal, out, include_gv=True, weighted=False):
     one = []
     two = []
     sections = []
+    cubics = []
+    prefixes = []
     direct = []
     basic = []
     unresolved = set()
@@ -134,10 +137,17 @@ def inspect(k, proposal, out, include_gv=True, weighted=False):
                     if proof:
                         sections.extend((*head, x, *item) for item in proof)
                         why = "sections"
+                if why == "parameter" and not weighted and r == 5 and x == 0:
+                    fixed = cubic(k, n, M, h)
+                    if fixed:
+                        record, parts = fixed
+                        cubics.append((*head, x, *record))
+                        prefixes.extend((*head, x, *item) for item in parts)
+                        why = "cubic"
                 cases.append(
                     (*head, x, L, R, n, h, M, gamma, b, q, len(f), s1, len(S), s2, why)
                 )
-                if why not in ("excluded", "sections"):
+                if why not in ("excluded", "sections", "cubic"):
                     unresolved.add(u)
         status.append(
             (
@@ -177,6 +187,8 @@ def inspect(k, proposal, out, include_gv=True, weighted=False):
         two,
     )
     if not weighted:
+        write(out / "twist_cubic.csv", head + " x " + test_fields, cubics)
+        write(out / "twist_filtration.csv", head + " x " + prefix_fields, prefixes)
         write(
             out / "twist_sections.csv",
             head
