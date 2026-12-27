@@ -43,7 +43,7 @@ python -B read_combined.py X8 10 --gv --sample
 python -B read_combined.py X8 10 --gv --values chosen.csv --output evaluated.csv
 ```
 
-For X5 the combined reader now evaluates all 15,811 polar positions through rank ten, given 8,703 independent inputs from the geometric reduction or 7,288 with GV. At rank ten, 1,378 of 5,961 positions are numerical before GV, and 2,800 with GV. This rank adds 3,493 or 3,041 independent inputs. Each of the five equations still depends on at least one free variable. The [fixed corrections](FIXED_DELTA.md) apply only when imposing the combined inputs.
+For X5 the combined reader now evaluates all 15,811 polar positions through rank ten, given 8,702 independent inputs from the geometric reduction or 7,288 with GV. At rank ten, 1,379 of 5,961 positions are numerical before GV, and 2,800 with GV. This rank adds 3,493 or 3,041 independent inputs. Each of the five equations still depends on at least one free variable. The [fixed corrections](FIXED_DELTA.md) apply only when imposing the combined inputs.
 
 ```sh
 python -B read_ten.py X5 --rational --set u_10_0_228=1

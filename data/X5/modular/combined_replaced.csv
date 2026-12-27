@@ -2,7 +2,7 @@ X,r,d,j,source,status
 X5,3,1,7,pencil_point,numeric
 X5,3,1,8,two_points,numeric
 X5,3,2,8,commuting_cubic,numeric
-X5,3,2,9,two_curve,polynomial
+X5,3,2,9,two_curve,numeric
 X5,3,3,8,third_equal,numeric
 X5,3,4,8,degree_four,numeric
 X5,3,5,8,alternating,numeric
@@ -139,7 +139,7 @@ X5,6,12,32,section_axes,polynomial
 X5,6,12,33,section_axes,polynomial
 X5,6,12,34,section_axes,polynomial
 X5,6,13,24,two_orientations,numeric
-X5,6,13,25,two_orientations,polynomial
+X5,6,13,25,two_orientations,numeric
 X5,6,13,26,two_orientations,polynomial
 X5,6,13,27,two_orientations,polynomial
 X5,6,13,28,two_orientations,polynomial
@@ -348,7 +348,7 @@ X5,7,12,51,section_axes,polynomial
 X5,7,12,52,paired_axes,polynomial
 X5,7,12,53,paired_axes,polynomial
 X5,7,13,30,shared,numeric
-X5,7,13,31,shared,polynomial
+X5,7,13,31,shared,numeric
 X5,7,13,32,shared,polynomial
 X5,7,13,33,shared,polynomial
 X5,7,13,34,shared,polynomial
@@ -786,7 +786,7 @@ X5,8,12,69,section_axes,polynomial
 X5,8,12,70,section_axes,polynomial
 X5,8,12,71,paired_axes,polynomial
 X5,8,13,37,shared,numeric
-X5,8,13,38,shared,polynomial
+X5,8,13,38,shared,numeric
 X5,8,13,39,shared,polynomial
 X5,8,13,40,shared,polynomial
 X5,8,13,41,shared,polynomial
@@ -1502,7 +1502,7 @@ X5,9,12,90,section_axes,polynomial
 X5,9,12,91,section_axes,polynomial
 X5,9,12,92,endpoint_axes,polynomial
 X5,9,13,43,shared,numeric
-X5,9,13,44,shared,polynomial
+X5,9,13,44,shared,numeric
 X5,9,13,45,shared,polynomial
 X5,9,13,46,shared,polynomial
 X5,9,13,47,shared,polynomial
@@ -2638,7 +2638,7 @@ X5,10,12,117,outer_axes,polynomial
 X5,10,12,118,outer_axes,polynomial
 X5,10,12,119,outer_axes,polynomial
 X5,10,13,49,shared,numeric
-X5,10,13,50,shared,polynomial
+X5,10,13,50,shared,numeric
 X5,10,13,51,shared,polynomial
 X5,10,13,52,shared,polynomial
 X5,10,13,53,shared,polynomial

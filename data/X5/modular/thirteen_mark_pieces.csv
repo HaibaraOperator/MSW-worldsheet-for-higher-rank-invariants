@@ -1,0 +1,10 @@
+X,degree,loss,locus,curves,base,weight,contribution
+X5,13,5,conic_off,609250,-202,-20,2461370000
+X5,13,5,conic_on,609250,2,-30,-36555000
+X5,13,5,conic_quadratic,609250,1,-10,-6092500
+X5,13,5,distinct_off,4131375,-204,28,-23598414000
+X5,13,5,distinct_on,4131375,4,44,727122000
+X5,13,5,distinct_positive,4131375,4,3,49576500
+X5,13,5,repeated_off,2875,-202,9,-5226750
+X5,13,5,repeated_on,2875,2,22,126500
+X5,13,5,ribbon,2875,4,3,34500
