@@ -337,13 +337,13 @@ def closing(old,geo,gv):
     t0={key(t):t for t in traces}
     known=lambda d:{k:int(t['Omega']) for k,t in d.items()if t['Omega']}
     G,V,P=map(known,(geo,gv,old))
-    assert len(G)==477 and len(V)==591 and G.keys()<=V.keys()
+    assert len(G)==486 and len(V)==594 and G.keys()<=V.keys()
     assert len(t0)==len(G)-299 and len(traces)==len(t0)
     assert {k for k,v in G.items()if V[k]!=v}=={k for k,t in t0.items()if int(t['difference'])}
     for k,t in t0.items():
         assert int(t['fixedgeo'])==G[k] and int(t['GV'])==V[k]
-        assert int(t['replace_cubic'])==V[k] and int(t['residual'])==0
-        assert int(t['difference'])==V[k]-G[k]==int(t['cubic_effect'])
+        assert int(t['earlier_cubic'])+int(t['reflection_effect'])==G[k]
+        assert int(t['difference'])==V[k]-G[k]==0
     diff={key(t):t for t in csv_rows('closure_updates')}
     assert set(diff)=={k for k in V if V[k]!=P.get(k)}
     assert all(V[k]==int(t['Omega'])and str(P.get(k,''))==t['previous']for k,t in diff.items())
@@ -371,8 +371,18 @@ def closing(old,geo,gv):
         d,i=int(t['d']),int(t['i'])
         assert curves[d,i]==int(t['fixedgeo'])
         assert int(t['GV'])-curves[d,i]==int(t['difference'])
-        if d==3 and 6<=i<=50:assert int(t['difference'])==1440*(i-6)
-        assert int(t['GV'])==int(t['replace_cubic'])and not int(t['residual'])
+        if d==3 and 6<=i<=50:assert int(t['reflection_effect'])==1440*(i-6)
+        assert int(t['GV'])==int(t['earlier_cubic'])+int(t['reflection_effect'])==curves[d,i]
+    assert sum(bool(int(t['reflection_effect']))for t in traces)==36
+    for t in csv_rows('reflection_cubic'):
+        assert F(t['Pplus'])==curves[3,int(t['loss'])]==F(t['reflected'])+F(t['primitive'])+F(t['triple'])+F(t['products'])-F(t['reflected_products'])
+    for t in csv_rows('reflection_rank_two'):
+        assert int(t['M'])==int(t['chi'])*int(t['P3'])+int(t['unit_lower'])+int(t['kernel'])+int(t['terminal'])
+        if t['predicted']:assert int(t['M'])==int(t['predicted'])
+    for stem,D in [('square_geo_poles',G),('square_gv_poles',V)]:
+        for t in csv_rows(stem):
+            assert D[key(t)]==int(t['Omega'])==int(t['earlier'])-int(t['general'])-int(t['special'])-int(t['proper'])
+    assert len(csv_rows('square_tests'))==8 and all(int(t['predicted'])==int(t['via_period']) and int(t['residual'])==0 for t in csv_rows('square_tests'))
     test={(int(t['D']),int(t['loss'])):int(t['via_period'])for t in csv_rows('closure_tests')}
     for t in csv_rows('fixedgeo_ordinary'):
         k=int(t['D']),int(t['i'])
