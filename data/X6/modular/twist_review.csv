@@ -1,5 +1,4 @@
 X,r,d,j,mu,q_power,loss,status,source,parameter,Omega,multicover,bar_Omega
 X6,5,1,13,14,-1301/120,10,numeric,two_orientations,u_5_1_13,-3790987437444744290760,0,-3790987437444744290760
 X6,5,2,14,13,-1229/120,9,polynomial,filtered_axes,u_5_2_14,,0,
-X6,6,4,22,14,-271/18,13,polynomial,section_axes,u_6_4_22,,0,
 X6,7,6,30,15,-1359/56,18,polynomial,forced_axes,u_7_6_30,,0,

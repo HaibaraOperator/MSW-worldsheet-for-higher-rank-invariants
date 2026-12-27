@@ -10,9 +10,10 @@ from pathlib import Path
 from common import F, read, name, key
 from incidence import P, support, start
 from geometry import m, MODELS
-from lift import raw_maps, energy
+from lift import raw_maps, energy, first, tail
 from restricted import folder
 from bounds import refined_ch2
+from minimal_surface import semistable
 
 
 def integers(t, names):
@@ -45,6 +46,85 @@ def sorted_cap(k, g, a, h, u, last):
 
 def trial(t, U):
     return (*key(t), *integers(t, U))
+
+
+def check_sections(k, u, q, n, z, proof):
+    ell, degree, needed = integers(proof, "ell z needed")
+    chi, N, a, g, upper = integers(proof, "chi rank degree target upper")
+    c = ell % 2
+    assert z["method"] == proof["kind"] == ("odd" if c else "even")
+    assert integers(z, "ell degree positive") == (ell, degree, needed)
+    assert integers(z, "m y torsion quotient") == (ell, 0, 0, 0)
+    assert (
+        chi
+        == needed
+        + m(k, ell // 2)
+        + m(k, (ell + 1) // 2)
+        + c * m(k, 1)
+        - (ell + 1) // 2 * degree
+    )
+    if c:
+        assert ell == 5 and chi > m(k, 1) + P(k, degree) - degree
+    else:
+        assert ell == 4 and chi == P(k, degree)
+        assert all(chi > P(k, i) + P(k, degree - i) for i in range(1, degree))
+        assert n + 2 * k - degree <= 2 * k * u
+    alts = []
+    for i in range((ell - 1) // 2 + 1):
+        j = ell - i
+        if j >= u or (u - j) ** 2 <= q:
+            continue
+        p = F(k, 2) * (i * i + j * j) - F(z["D"])
+        for x in range(int(p) + 1):
+            y = p - x
+            if F(k * j * j, 2) - y > k * u * j - n:
+                alts.append(P(k, x) + P(k, int(y)) + i * x + j * y - m(k, i) - m(k, j))
+    assert str(max(alts, default="")) == proof["split"]
+    assert all(v < needed for v in alts)
+    assert N == 2 + chi + 2 * m(k, 1) + k * c - degree
+
+    def h(r, d):
+        return k * refined_ch2(k, r, d)
+
+    bounds = [h(N, 2 + c)]
+    if c:
+        bounds.extend(h(i, 1) + h(N - i, 2) for i in range(1, N - 1))
+        bounds.extend(
+            h(i, 1) + h(j, 1) + h(N - i - j, 1)
+            for i in range(1, N - 1)
+            for j in range(1, N - i)
+        )
+    else:
+        bounds.extend(h(i, 1) + h(N - i, 1) for i in range(2, N - 1))
+    assert (
+        max(bounds)
+        == F(proof["max_ch2"])
+        < F(proof["ch2"])
+        == k + F(3 * k * c, 2) - degree
+    )
+    assert a == degree + k * (1 + c)
+    assert g == chi + degree + k + (degree + 2 * k - m(k, 1)) * c
+    if c:
+        assert chi == floor(F(MODELS[k][1], 12) + F(2, 3 * k) * (F(k, 2) - degree) ** 2)
+
+    def refined(d, t):
+        # A degree-one residual cannot have first equation of degree two.
+        best = semistable(k, d, t)
+        for b in range(1, t):
+            for x in range(1, ceil(F(b * d, t) - F(k * b * (t - b), 2))):
+                if (x == 1 and b > 1) or (d - x == 1 and t - b > 1):
+                    continue
+                best = max(best, first(k, x, b) + (t - b) * x + first(k, d - x, t - b))
+        return min(first(k, d, t), best)
+
+    assert (
+        upper
+        == max(
+            [refined(a, t) for t in range(2 + c, 11)]
+            + [10 * a - m(k, 10) + tail(k, a, 11, a)]
+        )
+        < g
+    )
 
 
 def inspect(k, src):
@@ -114,6 +194,9 @@ def inspect(k, src):
         direct[trial(row, "t v x")].append(row)
     for row in read(src / "twist_two.csv"):
         other[trial(row, "t v x")].append(row)
+    section_proofs = {
+        trial(row, "t v x"): row for row in read(src / "twist_sections.csv")
+    }
     bad = set()
     one = two = cases = 0
     for row in read(src / "twist_ideal.csv"):
@@ -134,7 +217,7 @@ def inspect(k, src):
             assert str(maximum) == row[head]
             if maximum != "":
                 maxima.append(maximum)
-        if row["result"] != "excluded":
+        if row["result"] not in ("excluded", "sections"):
             bad.add(key(row))
         if row["result"] == "parameter":
             assert not f and not s and q <= (u % 1) * (-u % 1)
@@ -142,6 +225,11 @@ def inspect(k, src):
         cases += 1
         assert v < u < h and 2 * n * u < 3 * M and q > (u % 1) * (-u % 1)
         assert (max(maxima, default=-(10**8)) >= M) == (row["result"] != "excluded")
+        if row["result"] == "sections":
+            assert all(int(z["total"]) < M for z in f)
+            (hit,) = (z for z in s if int(z["total"]) >= M)
+            assert int(hit["total"]) == M
+            check_sections(k, u, q, n, hit, section_proofs.pop(uid))
         for z in f:
             one += 1
             a, b, w, e, C, D, value = integers(
@@ -189,7 +277,7 @@ def inspect(k, src):
                 assert not d2
                 primitive = 0
             assert Z == m(k, b) + P(k, y) - b * y + primitive and c + Z == V
-    assert not required and not direct and not other and bad == W
+    assert not required and not direct and not other and not section_proofs and bad == W
     print(
         name(k),
         len(slots),

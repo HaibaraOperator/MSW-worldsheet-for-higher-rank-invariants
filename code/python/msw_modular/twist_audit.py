@@ -16,6 +16,7 @@ from hyperplane_rank2 import bound
 from projection_height import better
 from surface_test import negative, torsion
 from twist_ideal import certificate, curve_cap
+from twist_sections import section_tests
 from restricted import folder
 
 
@@ -66,6 +67,7 @@ def inspect(k, proposal, out, include_gv=True, weighted=False):
     cases = []
     one = []
     two = []
+    sections = []
     direct = []
     basic = []
     unresolved = set()
@@ -127,10 +129,15 @@ def inspect(k, proposal, out, include_gv=True, weighted=False):
                 two.extend((*head, x, *z) for z in S)
                 s1 = max([z[-1] for z in f], default="")
                 s2 = max([z[-1] for z in S], default="")
+                if why == "rank_two" and not weighted:
+                    proof = section_tests(k, n, M, b, q, S)
+                    if proof:
+                        sections.extend((*head, x, *item) for item in proof)
+                        why = "sections"
                 cases.append(
                     (*head, x, L, R, n, h, M, gamma, b, q, len(f), s1, len(S), s2, why)
                 )
-                if why != "excluded":
+                if why not in ("excluded", "sections"):
                     unresolved.add(u)
         status.append(
             (
@@ -169,6 +176,13 @@ def inspect(k, proposal, out, include_gv=True, weighted=False):
         + " x ell m torsion quotient D H_T y method degree positive torsion_chi negative total",
         two,
     )
+    if not weighted:
+        write(
+            out / "twist_sections.csv",
+            head
+            + " x ell z kind needed split chi rank ch2 max_ch2 degree target upper",
+            sections,
+        )
     for suffix in ["", "_gv"] if include_gv else [""]:
         src = {key(t): t for t in read(proposal / f"combined{suffix}_polar.csv")}
         fields = list(next(iter(src.values())))

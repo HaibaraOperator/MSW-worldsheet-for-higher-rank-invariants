@@ -8,12 +8,12 @@ X5,5,1,17,14,shared,4,56,5,pass
 X5,5,1,18,15,shared,4,55,6,pass
 X5,5,1,19,16,shared,4,54,6,pass
 X5,5,1,20,17,two_orientations,4,53,6,pass
-X5,5,1,21,18,two_orientations,4,52,6,review
+X5,5,1,21,18,two_orientations,4,52,6,pass
 X5,5,2,18,12,shared,8,54,3,pass
 X5,5,2,19,13,shared,8,53,6,pass
 X5,5,2,20,14,shared,8,52,6,pass
 X5,5,2,21,15,two_orientations,8,51,6,pass
-X5,5,2,22,16,two_orientations,8,50,6,review
+X5,5,2,22,16,two_orientations,8,50,6,pass
 X5,5,2,23,17,filtered_axes,8,49,6,review
 X5,5,3,18,11,shared,12,52,4,pass
 X5,5,3,19,12,shared,12,51,6,pass
@@ -87,7 +87,7 @@ X5,6,6,32,19,two_orientations,30,86,6,pass
 X5,6,6,33,20,section_axes,30,85,6,pass
 X5,6,6,34,21,section_axes,30,84,6,pass
 X5,6,6,35,22,section_axes,30,83,6,pass
-X5,6,6,36,23,section_axes,30,82,6,review
+X5,6,6,36,23,section_axes,30,82,6,pass
 X5,6,7,29,14,two_orientations,35,87,3,pass
 X5,6,7,30,15,two_orientations,35,86,6,pass
 X5,6,7,31,16,two_orientations,35,85,6,pass
@@ -95,7 +95,7 @@ X5,6,7,32,17,two_orientations,35,84,6,pass
 X5,6,7,33,18,two_orientations,35,83,6,pass
 X5,6,7,34,19,restriction_axes,35,82,6,pass
 X5,6,7,35,20,section_axes,35,81,6,pass
-X5,6,7,36,21,section_axes,35,80,6,review
+X5,6,7,36,21,section_axes,35,80,6,pass
 X5,6,8,30,13,two_orientations,40,85,3,pass
 X5,6,8,31,14,two_orientations,40,84,3,pass
 X5,6,8,32,15,two_orientations,40,83,6,pass

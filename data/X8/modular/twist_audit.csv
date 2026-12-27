@@ -13,7 +13,7 @@ X8,6,2,12,8,two_orientations,10,48,5,pass
 X8,6,2,13,9,two_orientations,10,47,6,pass
 X8,6,3,12,5,two_orientations,15,46,4,pass
 X8,6,3,13,6,two_orientations,15,45,6,pass
-X8,6,3,14,7,two_orientations,15,44,6,review
+X8,6,3,14,7,two_orientations,15,44,6,pass
 X8,6,4,12,6,section_axes,20,44,3,pass
 X8,6,4,13,7,section_axes,20,43,4,pass
 X8,6,5,13,4,section_axes,25,42,3,pass
@@ -22,7 +22,7 @@ X8,7,1,16,12,shared,6,79,6,pass
 X8,7,1,17,13,shared,6,78,6,pass
 X8,7,1,18,14,two_orientations,6,77,6,pass
 X8,7,1,19,15,two_orientations,6,76,6,pass
-X8,7,1,20,16,charged,6,75,6,review
+X8,7,1,20,16,charged,6,75,6,pass
 X8,7,2,16,11,shared,12,77,3,pass
 X8,7,2,17,12,two_orientations,12,76,6,pass
 X8,7,2,18,13,two_orientations,12,75,6,pass

@@ -112,18 +112,18 @@ Retain a possible map if the summed bounds for $A$ and $B$ reach $M$. For ranks 
 
 | Model | Passed | Independent fixed calculation | Held for review | Choices of fixed parameters | Rank-one trials | Rank-two trials |
 |---|---:|---:|---:|---:|---:|---:|
-| [X5](../../../data/X5/modular/twist_audit.csv) | 1,361 | 0 | 10 | 14,835 | 35,120 | 135 |
-| [X6](../../../data/X6/modular/twist_audit.csv) | 514 | 0 | 4 | 3,942 | 6,939 | 54 |
-| [X8](../../../data/X8/modular/twist_audit.csv) | 226 | 2 | 3 | 1,335 | 2,044 | 33 |
+| [X5](../../../data/X5/modular/twist_audit.csv) | 1,365 | 0 | 6 | 14,835 | 35,120 | 135 |
+| [X6](../../../data/X6/modular/twist_audit.csv) | 515 | 0 | 3 | 3,942 | 6,939 | 54 |
+| [X8](../../../data/X8/modular/twist_audit.csv) | 228 | 2 | 1 | 1,335 | 2,044 | 33 |
 
-We checked the 2,120 charged proposals of rank at least four and nonnegative loss admitting an auxiliary rank-one map of twist $-1$ in the initial list. Two original X8 calculations at $(r,d,j)=(4,1,5),(5,5,8)$ are independent of this exclusion. The 17 unresolved positions remain inputs. Six lack a sufficiently strong fixed parameter, seven allow an auxiliary rank-two split and four allow an auxiliary rank-one split. Multiple trials can refer to the same position.
+We checked the 2,120 charged proposals of rank at least four and nonnegative loss admitting an auxiliary rank-one map of twist $-1$ in the initial list. Two original X8 calculations at $(r,d,j)=(4,1,5),(5,5,8)$ are independent of this exclusion. Of the 17 initially unresolved positions, [section tests](TWIST_SECTIONS.md) exclude the seven rank-two splits. Ten positions remain inputs. Six lack a sufficiently strong fixed parameter and four allow a rank-one split in the first test. Multiple trials can refer to the same position.
 
-For example, at $(5,1,13)$ on X6, $\chi(F(1))$ is four less than the historical threshold. The earlier numerical candidate in both branches is withdrawn. The other 16 were equations in the geometric calculation and numbers after the GV substitution. Eight rank-ten covers in the GV branch lose a numerical summand. The corrected tables leave the affected totals blank where necessary. This does not determine whether any of the original 17 values was false.
+For example, at $(5,1,13)$ on X6, $\chi(F(1))$ is four less than the historical threshold. The earlier numerical candidate in both branches is withdrawn. The other nine were equations in the geometric calculation and numbers after the GV substitution. Six rank-ten covers in the GV branch lose a numerical summand. The corrected tables leave the affected totals blank where necessary. This does not determine whether any of the remaining ten values was false.
 
-The original entries are preserved in `twist_review.csv` and `twist_gv_review.csv` on [X5](../../../data/X5/modular/twist_gv_review.csv), [X6](../../../data/X6/modular/twist_gv_review.csv) and [X8](../../../data/X8/modular/twist_gv_review.csv). The 568 removed polynomial terms are in `combined_review_terms.csv`. The corresponding GV term files have a header only. Use the [combined tables](COMBINED.md) for actual assignments. Earlier individual calculations and unfiltered tables remain available for comparison.
+The original entries are preserved in `twist_review.csv` and `twist_gv_review.csv` on [X5](../../../data/X5/modular/twist_gv_review.csv), [X6](../../../data/X6/modular/twist_gv_review.csv) and [X8](../../../data/X8/modular/twist_gv_review.csv). The 374 removed polynomial terms are in `combined_review_terms.csv`. The corresponding GV term files have a header only. Use the [combined tables](COMBINED.md) for actual assignments. Earlier individual calculations and unfiltered tables remain available for comparison.
 
 * `twist_positive.csv` contains the best Euler bound for $t>0$. `twist_direct.csv` records the direct tests for the remaining reverse maps.
-* `twist_ideal.csv` lists the fixed parameters and outcome. `twist_one.csv` and `twist_two.csv` contain the trial summands.
+* `twist_ideal.csv` lists the fixed parameters and outcome. `twist_one.csv` and `twist_two.csv` contain the trial summands. The additional rank-two exclusions are recorded in `twist_sections.csv`.
 * [Verification](verify_twist.py) matches the audited slots to the map list, checks parameter and slope conditions, sums the trial bounds and checks the decisions against the two final tables.
 
 ## Reproduction
