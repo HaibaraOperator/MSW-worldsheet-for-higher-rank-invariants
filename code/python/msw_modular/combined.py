@@ -144,6 +144,7 @@ def append_extensions(
     forced=True,
     filtered=True,
     neutral_cuts=True,
+    ordinary=True,
 ):
     model = name(k)
     extra = []
@@ -174,6 +175,7 @@ def append_extensions(
                     "restriction_axes",
                     "forced_axes",
                     "filtered_axes",
+                    "ordinary_axes",
                 )
                 or not gv
             )
@@ -210,6 +212,8 @@ def append_extensions(
                     families.append("forced_axes")
                     if filtered and k in (3, 5):
                         families.append("filtered_axes")
+                    if filtered and ordinary:
+                        families.append("ordinary_axes")
         for family in families:
             label = family + ("_gv" if gv else "")
             for t in read(src / f"{label}_polar.csv"):
@@ -334,6 +338,7 @@ def analyze(
     forced=True,
     filtered=True,
     neutral_cuts=True,
+    ordinary=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -363,6 +368,7 @@ def analyze(
         forced,
         filtered,
         neutral_cuts,
+        ordinary,
     )
     changed = covered(k, T)
     write(
@@ -511,6 +517,7 @@ def run(
     forced=True,
     filtered=True,
     neutral_cuts=True,
+    ordinary=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -538,6 +545,7 @@ def run(
         forced,
         filtered,
         neutral_cuts,
+        ordinary,
     )
     if check:
         verify(src, out, False)
@@ -563,6 +571,7 @@ def run(
             forced,
             filtered,
             neutral_cuts,
+            ordinary,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -666,6 +675,11 @@ if __name__ == "__main__":
         help="Omit extra grades requiring a forced hyperplane cut",
     )
     p.add_argument(
+        "--without-ordinary-axes",
+        action="store_true",
+        help="Omit extra bounds on ordinary rank-two sheaves",
+    )
+    p.add_argument(
         "--without-filtered-axes",
         action="store_true",
         help="Omit the refined Chern and projected curve tests",
@@ -698,4 +712,5 @@ if __name__ == "__main__":
             not args.without_forced_axes,
             not args.without_filtered_axes,
             not args.without_neutral_cuts,
+            not args.without_ordinary_axes,
         )

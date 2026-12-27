@@ -51,5 +51,5 @@ Run from `code/python/msw_modular` with the prior files installed. Omit `--gv` f
 ```sh
 python -B neutral_cuts.py --gv
 python -B combined.py --gv --verify
-python -B combined.py --gv --verify --without-neutral-cuts --dest earlier
+python -B combined.py --gv --verify --without-ordinary-axes --without-neutral-cuts --dest earlier
 ```

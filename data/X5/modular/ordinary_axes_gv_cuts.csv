@@ -1,0 +1,4 @@
+X,r,d,loss,side,orientation,x,cut,failure,degree,budget,unique_cut,target,upper,min_flag_width,width,known
+X5,4,2,5,complement,18,1,6,support_complement,19,5,6,39,35,25,28,6
+X5,4,2,6,complement,18,1,6,support_complement,19,6,6,38,35,24,27,7
+X5,4,2,7,complement,18,1,6,support_complement,19,7,6,37,35,23,26,8

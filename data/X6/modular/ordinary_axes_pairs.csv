@@ -1,0 +1,11 @@
+X,r,d,j,loss,layer,side,orientation,x,y,cut,cost,budget,signed_width,first_difference,differences,constant,monomials
+X6,4,2,6,2,1,ordinary,2,3,5,0,4,-2,0,,,0,0
+X6,4,2,6,2,1,complement,10,1,11,3,1,1,20,,0,0,0
+X6,4,2,7,3,1,ordinary,2,3,5,0,4,-1,0,,,0,0
+X6,4,2,7,3,1,complement,10,1,11,3,1,2,19,,0,0,0
+X6,5,5,11,3,1,ordinary,5,2,7,0,5,-2,0,,,0,0
+X6,5,5,11,3,1,complement,10,1,11,2,2,1,42,,0,0,0
+X6,5,5,12,4,1,ordinary,5,2,7,0,5,-1,0,,,0,0
+X6,5,5,12,4,1,complement,10,1,11,2,2,2,41,,0,0,0
+X6,5,5,13,5,1,ordinary,5,2,7,0,5,0,45,,0,0,0
+X6,5,5,13,5,1,complement,10,1,11,2,2,3,40,,0,0,0

@@ -1,0 +1,14 @@
+X,r,d,j,loss,test,x,y,cost,budget,residual,bound
+X8,5,3,8,3,divide,0,13,0,3,0,
+X8,5,3,8,3,low,0,3,0,3,,
+X8,5,3,8,3,low,1,4,2,1,,
+X8,5,3,8,3,negative_slice,2,5,3,0,0,23/5
+X8,5,3,8,3,negative_slice,3,6,3,0,0,23/5
+X8,5,3,8,3,kernel_high,0,0,0,3,,-5
+X8,5,3,8,3,kernel_high,1,0,2,1,,-4
+X8,5,3,8,3,torsion_slope,2,0,3,0,,-3
+X8,5,3,8,3,torsion_slope,3,0,3,0,,-2
+X8,5,3,8,3,complement,7,0,0,3,,
+X8,5,3,8,3,positive_slice,8,1,0,3,0,27/5
+X8,5,3,8,3,positive_slice,9,2,-1,4,1,27/5
+X8,5,3,8,3,filtered,2,-2,3,0,0,0
