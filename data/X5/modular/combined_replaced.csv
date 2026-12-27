@@ -1,4 +1,6 @@
 X,r,d,j,source,status
+X5,3,1,7,pencil_point,numeric
+X5,3,1,8,two_points,numeric
 X5,3,2,8,commuting_cubic,numeric
 X5,3,2,9,two_curve,polynomial
 X5,3,3,8,third_equal,numeric
@@ -128,7 +130,8 @@ X5,6,13,30,section_axes,polynomial
 X5,6,13,31,section_axes,polynomial
 X5,6,13,32,section_axes,polynomial
 X5,6,13,33,section_axes,polynomial
-X5,6,14,26,two_orientations,polynomial
+X5,6,14,25,two_orientations,numeric
+X5,6,14,26,two_orientations,numeric
 X5,6,14,27,section_axes,polynomial
 X5,6,14,28,section_axes,polynomial
 X5,6,14,29,section_axes,polynomial
@@ -311,6 +314,10 @@ X5,7,13,50,section_axes,polynomial
 X5,7,13,51,paired_axes,polynomial
 X5,7,13,52,paired_axes,polynomial
 X5,7,13,53,endpoint_axes,polynomial
+X5,7,14,31,shared,numeric
+X5,7,14,32,shared,numeric
+X5,7,14,33,shared,polynomial
+X5,7,14,34,shared,polynomial
 X5,7,14,35,shared,polynomial
 X5,7,14,36,shared,polynomial
 X5,7,14,37,two_orientations,polynomial
@@ -707,6 +714,11 @@ X5,8,13,69,section_axes,polynomial
 X5,8,13,70,section_axes,polynomial
 X5,8,13,71,paired_axes,polynomial
 X5,8,13,72,paired_axes,polynomial
+X5,8,14,38,shared,numeric
+X5,8,14,39,shared,numeric
+X5,8,14,40,shared,polynomial
+X5,8,14,41,shared,polynomial
+X5,8,14,42,shared,polynomial
 X5,8,14,43,shared,polynomial
 X5,8,14,44,shared,polynomial
 X5,8,14,45,shared,polynomial
@@ -1374,6 +1386,12 @@ X5,9,13,92,section_axes,polynomial
 X5,9,13,93,section_axes,polynomial
 X5,9,13,94,paired_axes,polynomial
 X5,9,13,95,paired_axes,polynomial
+X5,9,14,45,shared,numeric
+X5,9,14,46,shared,numeric
+X5,9,14,47,shared,polynomial
+X5,9,14,48,shared,polynomial
+X5,9,14,49,shared,polynomial
+X5,9,14,50,shared,polynomial
 X5,9,14,51,shared,polynomial
 X5,9,14,52,shared,polynomial
 X5,9,14,53,shared,polynomial
@@ -2451,6 +2469,13 @@ X5,10,13,117,outer_axes,polynomial
 X5,10,13,118,outer_axes,polynomial
 X5,10,13,119,outer_axes,polynomial
 X5,10,13,120,paired_axes,polynomial
+X5,10,14,51,shared,numeric
+X5,10,14,52,shared,numeric
+X5,10,14,53,shared,polynomial
+X5,10,14,54,shared,polynomial
+X5,10,14,55,shared,polynomial
+X5,10,14,56,shared,polynomial
+X5,10,14,57,shared,polynomial
 X5,10,14,58,shared,polynomial
 X5,10,14,59,shared,polynomial
 X5,10,14,60,shared,polynomial

@@ -97,10 +97,10 @@ The [combined tables](code/python/msw_modular/COMBINED.md) cover 25,142 polar po
 
 | Current combined data · [assumptions](code/python/msw_modular/COMBINED.md) | Polar positions | Geometry | With GV | Nonzero with GV | Rank 3 inputs, geometry / GV | Inputs through rank 10, geometry / GV | Rank 10 pivot equations | Further curve data |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| [X5](data/X5/modular/combined_gv_summary.csv) | 15,811 | [4,529](data/X5/modular/combined_polar.csv) | [8,354](data/X5/modular/combined_gv_polar.csv) | 5,382 | [28](data/X5/modular/modular_form_r3_combined.csv) / [24](data/X5/modular/modular_form_r3_combined_gv.csv) | 8,706 / 7,288 | [5](data/X5/modular/r10_pivot_index.csv) | [Changes](data/X5/modular/marked_nets_changes.csv) |
+| [X5](data/X5/modular/combined_gv_summary.csv) | 15,811 | [4,541](data/X5/modular/combined_polar.csv) | [8,354](data/X5/modular/combined_gv_polar.csv) | 5,382 | [26](data/X5/modular/modular_form_r3_combined.csv) / [24](data/X5/modular/modular_form_r3_combined_gv.csv) | 8,704 / 7,288 | [5](data/X5/modular/r10_pivot_index.csv) | [Changes](data/X5/modular/quintic_fourteen_changes.csv) |
 | [X6](data/X6/modular/combined_gv_summary.csv) | 6,149 | [1,840](data/X6/modular/combined_polar.csv) | [3,242](data/X6/modular/combined_gv_polar.csv) | 2,158 | [11](data/X6/modular/modular_form_r3_combined.csv) / [10](data/X6/modular/modular_form_r3_combined_gv.csv) | 3,418 / 2,891 | [4](data/X6/modular/r10_pivot_family.csv) | [Changes](data/X6/modular/vertical_nets_changes.csv) |
 | [X8](data/X8/modular/combined_gv_summary.csv) | 3,182 | [1,087](data/X8/modular/combined_polar.csv) | [1,551](data/X8/modular/combined_gv_polar.csv) | 1,041 | [7](data/X8/modular/modular_form_r3_combined.csv) / [5](data/X8/modular/modular_form_r3_combined_gv.csv) | 1,842 / 1,617 | [3](data/X8/modular/r10_pivot_family.csv) | [Changes](data/X8/modular/vertical_nets_changes.csv) |
-| **Total** | **25,142** | **7,456** | **13,147** | **8,581** | **46 / 39** | **13,966 / 11,796** | [Rank 10](code/python/msw_modular/TEN.md) | [Tests](code/python/msw_modular/MARKED_NETS.md) |
+| **Total** | **25,142** | **7,468** | **13,147** | **8,581** | **44 / 39** | **13,964 / 11,796** | [Rank 10](code/python/msw_modular/TEN.md) | [Tests](code/python/msw_modular/QUINTIC_FOURTEEN.md) |
 
 ### X10 modular forms
 

@@ -1,0 +1,5 @@
+locus,extra,base,weight,contribution
+line,1,1,35,35
+line_mark_off,2,-202,40,-8080
+line_mark_on,2,2,60,120
+quadratic,2,1,20,20
