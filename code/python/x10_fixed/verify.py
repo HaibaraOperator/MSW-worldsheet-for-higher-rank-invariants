@@ -337,7 +337,7 @@ def closing(old,geo,gv):
     t0={key(t):t for t in traces}
     known=lambda d:{k:int(t['Omega']) for k,t in d.items()if t['Omega']}
     G,V,P=map(known,(geo,gv,old))
-    assert len(G)==486 and len(V)==594 and G.keys()<=V.keys()
+    assert len(G)==488 and len(V)==596 and G.keys()<=V.keys()
     assert len(t0)==len(G)-299 and len(traces)==len(t0)
     assert {k for k,v in G.items()if V[k]!=v}=={k for k,t in t0.items()if int(t['difference'])}
     for k,t in t0.items():
@@ -382,6 +382,15 @@ def closing(old,geo,gv):
     for stem,D in [('square_geo_poles',G),('square_gv_poles',V)]:
         for t in csv_rows(stem):
             assert D[key(t)]==int(t['Omega'])==int(t['earlier'])-int(t['general'])-int(t['special'])-int(t['proper'])
+    for t in csv_rows('seventh_poles'):
+        assert int(t['last'])==comb(int(t['h']),2)*int(t['systems'])
+        assert G[key(t)]==V[key(t)]==int(t['Omega'])==int(t['earlier'])+int(t['middle'])+int(t['last'])
+    for t in csv_rows('seventh_check'):
+        assert int(t['via_period'])==int(t['W']) and int(t['residual'])==0
+        assert V[5,2,7]==int(t['Omega_5_2'])
+    for t in csv_rows('seventh_26'):
+        assert sum(int(v)for k,v in t.items()if k.startswith('x'))==int(t['via_period'])==int(t['fixed'])
+        assert int(t['residual'])==0
     assert len(csv_rows('square_tests'))==8 and all(int(t['predicted'])==int(t['via_period']) and int(t['residual'])==0 for t in csv_rows('square_tests'))
     test={(int(t['D']),int(t['loss'])):int(t['via_period'])for t in csv_rows('closure_tests')}
     for t in csv_rows('fixedgeo_ordinary'):
