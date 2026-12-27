@@ -1,0 +1,4 @@
+X,r,d,loss,x,y,first_loss,proper_lower,support_gap,ordinary_width,flag_width,active
+X6,4,3,4,0,3,0,0,18,33,9,1
+X6,4,3,4,1,4,5,5,10,29,9,0
+X6,4,3,4,2,5,6,6,2,25,7,0

@@ -106,10 +106,15 @@ GEOMETRY_STEPS = (
     "six_prefix",
     "seven_prefix",
     "sextic_alternating",
+    "quartic_prefix",
 )
 AFFINE_STEPS = {"seven_prefix", "sextic_alternating"}
-INDEX_STEPS = {"six_prefix"} | AFFINE_STEPS
+INDEX_STEPS = {"six_prefix", "quartic_prefix"} | AFFINE_STEPS
 STEP_MODELS = {
+    "quartic_prefix": (
+        "X6",
+        "X8",
+    ),
     "sextic_alternating": ("X6",),
     "seven_prefix": ("X5",),
     "six_prefix": ("X5",),

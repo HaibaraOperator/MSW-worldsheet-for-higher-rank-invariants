@@ -1,0 +1,3 @@
+X,r,d,loss,slack,rank_degree,reverse_demand,reason,trial
+X8,4,1,3,0,2/-2 2/-4 3/-15 1/-6,1,opposite,
+X8,4,1,3,1,2/-2 2/-4 1/-4 1/-5 2/-12,2,opposite,
