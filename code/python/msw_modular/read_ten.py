@@ -10,9 +10,9 @@ from read_nine import evaluate, model
 from read_six import locate
 from verify_steps import label, stream
 
-MODELS = {"X8": 2}
-HIGH = {"X8": 11239}
-TERMS = {"X8": (3, 6908, 45212, 7392)}
+MODELS = {"X8": 2, "X6": 3}
+HIGH = {"X8": 11239, "X6": 34331}
+TERMS = {"X8": (3, 6908, 45212, 7392), "X6": (4, 16943, 162244, 28640)}
 
 
 def upper(record):

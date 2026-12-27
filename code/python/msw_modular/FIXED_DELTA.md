@@ -15,13 +15,13 @@ Each row adds `delta_Omega` times the indicated parameter. A blank parameter mea
 
 ## Evaluation with explicit inputs
 
-The [reader](read_combined.py) applies the substitutions, the fixed shifts and their induced corrections. It checks every known integer and rational polar value and recomputes all divisors. It currently evaluates through [rank nine on X5](EIGHT.md#rank-nine-on-x5), rank nine on X6 and [rank ten on X8](TEN.md). The transfer tables can go beyond that range because they compute a difference, independently of the constant term of the unshifted solution.
+The [reader](read_combined.py) applies the substitutions, the fixed shifts and their induced corrections. It checks every known integer and rational polar value and recomputes all divisors. It currently evaluates through [rank nine on X5](EIGHT.md#rank-nine-on-x5) and [rank ten on X6 and X8](TEN.md). The transfer tables can go beyond that range because they compute a difference, independently of the constant term of the unshifted solution.
 
 To get the list of coordinates, run `python -B read_dual.py X5 7 --combined --gv --basis` in this directory. Provide one integer per coordinate in a CSV with columns `coordinate,value`. The assignment must include every coordinate at the requested terminal rank. The reduced coordinates can change when that rank changes. For example,
 
 ```sh
 python -B read_combined.py X5 7 --gv --values chosen.csv --output evaluated.csv
-python -B read_combined.py X6 9 --sample --extended
+python -B read_combined.py X6 10 --sample --extended
 ```
 
 The second command uses a nonphysical test assignment. Omit `--gv` from both the coordinate query and the evaluation for the geometric branch alone. The `--extended` option adds the available nonpolar orders through rank eight. An evaluated assignment retains the status of each polar position. Only `numeric` is independent of the choice under these hypotheses.
