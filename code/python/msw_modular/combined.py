@@ -105,10 +105,12 @@ GEOMETRY_STEPS = (
     "outer_graph",
     "six_prefix",
     "seven_prefix",
+    "sextic_alternating",
 )
-AFFINE_STEPS = {"seven_prefix"}
+AFFINE_STEPS = {"seven_prefix", "sextic_alternating"}
 INDEX_STEPS = {"six_prefix"} | AFFINE_STEPS
 STEP_MODELS = {
+    "sextic_alternating": ("X6",),
     "seven_prefix": ("X5",),
     "six_prefix": ("X5",),
     "graph_pair_mark": (

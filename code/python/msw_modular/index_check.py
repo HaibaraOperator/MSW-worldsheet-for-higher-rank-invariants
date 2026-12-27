@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from itertools import combinations, permutations, product
 from pathlib import Path
 
 # isort: off
@@ -67,6 +68,56 @@ def seven(src):
         v = sum(vals[7, a] * points(-200, i - a) for a in range(i + 1))
         assert -(20 - i) * v == int(t["ordinary_constant"])
     assert int(series[-1]["constant"]) == int(opt["Omega"])
+
+
+def sextic(src):
+    # Direct determinants on the patch x0=1, followed by rational rank.
+    # A four-value grid determines polynomials of degree at most three.
+    def rank(A):
+        basis = {}
+        for row in A:
+            v = list(map(F, row))
+            for j in range(len(v)):
+                x = v[j]
+                if not x:
+                    continue
+                if j not in basis:
+                    basis[j] = [y / x for y in v]
+                    break
+                v = [y - x * z for y, z in zip(v, basis[j], strict=True)]
+        return len(basis)
+
+    def det3(T, x):
+        a = [[x[j] * (i == k) - x[i] * (j == k) for i, j in T] for k in range(1, 4)]
+        return sum(
+            (1 if (i - j) * (j - l) * (l - i) > 0 else -1) * a[0][i] * a[1][j] * a[2][l]
+            for i, j, l in permutations(range(3))
+        )
+
+    records = read(src / "sextic_alternating_determinants.csv")
+    total = 0
+    for B, r in zip(combinations(combinations(range(4), 2), 4), records, strict=True):
+        A = []
+        for z in product(range(4), repeat=3):
+            x = (1, *z)
+            A.append([det3(T, x) * x[j] for T in combinations(B, 3) for j in (2, 3)])
+        m = rank(A)
+        assert m == int(r["proper"]) == 8 - int(r["deleted"])
+        total += m
+    print("Direct determinant ranks", total, 8 * len(records) - total)
+    from geometry import lines
+
+    (u,) = read(src / "sextic_alternating.csv")
+    (w,) = read(src / "sextic_alternating_gv.csv")
+    assert int(u["signed_open"]) == -lines(3) * total
+    assert int(u["signed_boundary"]) == -lines(3) * (8 * len(records) - total)
+    vals = factors(3, src, True)
+    assert int(u["constant"]) + 12 * vals[4, 3] - 11 * vals[5, 3] == int(w["Omega"])
+    for r in read(src / "sextic_alternating_gv_checks.csv"):
+        i = int(r["loss"])
+        val = sum(vals[4, c] * points(-204, i - c) for c in range(i + 1))
+        assert (15 - i) * val == int(r["ordinary_constant"])
+    assert int(r["section_sum"]) - 8 * len(records) * lines(3) == int(w["Omega"])
 
 
 def changes(k, src, stem, old, new, out, forms=False):
@@ -148,7 +199,7 @@ def changes(k, src, stem, old, new, out, forms=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("step", choices=("six_prefix", "seven_prefix"))
+    p.add_argument("step", choices=("six_prefix", "seven_prefix", "sextic_alternating"))
     p.add_argument("--before", required=True, type=Path)
     p.add_argument("--after", type=Path)
     p.add_argument("--dest", type=Path)
@@ -158,10 +209,14 @@ if __name__ == "__main__":
         help="Require the two old and new rank-three expressions next to the corresponding tables",
     )
     a = p.parse_args()
-    k = 5
+    k, audit = {
+        "six_prefix": (5, prefix),
+        "seven_prefix": (5, seven),
+        "sextic_alternating": (3, sextic),
+    }[a.step]
     X = name(k)
     src = folder(X)
-    (seven if a.step == "seven_prefix" else prefix)(src)
+    audit(src)
     out = src if a.dest is None else a.dest / X
     out.mkdir(parents=True, exist_ok=True)
     changes(

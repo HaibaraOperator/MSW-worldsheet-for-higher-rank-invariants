@@ -1,0 +1,8 @@
+X,degree,loss,slack,rank_degree,opposite_demand,reason,growth
+X6,4,3,0,2/-2 4/-8 2/-8 1/-5,1,opposite,
+X6,4,3,0,2/-1 1/-1 2/-5 1/-3 1/-4 2/-9,0,ordinary_module,3 0 3 0 3 0 0
+X6,4,3,0,3/-3 1/-2 2/-5 2/-8 1/-5,1,opposite,
+X6,4,3,0,3/-3 1/-2 3/-9 1/-4 1/-5,1,opposite,
+X6,4,3,0,3/-3 2/-4 1/-3 1/-4 2/-9,0,saturated_dual,2 0 2 0 2 0
+X6,4,3,1,2/-1 1/-1 2/-5 1/-3 2/-8 1/-5,1,opposite,
+X6,4,3,1,3/-3 2/-4 1/-3 2/-8 1/-5,1,opposite,

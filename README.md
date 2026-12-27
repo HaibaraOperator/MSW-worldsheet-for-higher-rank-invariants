@@ -98,9 +98,9 @@ The [combined tables](code/python/msw_modular/COMBINED.md) cover 25,142 polar po
 | Current combined data · [assumptions](code/python/msw_modular/COMBINED.md) | Polar positions | Geometry | With GV | Nonzero with GV | Rank 3 inputs, geometry / GV | Inputs through rank 10, geometry / GV | Rank 10 pivot equations | Latest changes |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | [X5](data/X5/modular/combined_gv_summary.csv) | 15,811 | [4,563](data/X5/modular/combined_polar.csv) | [8,356](data/X5/modular/combined_gv_polar.csv) | 5,384 | [23](data/X5/modular/modular_form_r3_combined.csv) / [22](data/X5/modular/modular_form_r3_combined_gv.csv) | 8,698 / 7,286 | [5](data/X5/modular/r10_pivot_index.csv) | [Changes](data/X5/modular/seven_prefix_changes.csv) |
-| [X6](data/X6/modular/combined_gv_summary.csv) | 6,149 | [1,850](data/X6/modular/combined_polar.csv) | [3,242](data/X6/modular/combined_gv_polar.csv) | 2,158 | [10](data/X6/modular/modular_form_r3_combined.csv) / [10](data/X6/modular/modular_form_r3_combined_gv.csv) | 3,416 / 2,891 | [4](data/X6/modular/r10_pivot_family.csv) | [Changes](data/X6/modular/outer_graph_changes.csv) |
+| [X6](data/X6/modular/combined_gv_summary.csv) | 6,149 | [1,850](data/X6/modular/combined_polar.csv) | [3,243](data/X6/modular/combined_gv_polar.csv) | 2,159 | [10](data/X6/modular/modular_form_r3_combined.csv) / [9](data/X6/modular/modular_form_r3_combined_gv.csv) | 3,415 / 2,890 | [4](data/X6/modular/r10_pivot_family.csv) | [Changes](data/X6/modular/sextic_alternating_changes.csv) |
 | [X8](data/X8/modular/combined_gv_summary.csv) | 3,182 | [1,100](data/X8/modular/combined_polar.csv) | [1,551](data/X8/modular/combined_gv_polar.csv) | 1,041 | [6](data/X8/modular/modular_form_r3_combined.csv) / [5](data/X8/modular/modular_form_r3_combined_gv.csv) | 1,839 / 1,617 | [3](data/X8/modular/r10_pivot_family.csv) | [Changes](data/X8/modular/outer_graph_changes.csv) |
-| **Total** | **25,142** | **7,513** | **13,149** | **8,583** | **39 / 37** | **13,953 / 11,794** | [Rank 10](code/python/msw_modular/TEN.md) | [Tests](code/python/msw_modular/SEVEN_PREFIX.md) |
+| **Total** | **25,142** | **7,513** | **13,150** | **8,584** | **39 / 36** | **13,952 / 11,793** | [Rank 10](code/python/msw_modular/TEN.md) | [Tests](code/python/msw_modular/SEXTIC_ALTERNATING.md) |
 
 ### X10 modular forms
 
