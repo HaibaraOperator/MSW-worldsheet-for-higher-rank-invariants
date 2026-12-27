@@ -24,8 +24,8 @@ def delta(src, rank, values, longer=False):
     D = {u: v for u, v in changes.items() if u[0] == rank}
     seen = set()
     response = read(src / f"r{rank}_fixed_delta.csv")
-    if longer and rank == 6:
-        response.extend(read(src / "X5_r6_longer_delta.csv"))
+    if longer and rank in (6, 7):
+        response.extend(read(src / f"X5_r{rank}_longer_delta.csv"))
     for t in response:
         u = key(t)
         p = t["parameter"]
@@ -43,7 +43,10 @@ def section(src, model, r, vals, extended):
                 yield u, int(t["Omega"]), F(t["bar_Omega"])
         return
     if r <= 8:
-        for row in evaluate(src, model, vals, r, extended if r <= 7 else False):
+        grade = (
+            extended if r <= 7 or (model == "X8" and extended == "longer") else False
+        )
+        for row in evaluate(src, model, vals, r, grade):
             _, a, d, j, _, q, num, _, bar, _, _ = row
             if F(q) < 0 or extended:
                 yield (a, d, j), num, bar
@@ -52,6 +55,8 @@ def section(src, model, r, vals, extended):
         reader = read_nine if r == 9 else read_ten
         names, polys = reader.load(src)
         assert names.keys() == vals.keys()
+        if model == "X8" and r == 9 and extended == "longer":
+            polys.update(read_nine.longer(src, names))
         cover = reader.corrections(src, polys, names)
         for u, row in polys.items():
             v = newton(row, vals)
@@ -124,7 +129,7 @@ def main():
     p.add_argument(
         "--longer",
         action="store_true",
-        help="Include all extended grades and the additional coefficients at ranks 4 to 6",
+        help="Include all extra coefficients through rank seven, and ranks eight and nine on X8",
     )
     p.add_argument("--output", type=Path)
     g = p.add_mutually_exclusive_group(required=True)

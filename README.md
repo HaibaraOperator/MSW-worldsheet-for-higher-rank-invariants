@@ -122,6 +122,12 @@ The [combined tables](code/python/msw_modular/COMBINED.md) cover 25,142 polar po
 | [X6, geometry / GV](data/X6/modular/order_curves.csv) | 2 / 2 | 8 / 8 | 12 / 11 | 20 / 17 | 30 / 23 | 44 / 36 | 60 / 50 | 84 / 73 |
 | [X8, geometry / GV](data/X8/modular/order_curves.csv) | 2 / 2 | 7 / 7 | 11 / 11 | 16 / 15 | 24 / 21 | 34 / 29 | 47 / 40 | 62 / 55 |
 
+| [Extended nonnegative orders](code/python/msw_modular/UPPER_SERIES.md) | Rank 7 | Rank 8 | Rank 9 | Extra coefficient polynomials |
+|---|---:|---:|---:|---:|
+| [X5](data/X5/modular/X5_r7_longer_check.csv) | [12](data/X5/modular/X5_r7_longer.csv) | 5 | 0 | 54 |
+| [X6](data/X6/modular/X6_r7_longer_check.csv) | [19](data/X6/modular/X6_r7_longer.csv) | 3 | 0 | 132 |
+| [X8](data/X8/modular/X8_r7_longer_check.csv) | [20](data/X8/modular/X8_r7_longer.csv) | [5](data/X8/modular/X8_r8_longer.csv) | [2](data/X8/modular/X8_r9_longer.csv) | 159 |
+
 ### X10 modular forms
 
 [Rank 1–3 formulas](data/X10/modular_form_X10.csv) · [5,005 coefficients through grade 1,000](data/X10/X10_coefficients_j1000.csv) · [Python generator](data/X10/modular_form_X10.py) · [Reconstruction notes](data/X10/README.md)

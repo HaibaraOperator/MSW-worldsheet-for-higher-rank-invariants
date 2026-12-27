@@ -5,7 +5,7 @@ from collections import Counter
 from fractions import Fraction
 from math import comb, prod
 
-from common import covers, key
+from common import covers, key, lead, sectors
 from read_six import locate
 from verify_steps import label, stream
 
@@ -112,6 +112,38 @@ def load(path):
     return fields, rows
 
 
+def longer(path, fields):
+    """Two nonnegative orders per X8 sector in the same binomial coordinates."""
+    if model(path) != "X8":
+        raise ValueError("The rank-nine continuation is for X8")
+    refs = {
+        key(t): t for t in stream(path / "r9_origin_check.csv") if t["kind"] == "check"
+    }
+    assert len(refs) == 2 * len(sectors(2, 9))
+    for (r, d, j), t in refs.items():
+        assert r == 9 and d in sectors(2, r)
+        assert 0 <= lead(2, r, d) + j == Fraction(t["q_power"]) < 2
+    rows = {u: {} for u in refs}
+    counts = Counter()
+    for t in stream(path / "X8_r9_longer.csv"):
+        u = key(t)
+        cols = tuple(t[a] for a in ("first", "second", "third"))
+        m = tuple(z for z in cols if z)
+        assert (*sorted(m), *([""] * (3 - len(m)))) == cols
+        assert m not in rows[u] and sum(fields[z] for z in m) <= 9
+        c = int(t["coefficient"])
+        assert c
+        counts[len(m)] += 1
+        rows[u][m] = c
+    assert counts == {0: 20, 1: 28900, 2: 111539, 3: 5720}, counts
+    corr = corrections(path, rows, fields)
+    for u, row in rows.items():
+        assert row[()] == int(refs[u]["Omega_origin"])
+        assert corr[u].get((), 0) == Fraction(refs[u]["multicover_origin"])
+        assert row[()] + corr[u].get((), 0) == Fraction(refs[u]["bar_Omega_origin"])
+    return rows
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("model", choices=sorted(COUNTS), nargs="?", default="X8")
@@ -120,12 +152,19 @@ def main():
         action="store_true",
         help="Append the multicover contribution and rational index",
     )
+    p.add_argument(
+        "--longer", action="store_true", help="Include the two extra X8 orders"
+    )
     g = p.add_mutually_exclusive_group()
     g.add_argument("--set", nargs="+", default=[])
     g.add_argument("--sample", action="store_true")
     a = p.parse_args()
     path = locate(a.model)
     fields, rows = load(path)
+    if a.longer:
+        if a.model != "X8":
+            p.error("--longer is available for X8")
+        rows.update(longer(path, fields))
     corr = corrections(path, rows, fields)
     x = {}
     for arg in a.set:

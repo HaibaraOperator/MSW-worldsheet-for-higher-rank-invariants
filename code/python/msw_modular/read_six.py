@@ -36,7 +36,7 @@ def columns(path, model, rank, extended=False):
             for a, b in ((0, 3), (4, 7), (8, 11), (12, 15), (16, 20))
         ]
     covers = [path / f"r{rank}_covers.csv"] if rank in (6, 8) else []
-    if extended:
+    if extended and not (extended == "longer" and model == "X8" and rank == 8):
         if rank not in (3, 4, 5, 6, 7):
             raise ValueError("No separate extension for this model and rank")
         files.append(path / f"{stem}extended.csv")
@@ -57,6 +57,11 @@ def columns(path, model, rank, extended=False):
                 path / f"{stem}longer_products_d{lo:02d}-{min(lo + 3, high):02d}.csv"
                 for lo in range(0, high + 1, 4)
             )
+            covers.append(path / f"{stem}longer_covers.csv")
+    if extended == "longer" and rank in (7, 8):
+        files.append(path / f"{stem}longer.csv")
+        products.append(path / f"{stem}longer_products.csv")
+        if rank == 8:
             covers.append(path / f"{stem}longer_covers.csv")
     return files, products, covers
 
@@ -136,19 +141,19 @@ if __name__ == "__main__":
     p.add_argument(
         "--extended",
         action="store_true",
-        help="Include extra grades at ranks three through six and at rank seven on X6 and X8",
+        help="Include extra grades at ranks three through seven",
     )
     p.add_argument(
         "--longer",
         action="store_true",
-        help="Include the additional circle terms at ranks 4 to 6",
+        help="Include the extra series through rank seven and rank eight on X8",
     )
     p.add_argument("--folder", type=Path)
     p.add_argument("--set", nargs="*", default=[], metavar="u_d_j=value")
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
-    if a.longer and a.rank not in (4, 5, 6):
-        p.error("--longer is available here for ranks four to six")
+    if a.longer and not (4 <= a.rank <= 7 or (a.model == "X8" and a.rank == 8)):
+        p.error("--longer covers ranks four to seven and rank eight on X8")
     values = {z: int(v) for z, v in (t.split("=", 1) for t in a.set)}
     if len(values) != len(a.set):
         p.error("Duplicate parameter")

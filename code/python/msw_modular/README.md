@@ -45,6 +45,12 @@ The independent branch and the original modular files use the fixed-polynomial D
 | [X6, geometry / GV](../../../data/X6/modular/order_curves.csv) | 2 / 2 | 8 / 8 | 12 / 11 | 20 / 17 | 30 / 23 | 44 / 36 | 60 / 50 | 84 / 73 |
 | [X8, geometry / GV](../../../data/X8/modular/order_curves.csv) | 2 / 2 | 7 / 7 | 11 / 11 | 16 / 15 | 24 / 21 | 34 / 29 | 47 / 40 | 62 / 55 |
 
+| [Extended nonnegative orders](UPPER_SERIES.md) | Rank 7 | Rank 8 | Rank 9 | Extra coefficient polynomials |
+|---|---:|---:|---:|---:|
+| [X5](../../../data/X5/modular/X5_r7_longer_check.csv) | [12](../../../data/X5/modular/X5_r7_longer.csv) | 5 | 0 | 54 |
+| [X6](../../../data/X6/modular/X6_r7_longer_check.csv) | [19](../../../data/X6/modular/X6_r7_longer.csv) | 3 | 0 | 132 |
+| [X8](../../../data/X8/modular/X8_r7_longer_check.csv) | [20](../../../data/X8/modular/X8_r7_longer.csv) | [5](../../../data/X8/modular/X8_r8_longer.csv) | [2](../../../data/X8/modular/X8_r9_longer.csv) | 159 |
+
 An optional [two-mark calculation](CUBIC_TWO.md) fixes one further rank-three input on each of X6 and X8 under additional geometric hypotheses. The specialized [X6](../../../data/X6/modular/X6_r3_cubic_two.csv) and [X8](../../../data/X8/modular/X8_r3_cubic_two.csv) families have 14 and 10 inputs left respectively. The main files preserve the original parameter choices.
 
 The first two ranks determine all orders under the assumptions below. The X5 rank-two result uses four conditional counts. The rank-three series are exact affine families. Each `u_d_j` is the integer index at the indicated missing grade. Multiply each parameter by the value in its column and add to the corresponding constant. **A constant term alone may depend on a choice of origin.** It gives the index only if every parameter coefficient in the row vanishes. Ranks one and two run through grade 1,000. For rank three the original files give grades 0–100 and the [X5](../../../data/X5/modular/X5_r3_extended.csv), [X6](../../../data/X6/modular/X6_r3_extended.csv) and [X8](../../../data/X8/modular/X8_r3_extended.csv) extensions give grades 101–200. The extension keeps every free column. [The independent interpolation check](continue3.py) recovers the changes in all coefficients from the homogeneous principal parts and checks every original column. The constants come from [the full lower-rank expansion](low/extend.py). See [the low-rank guide](low/README.md) for conventions and the original affine X5 family.

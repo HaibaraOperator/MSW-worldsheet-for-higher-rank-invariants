@@ -27,9 +27,11 @@ def depth(k, r, src):
             int(t["stop"]) for t in read(src / f"{name(k)}_r{r}_longer_ranges.csv")
         )
     if r == 7:
-        return {2: 6, 3: 7, 5: 9}[k]
+        return {2: 20, 3: 19, 5: 12}[k]
     if r == 8:
-        return {2: 2, 3: 3, 5: 5}[k]
+        return {2: 5, 3: 3, 5: 5}[k]
+    if k == 2 and r == 9:
+        return 2
     return 0
 
 

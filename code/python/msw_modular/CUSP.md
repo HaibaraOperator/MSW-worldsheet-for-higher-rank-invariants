@@ -8,21 +8,21 @@ This is an exact change of basis for the conditional [MSW period representation]
 
 ## Files
 
-The counts linked under geometry and GV give the independent input counts through the indicated terminal rank. “Independent poles” counts the nonpivot slots before imposing geometry, including known values and zeros. “Variable” counts these slots whose rational coefficients can still depend on parameters. It can exceed the number of newly free indices. The final column gives the common number of nonnegative orders per folded sector encoded here.
+The counts linked under geometry and GV give the independent input counts through the indicated terminal rank. “Independent poles” counts the nonpivot slots before imposing geometry, including known values and zeros. “Variable” counts these slots whose rational coefficients can still depend on parameters. It can exceed the number of newly free indices. The final column gives the common number of nonnegative orders per folded sector encoded here, including the [continuation at ranks seven to nine](UPPER_SERIES.md).
 
 | Model | Rank | Geometry | With GV | Independent poles | Variable, geometry / GV | First moments at poles | Nonnegative orders |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| X5 | 7 | [1,611](../../../data/X5/modular/modular_form_r7_combined.csv) | [1,281](../../../data/X5/modular/modular_form_r7_combined_gv.csv) | 1,545 | 1,014 / 610 | 4 | 9 |
+| X5 | 7 | [1,611](../../../data/X5/modular/modular_form_r7_combined.csv) | [1,281](../../../data/X5/modular/modular_form_r7_combined_gv.csv) | 1,545 | 1,014 / 610 | 4 | 12 |
 | X5 | 8 | [3,009](../../../data/X5/modular/modular_form_r8_combined.csv) | [2,421](../../../data/X5/modular/modular_form_r8_combined_gv.csv) | 2,589 | 1,820 / 1,140 | 6 | 5 |
 | X5 | 9 | [5,205](../../../data/X5/modular/modular_form_r9_combined.csv) | [4,245](../../../data/X5/modular/modular_form_r9_combined_gv.csv) | 3,922 | 2,906 / 1,847 | 6 | 0 |
 | X5 | 10 | [8,698](../../../data/X5/modular/modular_form_r10_combined.csv) | [7,286](../../../data/X5/modular/modular_form_r10_combined_gv.csv) | 5,956 | 4,575 / 3,156 | 5 | 0 |
-| X6 | 7 | [672](../../../data/X6/modular/modular_form_r7_combined.csv) | [562](../../../data/X6/modular/modular_form_r7_combined_gv.csv) | 605 | 388 / 252 | 3 | 7 |
+| X6 | 7 | [672](../../../data/X6/modular/modular_form_r7_combined.csv) | [562](../../../data/X6/modular/modular_form_r7_combined_gv.csv) | 605 | 388 / 252 | 3 | 19 |
 | X6 | 8 | [1,233](../../../data/X6/modular/modular_form_r8_combined.csv) | [1,023](../../../data/X6/modular/modular_form_r8_combined_gv.csv) | 1,014 | 699 / 461 | 0 | 3 |
 | X6 | 9 | [2,072](../../../data/X6/modular/modular_form_r9_combined.csv) | [1,723](../../../data/X6/modular/modular_form_r9_combined_gv.csv) | 1,494 | 1,095 / 700 | 3 | 0 |
 | X6 | 10 | [3,414](../../../data/X6/modular/modular_form_r10_combined.csv) | [2,889](../../../data/X6/modular/modular_form_r10_combined_gv.csv) | 2,279 | 1,733 / 1,166 | 4 | 0 |
-| X8 | 7 | [394](../../../data/X8/modular/modular_form_r7_combined.csv) | [368](../../../data/X8/modular/modular_form_r7_combined_gv.csv) | 331 | 191 / 164 | 2 | 6 |
-| X8 | 8 | [697](../../../data/X8/modular/modular_form_r8_combined.csv) | [623](../../../data/X8/modular/modular_form_r8_combined_gv.csv) | 516 | 326 / 255 | 3 | 2 |
-| X8 | 9 | [1,159](../../../data/X8/modular/modular_form_r9_combined.csv) | [1,019](../../../data/X8/modular/modular_form_r9_combined_gv.csv) | 771 | 529 / 396 | 3 | 0 |
+| X8 | 7 | [394](../../../data/X8/modular/modular_form_r7_combined.csv) | [368](../../../data/X8/modular/modular_form_r7_combined_gv.csv) | 331 | 191 / 164 | 2 | 20 |
+| X8 | 8 | [697](../../../data/X8/modular/modular_form_r8_combined.csv) | [623](../../../data/X8/modular/modular_form_r8_combined_gv.csv) | 516 | 326 / 255 | 3 | 5 |
+| X8 | 9 | [1,159](../../../data/X8/modular/modular_form_r9_combined.csv) | [1,019](../../../data/X8/modular/modular_form_r9_combined_gv.csv) | 771 | 529 / 396 | 3 | 2 |
 | X8 | 10 | [1,838](../../../data/X8/modular/modular_form_r10_combined.csv) | [1,616](../../../data/X8/modular/modular_form_r10_combined_gv.csv) | 1,118 | 811 / 597 | 3 | 0 |
 
 | Model | Basis and inverse | Exponents | Ranks 1–6, geometry / GV | Matrix checks | Reference checks | Nonzero assignments | Synthetic test |
@@ -84,7 +84,7 @@ Use the files in this note as one representation. Keep the original basis, reduc
 
 For each file the reference sets the **terminal rank's own** [combined coordinates](COMBINED.md) to zero. It is an algebraic reference, with no assertion of physical realization. A different terminal rank can use different coordinates. For a chosen assignment use its rational indices across all ranks and subtract the indicated references. The finite transform of the resulting difference adds to $P_0$ and the reference moments. In the polynomial step only the `independent` rows are needed. For a nonnegative expansion use all applicable changes, including those of the independent poles. The integral in the all-order formula always uses the actual lower functions for the chosen assignment. No reference moment is held fixed by convention.
 
-The generator uses the published combined equations for all references. For a separate check the reader evaluates every rank in one terminal rank-ten chart with signed test inputs. It computes the independent rational poles again from the primitive coefficients and the divisor sums. Even at rank ten that second route needs lower pivots only through rank five. It recovers the polynomial by both procedures and re-expands in the original theta basis. Both branches check 33,364 coefficients each. A separate test covers 28,142 artificial rational entries through ten nonnegative orders in every sector. These tests check algebraic consistency. They supply no new physical coefficients.
+The generator uses the published combined equations for all references. For a separate check the reader evaluates every rank in one terminal rank-ten chart with signed test inputs. It computes the independent rational poles again from the primitive coefficients and the divisor sums. Even at rank ten that second route needs lower pivots only through rank five. It recovers the polynomial by both procedures and re-expands in the original theta basis. Both branches check 33,709 coefficients each. A separate test covers 28,142 artificial rational entries through ten nonnegative orders in every sector. These tests check algebraic consistency. They supply no new physical coefficients.
 
 ## Reproduction
 
