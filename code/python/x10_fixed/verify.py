@@ -103,7 +103,7 @@ def inspect_branch(branch, stem):
                 assert k in ((4,2,6),(4,2,7)) or (branch=='gv_open' and k==(4,0,8))
         stats[r,'polar'] += 1
     assert len(seen)==2275 and len(poles)==970
-    assert set(pivots)==({6,7,8,9,10} if branch=='gv' else {4,6,7,8,9,10})
+    assert set(pivots)==({6,7,8,9,10} if branch in ('gv','fixedgeo') else {4,6,7,8,9,10})
     rank_table = csv_rows({'gv':'fixedgv','fixedgeo':'fixedgeo','gv_open':'refined','gv130':'constrained','geometric':'extended','endpoint':'endpoint'}[branch]+'_ranks')
     assert len(rank_table)==10
     for t in rank_table:
@@ -337,7 +337,7 @@ def closing(old,geo,gv):
     t0={key(t):t for t in traces}
     known=lambda d:{k:int(t['Omega']) for k,t in d.items()if t['Omega']}
     G,V,P=map(known,(geo,gv,old))
-    assert len(G)==488 and len(V)==596 and G.keys()<=V.keys()
+    assert len(G)==499 and len(V)==610 and G.keys()<=V.keys()
     assert len(t0)==len(G)-299 and len(traces)==len(t0)
     assert {k for k,v in G.items()if V[k]!=v}=={k for k,t in t0.items()if int(t['difference'])}
     for k,t in t0.items():
@@ -347,6 +347,39 @@ def closing(old,geo,gv):
     diff={key(t):t for t in csv_rows('closure_updates')}
     assert set(diff)=={k for k in V if V[k]!=P.get(k)}
     assert all(V[k]==int(t['Omega'])and str(P.get(k,''))==t['previous']for k,t in diff.items())
+    assert [len([k for k in Q if k[0]==4])for Q in (G,V)]==[26,26]
+    for t in csv_rows('fold_seven'):
+        assert G[key(t)]==int(t['Omega'])
+        sign0=1 if t['d']=='1' else -1
+        assert sum(F(t[z]) for z in ('singles','repeated','terminal'))*sign0==F(t['bar_Omega'])==G[key(t)]+F(t['cover'])
+    for t in csv_rows('fold_adjacent'):
+        a=int(t['A'])
+        assert int(t['middle'])==-8937514379034651743-22*a
+        assert int(t['Z'])==-114567955439811576-2*a
+        assert int(t['target'])==int(csv_rows('fold_middle')[0]['bar_Omega'])
+        assert int(t['residual'])==int(t['middle'])-int(t['target'])
+        assert bool(int(t['residual']))==(a!=G[4,0,8])
+    for t in csv_rows('fold_five_poles'):
+        assert V[key(t)]==int(t['Omega'])==F(t['terminal'])+F(t['earlier'])
+    for t in csv_rows('fold_m4')+csv_rows('fold_five_m4'):
+        assert F(t['M'])==F(t['reflected'])+F(t['T'])-F(t['T_opposite'])==F(t['earlier'])+F(t['stripped'])
+    for stem,H in [('multi_geo_',G),('multi_gv_',V)]:
+        flags={key(t):t for t in csv_rows(stem+'flags')}
+        for t in csv_rows(stem+'poles'):
+            a=flags[key(t)]
+            assert F(t['correction'])==F(a['two'])-F(a['repeated'])
+            assert F(a['repeated'])==(2*int(a['M'])-int(a['marks']))*(2*F(a['one'])-F(a['double_sum']))
+            bar=-sum(F(t[z])for z in ('earlier','equal','correction','kernel','terminal'))
+            assert bar==F(t['bar_Omega'])==H[key(t)]+F(t['cover'])
+            assert H[key(t)]==int(t['Omega'])
+        coeff=defaultdict(dict)
+        for t in csv_rows(stem+'basis'):
+            coeff[int(t['deficit'])][int(t['n'])]=F(t['multiplier'])
+        for t in csv_rows(stem+'ranks'):
+            e,N,R=(int(t[k])for k in ('deficit','N','R'))
+            assert N==18-e
+            z=sum(v*comb(N,n-R) for n,v in coeff[e].items() if 0<=n-R<=N)
+            assert z==F(t['polynomial'])==F(t['terminal'])+F(t['correction'])
     assert int(diff[5,2,5]['difference'])==-6
     for name,n0 in [('higher_15',6),('higher_23',5)]:
         tests=csv_rows(name)
@@ -373,7 +406,7 @@ def closing(old,geo,gv):
         assert int(t['GV'])-curves[d,i]==int(t['difference'])
         if d==3 and 6<=i<=50:assert int(t['reflection_effect'])==1440*(i-6)
         assert int(t['GV'])==int(t['earlier_cubic'])+int(t['reflection_effect'])==curves[d,i]
-    assert sum(bool(int(t['reflection_effect']))for t in traces)==36
+    assert sum(bool(int(t['reflection_effect']))for t in traces)==41
     for t in csv_rows('reflection_cubic'):
         assert F(t['Pplus'])==curves[3,int(t['loss'])]==F(t['reflected'])+F(t['primitive'])+F(t['triple'])+F(t['products'])-F(t['reflected_products'])
     for t in csv_rows('reflection_rank_two'):

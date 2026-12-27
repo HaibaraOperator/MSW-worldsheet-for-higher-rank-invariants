@@ -1,20 +1,22 @@
 # X10 fixed-polarization calculation through rank 10
 
-[Geometric poles](fixedgeo_poles.csv) · [GV-assisted poles](fixedgv_poles.csv) · [Comparison](closure_comparison.csv) · [Cubic reflection](REFLECTION.md) · [Rank four](CLOSURE.md) · [Rank five](FIVE.md) · [Grade seven](SEVENTH.md) · [Read a coefficient](../../../code/python/x10_fixed/REPRODUCE.md)
+[Geometric poles](fixedgeo_poles.csv) · [GV-assisted poles](fixedgv_poles.csv) · [Comparison](closure_comparison.csv) · [Cubic reflection](REFLECTION.md) · [Rank four without GV](FOLD.md) · [Higher grades](MULTI.md) · [Rank five](FIVE.md) · [Grade seven](SEVENTH.md) · [Read a coefficient](../../../code/python/x10_fixed/REPRODUCE.md)
 
-**Rank four closes conditionally when GV data are allowed. Ranks five through ten remain incomplete.** Fixed geometric inputs give numerical values for **488 of 970** polar entries. With GV data the count rises to **596 of 970**. Both totals include 111 zeros. Neither run imports a wall-crossing formula or a spectrum obtained by changing stability conditions. The signed fixed-flag identities and virtual section relation require further justification.
+**Ranks one through four close conditionally without GV inputs. Ranks five through ten remain incomplete.** Fixed geometric inputs give numerical values for **499 of 970** polar entries. With GV data the count rises to **610 of 970**. Both totals include 111 zeros. Neither run imports a wall-crossing formula or a spectrum obtained by changing stability conditions. The signed fixed-flag identities and virtual section relation require further justification.
 
 ## What changed
+
+The [geometric rank-four calculation](FOLD.md) supplies both remaining grade-seven poles. A new section equation fixes the first nonpolar middle coefficient. Its slope of −22 in the last unknown polar coordinate determines the final pair at grade eight. All 26 rank-four poles agree with the separate GV-assisted solve. The [multiple-point calculation](MULTI.md) gives grades 8–11 at rank six in geometry, continuing through 14 with GV. The GV branch also reaches grades 18–19 in the neutral rank-eight sector and 33–35 in the middle rank-ten sector.
 
 The [fixed-slope reflection test](REFLECTION.md) determines the cubic coefficient at loss seven as **1,753,507,272,482,528**, using geometric inputs through loss six. With the quotient and connected-curve hypotheses it reproduces the entire [cubic tail](reflection_cubic.csv) and the degree-four and degree-five counts at losses nine and eleven. The isolation run reads no period data. The calculations were developed with earlier comparison data available.
 
 The [one-point matrices](SQUARE.md) give additional primitive indices at (6, 3, 7), (8, 0, 17) and (10, 5, 32). The last uses period curves. All eight [tests of the smaller factors](square_tests.csv) agree. The underlying stability, saturation and virtual weight assumptions remain conditional.
 
-The [width-five calculation](FIVE.md) reaches grade 10 in the neutral rank-five sector and grade 6 in each charged sector. It determines seven additional positions in both branches. The revised primitive index at $(5,2,5)$ is **−1,543,373,446**, six below the earlier determinant. All [six degree-15](higher_15.csv) and [five degree-23](higher_23.csv) checks agree. A [stronger restriction test](SEVENTH.md) and direct subspace counts now also give grade 7 in both charged sectors. The new [degree-23 equation](seventh_check.csv) and [degree-26 equations](seventh_26.csv) agree. Ten rank-five poles remain open. The [width-four calculation](FOUR.md) independently recovers the charged rank-four grade-six coefficient without period data. Its two additional ordinary counts extend the geometry calculation at ranks nine and ten.
+The [width-five calculation](FIVE.md) reaches grade 10 in the neutral rank-five sector and grade 6 in each charged sector. It determines seven additional positions in both branches. The revised primitive index at $(5,2,5)$ is **−1,543,373,446**, six below the earlier determinant. All [six degree-15](higher_15.csv) and [five degree-23](higher_23.csv) checks agree. A [stronger restriction test](SEVENTH.md) and direct subspace counts now also give grade 7 in both charged sectors. The new [degree-23 equation](seventh_check.csv) and [degree-26 equations](seventh_26.csv) agree. The [next two neutral positions](fold_five_poles.csv) use GV curves. Eight rank-five poles remain open with GV. The [width-four calculation](FOUR.md) independently recovers the charged rank-four grade-six coefficient without period data. Its two additional ordinary counts extend the geometry calculation at ranks nine and ten.
 
 The [equal-section calculation](MIDDLE.md) determines the whole rank-four middle sector without any rank-four coefficient as input to that step. It revises the primitive index at degree representative 2 and grade 5 from 700,207,172,341 to **700,200,232,306**. The [degree-26 test](CLOSURE.md) then fixes both remaining end coefficients, agreeing exactly with two [earlier proposals](FRONTIER.md). The incompatibility recorded there applies to the older middle-sector value. This revision also changes (10, 2, 35) by −16,947,565,470. See the [full list of GV-assisted updates](closure_updates.csv).
 
-The [rank-four expansion](closure_rank4_j256.csv.gz) gives every representative through grade 256, including each of the four mock contributions, the modular part, rational index and primitive index. It uses a separate reconstruction from the [25 modular coefficients](closure_modular.csv) and the Jacobi kernels. The overlap with the polynomial calculation consists of 195 exact matches.
+The [rank-four expansion](closure_rank4_j256.csv.gz) gives every representative through grade 256, including each of the four mock contributions, the modular part, rational index and primitive index. It uses the geometric polar solution and a separate reconstruction from the [25 modular coefficients](closure_modular.csv) and the Jacobi kernels. The overlap with the polynomial calculation consists of 195 exact matches.
 
 ## Coverage
 
@@ -25,31 +27,31 @@ The indices use 35 charge-conjugation representatives. The starting 299 entries 
 | 1 | 2 | 2 | 2 | 0 | 2 | 0 | 0 |
 | 2 | 7 | 7 | 7 | 0 | 7 | 0 | 0 |
 | 3 | 11 | 11 | 11 | 0 | 11 | 0 | 0 |
-| 4 | 26 | 15 | 22 | 3 | 26 | 0 | 0 |
-| 5 | 37 | 16 | 27 | 10 | 27 | 10 | 10 |
-| 6 | 71 | 24 | 34 | 36 | 34 | 37 | 36 |
+| 4 | 26 | 15 | 26 | 0 | 26 | 0 | 0 |
+| 5 | 37 | 16 | 27 | 10 | 29 | 8 | 8 |
+| 6 | 71 | 24 | 38 | 32 | 41 | 30 | 29 |
 | 7 | 98 | 31 | 48 | 49 | 51 | 47 | 46 |
-| 8 | 165 | 49 | 83 | 81 | 94 | 71 | 70 |
-| 9 | 217 | 59 | 106 | 110 | 133 | 84 | 83 |
-| 10 | 336 | 85 | 148 | 187 | 211 | 125 | 124 |
-| **All** | **970** | **299** | **488** | **476** | **596** | **374** | **369** |
+| 8 | 165 | 49 | 83 | 81 | 96 | 69 | 68 |
+| 9 | 217 | 59 | 108 | 108 | 133 | 84 | 83 |
+| 10 | 336 | 85 | 149 | 186 | 214 | 122 | 121 |
+| **All** | **970** | **299** | **499** | **466** | **610** | **360** | **355** |
 
-The [geometric ranges](fixedgeo_ranges.csv) and [ranges with GV](fixedgv_ranges.csv) give the last contiguous grade and the first gap for each series. At rank 10 the last contiguous grades with GV are 34, 35, 35, 34, 35, 32 in order of degree representative 0 through 5. All six sectors are polar through grade 55.
+The [geometric ranges](fixedgeo_ranges.csv) and [ranges with GV](fixedgv_ranges.csv) give the last contiguous grade and the first gap for each series. At rank 10 the last contiguous grades with GV are 34, 35, 35, 34, 35, 35 in order of degree representative 0 through 5. All six sectors are polar through grade 55.
 
 ## What agrees, what remains in dispute
 
-All **488 shared polar entries agree**, including 189 entries beyond the common starting data. A further 108 are numerical only with GV. The [position comparison](closure_comparison.csv) also records a sensitivity test that puts back just the earlier cubic tail. That substitution changes 36 results on the expanded domain. The [curve comparison](closure_curve_check.csv) has 1,641 overlaps, all equal. The earlier cubic values were lower by $1440(i-6)$ for losses 7 through 50. The present agreement tests the new geometric identity but does not establish the precise stratum responsible for the earlier discrepancy.
+All **499 shared polar entries agree**, including 200 entries beyond the common starting data. A further 111 are numerical only with GV. The [position comparison](closure_comparison.csv) also records a sensitivity test that puts back just the earlier cubic tail. That substitution changes 41 results on the expanded domain. The [curve comparison](closure_curve_check.csv) has 1,644 overlaps, all equal. The earlier cubic values were lower by $1440(i-6)$ for losses 7 through 50. The present agreement tests the new geometric identity but does not establish the precise stratum responsible for the earlier discrepancy.
 
-The [ordinary checks](closure_tests.csv) include all 50 tested fixed Euler counts. Agreement with a GV-derived value can reflect common inputs. The [independent run log](geometry_inputs_used.csv) lists the external data opened by the geometry-only run. The code archive contains earlier case files and the new calculations. For older methods consult [the case index](new_poles.csv), [endpoint geometry](ENDPOINT.md), [section counts](SECTIONS.md) and [the earlier degree-26 reduction](BOUNDARY.md). Those files preserve earlier predictions where the calculations differ.
+The [ordinary checks](closure_tests.csv) include all 54 tested fixed Euler counts. Agreement with a GV-derived value can reflect common inputs. The [independent run log](geometry_inputs_used.csv) lists the external data opened by the geometry-only run. The code archive contains earlier case files and the new calculations. For older methods consult [the case index](new_poles.csv), [endpoint geometry](ENDPOINT.md), [section counts](SECTIONS.md) and [the earlier degree-26 reduction](BOUNDARY.md). Those files preserve earlier predictions where the calculations differ.
 
 ## Coefficients through grade 64
 
-Each compressed file contains 2,275 exact formulas covering all representative sectors. Entries include primitive and rational indices. There are 325 numerical coefficients through rank three. The GV branch also fixes the 195 rank-four entries. Unknowns are integer coordinates, with no implicit values assigned.
+Each compressed file contains 2,275 exact formulas covering all representative sectors. Entries include primitive and rational indices. Both branches fix all 520 coefficients at ranks one through four. Unknowns are integer coordinates, with no implicit values assigned.
 
 | Inputs | Numerical | Symbolic | Free coordinates | Formulas | Index |
 |---|---:|---:|---|---|---|
-| Fixed geometry | 793 | 1482 | [476 inputs](fixedgeo_inputs.json) | [JSON Lines, gzip](fixedgeo_through64.jsonl.gz) | [CSV](fixedgeo_index64.csv) |
-| With GV | 1070 | 1205 | [369 inputs](fixedgv_inputs.json) | [JSON Lines, gzip](fixedgv_through64.jsonl.gz) | [CSV](fixedgv_index64.csv) |
+| Fixed geometry | 973 | 1302 | [466 inputs](fixedgeo_inputs.json) | [JSON Lines, gzip](fixedgeo_through64.jsonl.gz) | [CSV](fixedgeo_index64.csv) |
+| With GV | 1084 | 1191 | [355 inputs](fixedgv_inputs.json) | [JSON Lines, gzip](fixedgv_through64.jsonl.gz) | [CSV](fixedgv_index64.csv) |
 
 ## Information from the worldsheet
 

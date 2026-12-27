@@ -19,7 +19,7 @@ This repository collects Maldacena–Strominger–Witten (MSW) indices, Gopakuma
 | [X6 · sextic](data/X6/X6.csv) | 3 | 1–10 | 90 | 1,582 | 1,084 | 498 | 4,567 | [CSV](data/X6/X6_coverage.csv) |
 | [X8 · octic](data/X8/X8.csv) | 2 | 1–10 | 65 | 849 | 510 | 339 | 2,333 | [CSV](data/X8/X8_coverage.csv) |
 | [X10 · decantic](data/X10/X10.csv) | 1 | 1–50 | 675 | 91,345 | 66,973 | 24,372 | 1,360,021 | [CSV](data/X10/X10_coverage.csv) |
-| [X10 · fixed geometry](data/X10/fixed/fixedgeo_poles.csv) (conditional snapshot) | 1 | 1–10 | 35 | 488 | 111 | 377 | 482 | [Ranges](data/X10/fixed/fixedgeo_ranges.csv) · [Cubic reflection](data/X10/fixed/REFLECTION.md) · [Assumptions](data/X10/fixed/METHOD.md) |
+| [X10 · fixed geometry](data/X10/fixed/fixedgeo_poles.csv) (conditional snapshot) | 1 | 1–10 | 35 | 499 | 111 | 388 | 471 | [Ranges](data/X10/fixed/fixedgeo_ranges.csv) · [Cubic reflection](data/X10/fixed/REFLECTION.md) · [Assumptions](data/X10/fixed/METHOD.md) |
 
 ### Reading the indices
 
@@ -133,9 +133,9 @@ The separate rank-3 reconstruction uses PT data and wall crossing. It leaves the
 
 | Rank | Polar entries | Direct entries | Modular constraints | Direct inputs still needed | Missing direct grades by degree | [Geometry](data/X10/fixed/fixedgeo_poles.csv) | [With GV](data/X10/fixed/fixedgv_poles.csv) | [Free with GV](data/X10/fixed/RESULTS.md) |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|
-| 4 | 26 | 10 | 1 | 15 | `d=0` 4–8, `d=1` 3–8, `d=2` 3–7 | 22 | 26 | [0](data/X10/fixed/CLOSURE.md) |
-| 5 | 37 | 13 | 0 | 24 | `d=0` 5–12, `d=1,2` 4–11 | 27 | 27 | 10 |
-| 6 | 71 | 21 | 1 | 49 | `d=0` 6–17, `d=1,2` 5–17, `d=3` 5–16 | 34 | 34 | 36 |
+| 4 | 26 | 10 | 1 | 15 | `d=0` 4–8, `d=1` 3–8, `d=2` 3–7 | 26 | 26 | [0](data/X10/fixed/CLOSURE.md) |
+| 5 | 37 | 13 | 0 | 24 | `d=0` 5–12, `d=1,2` 4–11 | 27 | 29 | 8 |
+| 6 | 71 | 21 | 1 | 49 | `d=0` 6–17, `d=1,2` 5–17, `d=3` 5–16 | 38 | 41 | 29 |
 
 </details>
 
@@ -160,7 +160,7 @@ The separate rank-3 reconstruction uses PT data and wall crossing. It leaves the
 | [Primitive MSW coefficients](data/GV%26PT/worldsheet/primitive.csv) | 1,813 coefficients through grade 36. We expanded four hypersurface traces directly and reconstructed ten other models by modularity. Polar data guided the choice of traces and supplied the reconstruction inputs. |
 | [PT and GV pairs](data/GV%26PT/worldsheet/curves.csv) | 27,153 pairs satisfying the strict one-wall inequalities, with degree ≤ 120 and grade ≤ 36. Join to the primitive table on `(model, mu, grade)`. |
 | [X10 examples](data/GV%26PT/worldsheet/high_genus.csv) | 63 of those pairs at degrees 3–15, including the primitive coefficient `H_j`. |
-| [X10 fixed-polarization results](data/X10/fixed/RESULTS.md) | Ranks 1–10, 488 of 970 poles with geometric inputs and [596 with GV](data/X10/fixed/fixedgv_poles.csv). [Rank four](data/X10/fixed/CLOSURE.md) closes conditionally with GV. [Rank five](data/X10/fixed/SEVENTH.md) reaches grades 10, 7, 7. [Marked squares](data/X10/fixed/SQUARE.md) extend ranks 6, 8 and 10. No wall-crossing formula. [Comparison](data/X10/fixed/closure_comparison.csv) · [369 free parameters](data/X10/fixed/fixedgv_inputs.json). |
+| [X10 fixed-polarization results](data/X10/fixed/RESULTS.md) | Ranks 1–10, 499 of 970 poles with geometric inputs and [610 with GV](data/X10/fixed/fixedgv_poles.csv). [Rank four](data/X10/fixed/FOLD.md) closes conditionally without GV. [Rank five](data/X10/fixed/MULTI.md) reaches grades 12, 7, 7 with GV. [Marked squares](data/X10/fixed/MULTI.md) extend ranks 6, 8 and 10. No wall-crossing formula. [Comparison](data/X10/fixed/closure_comparison.csv) · [355 free parameters](data/X10/fixed/fixedgv_inputs.json). |
 | [X10 coefficient reader](code/python/x10_fixed/REPRODUCE.md) | Primitive and rational formulas through grade 64. [Geometry](data/X10/fixed/fixedgeo_through64.jsonl.gz) · [With GV](data/X10/fixed/fixedgv_through64.jsonl.gz) · [Rank 4 through grade 256](data/X10/fixed/closure_rank4_j256.csv.gz) · [Rebuild archive](code/python/x10_fixed/calculation.zip). |
 | [GV comparison](data/GV%26PT/worldsheet/gv_comparison.csv) · [Reference values](data/GV%26PT/worldsheet/gv_reference.csv) | 290 CYCLOPS checks through genus 111 cover 59 MSW coefficients. Of these checks, 175 use a nonpolar coefficient. |
 

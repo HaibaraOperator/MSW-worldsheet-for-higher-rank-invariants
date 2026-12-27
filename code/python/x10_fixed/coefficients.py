@@ -43,13 +43,13 @@ def key(row):
 
 
 def lookup(r, d, j, branch='fixedgeo'):
-    if r == 4 and branch == 'gv' and 0 <= d <= 2 and 65 <= j <= 256:
+    if r == 4 and branch in ('gv','fixedgeo') and 0 <= d <= 2 and 65 <= j <= 256:
         with gzip.open(DATA / 'closure_rank4_j256.csv.gz', 'rt', encoding='ascii') as handle:
             t = next(q for q in csv.DictReader(handle) if key(q) == (r,d,j))
         return dict(r=r,d=d,j=j,state='ordinary',q_power=t['q_power'],
                     Omega={'1':t['Omega']},bar_Omega={'1':t['bar_Omega']})
     if not (1 <= r <= 10 and 0 <= d <= r//2 and 0 <= j <= 64):
-        raise ValueError('Require 1 <= r <= 10, 0 <= d <= floor(r/2) and 0 <= j <= 64. With gv at rank four, j may reach 256.')
+        raise ValueError('Require 1 <= r <= 10, 0 <= d <= floor(r/2) and 0 <= j <= 64. With fixedgeo or gv at rank four, j may reach 256.')
     return next(q for q in rows(branch) if key(q) == (r,d,j))
 
 

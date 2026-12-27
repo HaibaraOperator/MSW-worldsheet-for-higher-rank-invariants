@@ -15,7 +15,7 @@ python code/python/x10_fixed/coefficients.py 10 5 64 --branch gv --summary
 python code/python/x10_fixed/verify.py --matrix
 ~~~
 
-The first two commands give 700200232306 and 417290412595333424. Both branches support grades 0 through 64 at all ten ranks. With gv, rank four also supports grades 65 through 256.
+The first two commands give 700200232306 and 417290412595333424. Both branches support grades 0 through 64 at all ten ranks. In both current branches rank four also supports grades 65 through 256. The shared high-grade file is reconstructed from [the geometry-only solution](../../../data/X10/fixed/FOLD.md).
 
 To specialize unknowns, copy [the geometric template](../../../data/X10/fixed/fixedgeo_inputs.json) or [the GV template](../../../data/X10/fixed/fixedgv_inputs.json). Replace any subset of the nulls by JSON integers and append --inputs followed by that path. Alternatively specify --set NAME=VALUE. Unknown names, attempts to override fixed coordinates and floating-point inputs are rejected.
 
