@@ -2,23 +2,25 @@
 
 [Geometric results](multi_geo_poles.csv) · [With GV](multi_gv_poles.csv) · [Shorter pairs](multi_gv_terms.csv) · [Residues](multi_gv_flags.csv) · [Ranks](multi_gv_ranks.csv) · [Multipliers](multi_gv_basis.csv) · [Lower traces](multi_gv_demand.csv) · [Curve depth](multi_gv_curves.csv)
 
-These are conditional primitive indices in the same conventions as the [one-point computation](SQUARE.md). The new calculation gives grades 8–11 in the middle sector of rank six with fixed geometric inputs. Using GV curves extends that sector through grade 14 and gives two more positions at rank eight and three at rank ten. The initial unmarked and one-point rows are repeated as controls. The shorter rank-one terms use the full ordinary count at the stated width. A separate calculation supplies the correction for the unique repeated square.
+These are conditional primitive indices in the same conventions as the [one-point computation](SQUARE.md). The new calculation gives grades 8–12 in the middle sector of rank six with fixed geometric inputs. Using GV curves extends that sector through grade 14 and gives two more positions at rank eight and five at rank ten. The initial unmarked and one-point rows are repeated as controls. The shorter rank-one terms use the full ordinary count at the stated width. A separate calculation supplies the correction for the unique repeated square.
 
 | $(r,d)$ | Additional grades in geometry | Additional grades with GV, including shared values |
 |---|---|---|
-| $(6,3)$ | 8–11 | 8–14 |
+| $(6,3)$ | 8–12 | 8–14 |
 | $(8,0)$ | — | 18–19 |
-| $(10,5)$ | — | 33–35 |
+| $(10,5)$ | — | 33–37 |
 
-At rank ten the three new primitive predictions are
+At rank ten the five new primitive predictions are
 
 | Grade | $\Omega_{10,5}$ |
 |---:|---:|
 | 33 | −17549510091980926473594477819207788470098090 |
 | 34 | 420824288899963160426003999573086502821813532 |
 | 35 | −9003608696682554506695120216311347434127184628 |
+| 36 | 172809666369400522930517357411851537225561792760 |
+| 37 | −2988077998377860818956733481914976346593498178654 |
 
-The rank-five extension is described [below](#the-two-deeper-rank-five-positions). The programs quartic_seven.py, fold_sections.py, fold_five.py and multi_square.py are included in the [archive](../../../code/python/x10_fixed/calculation.zip).
+The two charged rank-five series continue in [the next calculation](NEXT.md). The neutral rank-five extension is described [below](#the-two-deeper-rank-five-positions). The programs quartic_seven.py, fold_sections.py, fold_five.py and multi_square.py are included in the [archive](../../../code/python/x10_fixed/calculation.zip).
 
 ## One incidence space for the repeated terms
 
@@ -46,7 +48,7 @@ to the signed incidence before the final MSW sign. We verify the [rank-four cont
 
 ## Lower radii
 
-The enumeration at the nearest integral centre uses exact rational support bounds. At ranks eight and ten through the grades in the table, there is no smaller pair and the terminal bound is strict. The rank-one parameters satisfy $\max(w_1,w_2)^2\le 9q$ at squared radius $q$. Equality occurs at the two outer groupings of the square. Their overlap is the correction above. Beyond the stated grades the support changes.
+The enumeration at the nearest integral centre uses exact rational support bounds. At rank eight through grade 19 and rank ten through grade 35 there is no smaller pair and the terminal bound is strict. At rank ten through grade 37 the terminal still vanishes. The [smaller pencil square](NEXT.md) contributes at grade 37 in the kernel column. The rank-one parameters satisfy $\max(w_1,w_2)^2\le 9q$ at squared radius $q$. Equality occurs at the two outer groupings of the square. Their overlap is the correction above. The smaller square uses its own finite flag calculation.
 
 At rank six a smaller pair appears at $v=5$ with squared radius $5/4$. Its triples are $(2,-2,0),(-2,8,-30)$ with upper characteristics $-6,39$. After dualizing the second and twisting, both give the two-generator degree-one kernel. The shorter support test gives no further pair on these factors. Let $K=p^2\widehat K$ with $\widehat K_0=3$ and $\widehat K_i=\binom{i+1}2 P$ for $i\ge1$. At $s=v-5$ this pair contributes $(36-2s)[x^s]K\widehat K$. This uses the assumed finite restriction on the dual as in the [width-three test](THIRD.md).
 

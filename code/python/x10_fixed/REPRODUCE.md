@@ -27,6 +27,12 @@ The earlier branches geometric and endpoint use the extended and endpoint files.
 
 The checker verifies sector keys, exponents, Euler charges, primitive polynomials, covers, branch totals, signed terms, section identities, the effect of the degree-three curve tail, the degree-26 boundary response and the rank-four expansion. With --matrix it checks every block of the rational inverse by exact multiplication. Keep assertions enabled.
 
+## Invert nonpolar data
+
+See the [response matrices and checks](../../../data/X10/fixed/NONPOLAR.md) and [nonpolar.py](nonpolar.py). From this directory, run `python nonpolar.py 5 --branch gv` to print the four keys in the required input template. Given a filled file containing measured primitive indices, `python nonpolar.py 5 measurements.json --branch gv` returns four polar inputs for coefficients.py. The reader rejects nonintegral solutions. Use `--branch fixedgeo` for the six-key alternative.
+
+For ranks 6 to 9 include `--lower lower.json` with assignments for all required free inputs of smaller ranks. For any rank, `--differences` instead accepts signed integer differences of two spectra with exactly the same lower data and fixed polar inputs. The result then consists of polar differences. Rank 10 requires this option because absolute offsets beyond grade 64 are unavailable. The reader uses the standard library at rank five and python-flint at higher ranks.
+
 ## Rebuild from the supplied inputs
 
 Extract [calculation.zip](calculation.zip) into a fresh directory, then follow RUN.md in that directory. The reference environment uses Python 3.12, python-flint 0.9.0 and SymPy 1.14.0. A separate run of geometry_only.py restricts data reads and generates the geometric series without the supplied period tables. The main run regenerates both geometric choices and the period calculation, the rank-four elimination, diagnostics and the full polynomial specialization.

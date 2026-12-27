@@ -337,7 +337,7 @@ def closing(old,geo,gv):
     t0={key(t):t for t in traces}
     known=lambda d:{k:int(t['Omega']) for k,t in d.items()if t['Omega']}
     G,V,P=map(known,(geo,gv,old))
-    assert len(G)==499 and len(V)==610 and G.keys()<=V.keys()
+    assert len(G)==504 and len(V)==616 and G.keys()<=V.keys()
     assert len(t0)==len(G)-299 and len(traces)==len(t0)
     assert {k for k,v in G.items()if V[k]!=v}=={k for k,t in t0.items()if int(t['difference'])}
     for k,t in t0.items():
@@ -348,6 +348,24 @@ def closing(old,geo,gv):
     assert set(diff)=={k for k in V if V[k]!=P.get(k)}
     assert all(V[k]==int(t['Omega'])and str(P.get(k,''))==t['previous']for k,t in diff.items())
     assert [len([k for k in Q if k[0]==4])for Q in (G,V)]==[26,26]
+    totals=defaultdict(F)
+    for t in csv_rows('next5_terms'):
+        totals[key(t),int(t['orientation'])]+=F(t['value'])
+    assert len(totals)==12
+    for t in csv_rows('next5_poles'):
+        k=key(t)
+        r,d,j=k
+        h=int(t['h'])
+        assert int(t['N'])==19-j and h==19+d-j
+        assert F(t['primary'])==totals[k,d]==totals[k,5-d]
+        assert h*F(t['residual'])+comb(h,2)*F(t['systems'])==F(t['pairs'])
+        assert int(t['smaller'])==(11*12*45+21*3*3 if (d,j)==(2,9) else 0)
+        assert int(t['terminal'])==(13*comb(10,6) if (d,j)==(2,9) else 0)
+        assert G[k]==V[k]==int(t['Omega'])==sum(F(t[f])for f in ('primary','middle','pairs','smaller','terminal'))
+    m,a,b=27,3,F(21,4)
+    assert m**3*a**4*F(1,2)+4*m*m*a*a*b+4*m*b*b==F(3751677,4)
+    assert dict((int(t['j']),F(t['kernel'])) for t in csv_rows('multi_gv_poles')if t['r']=='10')=={j:(F(3751677,4)if j==37 else 0)for j in range(31,38)}
+    assert int(csv_rows('reflection_nine')[-1]['W'])==-10576467180720722
     for t in csv_rows('fold_seven'):
         assert G[key(t)]==int(t['Omega'])
         sign0=1 if t['d']=='1' else -1
@@ -406,7 +424,7 @@ def closing(old,geo,gv):
         assert int(t['GV'])-curves[d,i]==int(t['difference'])
         if d==3 and 6<=i<=50:assert int(t['reflection_effect'])==1440*(i-6)
         assert int(t['GV'])==int(t['earlier_cubic'])+int(t['reflection_effect'])==curves[d,i]
-    assert sum(bool(int(t['reflection_effect']))for t in traces)==41
+    assert sum(bool(int(t['reflection_effect']))for t in traces)==43
     for t in csv_rows('reflection_cubic'):
         assert F(t['Pplus'])==curves[3,int(t['loss'])]==F(t['reflected'])+F(t['primitive'])+F(t['triple'])+F(t['products'])-F(t['reflected_products'])
     for t in csv_rows('reflection_rank_two'):
@@ -491,6 +509,101 @@ def closing(old,geo,gv):
     print('Rank 4, all 26 poles and 771 Jacobi coefficients. Fixed and GV differ at',sum(G[k]!=V[k]for k in G),'poles.')
 
 
+def nonpolar_checks():
+    from nonpolar import block, recover, label
+    p=1000000007
+    def eliminate(A):
+        A=[[x%p for x in row]for row in A]
+        n=len(A);m=len(A[0]);det=1;r=0
+        for j in range(m):
+            i=next((i for i in range(r,n)if A[i][j]),None)
+            if i is None:continue
+            if i!=r:
+                A[i],A[r]=A[r],A[i]
+                det=-det
+            u=A[r][j]
+            det=det*u%p
+            z=pow(u,-1,p)
+            for i in range(r+1,n):
+                if A[i][j]:
+                    c=A[i][j]*z%p
+                    A[i][j:]=[(s-c*t)%p for s,t in zip(A[i][j:],A[r][j:])]
+            r+=1
+            if r==n:break
+        return r,det%p if r==m==n else 0
+    tests=csv_rows('nonpolar_tests')
+    assert len(tests)==12
+    for b,tag in [('gv','fixedgv'),('fixedgeo','fixedgeo')]:
+        pol={key(v):v['Omega'] for v in rows(b)}
+        for t in tests:
+            if t['branch']!=tag:continue
+            r=int(t['r'])
+            T=block(r,b)
+            names=sorted(k for k in template(b)if k.startswith('Omega_'+str(r)+'_'))
+            n=len(names)
+            assert n==int(t['unknown']) and len(T)==int(t['through'])
+            slots=sorted(((d,j)for d in range(1+r//2) for j in range(100)if leading(r,d)+j>=0),
+                         key=lambda k:(leading(r,k[0])+k[1],k[0]))
+            assert slots[:len(T)]==[(w['d'],w['j'])for w in T]
+            A=[[int(w['weights'].get(k,0))for k in names]for w in T]
+            B=[s for s,w in zip(A,T)if w['use']]
+            assert len(B)==n
+            assert eliminate(B)==(n,int(t['det_mod_1000000007']))
+            for s,w in zip(A,T):
+                if w['j']<=64:
+                    assert s==[int(pol[key(w)].get(k,0))for k in names]
+            short=[k for k in slots if k[1]<=64]
+            assert len(short)==int(t['through64'])
+            assert len(short)>=n or [k for k in slots[:len(short)]]==short
+            assert int(t['rank64'])==min(n,len(short))==n-int(t['nullity64'])
+            if t['skip']:
+                assert b=='gv' and r==9 and t['skip']=='83' and n==83
+                v={w['measurement']:int(w['delta'])for w in csv_rows('nonpolar_null9')}
+                assert set(v)==set(names)and gcd(*v.values())==1
+                y=[sum(z*v[k] for z,k in zip(s,names))for s in A]
+                assert not any(y[:n]) and y[n] and int(t['first_n_rank'])==n-1
+            else:assert int(t['first_n_rank'])==n and len(T)==n
+            if r!=5:continue
+            front=[u for u in csv_rows('nonpolar_front5')if u['branch']==tag]
+            assert [key(w)[1:]for w in T]==[(int(w['d']),int(w['j']))for w in front]
+            coordinates=[t['free']for t in csv_rows(tag+'_directions')if t['r']=='5']
+            assert coordinates==names
+            assert B==[[int(w[f'x{i+1}'])for i in range(n)]for w in front]
+            assert all(w['constant']==t['constant']for w,t in zip(T,front))
+            if b=='gv':
+                from itertools import permutations
+                def summand(p):
+                    t=1
+                    for i,j in enumerate(p):
+                        t*=B[i][j]*(-1)**sum(k>j for k in p[:i])
+                    return t
+                D=9401347683257836950
+                assert sum(map(summand,permutations(range(4))))==-D
+                u=[294639784483636700,101531165741708550,1019193768134153,96357461652650]
+                assert gcd(D,*u)==1
+                assert [sum(h*x for h,x in zip(u,v))for v in zip(*B)]==[-D*(2**i)for i in range(4)]
+            first=[pol[key(w)]for w in T]
+            assert all(w['constant']==f['1']for w,f in zip(T,first))
+            D=[u for u in csv_rows('nonpolar_predictions5')if u['branch']==tag]
+            assert len(D)==158-n and [(int(w['d']),int(w['j']))for w in D]==short[n:]
+            for w in D:
+                poly=pol[5,int(w['d']),int(w['j'])]
+                h=int(w['divisor'])
+                c=[int(w['t'+str(i+1)])for i in range(n)]
+                assert h>0 and gcd(h,*c)==1
+                for k in ['1']+names:
+                    val=sum(x*int(f.get(k,0))for x,f in zip(c,first))
+                    if k=='1':val+=int(w['constant'])
+                    assert val==h*int(poly.get(k,0))
+            probe={k:(i+1)**3*(-1)**i for i,k in enumerate(names)}
+            measured={label(w):int(specialize(f,probe)['1'])for w,f in zip(T,first)}
+            assert recover(5,b,measured)==probe
+            try:recover(5,b,dict(measured,**{label(T[0]):measured[label(T[0])]+1}))
+            except ValueError:pass
+            else:raise AssertionError('A unit change in the first observation should fail the integral image test.')
+    print('Nonpolar response matrices, rank-nine null vector and all 306 rank-five identities verified.')
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--matrix',action='store_true',help='Also multiply out all ten rational block inverses')
@@ -506,6 +619,7 @@ def main():
     check_rank_four(v)
     closing(v,inspect_branch('fixedgeo','fixedgeo'),inspect_branch('gv','fixedgv'))
     sections()
+    nonpolar_checks()
     if a.matrix:
         check_inverse()
 
