@@ -1,0 +1,2 @@
+X,degree,loss,a,slack,rank_degree,section_lower_bound,exclusion
+X6,23,38,4,8,2/2 2/0 2/-2 1/-2 3/-9 2/-8,7,vanishing_at_point

@@ -1,0 +1,5 @@
+X,degree,loss,a,min_residual,part,cutoff_or_gain,required,bound,method
+X8,15,24,4,3,4,1,11,9,full
+X8,15,24,4,3,3,0,-1,2,one
+X8,15,24,4,3,3,1,3,4,one
+X8,15,24,4,3,3,2,3,3,one

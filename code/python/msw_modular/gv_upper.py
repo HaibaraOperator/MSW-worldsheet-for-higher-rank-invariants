@@ -17,7 +17,9 @@ from restricted import folder
 from shared import curve
 
 
-def initial(k, src, out, cap=False, mixed=False, growth=False, linked=False):
+def initial(
+    k, src, out, cap=False, mixed=False, growth=False, linked=False, pencils=False
+):
     B, _ = load(k, src, True)
     for key, row in height_rules(
         src,
@@ -30,6 +32,7 @@ def initial(k, src, out, cap=False, mixed=False, growth=False, linked=False):
         mixed=mixed,
         growth=growth,
         linked=linked,
+        pencils=pencils,
     ).items():
         assert not row.keys() - {None}
         d, i = map(int, key.split("_")[1:])
@@ -117,7 +120,12 @@ def derivatives(k, last, depth, raw, free, base):
     return D, G
 
 
-def run(k, root, dest, cap=False, mixed=False, growth=False, linked=False):
+def run(
+    k, root, dest, cap=False, mixed=False, growth=False, linked=False, pencils=False
+):
+    if pencils:
+        assert k == 5
+        linked = True
     if linked:
         assert k == 5
         growth = True
@@ -132,9 +140,11 @@ def run(k, root, dest, cap=False, mixed=False, growth=False, linked=False):
     out = src if dest is None else dest / model
     previous, last = (27, 30) if k == 3 else (35, 44)
     depth = P(k, last) + 1
-    before = initial(k, src, out, cap, mixed, growth, linked)
+    before = initial(k, src, out, cap, mixed, growth, linked, pencils)
     tag = (
-        "gv_linked"
+        "gv_pencils"
+        if pencils
+        else "gv_linked"
         if linked
         else "gv_prefix"
         if growth
@@ -219,7 +229,9 @@ def run(k, root, dest, cap=False, mixed=False, growth=False, linked=False):
         print(model, "matches", label, len(old), flush=True)
 
     for earlier in (
-        ("gv_affine", "gv_upper", "gv_cap", "gv_mixed", "gv_prefix")
+        ("gv_affine", "gv_upper", "gv_cap", "gv_mixed", "gv_prefix", "gv_linked")
+        if pencils
+        else ("gv_affine", "gv_upper", "gv_cap", "gv_mixed", "gv_prefix")
         if linked
         else ("gv_affine", "gv_upper", "gv_cap", "gv_mixed")
         if growth and mixed
@@ -299,6 +311,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Include the residual cubic pencils on X5",
     )
+    p.add_argument(
+        "--residual-pencils",
+        action="store_true",
+        help="Use the extended cubic series on X5",
+    )
     a = p.parse_args()
     for k in a.k:
         run(
@@ -309,4 +326,5 @@ if __name__ == "__main__":
             a.mixed_cubic and k == 5,
             a.prefix_cuts or a.linked_cubic,
             a.linked_cubic and k == 5,
+            a.residual_pencils and k == 5,
         )

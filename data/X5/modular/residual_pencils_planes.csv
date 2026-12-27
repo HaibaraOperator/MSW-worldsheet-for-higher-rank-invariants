@@ -1,0 +1,5 @@
+X,degree,loss,q,b,c,kernel_degree,kernel_genus_minus_one,plane_genus_minus_one,equal_slope_difference,width,pencil,contribution
+X5,39,66,9,2,1,19,35,50,,80,-189750,-15180000
+X5,39,66,9,2,1,20,40,44,,-86250,105,-9056250
+X5,38,62,8,2,1,18,31,50,,85,27416250,2330381250
+X5,38,62,8,2,1,20,40,39,,7311000,105,767655000

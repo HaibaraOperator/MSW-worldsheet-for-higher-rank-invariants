@@ -60,7 +60,7 @@ def refine(k, n, v, b, x, q, right, log):
     return required - 1
 
 
-def support(k, n, i, logs, *, linked=False, extra_test=None):
+def support(k, n, i, logs, *, linked=False, extra_test=None, kernel_bound=None):
     v = P(k, n) - i
     e = (n - k - 1) // 2
     xs = entered(k, n, i)
@@ -88,6 +88,12 @@ def support(k, n, i, logs, *, linked=False, extra_test=None):
 
     def check(k, n, a, v, b, one_only):
         def smaller(g, cut, original):
+            if kernel_bound and a == 4:
+                cap = kernel_bound(k, n, v, 3, g, cut + 1, k * a * (a + 1) // 2, logs)
+                if cap is not None:
+                    return max(
+                        cap, avoid(k, g, a, cut), a * g - m(k, a) + tail(k, g, a + 1, g)
+                    )
             if (k, n, a, i) != (5, 37, 4, 57):
                 return original
             assert g == 17 and cut == 4 and original == 29
@@ -118,6 +124,10 @@ def support(k, n, i, logs, *, linked=False, extra_test=None):
         return extra_test is not None and extra_test(k, a, n, h, w, logs, i)
 
     def improve(k, n, v, b, x, q, right):
+        if kernel_bound:
+            cap = kernel_bound(k, n, v, b, x, q, right, logs)
+            if cap is not None:
+                return cap
         return refine(k, n, v, b, x, q, right, logs["kernel"])
 
     for a in range(first, 11):

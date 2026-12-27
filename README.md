@@ -95,12 +95,12 @@ The recorded grades form an initial segment in each independent charge sector. A
 
 The [combined tables](code/python/msw_modular/COMBINED.md) cover 25,142 polar positions through rank ten. After the [geometric checks and corrections](code/python/msw_modular/TWIST.md), 7,250 are numerical, rising to 13,120 with the [conditional cubic counts](code/python/msw_modular/MIXED_CUBIC.md) and [GV recursion](code/python/msw_modular/GV_UPPER.md). Both calculations exclude wall-crossing formulas. Under the [rank-three hypotheses](code/python/msw_modular/COMBINED.md#coverage-and-ambiguity), the GV calculation still needs 24, 10 and 5 independent inputs on X5, X6 and X8.
 
-| Current combined data · [assumptions](code/python/msw_modular/COMBINED.md) | Polar positions | Geometry | With GV | Nonzero with GV | Inputs at rank 3 with GV | Inputs through rank 10 with GV | Rank 10 pivot equations |
-|---|---:|---:|---:|---:|---:|---:|---|
-| [X5](data/X5/modular/combined_gv_summary.csv) | 15,811 | [4,442](data/X5/modular/combined_polar.csv) | [8,351](data/X5/modular/combined_gv_polar.csv) | 5,379 | 24 | 7,290 | [5](data/X5/modular/r10_pivot_index.csv) |
-| [X6](data/X6/modular/combined_gv_summary.csv) | 6,149 | [1,789](data/X6/modular/combined_polar.csv) | [3,242](data/X6/modular/combined_gv_polar.csv) | 2,158 | 10 | 2,891 | [4](data/X6/modular/r10_pivot_family.csv) |
-| [X8](data/X8/modular/combined_gv_summary.csv) | 3,182 | [1,019](data/X8/modular/combined_polar.csv) | [1,551](data/X8/modular/combined_gv_polar.csv) | 1,041 | 5 | 1,617 | [3](data/X8/modular/r10_pivot_family.csv) |
-| **Total** | **25,142** | **7,250** | **13,144** | **8,578** | **39** | **11,798** | [Rank 10](code/python/msw_modular/TEN.md) |
+| Current combined data · [assumptions](code/python/msw_modular/COMBINED.md) | Polar positions | Geometry | With GV | Nonzero with GV | Inputs at rank 3 with GV | Inputs through rank 10 with GV | Rank 10 pivot equations | Further curve data |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| [X5](data/X5/modular/combined_gv_summary.csv) | 15,811 | [4,461](data/X5/modular/combined_polar.csv) | [8,354](data/X5/modular/combined_gv_polar.csv) | 5,382 | 24 | 7,288 | [5](data/X5/modular/r10_pivot_index.csv) | [Changes](data/X5/modular/residual_pencils_changes.csv) |
+| [X6](data/X6/modular/combined_gv_summary.csv) | 6,149 | [1,796](data/X6/modular/combined_polar.csv) | [3,242](data/X6/modular/combined_gv_polar.csv) | 2,158 | 10 | 2,891 | [4](data/X6/modular/r10_pivot_family.csv) | [Changes](data/X6/modular/residual_pencils_changes.csv) |
+| [X8](data/X8/modular/combined_gv_summary.csv) | 3,182 | [1,019](data/X8/modular/combined_polar.csv) | [1,551](data/X8/modular/combined_gv_polar.csv) | 1,041 | 5 | 1,617 | [3](data/X8/modular/r10_pivot_family.csv) | [Changes](data/X8/modular/residual_pencils_changes.csv) |
+| **Total** | **25,142** | **7,276** | **13,147** | **8,581** | **39** | **11,796** | [Rank 10](code/python/msw_modular/TEN.md) | [Tests](code/python/msw_modular/RESIDUAL_PENCILS.md) |
 
 ### X10 modular forms
 

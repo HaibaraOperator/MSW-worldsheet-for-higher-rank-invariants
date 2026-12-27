@@ -1,0 +1,6 @@
+X,degree,loss,genus_minus_one,plane_cut,gain,split_bound,excluded
+X5,16,6,26,5,1,,1
+X5,17,7,28,5,2,26,4
+X5,18,8,31,6,3,,3
+X5,18,8,31,7,3,,3
+X5,18,8,31,4,3,29,3

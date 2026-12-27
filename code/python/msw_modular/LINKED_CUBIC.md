@@ -10,7 +10,7 @@ This step tests $n=9k-u$ with $1\le u\le k=H^3$. It gives nine geometric curve e
 | X6 | 24 (42), 25 (46), 26 (50) | [Weights](../../../data/X6/modular/linked_cubic_adjustments.csv) | [Equations](../../../data/X6/modular/linked_cubic.csv) | [3 checks](../../../data/X6/modular/linked_cubic_checks.csv) | [20 geometric polynomials](../../../data/X6/modular/linked_cubic_changes.csv) |
 | X5 | 40 (70), 41 (74), 42 (78), 44 (86) | [Weights](../../../data/X5/modular/linked_cubic_adjustments.csv) | [Equations](../../../data/X5/modular/linked_cubic.csv) | [4 values](../../../data/X5/modular/linked_cubic_gv.csv) | [32 geometric polynomials, 29 polynomials and 3 new indices with GV](../../../data/X5/modular/linked_cubic_changes.csv) |
 
-At X5 degree 43, loss 82, the [first quartic test](../../../data/X5/modular/linked_cubic_height.csv) does not close. Its first possible quadric residual is nine. The release contains no equation there. The tests below use only the displayed interval of $u$. In particular, trying to extrapolate the two terms without further analysis to X8 degree 15, loss 24 leaves a discrepancy of $-7\,966\,080$ (series minus trial). That trial is excluded.
+At X5 degree 43, loss 82, the [first quartic test](../../../data/X5/modular/linked_cubic_height.csv) does not close. Its first possible quadric residual is nine. The release contains no equation there. The tests below use only the displayed interval of $u$. In particular, trying to extrapolate the two terms without further analysis to X8 degree 15, loss 24 leaves a discrepancy of $-7\,966\,080$ (series minus trial). That trial is excluded. The [further computation](RESIDUAL_PENCILS.md) treats the two orientations at the same slope and accounts for the difference.
 
 ## Geometric inputs
 

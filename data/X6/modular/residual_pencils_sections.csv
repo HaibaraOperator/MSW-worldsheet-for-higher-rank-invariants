@@ -1,0 +1,6 @@
+X,degree,loss,a,min_residual,part,cutoff_or_gain,required,bound,method
+X6,23,38,4,5,4,2,19,18,full
+X6,23,38,4,5,3,0,-3,2,one
+X6,23,38,4,5,3,1,1,2,one
+X6,23,38,4,5,3,2,3,4,one
+X6,23,38,4,5,3,3,3,3,one
