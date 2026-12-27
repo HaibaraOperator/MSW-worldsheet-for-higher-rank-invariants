@@ -96,8 +96,14 @@ GEOMETRY_STEPS = (
     "residual_nets",
     "octic_fourth",
     "octic_fifth",
+    "marked_nets",
+    "vertical_nets",
 )
-STEP_MODELS = {"octic_fourth": ("X8",), "octic_fifth": ("X8",)}
+STEP_MODELS = {
+    "octic_fourth": ("X8",),
+    "octic_fifth": ("X8",),
+    "vertical_nets": ("X6", "X8"),
+}
 
 
 def additional_geometry(src, base, steps, model):

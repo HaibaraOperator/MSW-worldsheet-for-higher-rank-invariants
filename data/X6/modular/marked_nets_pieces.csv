@@ -1,0 +1,8 @@
+X,degree,loss,locus,base,weight,sign,contribution
+X6,9,3,unmarked,1,58,-1,-58
+X6,9,4,one,-204,59,-1,12036
+X6,9,5,two_separate,20910,52,-1,-1087320
+X6,9,5,tangent,-612,26,-1,15912
+X6,9,5,split,-204,13,-1,2652
+X6,9,5,vertical,-204,33,-1,6732
+X6,9,5,vertical_dual,-204,9,-1,1836

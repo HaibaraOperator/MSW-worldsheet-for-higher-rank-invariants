@@ -1,0 +1,4 @@
+X,degree,loss,genus_minus_one,higher_bound,candidates,plane_list
+X5,15,5,25,22,0,
+X5,15,6,24,22,0,
+X5,15,7,23,22,1,2/0 2/-2 2/-4 2/-6 2/-8

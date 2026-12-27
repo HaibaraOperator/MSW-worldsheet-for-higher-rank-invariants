@@ -1,0 +1,7 @@
+X,degree,loss,plane,additional,B,status
+X6,9,0,-52,0,-52,control
+X6,9,1,7344,0,7344,control
+X6,9,2,-444312,0,-444312,control
+X6,9,3,1464648600,-58,1464648542,control
+X6,9,4,601784341272,12036,601784353308,marked_nets
+X6,9,5,64840425191424,-1060188,64840424131236,vertical_nets
