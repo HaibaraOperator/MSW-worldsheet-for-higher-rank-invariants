@@ -18,10 +18,10 @@ from shared import curve
 from surface_flags import primitive, threshold
 
 
-def coefficient(k, n, x, c):
+def coefficient(k, n, x, c, *, limit=1):
     """Projective term and unordered primitive pairs at the same reduced degree."""
     e = n - x
-    assert x in (0, 1)
+    assert 0 <= x <= limit <= 5
     f = P(k, n) - top(k, e) - P(k, x) - 2 * x
     L = m(k, 2) + top(k, e) - 2 * e
     width = L - c - 2 * x

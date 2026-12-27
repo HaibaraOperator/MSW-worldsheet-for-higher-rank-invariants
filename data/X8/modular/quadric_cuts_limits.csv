@@ -1,0 +1,10 @@
+X,degree,first_loss,stop_loss,reason,entered_at_stop
+X8,12,14,14,cubic,0
+X8,13,16,16,cubic,0 1
+X8,14,20,20,cubic,0 2
+X8,15,23,24,cubic,0 1 2
+X8,16,28,28,cubic,0 2
+X8,17,31,32,cubic,0 1 2
+X8,18,36,36,cubic,0 2
+X8,19,40,42,cubic,0 1 2 3
+X8,20,46,48,cubic,0 1 2 4

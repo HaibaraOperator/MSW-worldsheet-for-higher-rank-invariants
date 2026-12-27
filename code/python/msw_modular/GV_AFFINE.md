@@ -1,5 +1,7 @@
 # GV recursion with missing genera
 
+The [later expansion](GV_UPPER.md) reaches degree 44 on X5, degree 30 on X6 and degree 20 on X8. This file describes the preceding truncation.
+
 [Combined coverage](COMBINED.md) · [Earlier curve recursion](GV_RECURSION.md) · [Program](gv_affine.py) · [Section equations](SECTION_AXES.md)
 
 This optional calculation removes **18 independent curve inputs** from the previous system, 16 on X5 and two on X6. It supplies exact relations among coefficients that were previously left unrelated. It gives no further numerical polar index by itself. X8 has no remaining curve coordinate in the GV-assisted system.

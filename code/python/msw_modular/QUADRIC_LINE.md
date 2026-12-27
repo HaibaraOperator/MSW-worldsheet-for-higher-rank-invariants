@@ -1,5 +1,7 @@
 # Quadric sections with one residual line
 
+**Revision.** The [nested hyperplane count](QUADRIC_CUTS.md) supplies an ordered term missing at nine X5 positions and one X6 position in these curve tables. The combined reader applies the updated equations. The original files remain available for comparison.
+
 [Combined tables](COMBINED.md) · [Support test](quadric_line_height.py) · [Section count](quadric_line.py) · [Earlier section hypotheses](QUADRIC_FRAMES.md)
 
 **This is a conditional extension.** The support bounds and the signed count are separate steps. We test that the only extra residual degree for a quadric in the specified range is one. To turn that result into an index we extend the fixed-polynomial section and local gluing hypotheses to an ideal of a line. In particular, the bound alone does not prove the weights at coincident supports or marked lines.

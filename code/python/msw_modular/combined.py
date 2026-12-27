@@ -11,7 +11,17 @@ from restricted import folder
 from shared import curve
 
 
-def height_rules(src, axes, near, gv, residual=False, neutral=False, affine=False):
+def height_rules(
+    src,
+    axes,
+    near,
+    gv,
+    residual=False,
+    neutral=False,
+    affine=False,
+    cuts=False,
+    upper=False,
+):
     """Linear expressions in unreduced curve variables."""
     values = {}
     if axes and not gv:
@@ -22,10 +32,21 @@ def height_rules(src, axes, near, gv, residual=False, neutral=False, affine=Fals
             }
         )
         assert len(values) == 3
-    for tag, enabled in (("near_quadric", near), ("quadric_line", residual)):
+    for tag, enabled in (
+        ("near_quadric", near),
+        ("quadric_line", residual),
+        ("quadric_cuts", cuts),
+    ):
         if not enabled:
             continue
         label = tag + ("_gv" if gv else "")
+        if tag == "quadric_cuts":
+            # A repeated two-step flag replaces the older expression in full.
+            for item in read(src / (label + ".csv")):
+                key = curve(int(item["degree"]), int(item["loss"]))
+                if key in values:
+                    assert item["status"] in ("repeat", "revision")
+                    del values[key]
         for t in read(src / (label + "_terms.csv")):
             name = curve(int(t["degree"]), int(t["loss"]))
             w = t["factor"] or None
@@ -39,8 +60,10 @@ def height_rules(src, axes, near, gv, residual=False, neutral=False, affine=Fals
             row = values.setdefault(name, {})
             assert w not in row
             row[w] = int(t["coefficient"])
-    if affine and gv:
-        for t in read(src / "gv_affine_terms.csv"):
+    for tag, enabled in (("gv_affine", affine), ("gv_upper", upper)):
+        if not gv or not enabled:
+            continue
+        for t in read(src / (tag + "_terms.csv")):
             name = curve(int(t["degree"]), int(t["loss"]))
             w = t["factor"] or None
             row = values.setdefault(name, {})
@@ -51,13 +74,26 @@ def height_rules(src, axes, near, gv, residual=False, neutral=False, affine=Fals
 
 
 def substitute_height(
-    src, out, T, extra, axes, near, gv, residual, model, neutral=False, affine=False
+    src,
+    out,
+    T,
+    extra,
+    axes,
+    near,
+    gv,
+    residual,
+    model,
+    neutral=False,
+    affine=False,
+    cuts=False,
+    upper=False,
 ):
     """Substitute in both multipliers of every affected polar polynomial."""
     from dual_poly import expand
 
     path = out / "combined_replaced.csv"
-    values = height_rules(src, axes, near, gv, residual, neutral, affine)
+    upper = upper and cuts and affine and gv
+    values = height_rules(src, axes, near, gv, residual, neutral, affine, cuts, upper)
     if not values:
         if not gv and path.exists():
             write(path, "X r d j source status", [])
@@ -65,6 +101,12 @@ def substitute_height(
     changed = set()
     second = set()
     third = set()
+    sixth = set()
+    upper_values = height_rules(src, False, False, gv, upper=upper)
+    fifth = set()
+    previous = (
+        height_rules(src, axes, near, gv, residual, neutral, affine) if cuts else values
+    )
     fourth = set()
     old = height_rules(src, axes, near, gv, residual)
     base = height_rules(src, axes, near, gv)
@@ -74,6 +116,10 @@ def substitute_height(
         for z in (a, b):
             if z in values:
                 changed.add(u)
+                if z in upper_values:
+                    sixth.add(u)
+                if z not in previous or values[z] != previous[z]:
+                    fifth.add(u)
                 if z not in old:
                     fourth.add(u)
                 if z not in first:
@@ -116,7 +162,11 @@ def substitute_height(
             t["status"] = "numeric"
         replaced.append((model, *u, t["source"], t["status"]))
         t["source"] = (
-            "gv_affine"
+            "gv_upper"
+            if u in sixth
+            else "quadric_cuts"
+            if u in fifth
+            else "gv_affine"
             if gv and u in fourth
             else "neutral_cuts_height"
             if u in fourth
@@ -159,6 +209,8 @@ def append_extensions(
     outer_axes=True,
     paired=True,
     endpoint=True,
+    cuts=True,
+    upper=True,
 ):
     model = name(k)
     extra = []
@@ -322,6 +374,20 @@ def append_extensions(
         and axes
         and residual
         and (k == 3 or (k == 5 and near)),
+        cuts
+        and endpoint
+        and paired
+        and outer_axes
+        and section_axes
+        and ordinary
+        and filtered
+        and forced
+        and restriction
+        and further
+        and axes
+        and residual
+        and (k != 5 or near),
+        upper,
     )
     write(
         out / f"{prefix}_extra_terms.csv",
@@ -451,6 +517,8 @@ def analyze(
     septics=True,
     paired=True,
     endpoint=True,
+    cuts=True,
+    upper=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -486,6 +554,8 @@ def analyze(
         outer_axes,
         paired and corrected,
         endpoint and corrected,
+        cuts and corrected,
+        upper and corrected,
     )
     if corrected:
         screen(k, src, out, T, gv, septics)
@@ -596,6 +666,8 @@ def verify(src, out, gv):
             "quadric_line" in active,
             "neutral_cuts_height" in active,
             "gv_affine" in active,
+            "quadric_cuts" in active,
+            "gv_upper" in active,
         )
         for p in set(old) - (full.keys() | values.keys()):
             values[p] = sum(c * (values[w] if w else 1) for w, c in rules[p].items())
@@ -652,6 +724,8 @@ def run(
     septics=True,
     paired=True,
     endpoint=True,
+    cuts=True,
+    upper=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -687,6 +761,8 @@ def run(
         septics,
         paired,
         endpoint,
+        cuts,
+        upper,
     )
     if check:
         verify(src, out, False)
@@ -720,6 +796,8 @@ def run(
             septics,
             paired,
             endpoint,
+            cuts,
+            upper,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -741,8 +819,15 @@ def run(
                 }
             )
             original = coordinates(out, 10, "combined", True)
-            if any(t["source"] == "gv_affine" for t in B.values()):
-                expressions = height_rules(src, False, False, True, affine=True)
+            if any(t["source"] in ("gv_affine", "gv_upper") for t in B.values()):
+                expressions = height_rules(
+                    src,
+                    False,
+                    False,
+                    True,
+                    affine=True,
+                    upper=any(t["source"] == "gv_upper" for t in B.values()),
+                )
                 for var in original:
                     if var in expressions:
                         assert var not in factors
@@ -832,6 +917,16 @@ if __name__ == "__main__":
         help="Omit extra grades requiring a forced hyperplane cut",
     )
     p.add_argument(
+        "--without-gv-upper",
+        action="store_true",
+        help="Omit the higher-degree GV derivative relations",
+    )
+    p.add_argument(
+        "--without-quadric-cuts",
+        action="store_true",
+        help="Omit the short residual quadric equations",
+    )
+    p.add_argument(
         "--without-endpoint-axes",
         action="store_true",
         help="Omit endpoint twists on the hyperplane restriction",
@@ -912,4 +1007,6 @@ if __name__ == "__main__":
             not args.without_septic_frames,
             not args.without_paired_axes,
             not args.without_endpoint_axes,
+            not args.without_quadric_cuts,
+            not args.without_gv_upper,
         )

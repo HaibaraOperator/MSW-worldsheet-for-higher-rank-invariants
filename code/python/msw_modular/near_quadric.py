@@ -78,7 +78,18 @@ def splits(n, a, v, detail, k, e, through):
 
 
 def exclude(
-    n, v, a, detail, planes, *, k=K, e=None, through=0, quartic=None, kernel=None
+    n,
+    v,
+    a,
+    detail,
+    planes,
+    *,
+    k=K,
+    e=None,
+    through=0,
+    quartic=None,
+    kernel=None,
+    section_test=None,
 ):
     if e is None:
         e = (n - k - 1) // 2
@@ -92,6 +103,8 @@ def exclude(
     one_only = False
     if a == 4 and quartic is not None and b > 1:
         b, one_only = quartic(k, n, v, b)
+    if section_test is not None and b > 1:
+        b, one_only = section_test(k, n, a, v, b, one_only)
     upper = semistable(k, n, a)
     if b == 1:
         upper = min(
