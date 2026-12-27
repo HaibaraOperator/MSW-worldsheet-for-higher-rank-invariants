@@ -101,8 +101,13 @@ GEOMETRY_STEPS = (
     "quintic_fourteen",
     "ten_point",
     "thirteen_mark",
+    "graph_pair_mark",
 )
 STEP_MODELS = {
+    "graph_pair_mark": (
+        "X6",
+        "X8",
+    ),
     "thirteen_mark": ("X5",),
     "ten_point": ("X5",),
     "quintic_fourteen": ("X5",),

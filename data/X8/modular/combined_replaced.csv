@@ -1,4 +1,6 @@
 X,r,d,j,source,status
+X8,3,1,5,cubic_frame,numeric
+X8,3,1,6,graph_mark,polynomial
 X8,3,2,5,degree_two,numeric
 X8,3,2,6,octic_quotients,numeric
 X8,5,2,8,two_orientations,numeric
@@ -9,6 +11,7 @@ X8,6,4,10,two_orientations,numeric
 X8,6,4,11,two_orientations,numeric
 X8,6,4,12,section_axes,polynomial
 X8,6,4,13,section_axes,polynomial
+X8,6,5,12,two_orientations,numeric
 X8,6,5,13,section_axes,polynomial
 X8,6,6,10,two_orientations,numeric
 X8,6,6,11,two_orientations,numeric
@@ -32,6 +35,9 @@ X8,7,4,17,two_orientations,polynomial
 X8,7,4,18,two_orientations,polynomial
 X8,7,4,19,two_orientations,polynomial
 X8,7,4,20,septic_frame,polynomial
+X8,7,5,14,shared,numeric
+X8,7,5,15,shared,polynomial
+X8,7,5,16,two_orientations,polynomial
 X8,7,5,17,two_orientations,polynomial
 X8,7,5,18,line_axes,polynomial
 X8,7,5,19,restriction_axes,polynomial
@@ -93,6 +99,10 @@ X8,8,4,26,restriction_axes,polynomial
 X8,8,4,27,restriction_axes,polynomial
 X8,8,4,28,split_axes,polynomial
 X8,8,4,29,split_axes,polynomial
+X8,8,5,16,shared,numeric
+X8,8,5,17,shared,polynomial
+X8,8,5,18,shared,polynomial
+X8,8,5,19,shared,polynomial
 X8,8,5,20,shared,polynomial
 X8,8,5,21,two_orientations,polynomial
 X8,8,5,22,two_orientations,polynomial
@@ -204,6 +214,11 @@ X8,9,4,34,charged,polynomial
 X8,9,4,35,charged,polynomial
 X8,9,4,36,forced_axes,polynomial
 X8,9,4,37,forced_axes,polynomial
+X8,9,5,19,shared,numeric
+X8,9,5,20,shared,polynomial
+X8,9,5,21,shared,polynomial
+X8,9,5,22,shared,polynomial
+X8,9,5,23,shared,polynomial
 X8,9,5,24,shared,polynomial
 X8,9,5,25,shared,polynomial
 X8,9,5,26,shared,polynomial
@@ -383,6 +398,12 @@ X8,10,4,45,outer_axes,polynomial
 X8,10,4,46,outer_axes,polynomial
 X8,10,4,47,outer_axes,polynomial
 X8,10,4,48,outer_axes,polynomial
+X8,10,5,21,shared,numeric
+X8,10,5,22,shared,polynomial
+X8,10,5,23,shared,polynomial
+X8,10,5,24,shared,polynomial
+X8,10,5,25,shared,polynomial
+X8,10,5,26,shared,polynomial
 X8,10,5,27,shared,polynomial
 X8,10,5,28,shared,polynomial
 X8,10,5,29,shared,polynomial

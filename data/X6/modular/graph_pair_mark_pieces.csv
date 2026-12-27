@@ -1,0 +1,7 @@
+X,degree,loss,locus,base,target_rank,evaluation_rank,weight,signed_lines,contribution
+X6,8,4,away,-202,2,2,8,-7884,12740544
+X6,8,4,other_sheets,-4,2,1,14,-7884,441504
+X6,8,4,graph,-2,3,3,12,-7884,189216
+X6,8,4,contact,4,3,2,18,-7884,-567648
+X6,8,4,quadratic,1,,,4,-7884,-31536
+X6,8,4,vertical_reverse,-202,,,6,-7884,9555408

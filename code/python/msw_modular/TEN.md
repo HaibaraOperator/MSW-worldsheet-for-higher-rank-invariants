@@ -53,9 +53,9 @@ python -B ten_check.py X5 X6 X8
 
 The [variation test](ten_check.py) perturbs several free rank-ten coordinates at once and recomputes every polar index under each branch. The new integers must differ by exactly the predicted same-rank responses, and the lower indices and divisor corrections must stay unchanged.
 
-For X6 the combined reader evaluates all 6,149 polar positions for any complete assignment. The geometric and GV-assisted bases use 3,418 and 2,891 independent coordinates. Rank ten alone adds 1,342 or 1,166 inputs. Of its 2,283 positions, 544 or 1,113 are numerical. The [cubic boundary](CUBIC_CAP.md) supplies the degree-27 input for the last three curve equations.
+For X6 the combined reader evaluates all 6,149 polar positions for any complete assignment. The geometric and GV-assisted bases use 3,417 and 2,891 independent coordinates. Rank ten alone adds 1,342 or 1,166 inputs. Of its 2,283 positions, 545 or 1,113 are numerical. The [cubic boundary](CUBIC_CAP.md) supplies the degree-27 input for the last three curve equations.
 
-For X8 the combined reader evaluates all 3,182 polar positions for any complete assignment. The two bases contain 1,842 and 1,617 independent coordinates, respectively. With lower ranks held fixed, rank ten alone needs 679 or 597 additional inputs. Of its 1,121 positions, 304 or 521 are numerical before any assignment.
+For X8 the combined reader evaluates all 3,182 polar positions for any complete assignment. The two bases contain 1,841 and 1,617 independent coordinates, respectively. With lower ranks held fixed, rank ten alone needs 679 or 597 additional inputs. Of its 1,121 positions, 305 or 521 are numerical before any assignment.
 
 ## Calculation and accuracy
 

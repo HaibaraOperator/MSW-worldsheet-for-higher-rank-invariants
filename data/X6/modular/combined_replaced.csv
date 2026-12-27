@@ -1,4 +1,5 @@
 X,r,d,j,source,status
+X6,3,1,6,cubic_frame,numeric
 X6,3,2,6,degree_two,numeric
 X6,5,2,13,two_orientations,numeric
 X6,5,2,14,filtered_axes,polynomial
@@ -31,7 +32,7 @@ X6,6,7,17,two_orientations,polynomial
 X6,6,7,18,two_orientations,polynomial
 X6,6,7,19,section_axes,polynomial
 X6,6,7,20,section_axes,polynomial
-X6,6,8,16,two_orientations,polynomial
+X6,6,8,16,two_orientations,numeric
 X6,6,8,17,section_axes,polynomial
 X6,6,8,18,section_axes,polynomial
 X6,6,8,19,section_axes,polynomial
@@ -84,6 +85,9 @@ X6,7,7,29,section_axes,polynomial
 X6,7,7,30,section_axes,polynomial
 X6,7,7,31,paired_axes,polynomial
 X6,7,7,32,paired_axes,polynomial
+X6,7,8,20,shared,numeric
+X6,7,8,21,shared,polynomial
+X6,7,8,22,shared,polynomial
 X6,7,8,23,two_orientations,polynomial
 X6,7,8,24,two_orientations,polynomial
 X6,7,8,25,two_orientations,polynomial
@@ -211,6 +215,10 @@ X6,8,7,42,section_axes,polynomial
 X6,8,7,43,paired_axes,polynomial
 X6,8,7,44,paired_axes,polynomial
 X6,8,7,45,paired_axes,polynomial
+X6,8,8,24,shared,numeric
+X6,8,8,25,shared,polynomial
+X6,8,8,26,shared,polynomial
+X6,8,8,27,shared,polynomial
 X6,8,8,28,shared,polynomial
 X6,8,8,29,shared,polynomial
 X6,8,8,30,two_orientations,polynomial
@@ -439,6 +447,11 @@ X6,9,7,53,section_axes,polynomial
 X6,9,7,54,section_axes,polynomial
 X6,9,7,55,section_axes,polynomial
 X6,9,7,56,section_axes,polynomial
+X6,9,8,28,shared,numeric
+X6,9,8,29,shared,polynomial
+X6,9,8,30,shared,polynomial
+X6,9,8,31,shared,polynomial
+X6,9,8,32,shared,polynomial
 X6,9,8,33,shared,polynomial
 X6,9,8,34,shared,polynomial
 X6,9,8,35,shared,polynomial
@@ -814,6 +827,12 @@ X6,10,7,67,outer_axes,polynomial
 X6,10,7,68,outer_axes,polynomial
 X6,10,7,69,outer_axes,polynomial
 X6,10,7,70,outer_axes,polynomial
+X6,10,8,32,shared,numeric
+X6,10,8,33,shared,polynomial
+X6,10,8,34,shared,polynomial
+X6,10,8,35,shared,polynomial
+X6,10,8,36,shared,polynomial
+X6,10,8,37,shared,polynomial
 X6,10,8,38,shared,polynomial
 X6,10,8,39,shared,polynomial
 X6,10,8,40,shared,polynomial
