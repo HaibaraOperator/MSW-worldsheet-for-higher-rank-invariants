@@ -1,0 +1,3 @@
+X,degree,loss,genus_minus_one,plane_cut,min_residual,residuals,prefixes,projection
+X8,14,21,35,5,4,0 2,0,passed
+X8,14,22,34,5,4,0 2,0,complementary curve

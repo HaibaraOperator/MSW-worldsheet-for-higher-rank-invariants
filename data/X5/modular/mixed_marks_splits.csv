@@ -1,0 +1,14 @@
+X,degree,loss,a,b,c,x,original,first_possible,method,upper
+X5,35,51,3,1,2,1,90,9,quadric,
+X5,35,51,3,1,2,5,90,9,quadric,
+X5,35,51,3,2,1,15,90,9,net,90
+X5,35,51,3,2,1,16,90,9,two_planes,86
+X5,35,51,4,3,1,15,90,9,two_planes,87
+X5,35,52,3,1,2,1,90,9,quadric,
+X5,35,52,3,1,2,5,90,9,quadric,
+X5,35,52,3,2,1,15,90,9,net,90
+X5,35,52,3,2,1,16,90,9,two_planes,86
+X5,35,52,3,2,1,17,88,9,two_planes,84
+X5,35,52,3,2,1,18,88,9,two_planes,84
+X5,35,52,4,2,2,5,88,9,quadric,
+X5,35,52,4,3,1,15,90,9,two_planes,87

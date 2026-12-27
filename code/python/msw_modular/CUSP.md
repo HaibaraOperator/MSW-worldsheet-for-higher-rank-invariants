@@ -13,17 +13,17 @@ The counts linked under geometry and GV give the independent input counts throug
 | Model | Rank | Geometry | With GV | Independent poles | Variable, geometry / GV | First moments at poles | Nonnegative orders |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | X5 | 7 | [1,611](../../../data/X5/modular/modular_form_r7_combined.csv) | [1,281](../../../data/X5/modular/modular_form_r7_combined_gv.csv) | 1,545 | 1,014 / 610 | 4 | 12 |
-| X5 | 8 | [3,009](../../../data/X5/modular/modular_form_r8_combined.csv) | [2,421](../../../data/X5/modular/modular_form_r8_combined_gv.csv) | 2,589 | 1,820 / 1,140 | 6 | 5 |
-| X5 | 9 | [5,205](../../../data/X5/modular/modular_form_r9_combined.csv) | [4,245](../../../data/X5/modular/modular_form_r9_combined_gv.csv) | 3,922 | 2,906 / 1,847 | 6 | 0 |
-| X5 | 10 | [8,698](../../../data/X5/modular/modular_form_r10_combined.csv) | [7,286](../../../data/X5/modular/modular_form_r10_combined_gv.csv) | 5,956 | 4,575 / 3,156 | 5 | 0 |
+| X5 | 8 | [3,009](../../../data/X5/modular/modular_form_r8_combined.csv) | [2,419](../../../data/X5/modular/modular_form_r8_combined_gv.csv) | 2,589 | 1,820 / 1,138 | 6 | 5 |
+| X5 | 9 | [5,203](../../../data/X5/modular/modular_form_r9_combined.csv) | [4,243](../../../data/X5/modular/modular_form_r9_combined_gv.csv) | 3,922 | 2,906 / 1,835 | 6 | 0 |
+| X5 | 10 | [8,696](../../../data/X5/modular/modular_form_r10_combined.csv) | [7,284](../../../data/X5/modular/modular_form_r10_combined_gv.csv) | 5,956 | 4,575 / 3,141 | 5 | 0 |
 | X6 | 7 | [672](../../../data/X6/modular/modular_form_r7_combined.csv) | [562](../../../data/X6/modular/modular_form_r7_combined_gv.csv) | 605 | 388 / 252 | 3 | 19 |
-| X6 | 8 | [1,233](../../../data/X6/modular/modular_form_r8_combined.csv) | [1,023](../../../data/X6/modular/modular_form_r8_combined_gv.csv) | 1,014 | 699 / 461 | 0 | 3 |
-| X6 | 9 | [2,072](../../../data/X6/modular/modular_form_r9_combined.csv) | [1,723](../../../data/X6/modular/modular_form_r9_combined_gv.csv) | 1,494 | 1,095 / 700 | 3 | 0 |
-| X6 | 10 | [3,414](../../../data/X6/modular/modular_form_r10_combined.csv) | [2,889](../../../data/X6/modular/modular_form_r10_combined_gv.csv) | 2,279 | 1,733 / 1,166 | 4 | 0 |
+| X6 | 8 | [1,231](../../../data/X6/modular/modular_form_r8_combined.csv) | [1,023](../../../data/X6/modular/modular_form_r8_combined_gv.csv) | 1,014 | 699 / 461 | 0 | 3 |
+| X6 | 9 | [2,070](../../../data/X6/modular/modular_form_r9_combined.csv) | [1,723](../../../data/X6/modular/modular_form_r9_combined_gv.csv) | 1,494 | 1,095 / 700 | 3 | 0 |
+| X6 | 10 | [3,412](../../../data/X6/modular/modular_form_r10_combined.csv) | [2,889](../../../data/X6/modular/modular_form_r10_combined_gv.csv) | 2,279 | 1,733 / 1,166 | 4 | 0 |
 | X8 | 7 | [394](../../../data/X8/modular/modular_form_r7_combined.csv) | [368](../../../data/X8/modular/modular_form_r7_combined_gv.csv) | 331 | 191 / 164 | 2 | 20 |
-| X8 | 8 | [697](../../../data/X8/modular/modular_form_r8_combined.csv) | [623](../../../data/X8/modular/modular_form_r8_combined_gv.csv) | 516 | 326 / 255 | 3 | 5 |
-| X8 | 9 | [1,159](../../../data/X8/modular/modular_form_r9_combined.csv) | [1,019](../../../data/X8/modular/modular_form_r9_combined_gv.csv) | 771 | 529 / 396 | 3 | 2 |
-| X8 | 10 | [1,838](../../../data/X8/modular/modular_form_r10_combined.csv) | [1,616](../../../data/X8/modular/modular_form_r10_combined_gv.csv) | 1,118 | 811 / 597 | 3 | 0 |
+| X8 | 8 | [696](../../../data/X8/modular/modular_form_r8_combined.csv) | [623](../../../data/X8/modular/modular_form_r8_combined_gv.csv) | 516 | 326 / 255 | 3 | 5 |
+| X8 | 9 | [1,158](../../../data/X8/modular/modular_form_r9_combined.csv) | [1,019](../../../data/X8/modular/modular_form_r9_combined_gv.csv) | 771 | 529 / 396 | 3 | 2 |
+| X8 | 10 | [1,837](../../../data/X8/modular/modular_form_r10_combined.csv) | [1,616](../../../data/X8/modular/modular_form_r10_combined_gv.csv) | 1,118 | 811 / 597 | 3 | 0 |
 
 | Model | Basis and inverse | Exponents | Ranks 1–6, geometry / GV | Matrix checks | Reference checks | Nonzero assignments | Synthetic test |
 |---|---|---|---|---|---|---|---|

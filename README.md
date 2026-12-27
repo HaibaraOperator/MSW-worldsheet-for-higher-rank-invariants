@@ -97,10 +97,10 @@ The [combined tables](code/python/msw_modular/COMBINED.md) cover 25,142 polar po
 
 | Current combined data · [assumptions](code/python/msw_modular/COMBINED.md) | Polar positions | Geometry | With GV | Nonzero with GV | Rank 3 inputs, geometry / GV | Inputs through rank 10, geometry / GV | Rank 10 pivot equations | Latest changes |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| [X5](data/X5/modular/combined_gv_summary.csv) | 15,811 | [4,563](data/X5/modular/combined_polar.csv) | [8,356](data/X5/modular/combined_gv_polar.csv) | 5,384 | [23](data/X5/modular/modular_form_r3_combined.csv) / [22](data/X5/modular/modular_form_r3_combined_gv.csv) | 8,698 / 7,286 | [5](data/X5/modular/r10_pivot_index.csv) | [Changes](data/X5/modular/seven_prefix_changes.csv) |
-| [X6](data/X6/modular/combined_gv_summary.csv) | 6,149 | [1,851](data/X6/modular/combined_polar.csv) | [3,244](data/X6/modular/combined_gv_polar.csv) | 2,160 | [10](data/X6/modular/modular_form_r3_combined.csv) / [9](data/X6/modular/modular_form_r3_combined_gv.csv) | 3,414 / 2,889 | [4](data/X6/modular/r10_pivot_family.csv) | [Changes](data/X6/modular/quartic_prefix_changes.csv) |
-| [X8](data/X8/modular/combined_gv_summary.csv) | 3,182 | [1,101](data/X8/modular/combined_polar.csv) | [1,552](data/X8/modular/combined_gv_polar.csv) | 1,042 | [6](data/X8/modular/modular_form_r3_combined.csv) / [5](data/X8/modular/modular_form_r3_combined_gv.csv) | 1,838 / 1,616 | [3](data/X8/modular/r10_pivot_family.csv) | [Changes](data/X8/modular/quartic_prefix_changes.csv) |
-| **Total** | **25,142** | **7,515** | **13,152** | **8,586** | **39 / 36** | **13,950 / 11,791** | [Rank 10](code/python/msw_modular/TEN.md) | [Tests](code/python/msw_modular/QUARTIC_PREFIX.md) |
+| [X5](data/X5/modular/combined_gv_summary.csv) | 15,811 | [4,563](data/X5/modular/combined_polar.csv) | [8,385](data/X5/modular/combined_gv_polar.csv) | 5,413 | [23](data/X5/modular/modular_form_r3_combined.csv) / [22](data/X5/modular/modular_form_r3_combined_gv.csv) | 8,696 / 7,284 | [5](data/X5/modular/r10_pivot_index.csv) | [Changes](data/X5/modular/mixed_marks_changes.csv) |
+| [X6](data/X6/modular/combined_gv_summary.csv) | 6,149 | [1,851](data/X6/modular/combined_polar.csv) | [3,244](data/X6/modular/combined_gv_polar.csv) | 2,160 | [10](data/X6/modular/modular_form_r3_combined.csv) / [9](data/X6/modular/modular_form_r3_combined_gv.csv) | 3,412 / 2,889 | [4](data/X6/modular/r10_pivot_family.csv) | [Changes](data/X6/modular/mixed_marks_changes.csv) |
+| [X8](data/X8/modular/combined_gv_summary.csv) | 3,182 | [1,101](data/X8/modular/combined_polar.csv) | [1,552](data/X8/modular/combined_gv_polar.csv) | 1,042 | [6](data/X8/modular/modular_form_r3_combined.csv) / [5](data/X8/modular/modular_form_r3_combined_gv.csv) | 1,837 / 1,616 | [3](data/X8/modular/r10_pivot_family.csv) | [Changes](data/X8/modular/mixed_marks_changes.csv) |
+| **Total** | **25,142** | **7,515** | **13,181** | **8,615** | **39 / 36** | **13,945 / 11,789** | [Rank 10](code/python/msw_modular/TEN.md) | [Tests](code/python/msw_modular/MIXED_MARKS.md) |
 
 | [Nonnegative orders per sector](code/python/msw_modular/LONGER.md) | Rank 4 | Rank 5 | Rank 6 | Added formulas | [Inputs, geometry / GV](code/python/msw_modular/LONGER.md#all-order-formulas) |
 |---|---:|---:|---:|---:|---|
@@ -119,7 +119,7 @@ The [combined tables](code/python/msw_modular/COMBINED.md) cover 25,142 polar po
 | [Orders needed at fixed lower ranks](code/python/msw_modular/ORDER_RANK.md) | Rank 3 | Rank 4 | Rank 5 | Rank 6 | Rank 7 | Rank 8 | Rank 9 | Rank 10 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [X5, geometry / GV](data/X5/modular/order_curves.csv) | 3 / 3 | 10 / 10 | 18 / 14 | 29 / 23 | 45 / 34 | 67 / 55 | 96 / 80 | 135 / 117 |
-| [X6, geometry / GV](data/X6/modular/order_curves.csv) | 2 / 2 | 8 / 8 | 12 / 11 | 20 / 17 | 30 / 23 | 44 / 36 | 60 / 50 | 84 / 73 |
+| [X6, geometry / GV](data/X6/modular/order_curves.csv) | 2 / 2 | 8 / 8 | 12 / 11 | 20 / 17 | 30 / 23 | 43 / 36 | 60 / 50 | 84 / 73 |
 | [X8, geometry / GV](data/X8/modular/order_curves.csv) | 2 / 2 | 7 / 7 | 11 / 11 | 16 / 15 | 24 / 21 | 34 / 29 | 47 / 40 | 62 / 55 |
 
 | [Extended nonnegative orders](code/python/msw_modular/UPPER_SERIES.md) | Rank 7 | Rank 8 | Rank 9 | Extra coefficient polynomials |

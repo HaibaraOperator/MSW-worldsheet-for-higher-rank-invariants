@@ -11,8 +11,10 @@ Each cell gives **geometry / optional GV / all curve factors fixed**. The last c
 | Model | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | X5 | 3 / 3 / 3 | 10 / 10 / 10 | 18 / 14 / 14 | 29 / 23 / 23 | 45 / 34 / 34 | 67 / 55 / 55 | 96 / 80 / 79 | 135 / 117 / 116 |
-| X6 | 2 / 2 / 2 | 8 / 8 / 8 | 12 / 11 / 11 | 20 / 17 / 17 | 30 / 23 / 23 | 44 / 36 / 36 | 60 / 50 / 50 | 84 / 73 / 73 |
+| X6 | 2 / 2 / 2 | 8 / 8 / 8 | 12 / 11 / 11 | 20 / 17 / 17 | 30 / 23 / 23 | 43 / 36 / 36 | 60 / 50 / 50 | 84 / 73 / 73 |
 | X8 | 2 / 2 / 2 | 7 / 7 / 7 | 11 / 11 / 11 | 16 / 15 / 15 | 24 / 21 / 21 | 34 / 29 / 29 | 47 / 40 / 40 | 62 / 55 / 55 |
+
+The [mixed-cubic equations](MIXED_MARKS.md) lower the geometric threshold on X6 at rank eight from 44 to 43 orders. The new 559-dimensional space uses exactly 43 orders of 13 sectors. The other thresholds stay the same, though the last sets of required sectors can change.
 
 ## Which coefficients suffice?
 

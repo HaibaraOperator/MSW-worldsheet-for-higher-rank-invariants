@@ -1,0 +1,2 @@
+X,degree,loss,a,trial,slack,rank_degree,direction,blocks,prefix_rank,admissible
+X6,21,32,4,1,0,2/2 2/0 1/-1 2/-4 2/-6 3/-12,forward,1,2,1

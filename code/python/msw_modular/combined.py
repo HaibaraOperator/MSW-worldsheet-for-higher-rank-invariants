@@ -107,6 +107,7 @@ GEOMETRY_STEPS = (
     "seven_prefix",
     "sextic_alternating",
     "quartic_prefix",
+    "mixed_marks",
 )
 AFFINE_STEPS = {"seven_prefix", "sextic_alternating"}
 INDEX_STEPS = {"six_prefix", "quartic_prefix"} | AFFINE_STEPS
@@ -131,8 +132,8 @@ STEP_MODELS = {
 }
 
 
-def additional_geometry(src, base, steps, model):
-    """Extend only the branch without the optional GV series."""
+def additional_geometry(src, base, steps, model, gv=False):
+    """Compose the later curve equations, including new GV-branch inputs on X5."""
     from dual_curves import lin_sum
 
     def compose(expressions):
@@ -158,8 +159,11 @@ def additional_geometry(src, base, steps, model):
             continue
         if label in STEP_MODELS and model not in STEP_MODELS[label]:
             continue
+        if gv and (label != "mixed_marks" or model != "X5"):
+            continue
+        filename = label + ("_gv" if gv else "") + "_terms.csv"
         raw = defaultdict(dict)
-        for t in read(src / (label + "_terms.csv")):
+        for t in read(src / filename):
             v = curve(int(t["degree"]), int(t["loss"]))
             var = t["factor"] or None
             assert v not in values and var not in raw[v]
@@ -273,7 +277,7 @@ def substitute_height(
         else linked_values
     )
     values, latest = additional_geometry(
-        src, values, steps if not gv and pencils else (), model
+        src, values, steps if pencils else (), model, gv
     )
     if applied is not None:
         applied.update(values)
@@ -1154,6 +1158,11 @@ def run(
                     ),
                     pencils=any(t["source"] == "residual_pencils" for t in B.values()),
                 )
+                if k == 5 and any(t["source"] == "mixed_marks" for t in B.values()):
+                    expressions, _ = additional_geometry(
+                        src, expressions, ("mixed_marks",), name(k), True
+                    )
+                    assert all(applied_gv[z] == v for z, v in expressions.items())
                 for var in original:
                     if var in expressions:
                         assert var not in factors
