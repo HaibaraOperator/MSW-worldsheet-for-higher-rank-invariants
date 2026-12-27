@@ -1,0 +1,6 @@
+X,degree,loss,a,twist,slack,rank_degree,chart
+X5,16,8,3,1,0,3/0 3/-3 3/-6 4/-12 2/-8,square
+X5,16,8,3,1,0,3/0 3/-3 3/-6 3/-9 3/-11,square
+X5,16,9,3,1,0,2/0 5/-5 2/-4 4/-12 2/-8,two_sections_assumed_restored
+X5,16,9,3,1,8,3/0 3/-3 3/-6 4/-12 2/-8,square
+X5,16,9,3,1,8,3/0 3/-3 3/-6 3/-9 3/-11,square

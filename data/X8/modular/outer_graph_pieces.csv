@@ -1,0 +1,7 @@
+X,degree,loss,W,locus,euler,flags,signed_graphs,contribution
+X8,7,5,8,quadratic,1,28,-29504,-826112
+X8,7,6,8,marked_off_graph,-298,63,-29504,553908096
+X8,7,6,8,marked_graph,2,84,-29504,-4956672
+X8,7,6,8,point_reduction,296,28,-29504,-244529152
+X8,7,6,8,cubic_hyperplanes,2,21,-29504,-1239168
+X8,7,6,8,vertical,4,21,-29504,-2478336

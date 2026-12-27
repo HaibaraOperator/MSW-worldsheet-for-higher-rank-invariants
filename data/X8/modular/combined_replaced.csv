@@ -54,7 +54,7 @@ X8,7,6,19,restriction_axes,polynomial
 X8,7,6,20,paired_axes,polynomial
 X8,7,6,21,paired_axes,polynomial
 X8,7,7,16,two_orientations,numeric
-X8,7,7,17,two_orientations,polynomial
+X8,7,7,17,two_orientations,numeric
 X8,8,0,24,neutral,numeric
 X8,8,0,25,neutral,numeric
 X8,8,0,26,neutral,polynomial
@@ -130,8 +130,8 @@ X8,8,6,28,paired_axes,polynomial
 X8,8,6,29,paired_axes,polynomial
 X8,8,6,30,paired_axes,polynomial
 X8,8,7,19,two_orientations,numeric
-X8,8,7,20,two_orientations,polynomial
-X8,8,7,21,two_orientations,polynomial
+X8,8,7,20,two_orientations,numeric
+X8,8,7,21,two_orientations,numeric
 X8,8,7,22,restriction_axes,polynomial
 X8,8,7,23,restriction_axes,polynomial
 X8,8,7,24,section_axes,polynomial
@@ -258,8 +258,8 @@ X8,9,6,37,paired_axes,polynomial
 X8,9,6,38,paired_axes,polynomial
 X8,9,6,39,paired_axes,polynomial
 X8,9,7,22,shared,numeric
-X8,9,7,23,shared,polynomial
-X8,9,7,24,shared,polynomial
+X8,9,7,23,shared,numeric
+X8,9,7,24,shared,numeric
 X8,9,7,25,two_orientations,polynomial
 X8,9,7,26,two_orientations,polynomial
 X8,9,7,27,two_orientations,polynomial
@@ -457,8 +457,8 @@ X8,10,6,47,paired_axes,polynomial
 X8,10,6,48,paired_axes,polynomial
 X8,10,6,49,paired_axes,polynomial
 X8,10,7,26,shared,numeric
-X8,10,7,27,shared,polynomial
-X8,10,7,28,shared,polynomial
+X8,10,7,27,shared,numeric
+X8,10,7,28,shared,numeric
 X8,10,7,29,shared,polynomial
 X8,10,7,30,shared,polynomial
 X8,10,7,31,shared,polynomial

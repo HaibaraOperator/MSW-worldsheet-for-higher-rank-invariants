@@ -102,6 +102,7 @@ GEOMETRY_STEPS = (
     "ten_point",
     "thirteen_mark",
     "graph_pair_mark",
+    "outer_graph",
 )
 STEP_MODELS = {
     "graph_pair_mark": (
