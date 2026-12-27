@@ -19,15 +19,16 @@ from restricted import folder
 from surface_flags import threshold
 
 
-def extra(k, r, d, depth=1):
+def extra(k, r, d, depth=1, *, terminal=False):
     H = F((r - 1) * (k * r - 2 * d), 2 * r)
     assert H > 0
     h = ceil(H) - 1
-    return [
+    pairs = [
         v
         for t in range(1, depth + 1)
         for v in [("ordinary", d, h + t, t - 1), ("complement", k * r - d, t, h + t)]
     ]
+    return pairs[:-1] if terminal else pairs
 
 
 def check_pair(k, r, q, i, x, v, label, H):
@@ -63,12 +64,23 @@ def check_pair(k, r, q, i, x, v, label, H):
     return "ok"
 
 
-def inspect_line(k, r, d, i, depth=None, *, restriction=None, empty=None, discard=None):
+def inspect_line(
+    k,
+    r,
+    d,
+    i,
+    depth=None,
+    *,
+    restriction=None,
+    empty=None,
+    discard=None,
+    terminal=False,
+):
     """Sufficient charge, support, genus and width tests for the extra two summands."""
     H = F((r - 1) * (k * r - 2 * d), 2 * r)
     if H <= 0 or d <= 1:
         return [], [], "outside"
-    for label, q, x, v in extra(k, r, d, depth or 1):
+    for label, q, x, v in extra(k, r, d, depth or 1, terminal=terminal):
         reason = check_pair(k, r, q, i, x, v, label, H)
         if reason != "ok" and (
             empty is None or not empty(k, r, d, i, label, q, x, v, reason)
@@ -84,6 +96,7 @@ def inspect_line(k, r, d, i, depth=None, *, restriction=None, empty=None, discar
         depth=depth,
         restriction=restriction,
         discard=discard,
+        terminal=terminal,
     )
 
 

@@ -79,6 +79,7 @@ def discovery(
     discard=None,
     extended=None,
     max_layers=12,
+    terminal=False,
 ):
     def qualifies(k, r, d, i, x, y, kernel, depth):
         if transfer(k, r, d, i, x, y, kernel, depth):
@@ -108,6 +109,7 @@ def discovery(
                     restriction=qualifies,
                     empty=empty,
                     discard=discard,
+                    terminal=terminal,
                 )
                 if why == "ok":
                     break
@@ -137,7 +139,15 @@ def discovery(
         )
         for i, min_depth in [(first - 1, old), *scans]:
             E, L, why = inspect_line(
-                k, r, d, i, current, restriction=qualifies, empty=empty, discard=discard
+                k,
+                r,
+                d,
+                i,
+                current,
+                restriction=qualifies,
+                empty=empty,
+                discard=discard,
+                terminal=terminal,
             )
             assert why == "ok" and i >= 0, (model, r, d, i, current, why)
             u = (r, d, i + j)
@@ -150,14 +160,15 @@ def discovery(
                 if tag not in ("proper_restriction", "kernel_restriction"):
                     continue
                 kernel = tag.startswith("kernel")
-                if not transfer(k, r, d, i, x, y, kernel, current):
+                level = current - int(terminal and not kernel)
+                if not transfer(k, r, d, i, x, y, kernel, level):
                     assert extended is not None
                     assert extended(
-                        k, r, d, i, x, y, kernel, current, (model, *u, i, tag, x, y)
+                        k, r, d, i, x, y, kernel, level, (model, *u, i, tag, x, y)
                     )
                     continue
                 ss, steps = possible(k, r, d, i, x, y, kernel)
-                cap = current + (limit(k, r, d) if kernel else 0)
+                cap = level + (limit(k, r, d) if kernel else 0)
                 assert ss < 0 and steps
                 for b, z, a, slack in steps:
                     assert a <= cap
@@ -174,7 +185,7 @@ def discovery(
                     assert (
                         old_height
                         < next_height
-                        <= 2 * (limit(k, r, d) + 2 * current) + 1
+                        <= 2 * (limit(k, r, d) + 2 * current - int(terminal)) + 1
                     )
                     shifts.append((model, *u, i, tag, x, y, cap, ss, b, z, a, slack))
     write(

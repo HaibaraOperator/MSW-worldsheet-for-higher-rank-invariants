@@ -1,0 +1,13 @@
+X,r,d,loss,side,orientation,x,cut,failure,degree,budget,unique_cut,target,upper,min_flag_width,width,known
+X8,9,7,21,complement,11,6,7,support_complement,17,24,7,55,51,32,136,25
+X8,9,7,21,ordinary,7,8,6,support_ordinary,15,17,6,45,41,29,134,18
+X8,9,7,21,complement,11,7,8,two_cuts_complement,18,28,7,62,58,38,127,29
+X8,9,7,21,ordinary,7,9,7,two_cuts_ordinary,16,21,6,51,48,29,125,22
+X8,9,7,21,complement,11,8,9,two_cuts_complement,19,33,8,65,62,32,118,34
+X8,9,7,21,ordinary,7,10,8,two_cuts_ordinary,17,26,7,53,51,28,116,27
+X8,9,7,22,complement,11,6,7,support_complement,17,25,7,54,51,29,135,26
+X8,9,7,22,ordinary,7,8,6,support_ordinary,15,18,6,44,41,23,133,19
+X8,9,7,22,complement,11,7,8,two_cuts_complement,18,29,7,61,58,37,126,30
+X8,9,7,22,ordinary,7,9,7,two_cuts_ordinary,16,22,6,50,48,28,124,23
+X8,9,7,22,complement,11,8,9,two_cuts_complement,19,34,8,64,62,31,117,35
+X8,9,7,22,ordinary,7,10,8,two_cuts_ordinary,17,27,7,52,51,21,115,28

@@ -66,6 +66,7 @@ def run(
     discard=None,
     extended=None,
     max_layers=12,
+    terminal=False,
 ):
     src = folder(name(k))
     out = src if dest is None else dest / name(k)
@@ -80,6 +81,7 @@ def run(
         discard=discard,
         extended=extended,
         max_layers=max_layers,
+        terminal=terminal,
     )
     checks = []
     tested = set()
@@ -148,6 +150,7 @@ def run(
         forced=summand,
         title=title,
         extra_sources=extra_sources,
+        terminal=terminal,
     )
     write(
         out / f"{title}_cuts.csv",
@@ -167,6 +170,7 @@ def run(
             forced=summand,
             title=title,
             extra_sources=extra_sources,
+            terminal=terminal,
         )
         write(
             out / f"{title}_gv_cuts.csv",

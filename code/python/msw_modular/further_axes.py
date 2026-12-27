@@ -140,6 +140,7 @@ def compute(
     forced=None,
     title="forced_axes",
     extra_sources=(),
+    terminal=False,
 ):
     suffix = "_gv" if gv else ""
     tag = ("restriction_axes" if restriction else "further_axes") + suffix
@@ -174,7 +175,7 @@ def compute(
         ), (u, t)
         left, right, total = dual(k, r, d, i, E, B, rules)
         other = []
-        for pos, (side, q, x, v) in enumerate(extra(k, r, d, depth)):
+        for pos, (side, q, x, v) in enumerate(extra(k, r, d, depth, terminal=terminal)):
             p, detail = summand(r, d, i, side, q, x, v, True)
             level = pos // 2 + 1
             if level > initial:

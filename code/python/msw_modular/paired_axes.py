@@ -195,6 +195,8 @@ def run(
     source=frontier,
     more=(),
     endpoint=False,
+    additional=None,
+    terminal=False,
 ):
     out = folder(name(k)) if dest is None else dest / name(k)
     rows = build(
@@ -207,6 +209,8 @@ def run(
         more=("section_axes", "outer_axes", *more),
         endpoint=endpoint,
         depth=36,
+        additional=additional,
+        terminal=terminal,
     )
     summary = []
     tilt = []

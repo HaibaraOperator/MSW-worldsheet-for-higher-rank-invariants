@@ -233,6 +233,8 @@ def append_extensions(
     cuts=True,
     upper=True,
     cap=True,
+    split=True,
+    terminal=True,
 ):
     model = name(k)
     extra = []
@@ -268,6 +270,8 @@ def append_extensions(
                     "outer_axes",
                     "paired_axes",
                     "endpoint_axes",
+                    "split_axes",
+                    "terminal_axes",
                 )
                 or not gv
             )
@@ -314,6 +318,10 @@ def append_extensions(
                                     families.append("paired_axes")
                                     if endpoint:
                                         families.append("endpoint_axes")
+                                        if split:
+                                            families.append("split_axes")
+                                            if terminal and k != 3:
+                                                families.append("terminal_axes")
         for family in families:
             label = family + ("_gv" if gv else "")
             for t in read(src / f"{label}_polar.csv"):
@@ -543,6 +551,8 @@ def analyze(
     cuts=True,
     upper=True,
     cap=True,
+    split=True,
+    terminal=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -581,6 +591,8 @@ def analyze(
         cuts and corrected,
         upper and corrected,
         cap and corrected,
+        split and corrected,
+        terminal and corrected,
     )
     if corrected:
         screen(k, src, out, T, gv, septics)
@@ -753,6 +765,8 @@ def run(
     cuts=True,
     upper=True,
     cap=True,
+    split=True,
+    terminal=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -791,6 +805,8 @@ def run(
         cuts,
         upper,
         cap,
+        split,
+        terminal,
     )
     if check:
         verify(src, out, False)
@@ -827,6 +843,8 @@ def run(
             cuts,
             upper,
             cap,
+            split,
+            terminal,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -966,6 +984,16 @@ if __name__ == "__main__":
         help="Omit the short residual quadric equations",
     )
     p.add_argument(
+        "--without-terminal-axes",
+        action="store_true",
+        help="Omit intervals that end on the ordinary side",
+    )
+    p.add_argument(
+        "--without-split-axes",
+        action="store_true",
+        help="Omit the two rank-one bounds on the hyperplane",
+    )
+    p.add_argument(
         "--without-endpoint-axes",
         action="store_true",
         help="Omit endpoint twists on the hyperplane restriction",
@@ -1049,4 +1077,6 @@ if __name__ == "__main__":
             not args.without_quadric_cuts,
             not args.without_gv_upper,
             not args.without_cubic_cap,
+            not args.without_split_axes,
+            not args.without_terminal_axes,
         )

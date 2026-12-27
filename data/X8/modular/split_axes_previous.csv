@@ -1,0 +1,5 @@
+X,r,d,j,loss,layer,side,x,cut,degree,cost,budget,unique_cut,target,upper,min_flag_width
+X8,8,3,29,19,6,ordinary,10,5,13,5,14,5,33,32,14
+X8,8,3,29,19,6,complement,6,10,19,-15,34,8,64,62,31
+X8,9,5,39,23,8,ordinary,11,7,16,0,23,6,49,48,27
+X8,9,5,39,23,8,complement,8,11,21,-20,43,9,76,74,38

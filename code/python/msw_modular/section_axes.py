@@ -105,17 +105,19 @@ def run(
     more=(),
     depth=24,
     endpoint=False,
+    additional=None,
+    terminal=False,
 ):
     out = folder(name(k)) if dest is None else dest / name(k)
     proofs = []
 
     def check(k, r, d, i, x, y, kernel, depth, header):
         c = trials(k, r, d, i, x, y, kernel, endpoint)
-        if c is None:
-            return False
         stop = depth + (limit(k, r, d) if kernel else 0)
-        if any(t[-3] and t[-2] > stop for t in c):
-            return False
+        if c is None or any(t[-3] and t[-2] > stop for t in c):
+            return additional is not None and additional(
+                k, r, d, i, x, y, kernel, depth, header
+            )
         if header:
             for t in c:
                 if t[-3]:
@@ -137,6 +139,7 @@ def run(
         discard=filter_map,
         extended=check,
         max_layers=depth,
+        terminal=terminal,
     )
     write(
         out / f"{tag}_sections.csv",

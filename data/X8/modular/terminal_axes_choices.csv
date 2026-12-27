@@ -1,0 +1,5 @@
+X,r,d,j,loss,test,x,y,cutoff,semistable_slack,b,z,degree,slack
+X8,9,7,40,22,proper_restriction,5,0,8,-2,0,4,4,0
+X8,9,7,40,22,proper_restriction,5,1,8,-2,0,4,4,0
+X8,9,7,40,22,proper_restriction,5,2,8,-2,0,4,4,0
+X8,9,7,40,22,proper_restriction,5,2,8,-2,2,2,4,0

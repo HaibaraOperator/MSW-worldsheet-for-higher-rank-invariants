@@ -102,12 +102,16 @@ def inspect(
     restriction=None,
     discard=None,
     either_slice=False,
+    terminal=False,
 ):
     new = depth is not None
     if new:
         assert line and isinstance(depth, int) and depth >= 1
     else:
         depth = int(line)
+    if terminal:
+        assert new and depth >= 2
+    complement_depth = depth - int(terminal)
     if line:
         assert slices and d > 0 and not quadric_neutral
     if quadric_neutral:
@@ -214,7 +218,7 @@ def inspect(
                     if not y:
                         cert.append(("complement", x, y, cost, loss, "", ""))
                         continue
-                    if y <= depth:
+                    if y <= complement_depth:
                         cert.append(
                             (
                                 "line_complement" if y == 1 else "extra_complement",
@@ -246,7 +250,7 @@ def inspect(
                         )
                     )
                 else:
-                    if residual(k, y, loss, depth) is None:
+                    if residual(k, y, loss, complement_depth) is None:
                         if quadric_neutral and residual(k, x, loss // 2, 0) is not None:
                             assert x == y
                             cert.append(("either_hyperplane", x, y, cost, loss, 0, ""))
@@ -260,7 +264,7 @@ def inspect(
                                 cert.append(("either_slice", x, y, cost, loss, z, H))
                                 continue
                         return [], [], f"full_pair{x}"
-                    cert.append(("full_high", x, y, cost, loss, depth, ""))
+                    cert.append(("full_high", x, y, cost, loss, complement_depth, ""))
         else:
             for x in range(floor(left) + 1):
                 for y in range((floor(right) if t else x) + 1):
@@ -289,7 +293,11 @@ def inspect(
                             tag = "kernel_low"
                         elif line and not x and primitive_line(k, -delta, loss):
                             tag = "kernel_line"
-                        elif new and not x and quotient_bound(k, -delta, loss, depth):
+                        elif (
+                            new
+                            and not x
+                            and quotient_bound(k, -delta, loss, complement_depth)
+                        ):
                             tag = "kernel_lift"
                         elif restriction and restriction(k, r, d, i, x, y, t, depth):
                             tag = "kernel_restriction"
@@ -311,10 +319,14 @@ def inspect(
                         elif (
                             new
                             and not y
-                            and quotient_bound(k, delta - k * (2 - r), loss, depth)
+                            and quotient_bound(
+                                k, delta - k * (2 - r), loss, complement_depth
+                            )
                         ):
                             tag = "proper_lift"
-                        elif restriction and restriction(k, r, d, i, x, y, t, depth):
+                        elif restriction and restriction(
+                            k, r, d, i, x, y, t, complement_depth
+                        ):
                             tag = "proper_restriction"
                         else:
                             return [], [], f"proper{x}_{y}"

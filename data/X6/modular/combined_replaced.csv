@@ -16,6 +16,7 @@ X6,8,5,40,charged,polynomial
 X6,8,5,41,restriction_axes,polynomial
 X6,8,5,42,section_axes,polynomial
 X6,8,6,41,forced_axes,polynomial
+X6,8,6,42,split_axes,polynomial
 X6,8,7,44,paired_axes,polynomial
 X6,8,7,45,paired_axes,polynomial
 X6,8,8,44,paired_axes,polynomial

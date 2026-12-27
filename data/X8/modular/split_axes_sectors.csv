@@ -1,0 +1,5 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X8,8,3,30,30,20,21,5,5=two_cuts_complement
+X8,8,4,28,29,18,20,5,5=two_cuts_complement
+X8,9,5,40,40,24,25,7,7=proper11_6 8=two_cuts_ordinary
+X8,9,8,39,40,22,24,8,8=two_cuts_ordinary
