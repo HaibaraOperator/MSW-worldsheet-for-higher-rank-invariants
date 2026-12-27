@@ -65,7 +65,7 @@ def odd(k):
 
 
 @cache
-def certify(k, r, d, i, a, L, R):
+def certify(k, r, d, i, a, L, R, *, unit=False):
     original = rank_two(k, r, d, i, a, L, R)
     if original is not None:
         return [
@@ -128,6 +128,19 @@ def certify(k, r, d, i, a, L, R):
                     C, bound + m(k, whole) + m(k, whole + 1) - m(k, 1) - whole * t
                 )
             reason = "odd"
+            if unit and k == 5 and y >= 2:
+                degree = t - 1 + y
+                h = F(k, 2) - degree
+                limit = m(k, 1) - F(k, 6) + 2 * h * h / (3 * k)
+                neg = min(
+                    C,
+                    floor(limit)
+                    + m(k, whole)
+                    + m(k, whole + 1)
+                    - m(k, 1)
+                    - whole * degree,
+                )
+                reason = "unit"
         gap = goal - pos - neg
         if gap <= 0:
             return None

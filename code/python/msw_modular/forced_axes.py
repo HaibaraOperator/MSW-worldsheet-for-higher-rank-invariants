@@ -64,12 +64,22 @@ def run(
     allowed=empty,
     check=certificate,
     discard=None,
+    extended=None,
+    max_layers=12,
 ):
     src = folder(name(k))
     out = src if dest is None else dest / name(k)
     out.mkdir(exist_ok=True, parents=True)
     records = discovery(
-        k, src, out, tagname=title, start=front, empty=allowed, discard=discard
+        k,
+        src,
+        out,
+        tagname=title,
+        start=front,
+        empty=allowed,
+        discard=discard,
+        extended=extended,
+        max_layers=max_layers,
     )
     checks = []
     tested = set()

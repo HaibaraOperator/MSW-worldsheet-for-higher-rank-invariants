@@ -145,6 +145,7 @@ def append_extensions(
     filtered=True,
     neutral_cuts=True,
     ordinary=True,
+    section_axes=True,
 ):
     model = name(k)
     extra = []
@@ -176,6 +177,7 @@ def append_extensions(
                     "forced_axes",
                     "filtered_axes",
                     "ordinary_axes",
+                    "section_axes",
                 )
                 or not gv
             )
@@ -214,6 +216,8 @@ def append_extensions(
                         families.append("filtered_axes")
                     if filtered and ordinary:
                         families.append("ordinary_axes")
+                        if section_axes:
+                            families.append("section_axes")
         for family in families:
             label = family + ("_gv" if gv else "")
             for t in read(src / f"{label}_polar.csv"):
@@ -339,6 +343,7 @@ def analyze(
     filtered=True,
     neutral_cuts=True,
     ordinary=True,
+    section_axes=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -369,6 +374,7 @@ def analyze(
         filtered,
         neutral_cuts,
         ordinary,
+        section_axes,
     )
     changed = covered(k, T)
     write(
@@ -518,6 +524,7 @@ def run(
     filtered=True,
     neutral_cuts=True,
     ordinary=True,
+    section_axes=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -546,6 +553,7 @@ def run(
         filtered,
         neutral_cuts,
         ordinary,
+        section_axes,
     )
     if check:
         verify(src, out, False)
@@ -572,6 +580,7 @@ def run(
             filtered,
             neutral_cuts,
             ordinary,
+            section_axes,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -675,6 +684,11 @@ if __name__ == "__main__":
         help="Omit extra grades requiring a forced hyperplane cut",
     )
     p.add_argument(
+        "--without-section-axes",
+        action="store_true",
+        help="Omit the extra hyperplane section and unit denominator bounds",
+    )
+    p.add_argument(
         "--without-ordinary-axes",
         action="store_true",
         help="Omit extra bounds on ordinary rank-two sheaves",
@@ -713,4 +727,5 @@ if __name__ == "__main__":
             not args.without_filtered_axes,
             not args.without_neutral_cuts,
             not args.without_ordinary_axes,
+            not args.without_section_axes,
         )

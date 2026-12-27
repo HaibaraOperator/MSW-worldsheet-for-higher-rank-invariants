@@ -69,8 +69,24 @@ def frontier(k, src):
 
 
 def discovery(
-    k, src, out, *, tagname="restriction_axes", start=frontier, empty=None, discard=None
+    k,
+    src,
+    out,
+    *,
+    tagname="restriction_axes",
+    start=frontier,
+    empty=None,
+    discard=None,
+    extended=None,
+    max_layers=12,
 ):
+    def qualifies(k, r, d, i, x, y, kernel, depth):
+        if transfer(k, r, d, i, x, y, kernel, depth):
+            return True
+        if extended is None:
+            return False
+        return extended(k, r, d, i, x, y, kernel, depth, None)
+
     model = name(k)
     records = []
     tests = []
@@ -82,14 +98,14 @@ def discovery(
         stop = "end"
         for i in range(first, ceil(-lead(k, r, d)) - j):
             attempts = []
-            for depth in range(current, 13):
+            for depth in range(current, max_layers + 1):
                 E, L, why = inspect_line(
                     k,
                     r,
                     d,
                     i,
                     depth,
-                    restriction=transfer,
+                    restriction=qualifies,
                     empty=empty,
                     discard=discard,
                 )
@@ -121,7 +137,7 @@ def discovery(
         )
         for i, min_depth in [(first - 1, old), *scans]:
             E, L, why = inspect_line(
-                k, r, d, i, current, restriction=transfer, empty=empty, discard=discard
+                k, r, d, i, current, restriction=qualifies, empty=empty, discard=discard
             )
             assert why == "ok" and i >= 0, (model, r, d, i, current, why)
             u = (r, d, i + j)
@@ -134,6 +150,12 @@ def discovery(
                 if tag not in ("proper_restriction", "kernel_restriction"):
                     continue
                 kernel = tag.startswith("kernel")
+                if not transfer(k, r, d, i, x, y, kernel, current):
+                    assert extended is not None
+                    assert extended(
+                        k, r, d, i, x, y, kernel, current, (model, *u, i, tag, x, y)
+                    )
+                    continue
                 ss, steps = possible(k, r, d, i, x, y, kernel)
                 cap = current + (limit(k, r, d) if kernel else 0)
                 assert ss < 0 and steps

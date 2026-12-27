@@ -1,0 +1,66 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X5,5,10,21,21,9,10,1,1=proper2_0 2=proper5_0 3=proper5_0 4=proper5_0 5=proper5_0 6=proper5_0 7=proper5_0 8=proper5_0 9=two_cuts_ordinary
+X5,5,11,19,21,6,9,9,9=other1_-1_3_0
+X5,5,12,21,21,7,8,10,10=other1_-1_1_2
+X5,6,6,33,36,20,24,10,10=two_cuts_complement
+X5,6,7,35,36,20,22,11,11=support_complement
+X5,6,8,36,36,19,20,11,11=other1_-1_3_0
+X5,6,9,33,36,16,20,12,12=two_cuts_ordinary
+X5,6,10,31,35,15,20,11,11=two_cuts_complement
+X5,6,11,32,35,13,17,11,11=other1_-1_0_3
+X5,6,12,31,34,11,15,11,11=other1_-1_1_2
+X5,6,13,29,33,9,14,11,11=other1_-1_0_3
+X5,6,14,27,33,7,14,11,11=other1_-1_3_0
+X5,7,9,49,52,28,32,11,11=other1_-1_3_0
+X5,7,10,48,52,27,32,12,12=other1_-1_1_2
+X5,7,11,45,52,21,29,12,12=other1_-1_0_3
+X5,7,12,47,51,21,26,12,12=other1_-1_3_0
+X5,7,13,46,50,20,25,12,12=other1_-1_1_2
+X5,7,14,45,49,19,24,13,13=other1_-1_0_3
+X5,7,15,45,49,20,25,12,12=other1_-1_3_0
+X5,7,16,43,48,16,22,12,12=other1_-1_0_3
+X5,7,17,42,47,14,20,13,13=other1_-1_3_0
+X5,8,5,67,67,52,53,13,13=kernel14_1 14=kernel14_1 15=kernel14_1 16=two_cuts_ordinary
+X5,8,6,64,67,45,49,13,13=kernel13_1 14=kernel13_1 15=kernel13_1 16=kernel13_1 17=two_cuts_ordinary
+X5,8,7,66,67,44,46,14,14=kernel12_1 15=kernel12_1 16=kernel12_1 17=two_cuts_ordinary
+X5,8,8,66,69,42,46,16,16=kernel11_1 17=two_cuts_ordinary
+X5,8,9,67,70,41,45,16,16=kernel10_1 17=two_cuts_ordinary
+X5,8,10,66,70,40,45,14,14=kernel10_5 15=kernel10_5 16=kernel10_5 17=two_cuts_ordinary
+X5,8,11,64,71,35,43,14,14=other1_-1_2_1
+X5,8,12,64,70,33,40,14,14=other1_-1_0_3
+X5,8,13,64,70,31,38,14,14=other1_-1_3_0
+X5,8,14,62,69,29,37,16,16=other1_-1_3_0
+X5,8,15,60,68,28,37,16,16=other1_-1_1_2
+X5,8,16,57,68,22,34,17,17=other1_-1_1_2
+X5,8,17,58,66,22,31,17,17=other1_-1_3_0
+X5,8,18,57,66,20,30,17,17=other1_-1_3_0
+X5,8,19,53,62,17,27,15,15=proper1_0 16=proper1_0 17=proper1_0 18=proper1_0 19=proper1_0 20=proper1_0 21=proper1_0 22=proper1_0 23=proper1_0 24=proper1_0
+X5,9,7,87,89,61,64,16,16=kernel14_1 17=kernel14_1 18=kernel14_1 19=kernel14_1 20=two_cuts_ordinary
+X5,9,8,86,91,58,64,17,17=kernel15_3 18=kernel15_3 19=two_cuts_ordinary
+X5,9,9,85,89,55,60,16,16=kernel13_1 17=kernel13_1 18=kernel13_1 19=kernel13_1 20=two_cuts_ordinary
+X5,9,10,84,91,53,61,16,16=kernel12_1 17=kernel12_1 18=kernel12_1 19=two_cuts_ordinary
+X5,9,11,80,91,46,58,20,20=two_cuts_ordinary
+X5,9,12,82,91,45,55,20,20=kernel10_1 21=kernel10_1 22=two_cuts_ordinary
+X5,9,13,82,93,43,55,21,21=other1_-1_1_2
+X5,9,14,82,92,42,53,18,18=other1_-1_3_0
+X5,9,15,81,91,41,52,19,19=other1_-1_0_3
+X5,9,16,78,89,36,48,20,20=other1_-1_3_0
+X5,9,17,78,88,34,45,20,20=proper5_0 21=proper5_0 22=proper5_0 23=proper5_0 24=proper5_0
+X5,9,18,77,87,32,43,20,20=proper4_0 21=proper4_0 22=proper4_0 23=proper4_0 24=proper4_0
+X5,9,19,75,86,30,42,19,19=degree
+X5,9,20,73,84,29,41,19,19=degree
+X5,9,21,69,82,23,37,19,19=degree
+X5,9,22,69,81,22,35,19,19=proper1_0 20=proper1_0 21=proper1_0 22=proper1_0 23=proper1_0 24=proper1_0
+X5,10,5,108,108,88,89,9,9=kernel18_1 10=kernel18_1 11=kernel18_1 12=kernel18_1 13=kernel18_1 14=kernel18_1 15=kernel18_1 16=kernel18_1 17=kernel18_1 18=kernel18_1 19=kernel19_1 20=kernel19_1 21=degree
+X5,10,6,105,108,80,84,8,8=kernel18_1 9=kernel18_1 10=kernel18_1 11=kernel18_1 12=kernel18_1 13=kernel18_1 14=kernel18_1 15=kernel18_1 16=kernel18_1 17=kernel18_1 18=kernel18_1 19=kernel18_1 20=kernel18_1 21=kernel18_1 22=two_cuts_ordinary
+X5,10,7,107,108,78,80,18,18=kernel17_1 19=kernel17_1 20=kernel17_1 21=kernel17_1 22=two_cuts_ordinary
+X5,10,8,107,111,75,80,21,21=degree
+X5,10,9,107,109,73,76,16,16=degree
+X5,10,10,107,107,71,72,8,8=degree
+X5,10,11,105,105,65,66,8,8=degree
+X5,10,19,97,98,43,45,16,16=degree
+X5,10,20,94,100,40,47,16,16=degree
+X5,10,21,92,101,36,46,17,17=degree
+X5,10,22,89,101,32,45,20,20=degree
+X5,10,23,86,103,28,46,22,22=degree
+X5,10,24,81,99,24,43,21,21=proper1_0 22=proper1_0 23=proper1_0 24=proper1_0

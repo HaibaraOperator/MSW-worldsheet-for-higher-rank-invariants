@@ -1,0 +1,4 @@
+X,r,d,j,loss,a,L,R,x,y,tilt_positive,tilt_negative,positive,negative,target,gap,reason
+X5,5,10,21,9,-2,0,2,0,2,-10,91,-10,90,81,1,unit
+X5,5,11,21,8,-2,84/125,459/125,0,3,-10,88,-10,87,78,1,unit
+X5,5,12,21,7,-2,26/125,526/125,0,4,-10,86,-10,85,76,1,unit
