@@ -74,7 +74,19 @@ def torsion(k, t, beta, u):
 
 
 def negative(
-    k, r, d, i, t, s, left, right, ceiling=ceiling, paired=None, resolve=residual
+    k,
+    r,
+    d,
+    i,
+    t,
+    s,
+    left,
+    right,
+    ceiling=ceiling,
+    paired=None,
+    resolve=residual,
+    *,
+    proposal=False,
 ):
     """All rank-one maps of twist -1 with at most two missing surface units."""
     e = d + k * r
@@ -82,7 +94,12 @@ def negative(
     c = s - t
     v = r - s
     dual = -c - beta
+    # The proposal switch only reconstructs the pre-audit search files.
+    # The corrected test is the default and the final table uses twist_audit.
     minimum = support(k, r, e) - i
+    if not proposal:
+        minimum -= (r - 1) * d
+        assert minimum == support(k, r, d) - i + d - k * r * (r - 1) // 2
     assert right - left == k * c * (beta + F(c, 2))
     offset = (k * beta * t + F(k * t * t, 2)) % 1
     for p0 in range(floor(left - offset) + 1):
@@ -153,7 +170,7 @@ def check(k, r, d, i):
         if max(left, right) >= 13 * k + 1:
             return [], [], "degree_limit"
         if n == 1 and a == -1 and t + r - s <= 2:
-            for item in negative(k, r, d, i, t, s, left, right):
+            for item in negative(k, r, d, i, t, s, left, right, proposal=True):
                 if item[0] == "block":
                     return [], [], f"negative_{t}_{r - s}"
                 cert.append(item)

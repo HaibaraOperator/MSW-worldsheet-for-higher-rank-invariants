@@ -95,9 +95,9 @@ def certify(k, block, rows, level):
     assert not ss
 
 
-def check_chern(k, src):
+def check_chern(k, src, tag):
     occ = Counter()
-    for t in read(src / "section_axes_chern.csv"):
+    for t in read(src / f"{tag}_chern.csv"):
         r, d, _ = key(t)
         i, a, x, y = map(int, (t["loss"], t["a"], t["x"], t["y"]))
         num = (F(t["L"]) - x) / k
@@ -149,17 +149,17 @@ def check_chern(k, src):
     return occ
 
 
-def main(k, src):
-    tests = read(src / "section_axes_tests.csv")
+def main(k, src, tag="section_axes"):
+    tests = read(src / f"{tag}_tests.csv")
     required = {data(t) for t in tests if t["test"].endswith("_restriction")}
-    old = {data(t) for t in read(src / "section_axes_choices.csv")}
+    old = {data(t) for t in read(src / f"{tag}_choices.csv")}
     new = defaultdict(list)
-    for t in read(src / "section_axes_sections.csv"):
+    for t in read(src / f"{tag}_sections.csv"):
         new[data(t)].append(t)
     assert not old & new.keys() and required == old | new.keys()
     levels = {
         (int(t["r"]), int(t["d"])): int(t["layers"])
-        for t in read(src / "section_axes_sectors.csv")
+        for t in read(src / f"{tag}_sectors.csv")
     }
     for block, rows in new.items():
         certify(k, block, rows, levels[block[:2]])
@@ -169,7 +169,7 @@ def main(k, src):
         len(old),
         len(new),
         sum(map(len, new.values())),
-        check_chern(k, src),
+        check_chern(k, src, tag),
         flush=True,
     )
 

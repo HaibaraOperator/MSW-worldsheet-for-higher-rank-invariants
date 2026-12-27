@@ -1,0 +1,11 @@
+X,r,d,j,mu,q_power,loss,status,source,parameter,Omega,multicover,bar_Omega
+X5,5,1,21,24,-8963/600,18,polynomial,two_orientations,u_5_1_21,,0,
+X5,5,2,22,23,-8627/600,16,polynomial,two_orientations,u_5_2_22,,0,
+X5,5,2,23,23,-8027/600,17,polynomial,filtered_axes,u_5_2_23,,0,
+X5,5,3,22,22,-8267/600,15,polynomial,filtered_axes,u_5_3_22,,0,
+X5,5,3,23,22,-7667/600,16,polynomial,ordinary_axes,u_5_3_23,,0,
+X5,5,4,23,21,-7883/600,15,polynomial,ordinary_axes,u_5_4_23,,0,
+X5,6,6,36,24,-209/10,23,polynomial,section_axes,u_6_6_36,,0,
+X5,6,7,36,23,-1241/60,21,polynomial,section_axes,u_6_7_36,,0,
+X5,7,10,51,25,-5815/168,30,polynomial,section_axes,u_7_10_51,,0,
+X5,7,10,52,25,-5647/168,31,polynomial,section_axes,u_7_10_52,,0,

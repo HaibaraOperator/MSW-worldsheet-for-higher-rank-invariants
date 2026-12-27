@@ -1,0 +1,12 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X6,9,13,50,50,22,23,11,11=other1_-1_1_2
+X6,10,4,70,70,53,54,6,6=kernel1_2 7=kernel6_1 8=kernel6_1 9=kernel11_2 10=kernel11_2 11=kernel11_2 12=two_cuts_ordinary
+X6,10,6,66,68,45,48,13,13=two_cuts_ordinary
+X6,10,7,64,70,39,46,11,11=kernel9_2 12=kernel9_2 13=kernel9_2 14=two_cuts_ordinary
+X6,10,8,62,71,34,44,10,10=other1_-1_0_3
+X6,10,9,60,70,32,43,10,10=other1_-1_1_2
+X6,10,10,58,68,27,38,11,11=other1_-1_1_2
+X6,10,11,59,68,26,36,11,11=other1_-1_0_3
+X6,10,12,60,66,28,35,12,12=other1_-1_3_0
+X6,10,13,61,65,27,32,12,12=other1_-1_2_1
+X6,10,14,63,63,28,29,12,12=proper1_0 13=proper1_0 14=proper1_0 15=proper1_0 16=proper1_0 17=proper1_0 18=proper1_0 19=proper1_0 20=proper1_0 21=two_cuts_ordinary

@@ -1,0 +1,19 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X5,9,19,87,87,42,43,19,19=other1_-1_3_0
+X5,9,20,85,86,41,43,19,19=other1_-1_3_0
+X5,9,21,83,85,37,40,19,19=other1_-1_0_3
+X5,10,9,110,112,76,79,21,21=kernel15_1 22=kernel15_1 23=two_cuts_ordinary
+X5,10,10,108,115,72,80,22,22=two_cuts_ordinary
+X5,10,11,106,117,66,78,21,21=kernel15_3 22=kernel15_3 23=two_cuts_ordinary
+X5,10,12,104,119,61,77,23,23=kernel15_4 24=two_cuts_ordinary
+X5,10,13,102,119,57,75,23,23=other1_-1_2_1
+X5,10,14,99,117,53,72,21,21=other1_-1_3_0
+X5,10,15,98,115,51,69,22,22=kernel10_1 23=kernel10_1 24=kernel10_1 25=kernel10_1 26=kernel10_1 27=two_cuts_ordinary
+X5,10,16,95,115,45,66,22,22=other1_-1_3_0
+X5,10,17,96,114,44,63,22,22=other1_-1_3_0
+X5,10,18,98,114,44,61,22,22=other1_-1_0_3
+X5,10,19,99,112,45,59,22,22=other1_-1_3_0
+X5,10,20,101,111,47,58,22,22=other1_-1_1_2
+X5,10,21,102,110,46,55,22,22=other1_-1_3_0
+X5,10,22,102,107,45,51,22,22=proper3_0 23=proper3_0 24=proper3_0 25=proper3_0 26=proper3_0 27=proper3_0 28=proper3_0 29=proper3_0 30=proper3_0 31=proper3_0 32=proper3_0 33=two_cuts_ordinary
+X5,10,23,104,104,46,47,22,22=proper2_0 23=proper2_0 24=proper2_0 25=proper2_0 26=proper2_0 27=proper2_0 28=proper2_0 29=proper2_0 30=proper2_0 31=proper2_0 32=proper2_0 33=proper2_0 34=proper2_0 35=two_cuts_ordinary

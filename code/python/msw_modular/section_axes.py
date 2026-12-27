@@ -91,9 +91,18 @@ def discard(k, r, d, i, n, a, t, s, L, R):
     ) is not None
 
 
-def run(k, dest, gv):
+def run(
+    k,
+    dest,
+    gv,
+    *,
+    tag="section_axes",
+    source=front,
+    filter_map=discard,
+    more=(),
+    depth=24,
+):
     out = folder(name(k)) if dest is None else dest / name(k)
-    tag = "section_axes"
     proofs = []
 
     def check(k, r, d, i, x, y, kernel, depth, header):
@@ -117,13 +126,13 @@ def run(k, dest, gv):
         dest,
         gv,
         title=tag,
-        extra_sources=earlier(k),
-        front=front,
+        extra_sources=earlier(k) + more,
+        front=source,
         allowed=allowed,
         check=projected,
-        discard=discard,
+        discard=filter_map,
         extended=check,
-        max_layers=24,
+        max_layers=depth,
     )
     write(
         out / f"{tag}_sections.csv",
@@ -155,6 +164,7 @@ def run(k, dest, gv):
         "rank-two trials",
         flush=True,
     )
+    return rows
 
 
 if __name__ == "__main__":

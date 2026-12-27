@@ -156,6 +156,7 @@ def append_extensions(
     ordinary=True,
     section_axes=True,
     affine=True,
+    outer_axes=True,
 ):
     model = name(k)
     extra = []
@@ -188,6 +189,7 @@ def append_extensions(
                     "filtered_axes",
                     "ordinary_axes",
                     "section_axes",
+                    "outer_axes",
                 )
                 or not gv
             )
@@ -228,6 +230,8 @@ def append_extensions(
                         families.append("ordinary_axes")
                         if section_axes:
                             families.append("section_axes")
+                            if outer_axes:
+                                families.append("outer_axes")
         for family in families:
             label = family + ("_gv" if gv else "")
             for t in read(src / f"{label}_polar.csv"):
@@ -318,6 +322,47 @@ def append_extensions(
     )
 
 
+def screen(k, src, out, T, gv):
+    """Remove failed candidates and dependences on their numerical covers."""
+    suffix = "_gv" if gv else ""
+    model = name(k)
+    failed = {
+        key(row) for row in read(src / "twist_audit.csv") if row["outcome"] == "review"
+    }
+    selected = set()
+    for u in sorted(failed):
+        t = T[u]
+        if t["status"] == "input":
+            continue
+        assert t["status"] in ("numeric", "polynomial") and t["parameter"]
+        selected.add(u)
+        t.update(status="input", source="twist_review", Omega="", bar_Omega="")
+    for u, t in T.items():
+        if any(v in selected for v, b in covers(k, *u)):
+            assert t["status"] in ("input", "dependent")
+            t["multicover"] = ""
+    if not selected:
+        return
+    prefix = "combined" + suffix
+    terms = [row for row in pieces(out, 10, prefix, src) if key(row) in selected]
+    write(
+        out / f"{prefix}_review_terms.csv",
+        "X r d j left right coefficient",
+        [list(row.values()) for row in terms],
+    )
+    path = out / f"{prefix}_extra_terms.csv"
+    extra = [list(t.values()) for t in read(path) if key(t) not in selected]
+    write(path, "X r d j left right coefficient", extra)
+    if not gv:
+        path = out / "combined_replaced.csv"
+        replaced = (
+            {key(t): list(t.values()) for t in read(path)} if path.is_file() else {}
+        )
+        for u in selected:
+            replaced[u] = [model, *u, "twist_review", "input"]
+        write(path, "X r d j source status", [replaced[u] for u in sorted(replaced)])
+
+
 def covered(k, T):
     changed = []
     for u, z in T.items():
@@ -365,6 +410,8 @@ def analyze(
     ordinary=True,
     section_axes=True,
     affine=True,
+    outer_axes=True,
+    corrected=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -397,7 +444,10 @@ def analyze(
         ordinary,
         section_axes,
         affine,
+        outer_axes,
     )
+    if corrected:
+        screen(k, src, out, T, gv)
     changed = covered(k, T)
     write(
         out / f"{dest}_polar.csv",
@@ -509,7 +559,14 @@ def verify(src, out, gv):
         for p in set(old) - (full.keys() | values.keys()):
             values[p] = sum(c * (values[w] if w else 1) for w, c in rules[p].items())
     test = {p: full[p] if p.startswith("u_") else values[p] for p in old}
-    assert inputs(src, test, 10, older, True) == full
+    base_values = inputs(src, test, 10, older, True)
+    excluded = {
+        t["parameter"]
+        for t in read(out / f"{dest}_polar.csv")
+        if t["source"] == "twist_review"
+    }
+    assert base_values.keys() == full.keys()
+    assert all(base_values[p] == a for p, a in full.items() if p not in excluded)
     for r in range(1, 11):
         coords = coordinates(out, r, dest)
         table = read(out / f"{dest}_summary.csv")
@@ -549,6 +606,8 @@ def run(
     ordinary=True,
     section_axes=True,
     affine=True,
+    outer_axes=True,
+    corrected=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -579,6 +638,8 @@ def run(
         ordinary,
         section_axes,
         affine,
+        outer_axes,
+        corrected,
     )
     if check:
         verify(src, out, False)
@@ -607,6 +668,8 @@ def run(
             ordinary,
             section_axes,
             affine,
+            outer_axes,
+            corrected,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -719,6 +782,11 @@ if __name__ == "__main__":
         help="Omit extra grades requiring a forced hyperplane cut",
     )
     p.add_argument(
+        "--without-outer-axes",
+        action="store_true",
+        help="Omit the higher-degree auxiliary ideal test",
+    )
+    p.add_argument(
         "--without-gv-affine",
         action="store_true",
         help="Omit the partial GV recursion across remaining curve coordinates",
@@ -742,6 +810,11 @@ if __name__ == "__main__":
         "--without-neutral-cuts",
         action="store_true",
         help="Omit the additional neutral slice and profile tests",
+    )
+    p.add_argument(
+        "--before-twist",
+        action="store_true",
+        help="Reproduce historical proposals before the negative-twist audit",
     )
     args = p.parse_args()
     for k in args.k:
@@ -769,4 +842,6 @@ if __name__ == "__main__":
             not args.without_ordinary_axes,
             not args.without_section_axes,
             not args.without_gv_affine,
+            not args.without_outer_axes,
+            not args.before_twist,
         )

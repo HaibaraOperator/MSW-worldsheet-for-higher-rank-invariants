@@ -161,7 +161,7 @@ def inspect(
                 continue
         if n == 1 and a == -1 and t + r - s <= 2:
             for item in negative(
-                k, r, d, i, t, s, left, right, strong, bound, residual
+                k, r, d, i, t, s, left, right, strong, bound, residual, proposal=True
             ):
                 tag, x, y, cost, loss, _, _ = item
                 if tag == "block":

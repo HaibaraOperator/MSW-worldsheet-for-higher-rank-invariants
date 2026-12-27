@@ -1,0 +1,4 @@
+X,r,d,j,mu,q_power,loss,status,source,parameter,Omega,multicover,bar_Omega
+X8,6,3,14,9,-117/8,7,polynomial,two_orientations,u_6_3_14,,0,
+X8,7,1,20,13,-877/42,16,polynomial,charged,u_7_1_20,,0,
+X8,7,4,20,10,-1751/84,12,polynomial,forced_axes,u_7_4_20,,0,
