@@ -1,0 +1,15 @@
+X,r,d,first_j,last_j,first_loss,first_untested_loss,layers,stops
+X8,7,5,21,22,10,12,5,5=unresolved_-1_0_2
+X8,7,6,20,21,10,12,6,6=two_cuts_ordinary
+X8,8,5,28,30,15,18,7,7=two_cuts_ordinary
+X8,8,6,28,30,15,18,7,7=two_cuts_complement
+X8,8,7,27,30,12,16,7,7=proper1_0 8=two_cuts_complement
+X8,9,5,38,39,22,24,8,8=two_cuts_ordinary
+X8,9,6,37,39,21,24,8,8=two_cuts_ordinary
+X8,9,7,35,38,17,21,8,8=proper2_0 9=proper2_0 10=two_cuts_ordinary
+X8,9,8,34,37,17,21,8,8=proper1_0 9=proper1_0 10=two_cuts_complement
+X8,10,5,48,49,30,32,8,8=kernel6_2 9=two_cuts_ordinary
+X8,10,6,47,49,29,32,7,7=proper4_0 8=proper12_8 9=two_cuts_ordinary
+X8,10,7,46,51,24,30,8,8=proper12_8 9=proper12_8 10=two_cuts_ordinary
+X8,10,8,45,47,24,27,8,8=proper2_0 9=proper2_0 10=proper2_0 11=proper2_0 12=two_cuts_complement
+X8,10,9,44,46,20,23,8,8=proper1_0 9=proper1_0 10=proper1_0 11=proper1_0 12=proper1_0 13=two_cuts_complement

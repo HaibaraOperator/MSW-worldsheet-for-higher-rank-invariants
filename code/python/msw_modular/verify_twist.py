@@ -260,6 +260,20 @@ def inspect(k, src):
         assert all(
             rows[u]["status"] in ("numeric", "polynomial") for u in T if u not in W
         )
+    # Later sources record every twist in their own map tables. Match their
+    # negative signatures here and recheck the inequalities in verify_paired.
+    paired = {}
+    for tag in ("paired_axes",):
+        series = src / f"{tag}_polar.csv"
+        if not series.is_file():
+            continue
+        current = {key(t) for t in read(series) if t["status"] != "check"}
+        assert not current.intersection(T) and not current.intersection(paired)
+        paired.update({u: set() for u in current})
+        for t in read(src / f"{tag}_maps.csv"):
+            u = key(t)
+            if u in current and t["a"] == "-1":
+                paired[u].add((int(t["t"]), int(t["v"]), F(t["L"]), F(t["R"])))
     required = {}
     slots = set()
     for u, row in A.items():
@@ -278,6 +292,9 @@ def inspect(k, src):
             for n, a, t, s, L, R in raw_maps(k, r, d, i, F(0))
             if (n, a) == (1, -1)
         ]
+        if u in paired:
+            assert paired[u] == set(hits)
+            continue
         if not hits:
             continue
         slots.add(u)
