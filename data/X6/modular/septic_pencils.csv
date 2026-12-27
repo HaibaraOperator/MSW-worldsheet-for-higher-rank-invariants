@@ -1,0 +1,3 @@
+X,r,d,j,side,point_column,point_row,columns,rows,width,old_tensor,lifted_tensor,excess,contribution
+X6,7,6,30,ordinary,0,0,28,31,103,103,104,1,868
+X6,7,6,30,complement,0,0,220,6,97,97,98,1,1320

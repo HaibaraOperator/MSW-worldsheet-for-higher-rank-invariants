@@ -110,7 +110,7 @@ Retain a possible map if the summed bounds for $A$ and $B$ reach $M$. For ranks 
 
 ## Results of the audit
 
-| Model | Passed | Independent fixed calculation | Held for review | Choices of fixed parameters | Rank-one trials | Rank-two trials |
+| Model | Passed | Independent fixed calculation | Cubic frame needed | Choices of fixed parameters | Rank-one trials | Rank-two trials |
 |---|---:|---:|---:|---:|---:|---:|
 | [X5](../../../data/X5/modular/twist_audit.csv) | 1,369 | 0 | 2 | 14,835 | 35,120 | 135 |
 | [X6](../../../data/X6/modular/twist_audit.csv) | 517 | 0 | 1 | 3,942 | 6,939 | 54 |
@@ -118,9 +118,9 @@ Retain a possible map if the summed bounds for $A$ and $B$ reach $M$. For ranks 
 
 We checked the 2,120 charged proposals of rank at least four and nonnegative loss admitting an auxiliary rank-one map of twist $-1$ in the initial list. Two original X8 calculations at $(r,d,j)=(4,1,5),(5,5,8)$ are independent of this exclusion. Of the 17 initially unresolved positions, [section tests](TWIST_SECTIONS.md) exclude the seven rank-two splits. The [third-twist argument](TWIST_CUBIC.md) excludes six rank-five cases where the numerical tilt test fails. Four positions at rank seven still allow an auxiliary cubic presentation. Multiple trials can refer to the same position.
 
-For example, at $(5,1,13)$ on X6 the corrected threshold for $\chi(F(1))$ is four lower. The [extra argument](TWIST_CUBIC.md) recovers the earlier result even at this threshold. All rank-ten covers temporarily affected by this review have been reevaluated. The remaining four entries were equations in the geometric calculation and numbers with GV. They are retained as free inputs.
+For example, at $(5,1,13)$ on X6 the corrected threshold for $\chi(F(1))$ is four lower. The [extra argument](TWIST_CUBIC.md) recovers the earlier result even at this threshold. All rank-ten covers temporarily affected by this review have been reevaluated. The remaining four entries were equations in the geometric calculation and numbers with GV. The [rank-seven matrix calculation](SEPTIC.md) corrects their constants under an additional signed boundary hypothesis. Use `--without-septic-frames` to retain them as free inputs.
 
-The original entries are preserved in `twist_review.csv` and `twist_gv_review.csv` on [X5](../../../data/X5/modular/twist_gv_review.csv), [X6](../../../data/X6/modular/twist_gv_review.csv) and [X8](../../../data/X8/modular/twist_gv_review.csv). The 333 removed polynomial terms are in `combined_review_terms.csv`. The corresponding GV term files have a header only. Use the [combined tables](COMBINED.md) for actual assignments. Earlier individual calculations and unfiltered tables remain available for comparison.
+The original entries are preserved in `twist_review.csv` and `twist_gv_review.csv` on [X5](../../../data/X5/modular/twist_gv_review.csv), [X6](../../../data/X6/modular/twist_gv_review.csv) and [X8](../../../data/X8/modular/twist_gv_review.csv). The 333 original polynomial terms are in `combined_review_terms.csv`. The corresponding GV term files have a header only. Use the [combined tables](COMBINED.md) for actual assignments. Earlier individual calculations and unfiltered tables remain available for comparison.
 
 * `twist_positive.csv` contains the best Euler bound for $t>0$. `twist_direct.csv` records the direct tests for the remaining reverse maps.
 * `twist_ideal.csv` lists the fixed parameters and outcome. `twist_one.csv` and `twist_two.csv` contain the trial summands. The additional rank-two exclusions are recorded in `twist_sections.csv`. The degree-three twist uses `twist_cubic.csv` and `twist_filtration.csv`.
@@ -128,12 +128,14 @@ The original entries are preserved in `twist_review.csv` and `twist_gv_review.cs
 
 ## Reproduction
 
-Run in this directory with the [calculation dependencies](README.md). The first command writes the unfiltered proposals to a separate folder. The second recreates the audit in the data directories. The last two rebuild and test the corrected results. To test only the existing data use the last command.
+Run in this directory with the [calculation dependencies](README.md). The first command writes the unfiltered proposals to a separate folder. The second recreates the audit in the data directories. The remaining commands rebuild the rank-seven frame data, recombine and check the results. To test only the existing data use the last command.
 
 ```sh
 python -B combined.py --gv --before-twist --dest proposals
 python -B twist_audit.py --gv --proposals proposals
+python -B septic_frame.py --gv
 python -B combined.py --gv --verify
+python -B verify_septic.py
 python -B verify_twist.py
 ```
 

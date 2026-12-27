@@ -6,13 +6,13 @@ An [exploratory X6 calculation](SEXTIC_PENCIL.md) tests two possible values at r
 
 The [X8 revision log](OCTIC_GLOBAL.md) records three changes from counting cubic supports on several planes and their induced cover terms.
 
-The geometric interpretation of these files is conditional on the signed incidence and support assumptions in the linked notes. Each table contains **all positions**, with a status distinguishing numbers, equations and gaps. The GV option uses no wall-crossing formula. The [negative-twist audit](TWIST.md) supersedes the individual calculation files. After the [rank-two section tests](TWIST_SECTIONS.md) and [third-twist test](TWIST_CUBIC.md), four rank-seven positions remain under review as free inputs.
+The geometric interpretation of these files is conditional on the signed incidence and support assumptions in the linked notes. Each table contains **all positions**, with a status distinguishing numbers, equations and gaps. The GV option uses no wall-crossing formula. The [negative-twist audit](TWIST.md) supersedes the individual calculation files. After the [rank-two section tests](TWIST_SECTIONS.md) and [third-twist test](TWIST_CUBIC.md), the four remaining rank-seven entries use the [cubic matrix boundary assumption](SEPTIC.md). Use `--without-septic-frames` to leave them free, giving 12,685 numerical positions with GV.
 
 | Threefold | Geometry only | With GV | Rank summaries | Rank-three family without GV | Rank-three family with GV |
 |---|---:|---:|---|---|---|
-| X5 | [4,442](../../../data/X5/modular/combined_polar.csv) | [8,069](../../../data/X5/modular/combined_gv_polar.csv) | [Geometry](../../../data/X5/modular/combined_summary.csv) · [GV](../../../data/X5/modular/combined_gv_summary.csv) | [31 inputs](../../../data/X5/modular/modular_form_r3_third_equal.csv) | [24 inputs](../../../data/X5/modular/modular_form_r3_third_equal_gv.csv) |
-| X6 | [1,789](../../../data/X6/modular/combined_polar.csv) | [3,126](../../../data/X6/modular/combined_gv_polar.csv) | [Geometry](../../../data/X6/modular/combined_summary.csv) · [GV](../../../data/X6/modular/combined_gv_summary.csv) | [12 inputs](../../../data/X6/modular/modular_form_r3_extended.csv) | [10 inputs](../../../data/X6/modular/modular_form_r3_extended_gv.csv) |
-| X8 | [1,019](../../../data/X8/modular/combined_polar.csv) | [1,490](../../../data/X8/modular/combined_gv_polar.csv) | [Geometry](../../../data/X8/modular/combined_summary.csv) · [GV](../../../data/X8/modular/combined_gv_summary.csv) | [9 inputs](../../../data/X8/modular/modular_form_r3_middle.csv) | [5 inputs](../../../data/X8/modular/modular_form_r3_middle_gv.csv) |
+| X5 | [4,442](../../../data/X5/modular/combined_polar.csv) | [8,071](../../../data/X5/modular/combined_gv_polar.csv) | [Geometry](../../../data/X5/modular/combined_summary.csv) · [GV](../../../data/X5/modular/combined_gv_summary.csv) | [31 inputs](../../../data/X5/modular/modular_form_r3_third_equal.csv) | [24 inputs](../../../data/X5/modular/modular_form_r3_third_equal_gv.csv) |
+| X6 | [1,789](../../../data/X6/modular/combined_polar.csv) | [3,127](../../../data/X6/modular/combined_gv_polar.csv) | [Geometry](../../../data/X6/modular/combined_summary.csv) · [GV](../../../data/X6/modular/combined_gv_summary.csv) | [12 inputs](../../../data/X6/modular/modular_form_r3_extended.csv) | [10 inputs](../../../data/X6/modular/modular_form_r3_extended_gv.csv) |
+| X8 | [1,019](../../../data/X8/modular/combined_polar.csv) | [1,491](../../../data/X8/modular/combined_gv_polar.csv) | [Geometry](../../../data/X8/modular/combined_summary.csv) · [GV](../../../data/X8/modular/combined_gv_summary.csv) | [9 inputs](../../../data/X8/modular/modular_form_r3_middle.csv) | [5 inputs](../../../data/X8/modular/modular_form_r3_middle_gv.csv) |
 
 ## Coverage and ambiguity
 
@@ -26,12 +26,12 @@ The first three data columns show **numerical from geometry / numerical with GV 
 | 4 | 130/131/241 | 54/54/105 | 31/31/65 | 108/107 | 51/51 | 33/33 |
 | 5 | 237/292/475 | 95/108/197 | 51/53/117 | 231/181 | 99/87 | 65/63 |
 | 6 | 372/558/923 | 159/211/378 | 88/99/203 | 475/361 | 200/164 | 111/104 |
-| 7 | 515/909/1549 | 210/338/608 | 128/162/333 | 816/636 | 332/267 | 190/169 |
+| 7 | 515/911/1549 | 210/339/608 | 128/163/333 | 816/634 | 332/266 | 190/168 |
 | 8 | 746/1402/2595 | 303/531/1014 | 171/248/519 | 1419/1185 | 570/483 | 305/268 |
-| 9 | 987/1975/3928 | 384/761/1497 | 223/356/774 | 2236/1909 | 859/733 | 468/415 |
+| 9 | 987/1975/3928 | 384/761/1497 | 223/356/774 | 2234/1909 | 858/733 | 467/415 |
 | 10 | 1348/2688/5961 | 530/1067/2283 | 287/497/1121 | 3542/3171 | 1367/1210 | 695/621 |
 
-Geometry gives **7,250** numerical positions, including 2,684 nonzero entries. With GV the counts are **12,685** and 8,119. Both tables include 4,566 zeros and 61 dependent modular positions. The geometry branch has 5,690 polynomial positions in 2,083 curve directions. The optional GV branch has 255 in 116 directions. Each branch also has 12,141 free index coordinates. Thus the implemented conditions leave 14,224 or 12,257 independent inputs respectively over the rationals, counting shared curve directions just once.
+Geometry gives **7,250** numerical positions, including 2,684 nonzero entries. With GV the counts are **12,689** and 8,123. Both tables include 4,566 zeros and 61 dependent modular positions. The geometry branch has 5,694 polynomial positions in 2,083 curve directions. The optional GV branch has 255 in 116 directions. Each branch also has 12,137 free index coordinates. Thus the implemented conditions leave 14,220 or 12,253 independent inputs respectively over the rationals, counting shared curve directions just once.
 
 The [rank-one and rank-two functions](low/README.md) give all orders subject to the earlier hypotheses. Rank three is the first obstruction on all three hypersurfaces. Each exact rank-three family includes the mock modular completion. Choosing an arbitrary origin for it would give numerical Fourier coefficients without determining the physical indices. The files retain the free variables.
 
@@ -39,7 +39,7 @@ The [length-one pencil](PENCIL_POINT.md), [alternating matrices](ALTERNATING.md)
 
 ## What the recursion contributes
 
-The inversion in [Alexandrov, Feyzbakhsh, Klemm, Pioline and Schimannek, Section 4.2](https://arxiv.org/pdf/2301.08066#page=28) uses wall crossing and treats the rank-one problem. It is excluded here. The [GV series calculation](GV_RECURSION.md#which-recursion-is-used) instead uses logarithmic differentiation and an independent product check. It specializes the curve factors of the fixed-polynomial equations. See [the input ranges](DUAL.md#optional-gv-series) for the first missing connected terms, excluded source rows and inferred inputs. The [recursion across partially known genera](GV_AFFINE.md) expresses some of the residual curve factors in terms of fewer inputs. Even supplying every curve factor would leave 12,141 free indices in the present equations.
+The inversion in [Alexandrov, Feyzbakhsh, Klemm, Pioline and Schimannek, Section 4.2](https://arxiv.org/pdf/2301.08066#page=28) uses wall crossing and treats the rank-one problem. It is excluded here. The [GV series calculation](GV_RECURSION.md#which-recursion-is-used) instead uses logarithmic differentiation and an independent product check. It specializes the curve factors of the fixed-polynomial equations. See [the input ranges](DUAL.md#optional-gv-series) for the first missing connected terms, excluded source rows and inferred inputs. The [recursion across partially known genera](GV_AFFINE.md) expresses some of the residual curve factors in terms of fewer inputs. Even supplying every curve factor would leave 12,137 free indices in the present equations.
 
 The geometric tests include [charged extensions](CHARGED.md), [height tests](CHARGED_HEIGHT.md), [additional projection bounds](COMMUTING.md), [line lifts](LINE_AXES.md), [higher quotient degrees](FURTHER_AXES.md), [unstable restrictions](RESTRICTION_AXES.md), [two-plane cuts](NEAR_QUADRIC.md), [the quadric and line](QUADRIC_LINE.md), [forced cuts](FORCED_AXES.md), [filtered maps](FILTERED_AXES.md), [larger neutral slices](NEUTRAL_CUTS.md), [ordinary rank two](ORDINARY_AXES.md), [hyperplane sections](SECTION_AXES.md) and [high-degree auxiliaries](OUTER_AXES.md). Earlier counts in those notes refer to their own stage of the calculation.
 

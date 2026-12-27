@@ -322,7 +322,7 @@ def append_extensions(
     )
 
 
-def screen(k, src, out, T, gv):
+def screen(k, src, out, T, gv, septics):
     """Remove failed candidates and dependences on their numerical covers."""
     suffix = "_gv" if gv else ""
     model = name(k)
@@ -330,12 +330,26 @@ def screen(k, src, out, T, gv):
         key(row) for row in read(src / "twist_audit.csv") if row["outcome"] == "review"
     }
     selected = set()
+    frame = {key(t): t for t in read(src / "septic_frame.csv")} if septics else {}
+    applied = {}
     for u in sorted(failed):
         t = T[u]
         if t["status"] == "input":
             continue
         assert t["status"] in ("numeric", "polynomial") and t["parameter"]
         selected.add(u)
+        if u in frame:
+            assert (
+                u[0] == 7
+                and t["source"] == frame[u]["source"]
+                and t["multicover"] == "0"
+            )
+            applied[u] = int(frame[u]["delta_Omega"])
+            t["source"] = "septic_frame"
+            if t["status"] == "numeric":
+                assert t["bar_Omega"] in ("", t["Omega"])
+                t["Omega"] = t["bar_Omega"] = str(int(t["Omega"]) + applied[u])
+            continue
         t.update(status="input", source="twist_review", Omega="", bar_Omega="")
     for u, t in T.items():
         if any(v in selected for v, b in covers(k, *u)):
@@ -352,6 +366,20 @@ def screen(k, src, out, T, gv):
     )
     path = out / f"{prefix}_extra_terms.csv"
     extra = [list(t.values()) for t in read(path) if key(t) not in selected]
+    if applied:
+        fixed = set()
+        for row in terms:
+            u = key(row)
+            if u not in applied:
+                continue
+            assert T[u]["status"] == "polynomial"
+            if not row["left"] and not row["right"]:
+                assert u not in fixed
+                fixed.add(u)
+                row["coefficient"] = str(int(row["coefficient"]) + applied[u])
+            extra.append(list(row.values()))
+        assert fixed == {u for u in applied if T[u]["status"] == "polynomial"}
+        extra.sort(key=lambda z: (*map(int, z[1:4]), z[4], z[5], int(z[6])))
     write(path, "X r d j left right coefficient", extra)
     if not gv:
         path = out / "combined_replaced.csv"
@@ -359,7 +387,7 @@ def screen(k, src, out, T, gv):
             {key(t): list(t.values()) for t in read(path)} if path.is_file() else {}
         )
         for u in selected:
-            replaced[u] = [model, *u, "twist_review", "input"]
+            replaced[u] = [model, *u, T[u]["source"], T[u]["status"]]
         write(path, "X r d j source status", [replaced[u] for u in sorted(replaced)])
 
 
@@ -412,6 +440,7 @@ def analyze(
     affine=True,
     outer_axes=True,
     corrected=True,
+    septics=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -447,7 +476,7 @@ def analyze(
         outer_axes,
     )
     if corrected:
-        screen(k, src, out, T, gv)
+        screen(k, src, out, T, gv, septics)
     changed = covered(k, T)
     write(
         out / f"{dest}_polar.csv",
@@ -608,6 +637,7 @@ def run(
     affine=True,
     outer_axes=True,
     corrected=True,
+    septics=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -640,6 +670,7 @@ def run(
         affine,
         outer_axes,
         corrected,
+        septics,
     )
     if check:
         verify(src, out, False)
@@ -670,6 +701,7 @@ def run(
             affine,
             outer_axes,
             corrected,
+            septics,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -812,6 +844,11 @@ if __name__ == "__main__":
         help="Omit the additional neutral slice and profile tests",
     )
     p.add_argument(
+        "--without-septic-frames",
+        action="store_true",
+        help="Keep the four rank-seven cubic frame candidates free",
+    )
+    p.add_argument(
         "--before-twist",
         action="store_true",
         help="Reproduce historical proposals before the negative-twist audit",
@@ -844,4 +881,5 @@ if __name__ == "__main__":
             not args.without_gv_affine,
             not args.without_outer_axes,
             not args.before_twist,
+            not args.without_septic_frames,
         )

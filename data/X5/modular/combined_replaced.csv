@@ -18,8 +18,8 @@ X5,7,7,43,two_orientations,polynomial
 X5,7,7,44,two_orientations,polynomial
 X5,7,7,45,two_orientations,polynomial
 X5,7,7,46,two_orientations,polynomial
-X5,7,10,51,twist_review,input
-X5,7,10,52,twist_review,input
+X5,7,10,51,septic_frame,polynomial
+X5,7,10,52,septic_frame,polynomial
 X5,8,3,66,charged,polynomial
 X5,8,3,67,forced_axes,polynomial
 X5,8,3,68,forced_axes,polynomial

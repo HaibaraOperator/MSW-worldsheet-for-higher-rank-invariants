@@ -246,8 +246,17 @@ def inspect(k, src):
     B = {key(t): t for t in read(src / "combined_gv_polar.csv")}
     W = {key(t) for t in T.values() if t["outcome"] == "review"}
     for rows in (A, B):
-        assert W == {u for u, z in rows.items() if z["source"] == "twist_review"}
-        assert all(rows[u]["status"] == "input" and not rows[u]["Omega"] for u in W)
+        frame = {u for u, z in rows.items() if z["source"] == "septic_frame"}
+        assert W == frame | {
+            u for u, z in rows.items() if z["source"] == "twist_review"
+        }
+        assert all(
+            rows[u]["status"] == "input" and not rows[u]["Omega"] for u in W - frame
+        )
+        assert all(
+            rows[u]["status"] == ("polynomial" if rows is A else "numeric")
+            for u in frame
+        )
         assert all(
             rows[u]["status"] in ("numeric", "polynomial") for u in T if u not in W
         )
@@ -411,7 +420,7 @@ def inspect(k, src):
         two,
         "rank-two trials",
         len(W),
-        "review",
+        "before cubic frames",
         flush=True,
     )
 
