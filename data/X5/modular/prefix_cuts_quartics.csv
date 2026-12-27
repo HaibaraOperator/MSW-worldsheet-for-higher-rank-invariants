@@ -1,0 +1,12 @@
+X,degree,loss,part,gain,required,primitive_bound,required_sections,upper,method
+X5,36,53,3,0,-2,3,10,12,section_limit
+X5,36,53,3,1,2,5,10,10,section_limit
+X5,36,53,3,2,5,4,8,7,energy
+X5,36,53,3,3,7,4,8,6,energy
+X5,36,53,3,4,8,5,7,5,energy
+X5,37,56,3,0,-3,2,11,11,section_limit
+X5,37,56,3,1,1,3,11,12,section_limit
+X5,38,60,3,0,-4,2,12,13,section_limit
+X5,38,60,3,1,0,2,12,11,sections
+X5,38,61,3,0,-5,2,11,13,section_limit
+X5,38,61,3,1,-1,2,11,11,section_limit

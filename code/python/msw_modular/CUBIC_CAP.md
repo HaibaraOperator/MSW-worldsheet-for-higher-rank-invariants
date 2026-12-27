@@ -10,7 +10,7 @@ These are **conditional fixed-polynomial equations**. We retain the signed incid
 | X6 | [3 used](../../../data/X6/modular/cubic_cap.csv) | [1 new number](../../../data/X6/modular/cubic_cap_gv.csv) | [3 trials](../../../data/X6/modular/cubic_cap_height.csv) | [140 geometric polynomials and 3 new numbers with GV](../../../data/X6/modular/cubic_cap_changes.csv) |
 | X8 | [2 used](../../../data/X8/modular/cubic_cap.csv) | [Checks](../../../data/X8/modular/cubic_cap_gv.csv) | [2 trials](../../../data/X8/modular/cubic_cap_height.csv) | [50 geometric polynomials](../../../data/X8/modular/cubic_cap_changes.csv) |
 
-The seven comparisons with previous series agree on [X5](../../../data/X5/modular/cubic_cap_checks.csv), [X6](../../../data/X6/modular/cubic_cap_checks.csv) and [X8](../../../data/X8/modular/cubic_cap_checks.csv). Two X5 trials at degrees 32 and 33 have a surviving quartic profile. They are comparisons only. The checks can share earlier inputs, and X8 was used to investigate the boundary. No comparison supplies a fitted weight.
+The seven comparisons with previous series agree on [X5](../../../data/X5/modular/cubic_cap_checks.csv), [X6](../../../data/X6/modular/cubic_cap_checks.csv) and [X8](../../../data/X8/modular/cubic_cap_checks.csv). Two X5 trials at degrees 32 and 33 have a surviving quartic profile in this calculation. They are comparisons here. The [whole-prefix test](PREFIX_CUTS.md) subsequently closes both cases. The checks can share earlier inputs, and X8 was used to investigate the boundary. No comparison supplies a fitted weight.
 
 ## Reduction to the first cubic
 

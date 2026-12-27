@@ -32,7 +32,7 @@ def quadratic_limit(n, v, k=K, e=None, through=0):
     return e + 1
 
 
-def splits(n, a, v, detail, k, e, through):
+def splits(n, a, v, detail, k, e, through, refine=None):
     q = quadratic_limit(n, v, k, e, through)
     for b in range(1, a):
         c = a - b
@@ -69,6 +69,11 @@ def splits(n, a, v, detail, k, e, through):
                 method = "repeat"
             else:
                 return False
+            if c == 1 and upper != "" and upper >= v and refine is not None:
+                cap = refine(k, n, v, b, x, q, right)
+                if cap is not None:
+                    upper = min(upper, cap + x + right)
+                    method = "cubic_kernel"
             detail.append(
                 (name(k), n, P(k, n) - v, a, b, c, x, start, q, method, upper)
             )
@@ -90,12 +95,13 @@ def exclude(
     quartic=None,
     kernel=None,
     section_test=None,
+    refine=None,
 ):
     if e is None:
         e = (n - k - 1) // 2
     if avoid(k, n, a, e) < v:
         return True
-    if not splits(n, a, v, detail, k, e, through):
+    if not splits(n, a, v, detail, k, e, through, refine):
         return False
     if semistable(k, n, a) < v:
         return True

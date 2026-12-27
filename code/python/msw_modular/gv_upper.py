@@ -17,10 +17,10 @@ from restricted import folder
 from shared import curve
 
 
-def initial(k, src, out, cap=False, mixed=False):
+def initial(k, src, out, cap=False, mixed=False, growth=False):
     B, _ = load(k, src, True)
     for key, row in height_rules(
-        src, True, k == 5, True, True, cuts=True, cap=cap, mixed=mixed
+        src, True, k == 5, True, True, cuts=True, cap=cap, mixed=mixed, growth=growth
     ).items():
         assert not row.keys() - {None}
         d, i = map(int, key.split("_")[1:])
@@ -108,7 +108,10 @@ def derivatives(k, last, depth, raw, free, base):
     return D, G
 
 
-def run(k, root, dest, cap=False, mixed=False):
+def run(k, root, dest, cap=False, mixed=False, growth=False):
+    if growth:
+        cap = True
+        mixed = k == 5
     if mixed:
         assert k == 5
         cap = True
@@ -117,8 +120,16 @@ def run(k, root, dest, cap=False, mixed=False):
     out = src if dest is None else dest / model
     previous, last = (27, 30) if k == 3 else (35, 44)
     depth = P(k, last) + 1
-    before = initial(k, src, out, cap, mixed)
-    tag = "gv_mixed" if mixed else "gv_cap" if cap else "gv_upper"
+    before = initial(k, src, out, cap, mixed, growth)
+    tag = (
+        "gv_prefix"
+        if growth
+        else "gv_mixed"
+        if mixed
+        else "gv_cap"
+        if cap
+        else "gv_upper"
+    )
     lo = 27 if k == 3 else 34
     emit_from = lo if cap else previous + 1
     raw, counts, skipped = inputs(k, root, last)
@@ -194,8 +205,10 @@ def run(k, root, dest, cap=False, mixed=False):
         print(model, "matches", label, len(old), flush=True)
 
     for earlier in (
-        ("gv_affine", "gv_upper", "gv_cap")
-        if mixed
+        ("gv_affine", "gv_upper", "gv_cap", "gv_mixed")
+        if growth and mixed
+        else ("gv_affine", "gv_upper", "gv_cap")
+        if mixed or growth
         else ("gv_affine", "gv_upper")
         if cap
         else ("gv_affine",)
@@ -260,6 +273,18 @@ if __name__ == "__main__":
         action="store_true",
         help="Include the degree 35 matrix contribution for X5 and export gv_mixed_*",
     )
+    p.add_argument(
+        "--prefix-cuts",
+        action="store_true",
+        help="Add the weighted and prefix tests on X5 and X6",
+    )
     a = p.parse_args()
     for k in a.k:
-        run(k, a.root, a.dest, a.cubic_cap or a.mixed_cubic, a.mixed_cubic and k == 5)
+        run(
+            k,
+            a.root,
+            a.dest,
+            a.cubic_cap or a.mixed_cubic,
+            a.mixed_cubic and k == 5,
+            a.prefix_cuts,
+        )

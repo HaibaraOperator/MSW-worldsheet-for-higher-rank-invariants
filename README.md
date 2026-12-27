@@ -94,6 +94,13 @@ The recorded grades form an initial segment in each independent charge sector. A
 
 The [combined tables](code/python/msw_modular/COMBINED.md) cover 25,142 polar positions through rank ten. After the [geometric checks and corrections](code/python/msw_modular/TWIST.md), 7,250 are numerical, rising to 13,120 with the [conditional cubic counts](code/python/msw_modular/MIXED_CUBIC.md) and [GV recursion](code/python/msw_modular/GV_UPPER.md). Both calculations exclude wall-crossing formulas. Under the [rank-three hypotheses](code/python/msw_modular/COMBINED.md#coverage-and-ambiguity), the GV calculation still needs 24, 10 and 5 independent inputs on X5, X6 and X8.
 
+| Current combined data · [assumptions](code/python/msw_modular/COMBINED.md) | Polar positions | Geometry | With GV | Nonzero with GV | Inputs at rank 3 with GV | Inputs through rank 10 with GV | New curve equations |
+|---|---:|---:|---:|---:|---:|---:|---|
+| [X5](data/X5/modular/combined_gv_summary.csv) | 15,811 | [4,442](data/X5/modular/combined_polar.csv) | [8,348](data/X5/modular/combined_gv_polar.csv) | 5,376 | 24 | 7,293 | [CSV](data/X5/modular/prefix_cuts_gv.csv) |
+| [X6](data/X6/modular/combined_gv_summary.csv) | 6,149 | [1,789](data/X6/modular/combined_polar.csv) | [3,242](data/X6/modular/combined_gv_polar.csv) | 2,158 | 10 | 2,891 | [CSV](data/X6/modular/prefix_cuts_gv.csv) |
+| [X8](data/X8/modular/combined_gv_summary.csv) | 3,182 | [1,019](data/X8/modular/combined_polar.csv) | [1,551](data/X8/modular/combined_gv_polar.csv) | 1,041 | 5 | 1,617 | [Checks](code/python/msw_modular/MIXED_CUBIC.md) |
+| **Total** | **25,142** | **7,250** | **13,141** | **8,575** | **39** | **11,801** | [Derivation](code/python/msw_modular/PREFIX_CUTS.md) |
+
 ### X10 modular forms
 
 [Rank 1–3 formulas](data/X10/modular_form_X10.csv) · [5,005 coefficients through grade 1,000](data/X10/X10_coefficients_j1000.csv) · [Python generator](data/X10/modular_form_X10.py) · [Reconstruction notes](data/X10/README.md)

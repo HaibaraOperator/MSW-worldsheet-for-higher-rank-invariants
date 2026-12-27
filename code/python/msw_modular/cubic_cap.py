@@ -103,7 +103,7 @@ def prepare(k, out):
     return candidates
 
 
-def emit(k, src, out, candidates, gv):
+def emit(k, src, out, candidates, gv, *, stem="cubic_cap"):
     model = name(k)
     _, known = load(k, src, gv)
     results = {}
@@ -143,7 +143,7 @@ def emit(k, src, out, candidates, gv):
         for w, c in sorted(row.items(), key=lambda z: z[0] or (-1, -1)):
             assert w is None or (w[0] <= e and w not in known)
             terms.append((model, n, i, curve(*w) if w else "", c))
-    tag = "cubic_cap_gv" if gv else "cubic_cap"
+    tag = stem + ("_gv" if gv else "")
     write(
         out / (tag + ".csv"),
         "X degree loss plane_constant quadric_constant nested_constant additional unresolved B status",

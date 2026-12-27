@@ -19,9 +19,9 @@ def small(k, s, t, x):
     return all(2 * P(k, u) < (s - t) * u for u in range(1, x + 1))
 
 
-def sharpen(k, n, a, v, b, one_only, q, log):
+def sharpen(k, n, a, v, b, one_only, q, log, *, weighted=False, full_upper=None):
     """Full and proper sections of D(-1). Return the usable vanishing and cap."""
-    if k != 5 or a not in (4, 5):
+    if (k != 5 and not weighted) or a not in (4, 5):
         return b, one_only
     g = n - k * a
     if g <= 0:
@@ -35,6 +35,8 @@ def sharpen(k, n, a, v, b, one_only, q, log):
     residual = max(
         avoid(k, g, a - 1, e), avoid(k, g, a, e), a * g - m(k, a) + tail(k, g, a + 1, g)
     )
+    if full_upper is not None:
+        residual = min(residual, full_upper(g, e, residual))
     required = v - k * a * (a + 1) // 2 - g
     log.append(
         (*tag, a, e, required, residual, "full" if required > residual else "open")

@@ -55,7 +55,7 @@ Run in this directory. Use the same later-stage switches in each comparison if r
 python -B mixed_cubic.py --gv
 python -B gv_upper.py --k 5 --mixed-cubic
 python -B combined.py --gv --verify --without-mixed-cubic --dest before
-python -B combined.py --gv --verify --dest after
+python -B combined.py --gv --verify --without-prefix-cuts --dest after
 python -B mixed_check.py --before before --after after
 ```
 

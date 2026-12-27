@@ -23,6 +23,7 @@ def height_rules(
     upper=False,
     cap=False,
     mixed=False,
+    growth=False,
 ):
     """Linear expressions in unreduced curve variables."""
     values = {}
@@ -40,6 +41,7 @@ def height_rules(
         ("quadric_cuts", cuts),
         ("cubic_cap", cap),
         ("mixed_cubic", mixed),
+        ("prefix_cuts", growth),
     ):
         if not enabled:
             continue
@@ -100,6 +102,7 @@ def substitute_height(
     upper=False,
     cap=False,
     mixed=False,
+    growth=False,
 ):
     """Substitute in both multipliers of every affected polar polynomial."""
     from dual_poly import expand
@@ -108,18 +111,37 @@ def substitute_height(
     upper = upper and cuts and affine and gv
     cap = cap and cuts
     mixed = mixed and cap
+    growth = growth and mixed and model != "X8"
     before = height_rules(src, axes, near, gv, residual, neutral, affine, cuts, upper)
     baseline = (
         height_rules(src, axes, near, gv, residual, neutral, affine, cuts, upper, cap)
         if cap
         else before
     )
-    values = (
+    compact = (
         height_rules(
             src, axes, near, gv, residual, neutral, affine, cuts, upper, cap, mixed
         )
         if mixed
         else baseline
+    )
+    values = (
+        height_rules(
+            src,
+            axes,
+            near,
+            gv,
+            residual,
+            neutral,
+            affine,
+            cuts,
+            upper,
+            cap,
+            mixed,
+            growth,
+        )
+        if growth
+        else compact
     )
     if not values:
         if not gv and path.exists():
@@ -129,6 +151,7 @@ def substitute_height(
     second = set()
     third = set()
     mixed_rows = set()
+    growth_rows = set()
     seventh = set()
     sixth = set()
     upper_values = height_rules(src, False, False, gv, upper=upper)
@@ -145,6 +168,8 @@ def substitute_height(
         for z in (a, b):
             if z in values:
                 changed.add(u)
+                if compact.get(z) != values[z]:
+                    growth_rows.add(u)
                 if baseline.get(z) != values[z]:
                     mixed_rows.add(u)
                 if before.get(z) != values[z]:
@@ -195,7 +220,9 @@ def substitute_height(
             t["status"] = "numeric"
         replaced.append((model, *u, t["source"], t["status"]))
         t["source"] = (
-            "mixed_cubic"
+            "prefix_cuts"
+            if u in growth_rows
+            else "mixed_cubic"
             if u in mixed_rows
             else "cubic_cap"
             if u in seventh
@@ -252,6 +279,7 @@ def append_extensions(
     split=True,
     terminal=True,
     mixed=True,
+    growth=True,
 ):
     model = name(k)
     extra = []
@@ -437,6 +465,7 @@ def append_extensions(
         upper,
         cap,
         mixed,
+        growth,
     )
     write(
         out / f"{prefix}_extra_terms.csv",
@@ -572,6 +601,7 @@ def analyze(
     split=True,
     terminal=True,
     mixed=True,
+    growth=True,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -613,6 +643,7 @@ def analyze(
         split and corrected,
         terminal and corrected,
         mixed and corrected,
+        growth and corrected,
     )
     if corrected:
         screen(k, src, out, T, gv, septics)
@@ -727,6 +758,7 @@ def verify(src, out, gv):
             "gv_upper" in active,
             "cubic_cap" in active,
             "mixed_cubic" in active,
+            "prefix_cuts" in active,
         )
         for p in set(old) - (full.keys() | values.keys()):
             values[p] = sum(c * (values[w] if w else 1) for w, c in rules[p].items())
@@ -789,6 +821,7 @@ def run(
     split=True,
     terminal=True,
     mixed=True,
+    growth=True,
 ):
     src = folder(name(k))
     if out is None:
@@ -830,6 +863,7 @@ def run(
         split,
         terminal,
         mixed,
+        growth,
     )
     if check:
         verify(src, out, False)
@@ -869,6 +903,7 @@ def run(
             split,
             terminal,
             mixed,
+            growth,
         )
         values = verify(src, out, True) if check else None
         for u, z in A.items():
@@ -891,7 +926,8 @@ def run(
             )
             original = coordinates(out, 10, "combined", True)
             if any(
-                t["source"] in ("gv_affine", "gv_upper", "cubic_cap", "mixed_cubic")
+                t["source"]
+                in ("gv_affine", "gv_upper", "cubic_cap", "mixed_cubic", "prefix_cuts")
                 for t in B.values()
             ):
                 expressions = height_rules(
@@ -903,9 +939,14 @@ def run(
                     affine=affine and k in (3, 5),
                     upper=affine and upper and cuts and k in (3, 5),
                     cap=any(
-                        t["source"] in ("cubic_cap", "mixed_cubic") for t in B.values()
+                        t["source"] in ("cubic_cap", "mixed_cubic", "prefix_cuts")
+                        for t in B.values()
                     ),
-                    mixed=any(t["source"] == "mixed_cubic" for t in B.values()),
+                    mixed=any(
+                        t["source"] in ("mixed_cubic", "prefix_cuts")
+                        for t in B.values()
+                    ),
+                    growth=any(t["source"] == "prefix_cuts" for t in B.values()),
                 )
                 for var in original:
                     if var in expressions:
@@ -1011,6 +1052,11 @@ if __name__ == "__main__":
         help="Omit the short residual quadric equations",
     )
     p.add_argument(
+        "--without-prefix-cuts",
+        action="store_true",
+        help="Omit the tests on entire plane prefixes and weighted sections",
+    )
+    p.add_argument(
         "--without-mixed-cubic",
         action="store_true",
         help="Omit the degree 7k compact matrix and flag equations",
@@ -1112,4 +1158,5 @@ if __name__ == "__main__":
             not args.without_split_axes,
             not args.without_terminal_axes,
             not args.without_mixed_cubic,
+            not args.without_prefix_cuts,
         )
