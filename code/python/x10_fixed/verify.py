@@ -104,13 +104,13 @@ def inspect_branch(branch, stem):
         stats[r,'polar'] += 1
     assert len(seen)==2275 and len(poles)==970
     assert set(pivots)=={4,6,7,8,9,10}
-    rank_table = csv_rows({'gv':'refined','gv130':'constrained','geometric':'extended'}[branch]+'_ranks')
+    rank_table = csv_rows({'gv':'refined','gv130':'constrained','geometric':'extended','endpoint':'endpoint'}[branch]+'_ranks')
     assert len(rank_table)==10
     for t in rank_table:
         r = int(t['r'])
         assert int(t['polar'])==stats[r,'polar']
         assert int(t['free'])==sum(int(z.split('_')[1])==r for z in inputs)
-        if branch!='geometric':
+        if branch not in ('geometric','endpoint'):
             assert int(t['numerical'])==stats[r,'known'] and int(t['fixed_to64'])==fixed[r]
         else:
             assert int(t['known'])==stats[r,'known'] and int(t['zero'])==stats[r,'zero']
@@ -151,6 +151,53 @@ def compare(geom, gv):
     curves = csv_rows('curve_check')
     assert len(curves)==163 and sum(int(t['difference'])!=0 for t in curves)==6
     print('Common start and additional predictions', dict(counts))
+
+
+def check_endpoint(old, new, gv):
+    from math import comb
+    additions={key(t) for t in csv_rows('new_poles')}
+    comps=csv_rows('endpoint_comparison')
+    changed={key(t):t for t in csv_rows('endpoint_shifts')}
+    covered={k for k in new if new[k]['Omega']}
+    prior={k for k in old if old[k]['Omega']}
+    assert prior<=covered and len(covered-additions)==299
+    assert set(changed)=={k for k in prior if old[k]['Omega']!=new[k]['Omega']}
+    assert len(comps)==len(covered&additions) and {key(t) for t in comps}==covered&additions
+    for k in covered-additions:
+        assert gv[k]['Omega']==new[k]['Omega']==old[k]['Omega']
+    for k,t in changed.items():
+        assert int(t['difference'])==int(new[k]['Omega'])-int(old[k]['Omega'])
+    for t in comps:
+        k=key(t)
+        assert (old[k]['Omega'],new[k]['Omega'],gv[k]['Omega'])==(t['earlier_geometry'],t['endpoint'],t['GV'])
+        assert int(t['difference'])==int(t['GV'])-int(t['endpoint'])
+        assert int(t['cubic_effect'])==int(t['replace_cubic'])-int(t['endpoint'])
+        assert int(t['residual'])==int(t['GV'])-int(t['replace_cubic'])==0
+    for t in csv_rows('endpoint_tests'):
+        assert int(t['fixed'])==int(t['via_period']) and not int(t['difference'])
+    curves={(int(t['d']),int(t['i'])):int(t['Pplus']) for t in csv_rows('endpoint_curves')}
+    for t in csv_rows('endpoint_curve_check'):
+        d,i=int(t['d']),int(t['i'])
+        assert curves[d,i]==int(t['endpoint'])
+        assert int(t['GV'])-int(t['endpoint'])==int(t['difference'])
+        assert int(t['GV'])-int(t['replace_cubic'])==int(t['residual'])==0
+    terms=csv_rows('terminal_four_terms')
+    kernels={int(t['i']):int(t['kernel']) for t in csv_rows('terminal_kernel')}
+    charge,=csv_rows('terminal_four_charge')
+    assert [F(t['q']) for t in terms]==[F(i,16) for i in (49,25,17,9)]
+    parts=[int(t['signed']) for t in terms]
+    assert parts==[int(charge['row'+str(i)]) for i in range(1,5)]
+    assert -comb(11,2)*kernels[1]==int(charge['repeated'])
+    assert sum(parts)+int(charge['repeated'])==int(charge['Omega'])==int(new[4,1,5]['Omega'])==154401569088
+    assert new[4,1,5]['q_power']==charge['exponent']
+    tri={int(t['chi']):t for t in csv_rows('terminal_relation')}
+    y=int(tri[5]['rank_zero'])
+    p=231200
+    assert int(tri[5]['rank_one'])==y//2+5*p
+    assert int(tri[5]['rank_minus_one'])==y-5*p
+    assert int(tri[5]['dual_rank_one'])==y-5*p-288*int(tri[6]['rank_minus_one'])
+    print('Endpoint vs previous geometry',len(covered-prior),'additional,',len(changed),'revised. With GV',
+          sum(bool(int(t['difference'])) for t in comps),'differences, zero after cubic replacement.')
 
 
 def check_rank_four(gv):
@@ -253,6 +300,7 @@ def main():
     v = inspect_branch('gv','gv')
     assert prior==v
     compare(g,v)
+    check_endpoint(g,inspect_branch('endpoint','endpoint'),v)
     check_rank_four(v)
     if a.matrix:
         check_inverse()

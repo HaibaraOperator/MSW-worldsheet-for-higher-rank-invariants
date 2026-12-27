@@ -22,7 +22,7 @@ The solve tables give each term, including earlier controls. The following nonem
 | [25](pencil_25_solve.csv) | 200–204 | 595 · −332,928 · 92,296,080 · −16,899,552,480 · 2,298,769,706,877 | 1 |
 | [26](pencil_26_solve.csv) | 220–222 | 3,348 · −2,171,724 · 913,969,108 | 2 |
 
-The neutral degree-24 equation gives $\Omega_{4,0}[7]=339491525883004$. The degree-25 calculation gives the charged values $154401569088,-11606494508816,-944242946982128$ at grades 5, 6 and 7. The [degree-23 cross-check](pencil_23_25.csv) agrees through grade 6. Those calculations share lower data. Their agreement does not establish the weights of all exceptional strata. At grade 5 the geometric calculation gave $154401045614$, a difference of $523474$ that is retained in the [comparison](extended_changes.csv).
+The neutral degree-24 equation gives $\Omega_{4,0}[7]=339491525883004$. The degree-25 calculation gives the charged values $154401569088,-11606494508816,-944242946982128$ at grades 5, 6 and 7. The [degree-23 cross-check](pencil_23_25.csv) agrees through grade 6. Those calculations share lower data. Their agreement does not establish the weights of all exceptional strata. At grade 5 [the terminal calculation](ENDPOINT.md) gives the same $154401569088$. It accounts for the difference of $523474$ relative to the [earlier geometric calculation](extended_changes.csv).
 
 ## Carrying the genus-131 uncertainty
 

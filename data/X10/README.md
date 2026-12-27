@@ -26,7 +26,7 @@ The row key `(r,d)` uses charge conjugation, so `(3,1)` covers both nonzero resi
 
 Even with lower ranks fixed, the [modular constraints](https://arxiv.org/pdf/2204.02207#page=28) leave the following freedom. Grade ranges list all missing direct polar entries, including those related by a constraint.
 
-| Rank | Polar entries | Direct entries | Modular constraints | Direct inputs still needed | Missing direct grades by degree | [Geometry](fixed/extended_poles.csv) | [With GV](fixed/gv_poles.csv) | [Free with GV](fixed/RESULTS.md) |
+| Rank | Polar entries | Direct entries | Modular constraints | Direct inputs still needed | Missing direct grades by degree | [Geometry](fixed/endpoint_poles.csv) | [With GV](fixed/gv_poles.csv) | [Free with GV](fixed/RESULTS.md) |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|
 | 4 | 26 | 10 | 1 | 15 | `d=0` 4–8, `d=1` 3–8, `d=2` 3–7 | 19 | 22 | [1](fixed/BOUNDARY.md) |
 | 5 | 37 | 13 | 0 | 24 | `d=0` 5–12, `d=1,2` 4–11 | 18 | 18 | 19 |
