@@ -1,4 +1,4 @@
-"""Trace either marked cubic calculation through the complete polar systems."""
+"""Trace a marked cubic calculation through the complete polar systems."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -26,6 +26,10 @@ def reductions(k, src, gv, step):
         assert set(raw) == {
             curve(7 * k, 10 * k + i) for i in range(1, 2 if k == 2 else 3)
         }
+    elif step == "linked_boundary":
+        assert set(raw) == (
+            {curve(18, 37)} if k == 2 else {curve(26, 51), curve(27, 55)}
+        )
     else:
         assert step == "linked_mark" and set(raw) == {curve(8 * k, 14 * k + 1)}
     if gv:
@@ -149,8 +153,10 @@ if __name__ == "__main__":
     p.add_argument("--after", type=Path)
     p.add_argument("--dest", type=Path)
     p.add_argument(
-        "--step", choices=("mixed_marks", "linked_mark"), default="mixed_marks"
+        "--step",
+        choices=("mixed_marks", "linked_mark", "linked_boundary"),
+        default="mixed_marks",
     )
     a = p.parse_args()
-    for k in [2, 3, 5]:
+    for k in [2, 3] if a.step == "linked_boundary" else [2, 3, 5]:
         run(k, a.before, a.after, a.dest, a.step)

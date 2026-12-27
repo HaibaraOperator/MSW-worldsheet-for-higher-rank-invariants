@@ -19,11 +19,11 @@ The counts linked under geometry and GV give the independent input counts throug
 | X6 | 7 | [672](../../../data/X6/modular/modular_form_r7_combined.csv) | [562](../../../data/X6/modular/modular_form_r7_combined_gv.csv) | 605 | 388 / 252 | 3 | 19 |
 | X6 | 8 | [1,231](../../../data/X6/modular/modular_form_r8_combined.csv) | [1,023](../../../data/X6/modular/modular_form_r8_combined_gv.csv) | 1,014 | 699 / 461 | 0 | 3 |
 | X6 | 9 | [2,069](../../../data/X6/modular/modular_form_r9_combined.csv) | [1,723](../../../data/X6/modular/modular_form_r9_combined_gv.csv) | 1,494 | 1,095 / 700 | 3 | 0 |
-| X6 | 10 | [3,411](../../../data/X6/modular/modular_form_r10_combined.csv) | [2,889](../../../data/X6/modular/modular_form_r10_combined_gv.csv) | 2,279 | 1,733 / 1,166 | 4 | 0 |
+| X6 | 10 | [3,410](../../../data/X6/modular/modular_form_r10_combined.csv) | [2,889](../../../data/X6/modular/modular_form_r10_combined_gv.csv) | 2,279 | 1,733 / 1,166 | 4 | 0 |
 | X8 | 7 | [394](../../../data/X8/modular/modular_form_r7_combined.csv) | [368](../../../data/X8/modular/modular_form_r7_combined_gv.csv) | 331 | 191 / 164 | 2 | 20 |
 | X8 | 8 | [696](../../../data/X8/modular/modular_form_r8_combined.csv) | [623](../../../data/X8/modular/modular_form_r8_combined_gv.csv) | 516 | 326 / 255 | 3 | 5 |
 | X8 | 9 | [1,157](../../../data/X8/modular/modular_form_r9_combined.csv) | [1,019](../../../data/X8/modular/modular_form_r9_combined_gv.csv) | 771 | 529 / 396 | 3 | 2 |
-| X8 | 10 | [1,836](../../../data/X8/modular/modular_form_r10_combined.csv) | [1,616](../../../data/X8/modular/modular_form_r10_combined_gv.csv) | 1,118 | 811 / 597 | 3 | 0 |
+| X8 | 10 | [1,835](../../../data/X8/modular/modular_form_r10_combined.csv) | [1,616](../../../data/X8/modular/modular_form_r10_combined_gv.csv) | 1,118 | 811 / 597 | 3 | 0 |
 
 | Model | Basis and inverse | Exponents | Ranks 1–6, geometry / GV | Matrix checks | Reference checks | Nonzero assignments | Synthetic test |
 |---|---|---|---|---|---|---|---|

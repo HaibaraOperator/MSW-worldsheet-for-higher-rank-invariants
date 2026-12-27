@@ -109,10 +109,15 @@ GEOMETRY_STEPS = (
     "quartic_prefix",
     "mixed_marks",
     "linked_mark",
+    "linked_boundary",
 )
 AFFINE_STEPS = {"seven_prefix", "sextic_alternating"}
 INDEX_STEPS = {"six_prefix", "quartic_prefix"} | AFFINE_STEPS
 STEP_MODELS = {
+    "linked_boundary": (
+        "X6",
+        "X8",
+    ),
     "quartic_prefix": (
         "X6",
         "X8",

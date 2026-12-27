@@ -1,0 +1,4 @@
+X,degree,loss,x,w,z,onset,outer_loss,inner_loss,residual_loss,outer,inner,coefficient
+X8,18,37,2,6,10,36,0,0,1,64,32,2048
+X8,18,37,2,6,10,36,0,1,0,64,-6216,-397824
+X8,18,37,2,6,10,36,1,0,0,-13320,32,-426240

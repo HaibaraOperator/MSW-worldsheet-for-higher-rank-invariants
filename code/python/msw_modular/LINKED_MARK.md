@@ -52,7 +52,7 @@ These are compact incidence counts. Assume the one-point strata exhaust the extr
 ```sh
 python -B linked_mark.py --gv
 python -B combined.py --gv --verify --without-linked-mark --dest before
-python -B combined.py --gv --verify --dest after
+python -B combined.py --gv --verify --without-linked-boundary --dest after
 python -B mixed_marks_check.py --step linked_mark --before before --after after
 ```
 

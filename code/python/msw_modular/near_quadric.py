@@ -32,13 +32,20 @@ def quadratic_limit(n, v, k=K, e=None, through=0):
     return e + 1
 
 
-def splits(n, a, v, detail, k, e, through, refine=None):
+def splits(n, a, v, detail, k, e, through, refine=None, *, first_piece=None):
     q = quadratic_limit(n, v, k, e, through)
     for b in range(1, a):
         c = a - b
         for x in range(1, ceil(F(b * n, a) - F(k * b * c, 2))):
             left = avoid(k, x, b, max(-1, e - n + x))
             right = avoid(k, n - x, c, max(-1, e - x))
+            if first_piece is not None:
+                upper = min(left, semistable(k, x, b))
+                if upper < left and left + c * x + right >= v:
+                    first_piece.append(
+                        (name(k), n, P(k, n) - v, a, b, x, left, upper, right, v)
+                    )
+                left = upper
             start = left + c * x + right
             if start < v:
                 continue
@@ -62,6 +69,11 @@ def splits(n, a, v, detail, k, e, through, refine=None):
                     k=k,
                     e=e - x,
                     through=max(0, through - x),
+                    split_test=(
+                        None
+                        if first_piece is None
+                        else lambda *args: splits(*args, first_piece=first_piece)
+                    ),
                 )
             ):
                 # Subtract the kernel degree from both inherited cutoffs.
