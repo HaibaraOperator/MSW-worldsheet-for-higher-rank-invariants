@@ -10,10 +10,10 @@ Sort the charge-conjugation representatives with nonnegative exponent by increas
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 5 | 6 | 14 | 4 | 13 | 158 | 0 | 0 |
 | 6 | 31 | 25 | 29 | 24 | 189 | 0 | 0 |
-| 7 | 49 | 36 | 46 | 35 | 162 | 0 | 0 |
+| 7 | 48 | 36 | 46 | 35 | 162 | 0 | 0 |
 | 8 | 81 | 49 | 68 | 46 | 160 | 0 | 0 |
-| 9 | 108 | 64 | 83 | 60 | 108 | 0 | 0 |
-| 10 | 186 | 86 | 119 | 75 | 54 | 132 | 65 |
+| 9 | 107 | 64 | 83 | 60 | 108 | 0 | 0 |
+| 10 | 184 | 86 | 119 | 75 | 54 | 130 | 65 |
 
 ## Rank five gives a finite test using only early descendants
 
@@ -51,7 +51,7 @@ The 154 fixedgv rows are independent identities because each has a distinct left
 
 Only rank nine with GV needs more than the first $n$ positions. Its first 83 rows have rank 82. The [primitive integral null vector](nonpolar_null9.csv) changes 33 free entries while leaving all 83 observations unchanged. The dependent polar entry changes according to [the period relation](fixedgv_directions.csv). Discard row 83, $(4,59)$, and include row 84, $(0,60)$. The new square matrix has determinant $58316338$ modulo $1000000007$. This also proves independence of the first 82 rows.
 
-At rank ten each of the six representatives has only nine nonpolar positions through grade 64. All 54 are independent. A further 65 measurements with GV, or 132 with geometry alone, would be needed for this method. The last selected positions are $(3,75)$ and $(4,86)$ respectively. For grades above 64 these are **responses to changes of polar data**, with the unknown absolute offset cancelled. No absolute high-grade values are inferred here.
+At rank ten each of the six representatives has only nine nonpolar positions through grade 64. All 54 are independent. A further 65 measurements with GV, or 130 with geometry alone, would be needed for this method. The last selected positions are $(3,75)$ and $(5,86)$ respectively. For grades above 64 these are **responses to changes of polar data**, with the unknown absolute offset cancelled. No absolute high-grade values are inferred here.
 
 ## Verification
 

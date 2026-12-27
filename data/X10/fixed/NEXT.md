@@ -64,6 +64,25 @@ $$
 $$
 after adding that residual. This agrees with the [period test](closure_tests.csv). It supplies the extra geometric input for deficit four at width six. The [middle-sector calculation](MULTI.md) then gives $\Omega_{6,3}[12]=-46376685107737745949896$ without using period coefficients.
 
+## The first degree-eleven term
+
+[Geometric ordinary counts](fixedgeo_ordinary.csv) · [Geometric curves](fixedgeo_curves.csv) · [Period comparisons](closure_tests.csv)
+
+At width $249/50$ the next degree-eleven loss is 31. Twisting by four gives the triple $(1,5,3)$ at characteristic $58-31-12=15$. The integral-centre parameter is $14/5$. The terminal ceiling is 12. At parameter $4/3$ the only two groupings are $(2A,B)$ and $(A,A+B)$ for $A=(1,2,2)$, $B=(-1,1,-1)$. Their individual characteristics are six and three. The triple $A+B$ needs characteristic nine and has ceiling six before the unique pencil-line split. The doubled pencil $2A$ attains its own ceiling of 12. These support tests are implemented in ninth_degree.py.
+
+Under the saturated presentation hypothesis use a pencil ideal twisted by two for $A$ and the shifted line $\mathcal O(-1)[1]$ for $B$. The pairing is $m=3+6+(2+2)/2=11$. Count the shared incidence once. The one-section computation in pencil_matrix.py gives the same result as the simple residue of the two-pencil flag,
+$$
+ W_{11,31}=\tfrac12(3m)^2+2m\cdot\tfrac{21}{4}=660 .
+$$
+Solving the triangular geometric curve equation gives $P^+_{11,31}=340553777900343062485163081131970179$. The period-derived ordinary count agrees. The following four primitive entries can now be calculated in the run without period data. They were already available in the GV-assisted branch.
+
+| $(r,d,j)$ | $\Omega$ |
+|---|---:|
+| $(7,3,12)$ | 4073622595222305684 |
+| $(9,2,21)$ | 17500583416884825163153965686371 |
+| $(10,0,29)$ | −499065054052106923315734075875472510262 |
+| $(10,1,26)$ | −1426057317196478001355097976491797456 |
+
 ## The smaller square at rank ten
 
 The [marked square](MULTI.md) at squared radius $25/4$ extends through grades 36 and 37 with GV data. At centre $-9/2$ enumerate also the smaller squared radii at the nearest integral centre $-4$. At grade 36 both candidates at $17/4$ fail a shorter support bound. At grade 37 the four candidates at $9/4$ fail, and three groupings survive at $17/4$. Write

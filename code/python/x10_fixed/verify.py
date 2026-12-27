@@ -337,7 +337,7 @@ def closing(old,geo,gv):
     t0={key(t):t for t in traces}
     known=lambda d:{k:int(t['Omega']) for k,t in d.items()if t['Omega']}
     G,V,P=map(known,(geo,gv,old))
-    assert len(G)==504 and len(V)==616 and G.keys()<=V.keys()
+    assert len(G)==508 and len(V)==616 and G.keys()<=V.keys()
     assert len(t0)==len(G)-299 and len(traces)==len(t0)
     assert {k for k,v in G.items()if V[k]!=v}=={k for k,t in t0.items()if int(t['difference'])}
     for k,t in t0.items():
@@ -365,6 +365,11 @@ def closing(old,geo,gv):
     m,a,b=27,3,F(21,4)
     assert m**3*a**4*F(1,2)+4*m*m*a*a*b+4*m*b*b==F(3751677,4)
     assert dict((int(t['j']),F(t['kernel'])) for t in csv_rows('multi_gv_poles')if t['r']=='10')=={j:(F(3751677,4)if j==37 else 0)for j in range(31,38)}
+    m=11
+    d11=F(9*m*m,2)+2*m*F(21,4)
+    assert d11==660==int(next(t['W']for t in csv_rows('fixedgeo_ordinary')if (t['D'],t['i'])==('11','31')))
+    assert int(next(t['Pplus']for t in csv_rows('fixedgeo_curves')if (t['d'],t['i'])==('11','31')))==340553777900343062485163081131970179
+    assert all(G[k]==V[k]for k in [(7,3,12),(9,2,21),(10,0,29),(10,1,26)])
     assert int(csv_rows('reflection_nine')[-1]['W'])==-10576467180720722
     for t in csv_rows('fold_seven'):
         assert G[key(t)]==int(t['Omega'])
@@ -424,7 +429,7 @@ def closing(old,geo,gv):
         assert int(t['GV'])-curves[d,i]==int(t['difference'])
         if d==3 and 6<=i<=50:assert int(t['reflection_effect'])==1440*(i-6)
         assert int(t['GV'])==int(t['earlier_cubic'])+int(t['reflection_effect'])==curves[d,i]
-    assert sum(bool(int(t['reflection_effect']))for t in traces)==43
+    assert sum(bool(int(t['reflection_effect']))for t in traces)==47
     for t in csv_rows('reflection_cubic'):
         assert F(t['Pplus'])==curves[3,int(t['loss'])]==F(t['reflected'])+F(t['primitive'])+F(t['triple'])+F(t['products'])-F(t['reflected_products'])
     for t in csv_rows('reflection_rank_two'):

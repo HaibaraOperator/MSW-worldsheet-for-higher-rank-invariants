@@ -2,9 +2,11 @@
 
 [Geometric poles](fixedgeo_poles.csv) · [GV-assisted poles](fixedgv_poles.csv) · [Comparison](closure_comparison.csv) · [Cubic reflection](REFLECTION.md) · [Rank four without GV](FOLD.md) · [Higher grades](MULTI.md) · [Rank five](FIVE.md) · [Grade seven](SEVENTH.md) · [Grades eight and nine](NEXT.md) · [Read a coefficient](../../../code/python/x10_fixed/REPRODUCE.md)
 
-**Ranks one through four close conditionally without GV inputs. Ranks five through ten remain incomplete.** Fixed geometric inputs give numerical values for **504 of 970** polar entries. With GV data the count rises to **616 of 970**. Both totals include 111 zeros. Neither run imports a wall-crossing formula or a spectrum obtained by changing stability conditions. The signed fixed-flag identities and virtual section relation require further justification.
+**Ranks one through four close conditionally without GV inputs. Ranks five through ten remain incomplete.** Fixed geometric inputs give numerical values for **508 of 970** polar entries. With GV data the count rises to **616 of 970**. Both totals include 111 zeros. Neither run imports a wall-crossing formula or a spectrum obtained by changing stability conditions. The signed fixed-flag identities and virtual section relation require further justification.
 
 ## What changed
+
+The [leading degree-eleven pencil count](NEXT.md#the-first-degree-eleven-term) gives $W_{11,31}=660$ and recovers four more primitive coefficients with no GV input. These are $(7,3,12)$, $(9,2,21)$, $(10,0,29)$ and $(10,1,26)$. All four agree with the previously computed GV-assisted values.
 
 The [geometric rank-four calculation](FOLD.md) supplies both remaining grade-seven poles. A new section equation fixes the first nonpolar middle coefficient. Its slope of −22 in the last unknown polar coordinate determines the final pair at grade eight. All 26 rank-four poles agree with the separate GV-assisted solve. The [multiple-point calculation](MULTI.md) gives grades 8–12 at rank six in geometry, continuing through 14 with GV. The GV branch also reaches grades 18–19 in the neutral rank-eight sector and 33–37 in the middle rank-ten sector. The [last two grades](NEXT.md) test a second square at a smaller radius.
 
@@ -30,19 +32,19 @@ The indices use 35 charge-conjugation representatives. The starting 299 entries 
 | 4 | 26 | 15 | 26 | 0 | 26 | 0 | 0 |
 | 5 | 37 | 16 | 31 | 6 | 33 | 4 | 4 |
 | 6 | 71 | 24 | 39 | 31 | 41 | 30 | 29 |
-| 7 | 98 | 31 | 48 | 49 | 51 | 47 | 46 |
+| 7 | 98 | 31 | 49 | 48 | 51 | 47 | 46 |
 | 8 | 165 | 49 | 83 | 81 | 96 | 69 | 68 |
-| 9 | 217 | 59 | 108 | 108 | 133 | 84 | 83 |
-| 10 | 336 | 85 | 149 | 186 | 216 | 120 | 119 |
-| **All** | **970** | **299** | **504** | **461** | **616** | **354** | **349** |
+| 9 | 217 | 59 | 109 | 107 | 133 | 84 | 83 |
+| 10 | 336 | 85 | 151 | 184 | 216 | 120 | 119 |
+| **All** | **970** | **299** | **508** | **457** | **616** | **354** | **349** |
 
-The [geometric ranges](fixedgeo_ranges.csv) and [ranges with GV](fixedgv_ranges.csv) give the last contiguous grade and the first gap for each series. At rank 10 the last contiguous grades with GV are 34, 35, 35, 34, 35, 37 in order of degree representative 0 through 5. All six sectors are polar through grade 55.
+The [geometric ranges](fixedgeo_ranges.csv) and [ranges with GV](fixedgv_ranges.csv) give the last contiguous grade and the first gap for each series. At rank 10 the last contiguous grades with GV are 34, 35, 35, 34, 35, 37 in order of degree representative 0 through 5. All six sectors are polar through grade 55. In the same order the geometry-only calculation reaches grades 29, 26, 26, 23, 19, 22. The [first missing curve inputs](fixedgeo_missing.csv) are recorded for 96 attempted evaluations. A first missing input identifies where that evaluation stops. Further data may be needed after it is supplied.
 
 ## What agrees, what remains in dispute
 
-All **504 shared polar entries agree**, including 205 entries beyond the common starting data. A further 112 are numerical only with GV. The [position comparison](closure_comparison.csv) also records a sensitivity test that puts back just the earlier cubic tail. That substitution changes 43 results on the expanded domain. The [curve comparison](closure_curve_check.csv) has 1,645 overlaps, all equal. The earlier cubic values were lower by $1440(i-6)$ for losses 7 through 50. The present agreement tests the new geometric identity but does not establish the precise stratum responsible for the earlier discrepancy.
+All **508 shared polar entries agree**, including 209 entries beyond the common starting data. A further 108 are numerical only with GV. The [position comparison](closure_comparison.csv) also records a sensitivity test that puts back just the earlier cubic tail. That substitution changes 47 results on the expanded domain. The [curve comparison](closure_curve_check.csv) has 1,646 overlaps, all equal. The earlier cubic values were lower by $1440(i-6)$ for losses 7 through 50. The present agreement tests the new geometric identity but does not establish the precise stratum responsible for the earlier discrepancy.
 
-The [ordinary checks](closure_tests.csv) include all 55 tested fixed Euler counts. Agreement with a GV-derived value can reflect common inputs. The [independent run log](geometry_inputs_used.csv) lists the external data opened by the geometry-only run. The code archive contains earlier case files and the new calculations. For older methods consult [the case index](new_poles.csv), [endpoint geometry](ENDPOINT.md), [section counts](SECTIONS.md) and [the earlier degree-26 reduction](BOUNDARY.md). Those files preserve earlier predictions where the calculations differ.
+The [ordinary checks](closure_tests.csv) include all 56 tested fixed Euler counts. Agreement with a GV-derived value can reflect common inputs. The [independent run log](geometry_inputs_used.csv) lists the external data opened by the geometry-only run. The code archive contains earlier case files and the new calculations. For older methods consult [the case index](new_poles.csv), [endpoint geometry](ENDPOINT.md), [section counts](SECTIONS.md) and [the earlier degree-26 reduction](BOUNDARY.md). Those files preserve earlier predictions where the calculations differ.
 
 ## Coefficients through grade 64
 
@@ -50,14 +52,14 @@ Each compressed file contains 2,275 exact formulas covering all representative s
 
 | Inputs | Numerical | Symbolic | Free coordinates | Formulas | Index |
 |---|---:|---:|---|---|---|
-| Fixed geometry | 978 | 1297 | [461 inputs](fixedgeo_inputs.json) | [JSON Lines, gzip](fixedgeo_through64.jsonl.gz) | [CSV](fixedgeo_index64.csv) |
+| Fixed geometry | 982 | 1293 | [457 inputs](fixedgeo_inputs.json) | [JSON Lines, gzip](fixedgeo_through64.jsonl.gz) | [CSV](fixedgeo_index64.csv) |
 | With GV | 1090 | 1185 | [349 inputs](fixedgv_inputs.json) | [JSON Lines, gzip](fixedgv_through64.jsonl.gz) | [CSV](fixedgv_index64.csv) |
 
 ## How much nonpolar data could close the gaps?
 
 The [nonpolar calculation](NONPOLAR.md) tests each rank with all smaller ranks fixed. At rank five the GV-assisted solution has four open polar coordinates. Its first four nonpolar indices would fix them. They must satisfy one explicit congruence. The [154 further relations](nonpolar_predictions5.csv) express all remaining rank-five nonpolar coefficients through grade 64 in terms of those four. With geometry alone the corresponding counts are six and 152.
 
-At rank ten all 54 nonpolar positions through grade 64 together would still leave 65 free parameters with GV, or 132 without GV. The [exact response matrices](nonpolar_matrix.jsonl.gz) reach full rank at grades 75 and 86 respectively. This is a test of differences with lower data held fixed. The new matrices do not supply the missing observations or the absolute offsets beyond grade 64.
+At rank ten all 54 nonpolar positions through grade 64 together would still leave 65 free parameters with GV, or 130 without GV. The [exact response matrices](nonpolar_matrix.jsonl.gz) reach full rank at grades 75 and 86 respectively. This is a test of differences with lower data held fixed. The new matrices do not supply the missing observations or the absolute offsets beyond grade 64.
 
 ## Information from the worldsheet
 
