@@ -49,12 +49,49 @@ def choices(model):
             "middle",
             "middle_gv",
         ),
-    }[model]
+    }[model] + ("combined", "combined_gv")
+
+
+def combined_rules(src, mode):
+    """Pull back the rank-three affine system to the current combined coordinates."""
+    from read_dual import coordinates, pieces
+
+    free = coordinates(src, 3, mode)
+    rows = {}
+    for t in read(src / f"{mode}_polar.csv"):
+        if t["r"] == "3" and t["parameter"] and t["parameter"] not in free:
+            assert t["status"] in ("numeric", "polynomial")
+            rows[key(t)] = t
+    terms = defaultdict(dict)
+    for t in pieces(src, 3, mode):
+        u = key(t)
+        if u not in rows:
+            continue
+        assert rows[u]["status"] == "polynomial"
+        variables = [x for x in (t["left"], t["right"]) if x]
+        assert len(variables) <= 1
+        a = variables[0] if variables else ""
+        assert not a or a in free
+        assert a not in terms[u]
+        terms[u][a] = int(t["coefficient"])
+    result = {}
+    for u, t in rows.items():
+        if t["status"] == "numeric":
+            result[t["parameter"]] = (int(t["Omega"]), "", 0)
+            continue
+        vals = terms[u]
+        result[t["parameter"]] = (
+            vals.get("", 0),
+            *(entry for a in sorted(vals) if a for entry in (a, vals[a])),
+        )
+    return result
 
 
 def replacements(src, model, mode):
     if mode not in choices(model):
         raise ValueError((model, mode))
+    if mode in ("combined", "combined_gv"):
+        return combined_rules(src, mode)
     replace = {a: (b, "", 0) for a, b in specialization(src).items()}
     frames = {
         "two_curve": ("alternating", "two_curve_frames"),
@@ -227,7 +264,22 @@ def check(k, mode, out):
             "dual": 10,
         },
     }
-    assert len(names) == expected[model][mode], (model, mode, len(names))
+    if mode in ("combined", "combined_gv"):
+        from read_dual import coordinates, inputs
+
+        assert names == set(coordinates(src, 3, mode))
+        rules = combined_rules(src, mode)
+        for offset in (0, 3):
+            values = {
+                a: ((j + offset) ** 2 % 17) - 8 for j, a in enumerate(sorted(names))
+            }
+            prior = inputs(src, values, 3, mode)
+            for a, w in rules.items():
+                assert prior[a] == w[0] + sum(
+                    b * values[x] for x, b in linear_terms(w).items()
+                )
+    else:
+        assert len(names) == expected[model][mode], (model, mode, len(names))
     replace = replacements(src, model, mode)
     t0 = {key(t): t for t in read(src / "boundary_polar.csv") if t["r"] == "3"}
     prim = {key(t): int(t["Omega"]) for t in read(src / f"{model}_r1_j1000.csv")}
@@ -310,6 +362,8 @@ def main():
             "quotients_gv",
             "middle",
             "middle_gv",
+            "combined",
+            "combined_gv",
         ),
         default="fixed",
     )

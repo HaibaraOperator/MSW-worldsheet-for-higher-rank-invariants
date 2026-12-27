@@ -90,7 +90,7 @@ def height_rules(
     return values
 
 
-GEOMETRY_STEPS = ("quadric_interval", "quadric_overlap")
+GEOMETRY_STEPS = ("quadric_interval", "quadric_overlap", "residual_nets")
 
 
 def additional_geometry(src, base, steps):
@@ -148,6 +148,7 @@ def substitute_height(
     linked=False,
     pencils=False,
     steps=(),
+    applied=None,
 ):
     """Substitute in both multipliers of every affected polar polynomial."""
     from dual_poly import expand
@@ -232,6 +233,8 @@ def substitute_height(
     values, latest = additional_geometry(
         src, values, steps if not gv and pencils else ()
     )
+    if applied is not None:
+        applied.update(values)
     extended = {}
     if not values:
         if not gv and path.exists():
@@ -388,6 +391,7 @@ def append_extensions(
     linked=True,
     pencils=True,
     steps=GEOMETRY_STEPS,
+    applied=None,
 ):
     model = name(k)
     extra = []
@@ -577,6 +581,7 @@ def append_extensions(
         linked,
         pencils,
         steps,
+        applied,
     )
     write(
         out / f"{prefix}_extra_terms.csv",
@@ -721,6 +726,7 @@ def analyze(
     linked=True,
     pencils=True,
     steps=GEOMETRY_STEPS,
+    applied=None,
 ):
     model = name(k)
     suffix = "_gv" if gv else ""
@@ -766,6 +772,7 @@ def analyze(
         linked and corrected,
         pencils and corrected,
         steps,
+        applied,
     )
     if corrected:
         screen(k, src, out, T, gv, septics)
@@ -858,7 +865,7 @@ def sample(out, dest):
     return {p: (7 * i * i + 11 * i + 17) % 197 - 98 for i, p in enumerate(sorted(raw))}
 
 
-def verify(src, out, gv, steps=()):
+def verify(src, out, gv, rules):
     """Test the parametrization at every terminal rank and under projection to the base."""
     suffix = "_gv" if gv else ""
     older = "dual" + suffix
@@ -867,24 +874,8 @@ def verify(src, out, gv, steps=()):
     full = inputs(out, values, 10, dest, True, base=src)
     old = coordinates(src, 10, older, True)
     if set(old) - (full.keys() | values.keys()):
-        active = {t["source"] for t in read(out / f"{dest}_polar.csv")}
-        rules = height_rules(
-            src,
-            "line_axes_height" in active,
-            "near_quadric" in active,
-            gv,
-            "quadric_line" in active,
-            "neutral_cuts_height" in active,
-            "gv_affine" in active,
-            "quadric_cuts" in active,
-            "gv_upper" in active,
-            "cubic_cap" in active,
-            "mixed_cubic" in active,
-            "prefix_cuts" in active,
-            "linked_cubic" in active,
-            "residual_pencils" in active,
-        )
-        rules, _ = additional_geometry(src, rules, steps if not gv else ())
+        # A later substitution can replace every visible label from an earlier step.
+        # Use the equations actually applied, then compare the original index system.
         for p in set(old) - (full.keys() | values.keys()):
             values[p] = sum(c * (values[w] if w else 1) for w, c in rules[p].items())
     test = {p: full[p] if p.startswith("u_") else values[p] for p in old}
@@ -956,6 +947,7 @@ def run(
         out = src
     else:
         out = out / name(k)
+    applied = {}
     A = analyze(
         k,
         src,
@@ -995,15 +987,12 @@ def run(
         linked,
         pencils,
         steps,
+        applied,
     )
     if check:
-        verify(
-            src,
-            out,
-            False,
-            steps if pencils and linked and growth and mixed and cap and cuts else (),
-        )
+        verify(src, out, False, applied)
     if gv:
+        applied_gv = {}
         B = analyze(
             k,
             src,
@@ -1043,8 +1032,9 @@ def run(
             linked,
             pencils,
             steps,
+            applied_gv,
         )
-        values = verify(src, out, True) if check else None
+        values = verify(src, out, True, applied_gv) if check else None
         for u, z in A.items():
             if z["Omega"]:
                 assert (z["Omega"], z["bar_Omega"]) == (

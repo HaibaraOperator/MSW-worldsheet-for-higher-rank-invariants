@@ -1,0 +1,7 @@
+X,degree,loss,residual,characteristic,locus,base,fibre,orientation,contribution
+X6,8,3,1,2,graph_line,7884,10,1,-78840
+X6,7,3,2,2,conic,6028452,4,-1,24113808
+X6,7,3,2,2,distinct,31074786,4,1,-124299144
+X6,7,3,2,2,diagonal,7884,1,1,-7884
+X6,7,3,2,2,elliptic_regular,-7884,4,1,31536
+X6,7,3,2,2,elliptic_special,7884,10,1,-78840

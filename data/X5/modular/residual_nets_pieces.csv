@@ -1,0 +1,6 @@
+X,degree,loss,residual,characteristic,locus,base,fibre,orientation,contribution
+X5,13,4,2,2,conic,609250,20,-1,-12185000
+X5,13,4,2,2,distinct,4131375,36,1,148729500
+X5,13,4,2,2,diagonal,2875,13,1,37375
+X5,12,4,3,2,twisted_cubic,317206375,10,1,3172063750
+X5,11,4,4,1,quartic_mark,569250,10,1,5692500
