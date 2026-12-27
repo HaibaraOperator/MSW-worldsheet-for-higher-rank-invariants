@@ -14,7 +14,7 @@ from read_six import evaluate, locate
 K = {"X5": 5, "X6": 3, "X8": 2}
 
 
-def delta(src, rank, values):
+def delta(src, rank, values, longer=False):
     """Only the shifts of fixed inputs are propagated separately."""
     if rank < 6:
         return {}
@@ -23,7 +23,10 @@ def delta(src, rank, values):
     changes = shifts(src, rank)
     D = {u: v for u, v in changes.items() if u[0] == rank}
     seen = set()
-    for t in read(src / f"r{rank}_fixed_delta.csv"):
+    response = read(src / f"r{rank}_fixed_delta.csv")
+    if longer and rank == 6:
+        response.extend(read(src / "X5_r6_longer_delta.csv"))
+    for t in response:
         u = key(t)
         p = t["parameter"]
         assert u[0] == rank and (u, p) not in seen and u not in changes
@@ -40,7 +43,7 @@ def section(src, model, r, vals, extended):
                 yield u, int(t["Omega"]), F(t["bar_Omega"])
         return
     if r <= 8:
-        for row in evaluate(src, model, vals, r, extended and r <= 7):
+        for row in evaluate(src, model, vals, r, extended if r <= 7 else False):
             _, a, d, j, _, q, num, _, bar, _, _ = row
             if F(q) < 0 or extended:
                 yield (a, d, j), num, bar
@@ -74,7 +77,7 @@ def assignment(src, model, top, values, gv=False, extended=False):
     integers = {}
     for r in range(1, top + 1):
         chosen = {z: v for z, v in vals.items() if basis[z] <= r}
-        D = delta(src, r, chosen) if model == "X5" else {}
+        D = delta(src, r, chosen, extended == "longer") if model == "X5" else {}
         tab = {
             u: (v + D.get(u, 0), w + D.get(u, 0))
             for u, v, w in section(src, model, r, chosen, extended)
@@ -118,6 +121,11 @@ def main():
     p.add_argument("rank", type=int)
     p.add_argument("--gv", action="store_true")
     p.add_argument("--extended", action="store_true")
+    p.add_argument(
+        "--longer",
+        action="store_true",
+        help="Include all extended grades and the additional coefficients at ranks 4 to 6",
+    )
     p.add_argument("--output", type=Path)
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument(
@@ -137,7 +145,11 @@ def main():
             p.error("Supply each coordinate exactly once")
     else:
         vals = {z: (-1) ** i * (1 + i % 7) for i, z in enumerate(sorted(names))}
-    rows = list(assignment(src, a.model, a.rank, vals, a.gv, a.extended))
+    rows = list(
+        assignment(
+            src, a.model, a.rank, vals, a.gv, "longer" if a.longer else a.extended
+        )
+    )
     print(
         a.model,
         a.rank,

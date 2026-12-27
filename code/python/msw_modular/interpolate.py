@@ -294,7 +294,12 @@ def decompose(inv, series):
 
 
 def low_jet(k, r, L, folder=None):
-    folder = folder or ROOT / "basis" / name(k)
+    if folder is None:
+        folder = ROOT / "basis" / name(k)
+        if not (folder / f"{name(k)}_r1_j1000.csv").is_file():
+            from read_six import locate
+
+            folder = locate(name(k))
     n = 1000 if r < 3 else 100
     rows = read(folder / f"{name(k)}_r{r}_j{n}.csv")
     if r == 3 and L > n:

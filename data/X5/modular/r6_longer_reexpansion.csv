@@ -1,0 +1,7 @@
+X,r,mode,test,parameters,independent_poles,rows,common_origin,moments,old_moments
+X5,6,combined,0,803,919,1643,1599,680,24
+X5,6,combined,1,803,919,1643,1599,680,24
+X5,6,combined,-2,803,919,1643,1599,680,24
+X5,6,combined_gv,0,671,919,1643,1599,680,24
+X5,6,combined_gv,1,671,919,1643,1599,680,24
+X5,6,combined_gv,-2,671,919,1643,1599,680,24

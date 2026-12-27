@@ -102,6 +102,13 @@ The [combined tables](code/python/msw_modular/COMBINED.md) cover 25,142 polar po
 | [X8](data/X8/modular/combined_gv_summary.csv) | 3,182 | [1,101](data/X8/modular/combined_polar.csv) | [1,552](data/X8/modular/combined_gv_polar.csv) | 1,042 | [6](data/X8/modular/modular_form_r3_combined.csv) / [5](data/X8/modular/modular_form_r3_combined_gv.csv) | 1,838 / 1,616 | [3](data/X8/modular/r10_pivot_family.csv) | [Changes](data/X8/modular/quartic_prefix_changes.csv) |
 | **Total** | **25,142** | **7,515** | **13,152** | **8,586** | **39 / 36** | **13,950 / 11,791** | [Rank 10](code/python/msw_modular/TEN.md) | [Tests](code/python/msw_modular/QUARTIC_PREFIX.md) |
 
+| [Nonnegative orders per sector](code/python/msw_modular/LONGER.md) | Rank 4 | Rank 5 | Rank 6 | Added formulas | [Inputs, geometry / GV](code/python/msw_modular/LONGER.md#all-order-formulas) |
+|---|---:|---:|---:|---:|---|
+| X5 | [60–61](data/X5/modular/X5_r4_longer_ranges.csv) | [50–51](data/X5/modular/X5_r5_longer_ranges.csv) | [45](data/X5/modular/X5_r6_longer_ranges.csv) | 978 | [803](data/X5/modular/modular_form_r6_combined.csv) / [671](data/X5/modular/modular_form_r6_combined_gv.csv) through rank 6 |
+| X6 | [62–63](data/X6/modular/X6_r4_longer_ranges.csv) | [57–58](data/X6/modular/X6_r5_longer_ranges.csv) | [46–47](data/X6/modular/X6_r6_longer_ranges.csv) | 740 | [347](data/X6/modular/modular_form_r6_combined.csv) / [310](data/X6/modular/modular_form_r6_combined_gv.csv) through rank 6 |
+| X8 | [61–62](data/X8/modular/X8_r4_longer_ranges.csv) | [56–57](data/X8/modular/X8_r5_longer_ranges.csv) | [44–45](data/X8/modular/X8_r6_longer_ranges.csv) | 507 | [209](data/X8/modular/modular_form_r6_combined.csv) / [204](data/X8/modular/modular_form_r6_combined_gv.csv) through rank 6 |
+| [Verification](code/python/msw_modular/longer_verify.py) | [Generator](code/python/msw_modular/longer_series.py) | [Bounds](code/python/msw_modular/LONGER.md#integer-recovery) | [Reader](code/python/msw_modular/read_combined.py) | **2,225** | [All-order families](code/python/msw_modular/LONGER.md#all-order-formulas) |
+
 ### X10 modular forms
 
 [Rank 1–3 formulas](data/X10/modular_form_X10.csv) · [5,005 coefficients through grade 1,000](data/X10/X10_coefficients_j1000.csv) · [Python generator](data/X10/modular_form_X10.py) · [Reconstruction notes](data/X10/README.md)

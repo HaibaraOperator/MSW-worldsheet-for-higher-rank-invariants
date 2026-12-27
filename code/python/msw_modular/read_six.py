@@ -44,6 +44,20 @@ def columns(path, model, rank, extended=False):
             products.append(path / f"{stem}more_products.csv")
         if rank == 6:
             covers.append(path / f"{stem}more_covers.csv")
+    if extended == "longer" and rank in (4, 5, 6):
+        if rank == 6 and model == "X5":
+            files.extend(
+                path / f"{stem}longer_d{block}.csv" for block in ("00-07", "08-15")
+            )
+        else:
+            files.append(path / f"{stem}longer.csv")
+        if rank == 6:
+            high = {"X8": 6, "X6": 9, "X5": 15}[model]
+            products.extend(
+                path / f"{stem}longer_products_d{lo:02d}-{min(lo + 3, high):02d}.csv"
+                for lo in range(0, high + 1, 4)
+            )
+            covers.append(path / f"{stem}longer_covers.csv")
     return files, products, covers
 
 
@@ -124,15 +138,28 @@ if __name__ == "__main__":
         action="store_true",
         help="Include extra grades at ranks three through six and at rank seven on X6 and X8",
     )
+    p.add_argument(
+        "--longer",
+        action="store_true",
+        help="Include the additional circle terms at ranks 4 to 6",
+    )
     p.add_argument("--folder", type=Path)
     p.add_argument("--set", nargs="*", default=[], metavar="u_d_j=value")
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
+    if a.longer and a.rank not in (4, 5, 6):
+        p.error("--longer is available here for ranks four to six")
     values = {z: int(v) for z, v in (t.split("=", 1) for t in a.set)}
     if len(values) != len(a.set):
         p.error("Duplicate parameter")
     rows = list(
-        evaluate(a.folder or locate(a.model), a.model, values, a.rank, a.extended)
+        evaluate(
+            a.folder or locate(a.model),
+            a.model,
+            values,
+            a.rank,
+            "longer" if a.longer else a.extended,
+        )
     )
     with a.output.open("x", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
