@@ -73,7 +73,21 @@ def check(k, grade):
                 k, grade, h, low, (M, inv, known, free, dep, C), dirs
             )
             expected = sols.copy()
-            for y in sorted(curve):
+            # A reduced coordinate can be the primitive index itself, even
+            # when the raw coefficients use a combination of several curves.
+            # Evaluate that combination in every independent specialization.
+            for u, t in rows.items():
+                name = t["parameter"]
+                if name in expected:
+                    assert t["status"] == "polynomial" and terms[u]
+                    raw = known[u] - v.Q(t["multicover"])
+                    expected["constant"] = [
+                        r + raw * b
+                        for r, b in zip(
+                            expected["constant"], expected.pop(name), strict=True
+                        )
+                    ]
+            for y in sorted(curve.intersection(expected)):
                 w = -7 if y == selected else 0
                 expected["constant"] = [
                     r + w * b

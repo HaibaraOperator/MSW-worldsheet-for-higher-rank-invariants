@@ -104,9 +104,12 @@ GEOMETRY_STEPS = (
     "graph_pair_mark",
     "outer_graph",
     "six_prefix",
+    "seven_prefix",
 )
-INDEX_STEPS = {"six_prefix"}
+AFFINE_STEPS = {"seven_prefix"}
+INDEX_STEPS = {"six_prefix"} | AFFINE_STEPS
 STEP_MODELS = {
+    "seven_prefix": ("X5",),
     "six_prefix": ("X5",),
     "graph_pair_mark": (
         "X6",
@@ -556,7 +559,8 @@ def append_extensions(
         additional.extend((t, "third_equal") for t in read(src / f"{case}.csv"))
     for label in steps:
         if label in INDEX_STEPS and model in STEP_MODELS[label]:
-            additional.extend((t, label) for t in read(src / f"{label}.csv"))
+            case = label + ("_gv" if gv and label in AFFINE_STEPS else "")
+            additional.extend((t, label) for t in read(src / f"{case}.csv"))
     for t, tag in additional:
         insert(t, tag)
         if not t["Omega"]:

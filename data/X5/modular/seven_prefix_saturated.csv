@@ -1,0 +1,2 @@
+X,degree,loss,profile,direction,blocks,growth,step,rank,degree_at_step,min_slope,lower_bound,allowed
+X5,7,3,31,dual,1,2 2 2 2 2 0,1,4,-7,-2,-31,-104/3
