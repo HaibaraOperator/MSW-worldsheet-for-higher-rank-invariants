@@ -4,15 +4,21 @@ import argparse
 from collections import Counter
 from fractions import Fraction
 from math import ceil
+from sys import intern
 
 from common import covers, key, lead, sectors
 from read_nine import evaluate, model
 from read_six import locate
 from verify_steps import label, stream
 
-MODELS = {"X8": 2, "X6": 3}
-HIGH = {"X8": 11239, "X6": 34331}
-TERMS = {"X8": (3, 6908, 45212, 7392), "X6": (4, 16943, 162244, 28640)}
+MODELS = {"X5": 5, "X8": 2, "X6": 3}
+SAME = {"X5": 23529, "X6": 6143, "X8": 2573}
+HIGH = {"X5": 227859, "X8": 11239, "X6": 34331}
+TERMS = {
+    "X5": (5, 58484, 1121569, 474524),
+    "X8": (3, 6908, 45212, 7392),
+    "X6": (4, 16943, 162244, 28640),
+}
 
 
 def upper(record):
@@ -81,7 +87,104 @@ def high_terms(path):
             assert pos not in ans
             ans[pos] = int(t["coefficient"])
     assert len(ans) == HIGH[model(path)]
+    for t in stream(path / "r10_polar_terms.csv"):
+        a = t["source"]
+        if t["status"] == "dependent" and a.startswith("u_10_"):
+            pos = key(t), (a,)
+            assert pos not in ans
+            ans[pos] = int(t["Omega_coefficient"])
+    assert len(ans) == HIGH[model(path)] + SAME[model(path)]
     return ans
+
+
+def family_records(path):
+    """Stream one file or the five indexed quintic files in pivot order."""
+    if model(path) != "X5":
+        yield from stream(path / "r10_pivot_family.csv")
+        return
+    want = {(10, d, 229) for d in (1, 2, 3, 4, 10)}
+    for rec in stream(path / "r10_pivot_index.csv"):
+        u = key(rec)
+        want.remove(u)
+        name = f"r10_pivot_family_d{u[1]:02d}.csv"
+        assert rec["X"] == "X5" and rec["file"] == name
+        count = Counter()
+        before = None
+        for row in stream(path / name):
+            assert key(row) == u
+            names = tuple(row[f] for f in ("first", "second", "third") if row[f])
+            assert before is None or before < names
+            before = names
+            count[len(names)] += 1
+            yield row
+        for degree, field in enumerate(("constants", "linear", "quadratic", "cubic")):
+            assert count[degree] == int(rec[field])
+        assert sum(count.values()) == int(rec["total"])
+    assert not want
+
+
+def check_six(path, fields, targets, counts):
+    """Count both the quintic rank-six responses and the separate fixed-input shift."""
+    seen = set()
+    for t in stream(path / "r10_fixed_delta.csv"):
+        u, p = key(t), t["parameter"]
+        assert t["X"] == "X5" and u in targets and (u, p) not in seen
+        assert Fraction(t["q_power"]) == lead(5, 10, u[1]) + u[2]
+        seen.add((u, p))
+        assert int(t["delta_Omega"])
+        counts["shift", fields[p] if p else 0] += 1
+    n = len(targets)
+    nf = Counter(fields.values())
+    sizes = {
+        (kind, r): n * (nf[6] if kind == "response" else 1) * (nf[r] if r else 1)
+        for kind in ("response", "shift")
+        for r in (0, 3, 4)
+    }
+    assert set(counts) == set(sizes)
+    for pair, size in sizes.items():
+        assert counts[pair] == size - (8 if pair == ("response", 4) else 0)
+    want = {
+        (grid, kind, r)
+        for kind, r in sizes
+        for grid in ("early" if not r else "primary", "secondary")
+    }
+    for t in stream(path / "r10_rank6_check.csv"):
+        g, part, r = t["grid"], t["part"], int(t["other_rank"])
+        want.remove((g, part, r))
+        assert t["X"] == "X5" and t["r"] == "10"
+        assert (10, int(t["worst_d"]), int(t["worst_j"])) in targets
+        assert int(t["positions"]) == sizes[part, r]
+        assert (
+            fields[t["input"]] == 6 if part == "response" else t["input"] == "u_6_13_23"
+        )
+        assert (fields[t["extra"]] if t["extra"] else 0) == r
+        digits = {"early": 27, "primary": 11, "secondary": 22}[g]
+        assert upper(t["max_distance"]) < Fraction(1, 10**digits)
+    assert not want
+
+
+def check_derivatives(path, deg):
+    x = model(path)
+    if x == "X5":
+        grids = {"early": 12, "late": 21}
+        degrees = range(1, 4)
+    else:
+        grids = {"primary": 7, "secondary": 22}
+        degrees = range(4)
+    missing = {(g, j) for g in grids for j in degrees}
+    positions = {}
+    for t in stream(path / "r10_derivative_check.csv"):
+        j = int(t["degree"])
+        missing.remove((t["grid"], j))
+        assert t["X"] == x and int(t["r"]) == 10
+        n, zeros = int(t["positions"]), int(t["zeros"])
+        assert positions.setdefault(j, n) == n and n - zeros == deg[j]
+        if j:
+            digits = grids[t["grid"]]
+            assert upper(t["max_distance"]) < Fraction(1, 10**digits)
+    assert not missing
+    if x == "X5":
+        assert positions == {1: 2150, 2: 463325, 3: 474525}
 
 
 def load(path):
@@ -99,10 +202,11 @@ def load(path):
     expected = high_terms(path)
     deg = Counter()
     total = Counter()
-    for t in stream(path / "r10_pivot_family.csv"):
+    six = Counter()
+    for t in family_records(path):
         u = key(t)
         keys = tuple(t[a] for a in ("first", "second", "third"))
-        z = tuple(a for a in keys if a)
+        z = tuple(intern(a) for a in keys if a)
         assert (*sorted(z), *([""] * (3 - len(z)))) == keys
         assert u in targets and z not in rows[u]
         ranks = [fields[a] for a in z]
@@ -111,9 +215,11 @@ def load(path):
         assert value or not z
         rows[u][z] = value
         total[len(z)] += 1
-        if any(7 <= r <= 9 for r in ranks):
+        if any(r >= 7 for r in ranks):
             assert expected.pop((u, z)) == value
-        elif all(r <= 6 for r in ranks):
+        elif x == "X5" and 6 in ranks:
+            six["response", sum(ranks) - 6] += 1
+        elif z or x != "X5":
             deg[len(z)] += 1
     assert not expected
     assert tuple(total[m] for m in range(4)) == TERMS[x]
@@ -144,16 +250,9 @@ def load(path):
         else:
             assert t["kind"] == "check"
     assert not wanted
-    missing = {(g, j) for g in ("primary", "secondary") for j in range(4)}
-    for t in stream(path / "r10_derivative_check.csv"):
-        j = int(t["degree"])
-        missing.remove((t["grid"], j))
-        assert t["X"] == x and int(t["r"]) == 10
-        assert int(t["positions"]) - int(t["zeros"]) == deg[j]
-        if j:
-            digits = 7 if t["grid"] == "primary" else 22
-            assert upper(t["max_distance"]) < Fraction(1, 10**digits)
-    assert not missing
+    if x == "X5":
+        check_six(path, fields, targets, six)
+    check_derivatives(path, deg)
     return fields, rows
 
 

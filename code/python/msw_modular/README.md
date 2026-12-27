@@ -18,12 +18,12 @@ The independent branch and the original modular files use the fixed-polynomial D
 | X6 | [Polar CSV](../../../data/X6/modular/polar.csv) | [Rank](../../../data/X6/modular/summary.csv) · [Sector](../../../data/X6/modular/coverage.csv) | [Formula CSV](../../../data/X6/modular/modular_form_X6.csv) | [1](../../../data/X6/modular/X6_r1_j1000.csv) · [2](../../../data/X6/modular/X6_r2_j1000.csv) · [3](../../../data/X6/modular/X6_r3_j100.csv) |
 | X8 | [Polar CSV](../../../data/X8/modular/polar.csv) | [Rank](../../../data/X8/modular/summary.csv) · [Sector](../../../data/X8/modular/coverage.csv) | [Formula CSV](../../../data/X8/modular/modular_form_X8.csv) | [1](../../../data/X8/modular/X8_r1_j1000.csv) · [2](../../../data/X8/modular/X8_r2_j1000.csv) · [3](../../../data/X8/modular/X8_r3_j100.csv) |
 
-| Current combined data · [assumptions](COMBINED.md) | Polar positions | Geometry | With GV | Nonzero with GV | Inputs at rank 3 with GV | Inputs through rank 10 with GV | New curve equations |
+| Current combined data · [assumptions](COMBINED.md) | Polar positions | Geometry | With GV | Nonzero with GV | Inputs at rank 3 with GV | Inputs through rank 10 with GV | Rank 10 pivot equations |
 |---|---:|---:|---:|---:|---:|---:|---|
-| [X5](../../../data/X5/modular/combined_gv_summary.csv) | 15,811 | [4,442](../../../data/X5/modular/combined_polar.csv) | [8,351](../../../data/X5/modular/combined_gv_polar.csv) | 5,379 | 24 | 7,290 | [CSV](../../../data/X5/modular/linked_cubic_gv.csv) |
-| [X6](../../../data/X6/modular/combined_gv_summary.csv) | 6,149 | [1,789](../../../data/X6/modular/combined_polar.csv) | [3,242](../../../data/X6/modular/combined_gv_polar.csv) | 2,158 | 10 | 2,891 | [CSV](../../../data/X6/modular/linked_cubic_gv.csv) |
-| [X8](../../../data/X8/modular/combined_gv_summary.csv) | 3,182 | [1,019](../../../data/X8/modular/combined_polar.csv) | [1,551](../../../data/X8/modular/combined_gv_polar.csv) | 1,041 | 5 | 1,617 | [CSV](../../../data/X8/modular/linked_cubic_gv.csv) |
-| **Total** | **25,142** | **7,250** | **13,144** | **8,578** | **39** | **11,798** | [Derivation](LINKED_CUBIC.md) |
+| [X5](../../../data/X5/modular/combined_gv_summary.csv) | 15,811 | [4,442](../../../data/X5/modular/combined_polar.csv) | [8,351](../../../data/X5/modular/combined_gv_polar.csv) | 5,379 | 24 | 7,290 | [5](../../../data/X5/modular/r10_pivot_index.csv) |
+| [X6](../../../data/X6/modular/combined_gv_summary.csv) | 6,149 | [1,789](../../../data/X6/modular/combined_polar.csv) | [3,242](../../../data/X6/modular/combined_gv_polar.csv) | 2,158 | 10 | 2,891 | [4](../../../data/X6/modular/r10_pivot_family.csv) |
+| [X8](../../../data/X8/modular/combined_gv_summary.csv) | 3,182 | [1,019](../../../data/X8/modular/combined_polar.csv) | [1,551](../../../data/X8/modular/combined_gv_polar.csv) | 1,041 | 5 | 1,617 | [3](../../../data/X8/modular/r10_pivot_family.csv) |
+| **Total** | **25,142** | **7,250** | **13,144** | **8,578** | **39** | **11,798** | [Rank 10](TEN.md) |
 
 An optional [two-mark calculation](CUBIC_TWO.md) fixes one further rank-three input on each of X6 and X8 under additional geometric hypotheses. The specialized [X6](../../../data/X6/modular/X6_r3_cubic_two.csv) and [X8](../../../data/X8/modular/X8_r3_cubic_two.csv) families have 14 and 10 inputs left respectively. The main files preserve the original parameter choices.
 

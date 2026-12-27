@@ -18,8 +18,8 @@ def delta(src, rank, values):
     """Only the shifts of fixed inputs are propagated separately."""
     if rank < 6:
         return {}
-    if rank > 9:
-        raise ValueError("X5 fixed-pole response is available through rank nine")
+    if rank > 10:
+        raise ValueError("X5 fixed-pole response is available through rank ten")
     changes = shifts(src, rank)
     D = {u: v for u, v in changes.items() if u[0] == rank}
     seen = set()
@@ -61,7 +61,7 @@ def assignment(src, model, top, values, gv=False, extended=False):
     """All polar slots with divisor check. Every free coordinate must be supplied."""
     prefix = "combined_gv" if gv else "combined"
     k = K[model]
-    if top < 1 or top > {"X5": 9, "X6": 10, "X8": 10}[model]:
+    if top < 1 or top > 10:
         raise ValueError("Unsupported terminal rank for the expanded family")
     vals = inputs(src, values, top, prefix)
     basis = {
