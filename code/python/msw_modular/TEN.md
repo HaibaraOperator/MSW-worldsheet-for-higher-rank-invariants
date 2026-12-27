@@ -55,7 +55,7 @@ The [variation test](ten_check.py) perturbs several free rank-ten coordinates at
 
 For X6 the combined reader evaluates all 6,149 polar positions for any complete assignment. The geometric and GV-assisted bases use 3,420 and 2,891 independent coordinates. Rank ten alone adds 1,342 or 1,166 inputs. Of its 2,283 positions, 542 or 1,113 are numerical. The [cubic boundary](CUBIC_CAP.md) supplies the degree-27 input for the last three curve equations.
 
-For X8 the combined reader evaluates all 3,182 polar positions for any complete assignment. The two bases contain 1,845 and 1,617 independent coordinates, respectively. With lower ranks held fixed, rank ten alone needs 679 or 597 additional inputs. Of its 1,121 positions, 297 or 521 are numerical before any assignment.
+For X8 the combined reader evaluates all 3,182 polar positions for any complete assignment. The two bases contain 1,844 and 1,617 independent coordinates, respectively. With lower ranks held fixed, rank ten alone needs 679 or 597 additional inputs. Of its 1,121 positions, 302 or 521 are numerical before any assignment.
 
 ## Calculation and accuracy
 

@@ -95,8 +95,9 @@ GEOMETRY_STEPS = (
     "quadric_overlap",
     "residual_nets",
     "octic_fourth",
+    "octic_fifth",
 )
-STEP_MODELS = {"octic_fourth": ("X8",)}
+STEP_MODELS = {"octic_fourth": ("X8",), "octic_fifth": ("X8",)}
 
 
 def additional_geometry(src, base, steps, model):
