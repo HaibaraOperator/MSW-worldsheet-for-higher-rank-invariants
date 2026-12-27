@@ -28,8 +28,8 @@ Even with lower ranks fixed, the [modular constraints](https://arxiv.org/pdf/220
 
 | Rank | Polar entries | Direct entries | Modular constraints | Direct inputs still needed | Missing direct grades by degree | [Geometry](fixed/fixedgeo_poles.csv) | [With GV](fixed/fixedgv_poles.csv) | [Free with GV](fixed/RESULTS.md) |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|
-| 4 | 26 | 10 | 1 | 15 | `d=0` 4–8, `d=1` 3–8, `d=2` 3–7 | 21 | 26 | [0](fixed/CLOSURE.md) |
-| 5 | 37 | 13 | 0 | 24 | `d=0` 5–12, `d=1,2` 4–11 | 18 | 18 | 19 |
+| 4 | 26 | 10 | 1 | 15 | `d=0` 4–8, `d=1` 3–8, `d=2` 3–7 | 22 | 26 | [0](fixed/CLOSURE.md) |
+| 5 | 37 | 13 | 0 | 24 | `d=0` 5–12, `d=1,2` 4–11 | 25 | 25 | 12 |
 | 6 | 71 | 21 | 1 | 49 | `d=0` 6–17, `d=1,2` 5–17, `d=3` 5–16 | 33 | 33 | 37 |
 
 At ranks 4 and 6 the single constraint can fix the last neutral pole once the other missing poles and the lower ranks are known. For example, at rank 4 the allowed addition $E_4^{11}E_6\,\eta^{-104}\sum_{k\in\mathbb Z}q^{(4k+\mu)^2/8}$ preserves the ten direct entries and changes the neutral coefficient at grade 4.

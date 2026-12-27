@@ -337,7 +337,7 @@ def closing(old,geo,gv):
     t0={key(t):t for t in traces}
     known=lambda d:{k:int(t['Omega']) for k,t in d.items()if t['Omega']}
     G,V,P=map(known,(geo,gv,old))
-    assert len(G)==466 and len(V)==584 and G.keys()<=V.keys()
+    assert len(G)==477 and len(V)==591 and G.keys()<=V.keys()
     assert len(t0)==len(G)-299 and len(traces)==len(t0)
     assert {k for k,v in G.items()if V[k]!=v}=={k for k,t in t0.items()if int(t['difference'])}
     for k,t in t0.items():
@@ -347,6 +347,24 @@ def closing(old,geo,gv):
     diff={key(t):t for t in csv_rows('closure_updates')}
     assert set(diff)=={k for k in V if V[k]!=P.get(k)}
     assert all(V[k]==int(t['Omega'])and str(P.get(k,''))==t['previous']for k,t in diff.items())
+    assert int(diff[5,2,5]['difference'])==-6
+    for name,n0 in [('higher_15',6),('higher_23',5)]:
+        tests=csv_rows(name)
+        assert len(tests)==n0 and all(int(t['W'])==int(t['via_period']) and int(t['residual'])==0 for t in tests)
+        if name=='higher_23':
+            assert all(G[5,2,int(t['grade'])]==int(t['Omega_5_2']) for t in tests)
+    for name in ('higher_five_poles','higher_charge_poles','four_next_charge'):
+        for t in csv_rows(name):
+            assert G[key(t)]==V[key(t)]==int(t['Omega'])
+            if 'short'in t:
+                assert F(t['terminal'])+F(t['short'])==F(t['bar_Omega'])==int(t['Omega'])+F(t['cover'])
+    coeff=defaultdict(dict)
+    for t in csv_rows('higher_five_basis'):
+        coeff[int(t['deficit'])][int(t['n'])]=F(t['multiplier'])
+    for t in csv_rows('higher_five_ranks'):
+        e,N,R=(int(t[k]) for k in ('deficit','N','R'))
+        L=sum(v*comb(N,n-R) for n,v in coeff[e].items()if 0<=n-R<=N)
+        assert L==F(t['polynomial'])==F(t['terminal'])+F(t['correction'])
     assert int(diff[10,2,35]['difference'])==2442*int(diff[4,2,5]['difference'])
     curves={(int(t['d']),int(t['i'])):int(t['Pplus'])for t in csv_rows('fixedgeo_curves')}
     for t in csv_rows('closure_curve_check'):
