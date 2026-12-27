@@ -1,0 +1,5 @@
+X,degree,loss,a,twist,slack,rank_degree,exclusion
+X5,19,12,3,1,8,4/0 3/-3 3/-6 3/-9 2/-8,four_generators
+X5,18,10,3,1,0,3/0 4/-4 2/-4 4/-12 2/-7,three_columns
+X5,18,10,3,1,0,3/0 4/-4 3/-6 3/-9 2/-8,dual_pair
+X5,17,8,3,1,0,3/0 4/-4 2/-4 4/-12 2/-8,dual_pair

@@ -90,7 +90,7 @@ def height_rules(
     return values
 
 
-GEOMETRY_STEPS = ("quadric_interval",)
+GEOMETRY_STEPS = ("quadric_interval", "quadric_overlap")
 
 
 def additional_geometry(src, base, steps):
