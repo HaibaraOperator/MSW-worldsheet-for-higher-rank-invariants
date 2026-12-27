@@ -1,8 +1,8 @@
 # X10 fixed-polarization calculation through rank 10
 
-[Endpoint geometry](endpoint_poles.csv) · [New calculation](ENDPOINT.md) · [With GV](gv_poles.csv) · [Comparison](endpoint_comparison.csv) · [Rank four](BOUNDARY.md) · [Method](METHOD.md) · [Reproduce](../../../code/python/x10_fixed/REPRODUCE.md)
+[Endpoint geometry](endpoint_poles.csv) · [Endpoint calculation](ENDPOINT.md) · [Section counts](SECTIONS.md) · [With GV](gv_poles.csv) · [Comparison](endpoint_comparison.csv) · [Rank four](BOUNDARY.md) · [Method](METHOD.md) · [Reproduce](../../../code/python/x10_fixed/REPRODUCE.md)
 
-**The full polar series remains undetermined.** The fixed geometric calculation gives conditional numerical values for **442 of 970** polar entries. Allowing GV inputs in the fixed-flag equations gives **580 of 970**. Both counts include 111 zero entries. Both calculations use the worldsheet completion and the same earlier geometric inputs. Neither calculation uses a formula transporting the index between stability conditions.
+**The full polar series remains undetermined.** The fixed geometric calculation gives conditional numerical values for **454 of 970** polar entries. Allowing GV inputs in the fixed-flag equations gives **580 of 970**. Both counts include 111 zero entries. Both calculations use the worldsheet completion and the same earlier geometric inputs. Neither calculation uses a formula transporting the index between stability conditions.
 
 Rank 4 is the first unresolved rank. In the GV calculation 22 of 26 values are numerical. The four remaining entries depend on **one integer** after the modular relation and two degree-26 equations. The second equation requires the marked-kernel count and the chosen modular continuation. The [explicit formulas](refined_rank4.csv) make it possible to substitute future determinations directly. Two [excluded higher-loss estimates](FRONTIER.md) violate a necessary congruence, even before imposing the second degree-26 equation.
 
@@ -17,12 +17,12 @@ The 35 series use charge conjugation. The starting column counts the previously 
 | 3 | 11 | 11 | 11 | 11 | 0 | 11 | 0 | 0 |
 | 4 | 26 | 15 | 19 | 19 | 6 | 22 | 4 | 1 |
 | 5 | 37 | 16 | 18 | 18 | 19 | 18 | 19 | 19 |
-| 6 | 71 | 24 | 32 | 32 | 38 | 33 | 38 | 37 |
-| 7 | 98 | 31 | 46 | 47 | 50 | 51 | 47 | 46 |
-| 8 | 165 | 49 | 74 | 77 | 87 | 93 | 72 | 71 |
-| 9 | 217 | 59 | 91 | 95 | 121 | 133 | 84 | 83 |
-| 10 | 336 | 85 | 129 | 134 | 201 | 210 | 126 | 125 |
-| **All** | **970** | **299** | **429** | **442** | **522** | **580** | **390** | **382** |
+| 6 | 71 | 24 | 32 | 33 | 37 | 33 | 38 | 37 |
+| 7 | 98 | 31 | 46 | 48 | 49 | 51 | 47 | 46 |
+| 8 | 165 | 49 | 74 | 79 | 85 | 93 | 72 | 71 |
+| 9 | 217 | 59 | 91 | 97 | 119 | 133 | 84 | 83 |
+| 10 | 336 | 85 | 129 | 140 | 195 | 210 | 126 | 125 |
+| **All** | **970** | **299** | **429** | **454** | **510** | **580** | **390** | **382** |
 
 The [geometric ranges](endpoint_ranges.csv) and [ranges with GV](gv_ranges.csv) give the last contiguous grade reached, the first gap and any later numerical entries. At rank 10 there are six residues after charge conjugation. In increasing order of the degree representative, the last contiguous grades with GV are 34, 35, 35, 34, 35, 31. The last polar grade is 55 in all six.
 
@@ -32,9 +32,9 @@ The [wide-line calculation](wide_line.csv) checks four previous leading terms an
 
 ## What changes when GV data are used?
 
-There are 281 [additional GV predictions](new_poles.csv) beyond the starting entries. That method catalogue keeps the earlier geometry for reference. Use [the updated comparison](endpoint_comparison.csv) for the endpoint calculation. Of the 143 additional positions reached in both calculations, **113 agree and 30 differ**. The remaining 138 have an evaluation only with GV. The two branches should be kept separate. An agreement may reflect a shared geometric assumption. The list of [signed contributions](pieces.csv) uses the same position and method labels. The proof column of the new-pole table names a case file inside the [calculation archive](../../../code/python/x10_fixed/calculation.zip).
+There are 281 [additional GV predictions](new_poles.csv) beyond the starting entries. That method catalogue keeps the earlier geometry for reference. Use [the updated comparison](endpoint_comparison.csv) for the endpoint calculation. Of the 155 additional positions reached in both calculations, **130 agree and 25 differ**. The remaining 126 have an evaluation only with GV. The two branches should be kept separate. An agreement may reflect a shared geometric assumption. The list of [signed contributions](pieces.csv) uses the same position and method labels. The proof column of the new-pole table names a case file inside the [calculation archive](../../../code/python/x10_fixed/calculation.zip).
 
-The [curve comparison](curve_check.csv) finds six differences in 163 overlapping coefficients. [Perturbation tests](curve_response_summary.csv) measure sensitivity to those differences with previously supplied MSW inputs fixed. The updated geometry gives **154,401,569,088** at rank 4, charged grade five. This matches the degree-23 and degree-25 period calculations under the flag hypotheses. The [derivation](ENDPOINT.md) explains the change of 523,474. A test replacing just the disputed degree-three curve inputs in the updated calculation removes all 30 remaining differences on the common domain. The geometric series preserves its own cubic inputs.
+The [initial curve comparison](curve_check.csv) found six differences in its sample of 163. The [updated comparison](endpoint_curve_check.csv) includes 1612 curve terms. [Perturbation tests](curve_response_summary.csv) measure sensitivity to those differences with previously supplied MSW inputs fixed. The updated geometry gives **154,401,569,088** at rank 4, charged grade five. This matches the degree-23 and degree-25 period calculations under the flag hypotheses. The [derivation](ENDPOINT.md) explains the change of 523,474. The [section calculation](SECTIONS.md) also corrects the cubic term at loss six, giving −163,511,575,952,096. A test replacing just the degree-three curve inputs from loss seven in the updated calculation removes all 25 remaining differences on the common domain. The geometric series preserves its own cubic tail.
 
 ## Coefficients through grade 64
 
@@ -42,7 +42,7 @@ Each compressed file has 2,275 records. It includes every grade 0 through 64 for
 
 | Inputs | Numerical through grade 64 | Symbolic | Coordinates | Exact formulas |
 |---|---:|---:|---|---|
-| Endpoint geometry | 747 | 1528 | [522 inputs](endpoint_inputs.json) | [JSON Lines, gzip](endpoint_through64.jsonl.gz) |
+| Endpoint geometry | 759 | 1516 | [510 inputs](endpoint_inputs.json) | [JSON Lines, gzip](endpoint_through64.jsonl.gz) |
 | Earlier geometry | 734 | 1541 | [535 inputs](extended_inputs.json) | [JSON Lines, gzip](extended_through64.jsonl.gz) |
 | With GV, first degree-26 equation | 885 | 1390 | [383 inputs](constrained_inputs.json) | [JSON Lines, gzip](constrained_through64.jsonl.gz) |
 | With GV, both degree-26 equations | 885 | 1390 | [382 inputs](refined_inputs.json) | [JSON Lines, gzip](refined_through64.jsonl.gz) |

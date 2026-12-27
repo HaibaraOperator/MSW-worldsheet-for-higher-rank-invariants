@@ -200,6 +200,48 @@ def check_endpoint(old, new, gv):
           sum(bool(int(t['difference'])) for t in comps),'differences, zero after cubic replacement.')
 
 
+def sections():
+    from math import comb
+    for stem in ('equal_sections_ranks','cubic_six_ranks'):
+        group=defaultdict(dict)
+        for t in csv_rows(stem):
+            h=int(t.get('h',2))
+            N=int(t['N'])
+            r=int(t['R'])
+            v=F(t['polynomial'])
+            assert v==F(t['correction'])+F(t['terminal'])
+            group[h,N][r]=v
+        for (h,N),row in group.items():
+            assert set(row)==set(range(-h,2*h+1))
+            for j in range(N):
+                assert sum(c*comb(r+h,j)*(-1)**(r+h-j)for r,c in row.items()if r+h>=j)==0
+    neg,=csv_rows('cubic_six_negative')
+    pairs=csv_rows('cubic_six_pairs')
+    assert sum(F(t['flag_half'])for t in pairs)==int(neg['flag'])
+    assert sum(int(neg[k])for k in ('base','special','flag'))==int(neg['Rminus2'])
+    for t in csv_rows('width_three_grass'):
+        n,H=int(t['n']),int(t['sections'])
+        assert all(comb(H,n-r)==int(t[name]) for r,name in
+                   ((0,'R0'),(1,'R1'),(-1,'Rminus1'),(3,'R3'),(-3,'Rminus3'))
+                   if 0<=n-r<=H)
+        z,x,y=map(int,(t['R0'],t['R3'],t['Rminus3']))
+        assert 3*int(t['R1'])==2*z+10*x-5*y and 3*int(t['Rminus1'])==2*z-5*x+10*y
+    for t in csv_rows('width_three_extensions'):
+        assert sum(int(t[k])for k in ('reverse','split','kernel'))-int(t['excluded'])==6
+    curves={(int(t['d']),int(t['i'])):int(t['Pplus']) for t in csv_rows('endpoint_curves')}
+    for row in csv_rows('cubic_six_totals'):
+        j=int(row['loss'])
+        assert int(row['Pplus'])==curves[3,j]==int(row['W'])-int(row['flags'])-int(row['marks'])
+    assert curves[3,6]==-163511575952096
+    hits={(int(t['D']),int(t['loss'])):int(t['fixed'])for t in csv_rows('endpoint_tests')}
+    for t in csv_rows('equal_sections'):
+        k=int(t['D']),int(t['loss'])
+        assert int(t['positive'])+int(t['short'])==int(t['W'])
+        if k in hits:assert int(t['W'])==hits[k]
+        else:assert k[0]==1 and int(t['W'])==int(t['control'])
+    print('Section identities and cubic inversion verified. Ordinary comparisons',len(hits))
+
+
 def check_rank_four(gv):
     for D in (24,25,26):
         cases = csv_rows(f'pencil_{D}_solve')
@@ -302,6 +344,7 @@ def main():
     compare(g,v)
     check_endpoint(g,inspect_branch('endpoint','endpoint'),v)
     check_rank_four(v)
+    sections()
     if a.matrix:
         check_inverse()
 
