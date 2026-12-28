@@ -2,7 +2,9 @@
 
 [Data guide](README.md) · [Original geometry](../fixed_msw/QUINTIC_FLAGS.md) · [Check](support_sign.py) · [Fifteen comparisons](../../../data/X5/modular/support_sign_audit.csv)
 
-**Open correction affecting nine X5 inputs.** In the residual plane and ordered line charts the sign of the projective support fibre and the sign used by the original convolution differ at odd loss. The original main tables and their modular expansions retain the stored convention. The comparison table reports both possibilities. The fibre column is preferred if the smooth dimensions and intrinsic weights of the original chart argument apply as written. The geometric identification still needs review. This test is independent of the GV/PT spectrum and of any change of stability.
+**Open correction affecting nine X5 inputs.** In the residual plane and ordered line charts the sign of the projective support fibre and the sign used by the original convolution differ at odd loss. The original main tables and their modular expansions retain the stored convention. The comparison table reports both possibilities. The fibre column is preferred if the smooth dimensions and intrinsic weights of the original chart argument apply as written. The geometric identification still needs review. The geometric comparison in [support_sign.py](support_sign.py) uses the rank-one indices and the residual families.
+
+The separate [PT and wall-crossing checks](quintic_sign/README.md) reproduce all nine totals in the `fibre_Omega` column under the stated assumptions. They test the sums. The identification of each stratum still relies on the geometric model.
 
 | Degree | Ranks | Loss | Intrinsic contribution of the extra charts | Comparison |
 |---:|---|---:|---:|---|
