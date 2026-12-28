@@ -182,6 +182,18 @@ The separate rank-3 reconstruction uses PT data and wall crossing. It leaves the
 
 The formalizations are partial. Download the [verification archive](code/lean/MSW-Lean-verification-b149eaf.zip) and [Theorem 8.4 sources](code/lean/MSW-8.4-P0-b149eaf.zip) for revision `b149eaf`.
 
+### Geometric hypotheses in Section 8
+
+The [statement-by-statement guide](code/lean/README.md#reading-section-8-in-lean) separates the arguments checked in Lean from the geometric data that a sheaf on the decantic must supply. The [axiom report](code/lean/Audit.lean) records logical dependencies. A hypothesis passed to a theorem remains a hypothesis even when the report lists only standard Lean axioms.
+
+| Statement | What Lean proves from the inputs | What the geometric argument supplies |
+|---|---|---|
+| Theorem 8.1, neutral grades $0\le j<r-2$ | [`NeutralBranch.index`](code/lean/NeutralBranch.lean#L113) eliminates the two curve degrees, excludes proper covers and evaluates the incidence sum. | The tilt and restriction estimates, the map from a rank-one ideal or the finite-rank alternative, the two ideals on the support, the projective fibres, the comparison with the weighted incidence integral, the weighted point identity and vanishing at negative level. |
+| Proposition 8.3, first two corrections | [`Incidence`](code/lean/Incidence.lean#L49) combines the Euler contributions to the two correction terms. | The strata and their local index weights, including assumptions L and T. Agreement of total indices alone cannot determine separate local weights. |
+| Theorem 8.4, fixed flux $d>0$, $r\ge 3d+11$ | [`ChargedGeometry.alternatives`](code/lean/ChargedGeometry.lean#L28) gives the degree alternatives. In the strict range $i<r-d-2$, [`Main84.strict`](code/lean/Main84.lean#L19) sums local lengths, glues compatible quotient maps uniquely on the supplied cover and proves the slope bound. | The existence of the filtration and the two ideals, the section and restriction maps, compatible charts and local frames, generic multiplicities and the support divisors. At equality the global construction of a stable sheaf without a section is a separate geometric step. |
+
+The strengthened inequalities in Lemmas E.1 and E.2 and the realization of these data for all relevant sheaves and families on $X_{10}$ are outside the formalization. The finite lists in Appendices A, B and E are computer-assisted enumerations in Python. Their geometric interpretation and the choice of local index weights require separate arguments. Neither the archived coefficients nor the conditional reconstructions are certified by the Lean build.
+
 ## Sources
 
 [Worldsheet and wall-crossing references](data/GV%26PT/README.md#sources)
